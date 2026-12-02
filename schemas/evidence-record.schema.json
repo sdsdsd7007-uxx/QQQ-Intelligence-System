@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.invalid/qqq/evidence-record.schema.json",
+  "$id": "urn:qqq:evidence-record:1.0",
   "title": "QQQ Evidence Record",
   "description": "Versioned evidence metadata. A record documents evidence; it does not itself confer approval.",
   "type": "object",
