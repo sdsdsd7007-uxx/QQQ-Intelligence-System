@@ -1,0 +1,105 @@
+name: QQQ Release Readiness Evidence Gate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches:
+      - feature/qqq-release-readiness-gate-20261202
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: "Optional commit SHA that must match the workflow checkout"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qqq-release-readiness-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  readiness-evidence:
+    name: Exact-head repository readiness evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact event commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+
+      - name: Verify exact head and repository integrity
+        id: verify
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+          EVENT_SHA: ${{ github.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EVENT_SHA"
+          if [[ -n "$EXPECTED_SHA" && "$EXPECTED_SHA" != "$EVENT_SHA" ]]; then
+            echo "Expected SHA does not match checked-out event SHA" >&2
+            exit 1
+          fi
+          test -f README.md
+          test -s README.md
+          test -z "$(git status --porcelain)"
+          node --version
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const cp = require('node:child_process');
+          const sha = cp.execFileSync('git', ['rev-parse', 'HEAD'], {encoding:'utf8'}).trim();
+          const readme = fs.readFileSync('README.md', 'utf8');
+          if (!/QQQ/i.test(readme)) throw new Error('README does not identify the QQQ project');
+          const evidence = {
+            schema_version: '1.0',
+            gate: 'qqq-release-readiness-evidence',
+            repository: process.env.GITHUB_REPOSITORY,
+            commit_sha: sha,
+            event: process.env.EVENT_NAME,
+            ref: process.env.REF_NAME,
+            checks: {
+              exact_event_head: 'PASS',
+              expected_sha_match: process.env.EXPECTED_SHA ? 'PASS' : 'NOT_REQUESTED',
+              readme_present_and_nonempty: 'PASS',
+              project_identity: 'PASS',
+              working_tree_clean: 'PASS',
+              node_runtime: process.version
+            },
+            application_test_suite: 'NOT_DETECTED',
+            integration_acceptance: 'NOT_RUN',
+            independent_review: 'NOT_VERIFIED',
+            staging_acceptance: 'NOT_RUN',
+            rollback_readiness: 'NOT_VERIFIED',
+            production_authorization: false,
+            release_approved: false,
+            decision: 'HOLD',
+            limitations: [
+              'This repository currently exposes no detected application test suite or implementation acceptance suite.',
+              'Passing this gate proves repository and exact-head checks only; it does not prove operational readiness.'
+            ]
+          };
+          fs.mkdirSync('qqq-readiness-evidence', {recursive:true});
+          fs.writeFileSync('qqq-readiness-evidence/evidence.json', JSON.stringify(evidence, null, 2) + '\n');
+          console.log(JSON.stringify(evidence, null, 2));
+          NODE
+
+      - name: Upload machine-readable evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qqq-release-readiness-evidence-${{ github.sha }}
+          path: qqq-readiness-evidence/evidence.json
+          if-no-files-found: warn
+          retention-days: 30
