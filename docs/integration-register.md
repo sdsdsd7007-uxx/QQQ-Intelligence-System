@@ -32,7 +32,7 @@
 | GH-QQQ-02 | `sdsdsd-7007-gmail-com/Chat-gptX` | Separate legacy repository. Many open PRs, including #67; do not conflate with GH-QQQ-01. | VERIFIED for repository discovery; NOT_VERIFIED for current production integration | Reconcile PR stack, exact branch heads, CI and source ownership before any merge. |
 | GH-QQQ-03 | `sdsdsd7007-uxx/QQQ-Intelligence-` | Public repository discovered in installed-repository search; no branches, PRs, issues or root files returned by the current inspection. | UNKNOWN / likely empty or unavailable through current API response | Confirm repository contents and intended role before use. |
 | GH-QQQ-04 | `sdsdsd7007-uxx/QQQ-Intelligence-Systems` | Private repository discovered; connected identity reports admin-level repository permissions; no branches, PRs, issues or root files returned by current inspection. | UNKNOWN / likely empty or unavailable through current API response | Confirm contents and intended role; do not assume it is a production system. |
-| SB-QQQ-01 | Supabase project `QQQ OMEGA X - STAGING` (`zwtgjmlfojeapihwkkvt`) | ACTIVE_HEALTHY, PostgreSQL 17.11, region ap-south-1. Custom schemas include omega, omega_ref and omega_audit. 24 migrations; two active JWT-protected Edge Functions. | VERIFIED for project existence, health, schema inventory and function deployment metadata | Complete security remediation and non-production integration acceptance. |
+| SB-QQQ-01 | Supabase project `QQQ OMEGA X - STAGING` (`zwtgjmlfojeapihwkkvt`) | ACTIVE_HEALTHY, PostgreSQL 17.11, region ap-south-1. Custom schemas include omega, omega_ref and omega_audit. 24 migrations; two active JWT-protected Edge Functions. Audit confirmed 112/112 tables across omega/omega_ref/omega_audit have RLS and FORCE RLS. Fourteen no-policy tables have no direct SELECT grants for anon/authenticated/service_role and no custom-schema USAGE for those roles; this is deny-by-default, not an instruction to add broad policies. Three public SECURITY DEFINER RPCs are EXECUTE-granted to service_role only; anon/authenticated EXECUTE is false. | VERIFIED for project existence, health, schema inventory and function deployment metadata | Complete security remediation and non-production integration acceptance. |
 | SB-QQQ-02 | Supabase data-plane integration records | Counts observed: source_registry 0; system_integration 0; integration_run 0; sync_endpoint 0; sync_channel 0; evidence_item 0; verification_result 0; human_approval 0; omega_audit.change_event 14; qqq_autopilot_health_check 15. | VERIFIED for observed counts at inspection time | Populate only through authorized, validated workflows; do not infer links from empty tables. |
 | SB-QQQ-03 | Supabase Edge Function `qqq-read-api` | ACTIVE v7, verify_jwt=true. Code authenticates a user token and calls a tenant/system/resource-scoped RPC. Its accepted system codes are Q, Z, QZ and QQQ; SIN is not in this function's allowlist. | VERIFIED for deployed metadata and code inspection; end-to-end request not run | Test authorized and unauthorized paths with test identities in staging; verify whether SIN is intentionally served through another governed route before extending this API. |
 | SB-QQQ-04 | Supabase Edge Function `qqq-autopilot-proposals` | ACTIVE v3, verify_jwt=true. Code validates proposal structure and routes to proposal RPC; visible response states execution is disabled and proposal is stored for review. Its accepted system codes are Q, Z, QZ and QQQ; SIN is not in this function's allowlist. | VERIFIED for deployed metadata and inspected code; end-to-end request not run | Test tenant isolation, role checks, malformed input, replay/idempotency and no-execution guarantee; document the SIN routing boundary. |
@@ -44,12 +44,15 @@
 
 The project is healthy and contains a substantial designed schema, but the presence of schema objects does not establish a complete operational integration. The following important tables had zero rows at inspection time: source_registry, system_integration, integration_run, sync_endpoint, sync_channel, evidence_item, verification_result and human_approval.
 
-Observed Supabase advisor findings:
-- Anonymous sign-in policy advisory: warning, affected_count 98.
-- Leaked password protection disabled: warning, affected_count 1.
-- RLS enabled with no policies: informational, affected_count 14.
-- Unindexed foreign keys: informational, affected_count 194.
-- Unused indexes: informational, affected_count 53.
+Observed Supabase advisor findings (rechecked 2026-12-02):
+- Anonymous-role policy warnings: tenant-scoped policies include role PUBLIC; this requires a specific review of auth identity and tenant context, not an assumption of exploitability.
+- Leaked password protection disabled.
+- RLS enabled with no policies: 14 tables. All 14 currently have no SELECT privileges for anon/authenticated/service_role, and the custom schemas have no USAGE for those roles.
+- Unindexed foreign keys: 194.
+- Unused indexes: 53.
+- Health advisor: no lints at inspection time.
+- All 112 inspected tables have RLS enabled and FORCE RLS.
+- Three public SECURITY DEFINER RPCs (`qqq_read_resource`, `qqq_submit_action_proposal`, `qqq_list_action_proposals`) are executable by service_role only; anon/authenticated execution is false.
 
 These are findings to triage, not blanket permission to change production settings. Review affected objects, intended access model, workload and rollback before remediation. In particular, do not add broad RLS policies simply to silence the advisor.
 
@@ -94,7 +97,7 @@ A connection may move to VERIFIED only when the evidence bundle contains:
 ## 8. Current release decision
 
 **Repository foundation:** PR #2 merged after independent approval; exact-main CI PASS on merge commit `228f866874b37f2e75af668f6c42fa009ebec44c`; evidence artifact emitted.  
-**Supabase staging:** ACTIVE_HEALTHY; deployment inventory verified; integration acceptance NOT_RUN.  
+**Supabase staging:** ACTIVE_HEALTHY; 112/112 tables have RLS + FORCE RLS; 14 no-policy tables have no direct anon/authenticated/service_role SELECT grants; SECURITY DEFINER RPCs are service_role-only; end-to-end acceptance NOT_RUN. Security/performance findings tracked in Issue #4.  
 **Vercel:** BLOCKED pending team consent.  
 **Notion / Dropbox:** UNKNOWN after searches returned no matches.  
 **Q/Z/QZ/SIN live links:** NOT_VERIFIED.  
