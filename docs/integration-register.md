@@ -28,7 +28,7 @@
 
 | ID | System / resource | Observed facts | Evidence status | Next verification |
 |---|---|---|---|---|
-| GH-QQQ-01 | `sdsdsd7007-uxx/QQQ-Intelligence-System` | Public repository; connected GitHub identity reports admin, maintain, push, pull and triage. PR #1 merged; PR #2 open, ready for review, latest head CI passed. | VERIFIED for repository access and reported CI runs; NOT_VERIFIED for production | Independent review; merge only after review; verify merge-SHA CI and artifact. |
+| GH-QQQ-01 | `sdsdsd7007-uxx/QQQ-Intelligence-System` | Public repository; connected GitHub identity reports admin, maintain, push, pull and triage. PR #1 and PR #2 merged. PR #2 received an independent APPROVED review; merge commit `228f866874b37f2e75af668f6c42fa009ebec44c` passed exact-main push CI and emitted a machine-readable evidence artifact. | VERIFIED for repository access and reported CI runs; NOT_VERIFIED for production | Independent review; merge only after review; verify merge-SHA CI and artifact. |
 | GH-QQQ-02 | `sdsdsd-7007-gmail-com/Chat-gptX` | Separate legacy repository. Many open PRs, including #67; do not conflate with GH-QQQ-01. | VERIFIED for repository discovery; NOT_VERIFIED for current production integration | Reconcile PR stack, exact branch heads, CI and source ownership before any merge. |
 | GH-QQQ-03 | `sdsdsd7007-uxx/QQQ-Intelligence-` | Public repository discovered in installed-repository search; no branches, PRs, issues or root files returned by the current inspection. | UNKNOWN / likely empty or unavailable through current API response | Confirm repository contents and intended role before use. |
 | GH-QQQ-04 | `sdsdsd7007-uxx/QQQ-Intelligence-Systems` | Private repository discovered; connected identity reports admin-level repository permissions; no branches, PRs, issues or root files returned by current inspection. | UNKNOWN / likely empty or unavailable through current API response | Confirm contents and intended role; do not assume it is a production system. |
@@ -93,10 +93,10 @@ A connection may move to VERIFIED only when the evidence bundle contains:
 
 ## 8. Current release decision
 
-**Repository foundation:** CI PASS on PR #2 head.  
+**Repository foundation:** PR #2 merged after independent approval; exact-main CI PASS on merge commit `228f866874b37f2e75af668f6c42fa009ebec44c`; evidence artifact emitted.  
 **Supabase staging:** ACTIVE_HEALTHY; deployment inventory verified; integration acceptance NOT_RUN.  
 **Vercel:** BLOCKED pending team consent.  
 **Notion / Dropbox:** UNKNOWN after searches returned no matches.  
 **Q/Z/QZ/SIN live links:** NOT_VERIFIED.  
-**Independent review:** PENDING.  
+**Independent review:** APPROVED for PR #2 by reviewer `s333dA7` (distinct from PR author).  
 **Production:** HOLD.
