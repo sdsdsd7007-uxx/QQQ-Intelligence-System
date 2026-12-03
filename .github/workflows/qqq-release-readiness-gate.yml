@@ -8,10 +8,12 @@ on:
       - main
       - feature/qqq-release-readiness-gate-20261202
       - feature/qqq-foundation-and-merge-verification-20261202
+      - fix/qqq-readiness-evidence-json-exact-pr-head-20261202
+      - feature/qqq-authorization-policy-engine-20261203
   workflow_dispatch:
     inputs:
       expected_sha:
-        description: "Optional commit SHA that must match the workflow checkout"
+        description: "Optional commit SHA that must match the tested source checkout"
         required: false
         type: string
 
@@ -24,14 +26,15 @@ concurrency:
 
 jobs:
   readiness-evidence:
-    name: Exact-head repository readiness evidence
+    name: Exact source-head and merge-candidate evidence
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
-      - name: Checkout exact event commit
+      - name: Checkout exact PR source head or event commit
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 1
           persist-credentials: false
 
       - name: Set up Node.js 24
@@ -39,26 +42,26 @@ jobs:
         with:
           node-version: 24
 
-      - name: Run QQQ governance contract tests
-        id: tests
-        shell: bash
-        run: |
-          set -euo pipefail
-          npm test
-
-      - name: Verify exact head and repository integrity
+      - name: Verify exact source head and repository integrity
         id: verify
         shell: bash
         env:
           EXPECTED_SHA: ${{ inputs.expected_sha }}
           EVENT_SHA: ${{ github.sha }}
+          SOURCE_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           EVENT_NAME: ${{ github.event_name }}
           REF_NAME: ${{ github.ref_name }}
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$EVENT_SHA"
-          if [[ -n "$EXPECTED_SHA" && "$EXPECTED_SHA" != "$EVENT_SHA" ]]; then
-            echo "Expected SHA does not match checked-out event SHA" >&2
+          expected="${SOURCE_HEAD_SHA:-$EVENT_SHA}"
+          actual="$(git rev-parse HEAD)"
+          if [[ ! "$expected" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "Resolved source SHA is not a full 40-character commit hash." >&2
+            exit 2
+          fi
+          test "$actual" = "$expected"
+          if [[ -n "$EXPECTED_SHA" && "$EXPECTED_SHA" != "$expected" ]]; then
+            echo "Manual expected SHA does not match the tested source SHA." >&2
             exit 1
           fi
           test -f README.md
@@ -68,48 +71,113 @@ jobs:
           test -f schemas/evidence-record.schema.json
           test -z "$(git status --porcelain)"
           node --version
+
+      - name: Run QQQ governance contract tests on source head
+        id: tests
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm test
+
+      - name: Checkout GitHub synthetic merge candidate
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: merge-candidate
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Verify exact synthetic merge candidate
+        if: always() && github.event_name == 'pull_request'
+        id: merge_verify
+        shell: bash
+        env:
+          EVENT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          actual="$(git -C merge-candidate rev-parse HEAD)"
+          test "$actual" = "$EVENT_SHA"
+          test -f merge-candidate/README.md
+          test -s merge-candidate/README.md
+
+      - name: Run QQQ governance contract tests on merge candidate
+        if: always() && github.event_name == 'pull_request' && steps.merge_verify.outcome == 'success'
+        id: merge_tests
+        continue-on-error: true
+        shell: bash
+        working-directory: merge-candidate
+        run: |
+          set -euo pipefail
+          npm test
+
+      - name: Write machine-readable evidence
+        if: always()
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+          EVENT_SHA: ${{ github.sha }}
+          SOURCE_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          VERIFY_STATUS: ${{ steps.verify.outcome }}
+          SOURCE_TEST_STATUS: ${{ steps.tests.outcome }}
+          MERGE_VERIFY_STATUS: ${{ steps.merge_verify.outcome }}
+          MERGE_TEST_STATUS: ${{ steps.merge_tests.outcome }}
+        run: |
+          set -euo pipefail
+          mkdir -p qqq-readiness-evidence
           node - <<'NODE'
           const fs = require('node:fs');
-          const cp = require('node:child_process');
-          const sha = cp.execFileSync('git', ['rev-parse', 'HEAD'], {encoding:'utf8'}).trim();
-          const readme = fs.readFileSync('README.md', 'utf8');
-          const schema = JSON.parse(fs.readFileSync('schemas/evidence-record.schema.json', 'utf8'));
-          if (!/QQQ/i.test(readme)) throw new Error('README does not identify the QQQ project');
-          if (!schema.required.includes('evidence_status')) throw new Error('Evidence schema is missing evidence_status');
+          const isPullRequest = process.env.EVENT_NAME === 'pull_request';
+          const sourceSha = process.env.SOURCE_HEAD_SHA || process.env.EVENT_SHA;
+          const requiredStatuses = [
+            process.env.VERIFY_STATUS,
+            process.env.SOURCE_TEST_STATUS,
+            ...(isPullRequest ? [process.env.MERGE_VERIFY_STATUS, process.env.MERGE_TEST_STATUS] : [])
+          ];
+          const technicalStatus = requiredStatuses.every((value) => value === 'success')
+            ? 'PASS'
+            : requiredStatuses.some((value) => value === 'failure') ? 'FAIL' : 'INCOMPLETE';
           const evidence = {
-            schema_version: '1.0',
+            schema_version: '1.1',
             gate: 'qqq-release-readiness-evidence',
             repository: process.env.GITHUB_REPOSITORY,
-            commit_sha: sha,
+            source_head_sha: sourceSha,
+            event_sha: process.env.EVENT_SHA,
+            pull_request_head_sha: process.env.SOURCE_HEAD_SHA || null,
+            tested_merge_candidate_sha: isPullRequest ? process.env.EVENT_SHA : null,
             event: process.env.EVENT_NAME,
             ref: process.env.REF_NAME,
+            runtime: { node: process.version, runner: process.env.RUNNER_OS },
             checks: {
-              exact_event_head: 'PASS',
-              expected_sha_match: process.env.EXPECTED_SHA ? 'PASS' : 'NOT_REQUESTED',
-              readme_present_and_nonempty: 'PASS',
-              architecture_and_governance_docs: 'PASS',
-              evidence_schema_parse: 'PASS',
-              governance_contract_tests: 'PASS',
-              working_tree_clean: 'PASS',
-              node_runtime: process.version
+              exact_source_head_checkout: process.env.VERIFY_STATUS || 'NOT_RUN',
+              governance_contract_tests_source_head: process.env.SOURCE_TEST_STATUS || 'NOT_RUN',
+              exact_merge_candidate_checkout: isPullRequest ? (process.env.MERGE_VERIFY_STATUS || 'NOT_RUN') : 'NOT_APPLICABLE',
+              governance_contract_tests_merge_candidate: isPullRequest ? (process.env.MERGE_TEST_STATUS || 'NOT_RUN') : 'NOT_APPLICABLE',
+              manual_expected_sha_match: process.env.EXPECTED_SHA ? (process.env.EXPECTED_SHA === sourceSha ? 'PASS' : 'FAIL') : 'NOT_REQUESTED'
             },
+            technical_status: technicalStatus,
+            test_scope: 'GOVERNANCE_CONTRACT_TESTS_ONLY',
             application_test_suite: 'NOT_IMPLEMENTED',
-            governance_contract_tests: 'PASS',
             integration_acceptance: 'NOT_RUN',
             independent_review: 'NOT_VERIFIED',
             staging_acceptance: 'NOT_RUN',
             rollback_readiness: 'NOT_VERIFIED',
-            production_authorization: false,
+            trusted_production_authorization: false,
             release_approved: false,
+            production_deployment_authorized: false,
             decision: 'HOLD',
             limitations: [
-              'The current tests validate repository governance contracts, not a production application.',
-              'Live integrations, operational acceptance, staging, rollback and production authorization remain unverified.',
-              'Passing this gate proves only the checks represented above; it does not prove operational readiness.'
+              'The automated tests validate repository governance contracts, not a production QQQ application.',
+              'Live integrations, staging acceptance, rollback readiness and trusted production authorization remain unverified.',
+              'A technical PASS is not independent review, release approval or deployment authorization.'
             ]
           };
-          fs.mkdirSync('qqq-readiness-evidence', {recursive:true});
-          fs.writeFileSync('qqq-readiness-evidence/evidence.json', JSON.stringify(evidence, null, 2) + '\\n');
+          const output = 'qqq-readiness-evidence/evidence.json';
+          fs.writeFileSync(output, JSON.stringify(evidence, null, 2));
+          JSON.parse(fs.readFileSync(output, 'utf8'));
           console.log(JSON.stringify(evidence, null, 2));
           NODE
 
@@ -117,7 +185,25 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: qqq-release-readiness-evidence-${{ github.sha }}
+          name: qqq-release-readiness-evidence-${{ github.run_id }}-${{ github.run_attempt }}
           path: qqq-readiness-evidence/evidence.json
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 30
+
+      - name: Enforce fail-closed technical gate
+        if: always()
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          VERIFY_STATUS: ${{ steps.verify.outcome }}
+          SOURCE_TEST_STATUS: ${{ steps.tests.outcome }}
+          MERGE_VERIFY_STATUS: ${{ steps.merge_verify.outcome }}
+          MERGE_TEST_STATUS: ${{ steps.merge_tests.outcome }}
+        run: |
+          set -euo pipefail
+          test "$VERIFY_STATUS" = "success"
+          test "$SOURCE_TEST_STATUS" = "success"
+          if [[ "$EVENT_NAME" == "pull_request" ]]; then
+            test "$MERGE_VERIFY_STATUS" = "success"
+            test "$MERGE_TEST_STATUS" = "success"
+          fi
