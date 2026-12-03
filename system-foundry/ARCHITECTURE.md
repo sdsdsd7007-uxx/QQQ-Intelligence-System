@@ -23,7 +23,7 @@ A browser-only, single-user, local prototype. All records are synthetic. The app
 - Capability: id, name, purpose, inputContract, outputContract, allowedScope, autonomyLevel, evaluationStatus.
 
 ## State and authorization
-Workflow order is explicit. This prototype can record a proposal and queue it for review, but cannot record a release approval or perform a release. A browser-side flag is not an authorization boundary. A production implementation must enforce every permission server-side using authenticated identity, role and scope checks.
+Workflow order is explicit. This prototype can record a proposal and queue it for review, but cannot record a release approval or perform a release. A browser-side flag is not an authorization boundary. The local event history is user-editable and is not a trusted audit ledger. A production implementation must enforce every permission server-side using authenticated identity, role and scope checks.
 
 ## Trust and threat assumptions
 - Local storage can be modified or deleted by the browser user.
