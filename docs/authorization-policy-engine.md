@@ -34,8 +34,9 @@ A production deployment decision requires all of the following:
 3. Two different reviewers, each with an active trusted Ed25519 public key.
 4. One separate release approver with an active trusted Ed25519 public key.
 5. All signatures bind the same change ID, exact 40-character commit SHA, tenant, system code, production environment and SHA-256 digest of the release evidence package.
-6. Approval signatures are valid and unexpired.
-7. Trusted release evidence reports PASS for exact-head CI, application tests, integration acceptance, staging acceptance, rollback verification and security review.
+6. Approval signatures are valid, unexpired and no more than 24 hours old.
+7. The release evidence package was observed within the prior 24 hours and matches the exact commit.
+8. Trusted release evidence reports PASS for exact-head CI, application tests, integration acceptance, staging acceptance, rollback verification and security review.
 
 The key registry and release evidence must be obtained server-side from trusted sources. Never accept key material, approver roles, evidence records or approval-verification booleans from a browser request.
 
@@ -45,7 +46,7 @@ The engine returns a policy decision only. Even an allowed result does not execu
 
 See `schemas/approval-record.schema.json`. Sign the canonical JSON representation of `payload` using Ed25519. Canonicalization recursively sorts object keys and preserves array order. Keep private keys in a managed KMS/HSM or equivalent secret-management boundary; only public keys belong in the server-side verification registry.
 
-Approval records are bound to an evidence digest so changes to the evidence package invalidate the previous approval envelope. Use short expiry windows and re-issue approvals when the commit or evidence changes.
+Approval records are bound to an evidence digest so changes to the evidence package invalidate the previous approval envelope. Approval validity is capped at 24 hours. Release evidence must also be fresh within 24 hours (with a small clock-skew allowance). Re-issue approvals when the commit or evidence changes.
 
 ## Integration requirements before production use
 
@@ -76,7 +77,7 @@ These tests validate this module only. They do not prove that any external ident
 
 ## Current rollout state
 
-- Code and local tests: implementation candidate, pending CI.
+- Code and automated tests: implementation candidate; latest exact-head CI status is tracked by PR #8.
 - Runtime identity integration: NOT_CONNECTED / NOT_VERIFIED.
 - Authoritative key registry: NOT_CONFIGURED.
 - Persistent decision audit: NOT_CONNECTED.
