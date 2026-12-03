@@ -53,7 +53,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6fa;padding:.6rem
 <label for="evSource">Source / reference</label><input id="evSource" required maxlength="240" placeholder="Public source title or local sample identifier">
 <div class="row"><div><label for="evDate">Source date</label><input id="evDate" type="date" required></div><div><label for="evOwner">Evidence owner</label><input id="evOwner" required maxlength="80"></div></div>
 <label for="evTrust">Trust label</label><select id="evTrust"><option>UNASSESSED</option><option>PRIMARY_SOURCE</option><option>SECONDARY_SOURCE</option><option>USER_SUPPLIED</option></select>
-<label for="evStatus">Evidence status</label><select id="evStatus"><option>UNKNOWN</option><option>PROPOSED</option><option>REVIEWED</option><option>VERIFIED_BY_REVIEWER</option><option>REJECTED</option></select>
+<label for="evStatus">Evidence status</label><select id="evStatus"><option>UNKNOWN</option><option>PROPOSED</option><option>REVIEWED</option><option>REJECTED</option></select>
 <label for="evNotes">Notes / limitations</label><textarea id="evNotes" maxlength="400"></textarea>
 <button type="submit">Add evidence record</button></form></article>
 <article class="card"><h2>Evidence register</h2><div id="evidenceList"></div></article></div></section>
@@ -85,6 +85,15 @@ let db=load();
 function fresh(){return {schemaVersion:1,projects:[],evidence:[],proposals:[],audit:[]};}
 function load(){try{const v=JSON.parse(localStorage.getItem(KEY)||"null");return validDB(v)?v:fresh();}catch(_){return fresh();}}
 function validDB(v){return !!v&&v.schemaVersion===1&&["projects","evidence","proposals","audit"].every(k=>Array.isArray(v[k]));}
+function validImport(v){
+ if(!validDB(v)||v.projects.length>500||v.evidence.length>2000||v.proposals.length>1000||v.audit.length>5000)return false;
+ const projectIds=new Set(v.projects.map(p=>p&&p.id));
+ if(v.projects.some(p=>!p||typeof p.id!=="string"||typeof p.title!=="string"||!p.title.trim()||typeof p.goal!=="string"||!p.goal.trim()||typeof p.owner!=="string"||!p.owner.trim()||p.classification!=="PUBLIC_SYNTHETIC"||!["DRAFT_ONLY","SANDBOX_ONLY"].includes(p.autonomy)))return false;
+ if(v.evidence.some(x=>!x||!projectIds.has(x.projectId)||typeof x.title!=="string"||typeof x.source!=="string"||typeof x.sourceDate!=="string"||typeof x.owner!=="string"||!["UNKNOWN","PROPOSED","REVIEWED","REJECTED"].includes(x.status)||!["UNASSESSED","PRIMARY_SOURCE","SECONDARY_SOURCE","USER_SUPPLIED"].includes(x.trust)))return false;
+ if(v.proposals.some(p=>!p||!projectIds.has(p.projectId)||typeof p.summary!=="string"||!p.summary.trim()||p.state!=="IDEA"||!["PENDING_REVIEW","REVIEW_NOTE_RECORDED"].includes(p.status)))return false;
+ if(v.audit.some(a=>!a||typeof a.action!=="string"||typeof a.timestamp!=="string"))return false;
+ return true;
+}
 function save(){localStorage.setItem(KEY,JSON.stringify(db));render();}
 function id(){return "sf-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8);}
 function esc(s){return String(s??"");}
@@ -112,7 +121,7 @@ document.getElementById("projectForm").addEventListener("submit",e=>{e.preventDe
 document.getElementById("evidenceForm").addEventListener("submit",e=>{e.preventDefault();if(!db.projects.length)return alert("Create a project first.");const v=id=>document.getElementById(id).value.trim();const x={id:id(),projectId:v("evProject"),title:v("evTitle"),source:v("evSource"),sourceDate:v("evDate"),owner:v("evOwner"),trust:v("evTrust"),status:v("evStatus"),notes:v("evNotes"),createdAt:new Date().toISOString()};db.evidence.unshift(x);audit("EVIDENCE_REGISTERED","evidence",x.id,"Metadata only; source not independently verified.");e.target.reset();save();});
 document.getElementById("proposalForm").addEventListener("submit",e=>{e.preventDefault();if(!db.projects.length)return alert("Create a project first.");const v=id=>document.getElementById(id).value.trim();const p={id:id(),projectId:v("prProject"),summary:v("prSummary"),expectedOutcome:v("prOutcome"),risk:v("prRisk"),status:"PENDING_REVIEW",state:"IDEA",reviewerNote:"",version:1,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};db.proposals.unshift(p);audit("PROPOSAL_QUEUED","proposal",p.id,"Requires qualified human review; no action executed.");e.target.reset();save();});
 document.getElementById("exportBtn").addEventListener("click",()=>{audit("DATA_EXPORTED","database","local", "User initiated JSON export.");const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="system-foundry-local-backup.json";a.click();URL.revokeObjectURL(a.href);save();});
-document.getElementById("importFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;if(f.size>1000000){alert("Import blocked: maximum file size is 1 MB.");e.target.value="";return;}try{const v=JSON.parse(await f.text());if(!validDB(v)||v.projects.length>500||v.evidence.length>2000||v.proposals.length>1000||v.audit.length>5000)throw Error("Invalid schema or record limits.");if(v.projects.some(p=>p.classification!=="PUBLIC_SYNTHETIC"||!p.id||!p.title||!p.goal)||v.proposals.some(p=>RELEASE_BLOCKED.includes(p.state)))throw Error("Unsafe or invalid record.");if(!confirm("Replace all current local records with this imported snapshot?"))return;db=v;audit("DATA_IMPORTED","database","local","User imported validated JSON snapshot.");save();alert("Import completed. Records remain local and unverified.");}catch(err){alert("Import rejected: "+err.message);}finally{e.target.value="";}});
+document.getElementById("importFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;if(f.size>1000000){alert("Import blocked: maximum file size is 1 MB.");e.target.value="";return;}try{const v=JSON.parse(await f.text());if(!validImport(v))throw Error("Invalid schema, record limits, project references or restricted values.");if(!confirm("Replace all current local records with this imported snapshot?"))return;db=v;audit("DATA_IMPORTED","database","local","User imported validated JSON snapshot.");save();alert("Import completed. Records remain local and unverified.");}catch(err){alert("Import rejected: "+err.message);}finally{e.target.value="";}});
 document.getElementById("clearBtn").addEventListener("click",()=>{if(!confirm("Permanently clear all System Foundry data in this browser profile? Export a backup first if needed."))return;db=fresh();save();});
 render();
 })();
