@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "observed_at": "2026-12-03T08:10:00Z",
+  "project_ref": "zwtgjmlfojeapihwkkvt",
+  "environment": "staging",
+  "functions": [
+    {
+      "slug": "qqq-read-api",
+      "deployed_version": 7,
+      "status": "ACTIVE",
+      "verify_jwt": true,
+      "deployed_source_sha256": "df060570e6fe325defb32408dbb7abc866d2c55769e58e04af1beb7d40dbc8b9",
+      "snapshot_directory": "supabase/functions/qqq-read-api",
+      "dependency_import": "npm:@supabase/supabase-js@2"
+    },
+    {
+      "slug": "qqq-autopilot-proposals",
+      "deployed_version": 3,
+      "status": "ACTIVE",
+      "verify_jwt": true,
+      "deployed_source_sha256": "6e8bb8c49c7c1d58cc0b442bc4432c051014e2a3ab413bdc02e1777db81d3a44",
+      "snapshot_directory": "supabase/functions/qqq-autopilot-proposals",
+      "dependency_import": "npm:@supabase/supabase-js@2.95.0"
+    }
+  ]
+}
