@@ -36,6 +36,20 @@ The source files and Deno import maps in `supabase/functions/` are snapshots ret
 - Returns `execution_enabled: false` and states that no action was executed.
 - Uses a pinned `npm:@supabase/supabase-js@2.95.0` import.
 
+## Database RPC authorization boundary verified
+
+A live read-only inspection of the current staging database confirmed that these three privileged RPCs are owned by `postgres`, are `SECURITY DEFINER`, set a fixed `search_path = pg_catalog, omega`, and are executable by `service_role` only. Direct EXECUTE for `anon` and `authenticated` was false at the time of inspection:
+
+- `public.qqq_read_resource`
+- `public.qqq_list_action_proposals`
+- `public.qqq_submit_action_proposal`
+
+The inspected database code enforces active Supabase-subject-to-principal mapping, active and time-valid tenant membership, active system scope and a tenant/system access record. The read RPC has a fixed resource allowlist and tenant filters and caps results at 100. Proposal listing returns only proposals submitted by the mapped principal and caps the requested limit at 50. Proposal intake requires a write-capable role, validates a proposal-only low-autonomy agent policy, rejects pre-approved cards, requires high/critical or A4 items to remain pending human approval, and returns `execution_enabled: false`.
+
+The `omega.tenant_system_access.access_role` CHECK constraint restricts values to OWNER, ADMIN, EDITOR, ANALYST, VIEWER and AUDITOR. This constraint explains why the read RPC's non-null role check is still bounded by the database model.
+
+These observations support the current least-privilege boundary. Preserve fixed search paths and service-role-only EXECUTE. Do not grant direct RPC execution to client roles or expose the service-role key. The new Node authorization policy engine in this PR is not wired into these RPCs; existing database authorization remains the active staging enforcement.
+
 ## Important boundaries and next controls
 
 1. These two deployed routes accept only `Q`, `Z`, `QZ`, and `QQQ`. They do not accept `SIN`. Preserve the existing SIN↔QQQ relationship while locating and verifying its actual independent contract; do not infer that this API is the sole integration route.
