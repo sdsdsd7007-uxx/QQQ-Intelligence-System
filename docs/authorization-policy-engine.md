@@ -33,7 +33,8 @@ A production deployment decision requires all of the following:
 2. A verified deployment operator.
 3. Two different reviewers, each with an active trusted Ed25519 public key.
 4. One separate release approver with an active trusted Ed25519 public key.
-5. All signatures bind the same change ID, exact 40-character commit SHA, tenant, system code, production environment and SHA-256 digest of the release evidence package.
+5. Every reviewer and the release approver must use a different trusted public signing key. The server-side registry must not assign one key to multiple principal identities, and each key must be bound to a separately attested human identity.
+6. All signatures bind the same change ID, exact 40-character commit SHA, tenant, system code, production environment and SHA-256 digest of the release evidence package.
 6. Approval signatures are valid, unexpired and no more than 24 hours old.
 7. The release evidence package was observed within the prior 24 hours and matches the exact commit.
 8. Trusted release evidence reports PASS for exact-head CI, application tests, integration acceptance, staging acceptance, rollback verification and security review.
