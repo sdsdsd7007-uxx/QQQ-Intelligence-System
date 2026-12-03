@@ -235,6 +235,9 @@ jobs:
           SOURCE_TEST_STATUS: ${{ steps.tests.outcome }}
           MERGE_VERIFY_STATUS: ${{ steps.merge_verify.outcome }}
           MERGE_TEST_STATUS: ${{ steps.merge_tests.outcome }}
+          DENO_SETUP_STATUS: ${{ steps.deno_setup.outcome }}
+          SOURCE_DENO_STATUS: ${{ steps.source_deno_check.outcome }}
+          MERGE_DENO_STATUS: ${{ steps.merge_deno_check.outcome }}
         run: |
           set -euo pipefail
           test "$VERIFY_STATUS" = "success"
