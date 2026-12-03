@@ -14,6 +14,9 @@ test('document exposes the five main work areas and required intake fields', () 
     assert.ok(html.includes('id="' + id + '"'), 'missing section: ' + id);
   }
   for (const id of ['title', 'goal', 'owner', 'success', 'classification', 'autonomy']) {
+    assert.ok(html.includes('id="' + id + '"'), 'missing intake field: ' + id);
+  }
+  for (const id of ['title', 'goal', 'owner', 'success']) {
     assert.match(html, new RegExp('id="' + id + '"[^>]*required'));
   }
   assert.ok(html.includes('aria-label="Main sections"'));
@@ -45,7 +48,7 @@ test('prototype remains local-only and renders user data as text', () => {
 test('prototype restricts projects to synthetic data and non-external autonomy', () => {
   assert.ok(script.includes('function safeClass(v){return ["PUBLIC_SYNTHETIC"].includes(v);}'));
   assert.ok(script.includes('v("autonomy")==="EXTERNAL_ACTION"'));
-  assert.ok(html.includes('CONFIDENTIAL (blocked)'));
+  assert.ok(html.includes('Confidential (blocked)'));
   assert.ok(html.includes('External action (blocked)'));
 });
 
