@@ -23,7 +23,7 @@ test('staging source manifest records both observed functions and JWT verificati
   for (const fn of manifest.functions) {
     assert.equal(fn.status, 'ACTIVE');
     assert.equal(fn.verify_jwt, true);
-    assert.match(fn.deployed_source_sha256, /^[a-f0-9]{64}$/);
+    assert.match(fn.deployed_bundle_sha256, /^[a-f0-9]{64}$/);
   }
 });
 
