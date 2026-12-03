@@ -133,10 +133,19 @@ function verifyApproval(approval, keyRegistry, nowMs = Date.now()) {
     );
     if (!valid) return { valid: false, reason: 'Approval signature verification failed' };
 
+    // A trusted key must not be registered under multiple principals to create
+    // artificial reviewer diversity. The server-side key registry must also bind
+    // each key to a separately attested human identity.
+    const keyFingerprint = crypto
+      .createHash('sha256')
+      .update(publicKey.export({ type: 'spki', format: 'der' }))
+      .digest('hex');
+
     return {
       valid: true,
       subject: payload.subject,
       role: requiredRole,
+      keyFingerprint,
       payload
     };
   } catch {
@@ -227,8 +236,17 @@ function evaluateDeployment(request, { keyRegistry, nowMs }) {
 
   const reviewerSubjects = [...new Set(reviews.map((result) => result.subject))];
   const releaseSubjects = [...new Set(releaseAuthorizations.map((result) => result.subject))];
-  if (reviewerSubjects.length < 2 || releaseSubjects.length < 1) {
-    return deny('APPROVAL_QUORUM_NOT_MET', 'Two distinct independent reviewers and one release approver must sign the same commit and evidence digest');
+  const reviewerKeyFingerprints = [...new Set(reviews.map((result) => result.keyFingerprint))];
+  const releaseKeyFingerprints = [...new Set(releaseAuthorizations.map((result) => result.keyFingerprint))];
+  const allApprovalKeyFingerprints = [...reviewerKeyFingerprints, ...releaseKeyFingerprints];
+  if (
+    reviewerSubjects.length < 2 ||
+    releaseSubjects.length < 1 ||
+    reviewerKeyFingerprints.length !== reviewerSubjects.length ||
+    releaseKeyFingerprints.length !== releaseSubjects.length ||
+    new Set(allApprovalKeyFingerprints).size !== allApprovalKeyFingerprints.length
+  ) {
+    return deny('APPROVAL_QUORUM_NOT_MET', 'Two distinct reviewers and one separate release approver must use unique trusted signing keys for the same commit and evidence digest');
   }
 
   const requiredActors = new Set([change.authorSubject, identity.subject]);
