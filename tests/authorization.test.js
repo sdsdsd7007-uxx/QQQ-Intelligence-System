@@ -80,8 +80,10 @@ function deploymentFixture() {
     ['release-owner-1', 'release_approver']
   ];
   const keyRegistry = Object.create(null);
+  const privateKeys = Object.create(null);
   const approvals = subjects.map(([subject, role], index) => {
     const keyPair = crypto.generateKeyPairSync('ed25519');
+    privateKeys[subject] = keyPair.privateKey;
     keyRegistry[subject] = {
       active: true,
       roles: [role],
@@ -102,7 +104,8 @@ function deploymentFixture() {
       releaseEvidence,
       approvals
     },
-    keyRegistry
+    keyRegistry,
+    privateKeys
   };
 }
 
@@ -234,6 +237,22 @@ test('denies expired approvals and same-person separation-of-duties violations',
   assert.equal(duplicateDecision.code, 'APPROVAL_QUORUM_NOT_MET');
 });
 
+
+
+test('rejects signed approvals with validity windows longer than 24 hours', () => {
+  const { request, keyRegistry, privateKeys } = deploymentFixture();
+  const approval = request.approvals[0];
+  approval.payload.expiresAt = '2026-12-04T09:00:00.000Z';
+  approval.signature = crypto.sign(
+    null,
+    Buffer.from(canonicalize(approval.payload), 'utf8'),
+    privateKeys[approval.payload.subject]
+  ).toString('base64');
+
+  const decision = evaluateAuthorization(request, { keyRegistry, nowMs: NOW });
+  assert.equal(decision.allowed, false);
+  assert.equal(decision.code, 'APPROVAL_QUORUM_NOT_MET');
+});
 
 test('proposal execution rejects cross-tenant, high-risk and non-allowlisted effects', () => {
   const serviceIdentity = identity({
