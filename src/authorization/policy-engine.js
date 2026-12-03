@@ -99,7 +99,8 @@ function verifyApproval(approval, keyRegistry, nowMs = Date.now()) {
     const issuedAt = Date.parse(payload.issuedAt);
     const expiresAt = Date.parse(payload.expiresAt);
     if (!Number.isFinite(issuedAt) || !Number.isFinite(expiresAt) ||
-        issuedAt > nowMs + 5 * 60 * 1000 || expiresAt <= nowMs || expiresAt <= issuedAt) {
+        issuedAt > nowMs + 5 * 60 * 1000 || expiresAt <= nowMs || expiresAt <= issuedAt ||
+        expiresAt - issuedAt > 24 * 60 * 60 * 1000) {
       return { valid: false, reason: 'Approval is expired or has an invalid time window' };
     }
 
@@ -182,10 +183,15 @@ function evaluateDeployment(request, { keyRegistry, nowMs }) {
   if (change.authorSubject === identity.subject) {
     return deny('SEPARATION_OF_DUTIES', 'The change author cannot deploy their own change');
   }
+  const evidenceObservedAt = Date.parse(releaseEvidence?.observedAt || '');
+  const evidenceIsFresh = Number.isFinite(evidenceObservedAt) &&
+    evidenceObservedAt <= nowMs + 5 * 60 * 1000 &&
+    nowMs - evidenceObservedAt <= 24 * 60 * 60 * 1000;
   if (!releaseEvidence || releaseEvidence.decision !== 'READY' ||
       releaseEvidence.commitSha !== change.commitSha ||
       releaseEvidence.environment !== change.environment ||
       !SHA256_RE.test(releaseEvidence.digest || '') ||
+      !evidenceIsFresh ||
       !releaseEvidence.checks ||
       !REQUIRED_DEPLOYMENT_CHECKS.every((name) => releaseEvidence.checks[name] === 'PASS')) {
     return deny('RELEASE_EVIDENCE_INCOMPLETE', 'Required exact-commit CI, application, integration, staging, security and rollback evidence is missing or mismatched');
@@ -265,9 +271,19 @@ function evaluateAuthorization(request, options = {}) {
       return deny('SERVICE_ROLE_REQUIRED', 'Proposal execution is limited to an authenticated service_executor');
     }
     const proposal = request.proposal;
-    if (!proposal || proposal.status !== 'APPROVED' ||
-        proposal.executionEnabled !== true || proposal.riskLevel !== 'LOW') {
-      return deny('PROPOSAL_NOT_EXECUTABLE', 'Only explicitly approved, execution-enabled low-risk proposals may pass this gate');
+    const safeInternalActions = new Set([
+      'refresh_kpi_cache',
+      'rebuild_search_index',
+      'recompute_summary'
+    ]);
+    if (!proposal ||
+        proposal.tenantId !== resource.tenantId ||
+        proposal.systemCode !== resource.systemCode ||
+        proposal.status !== 'APPROVED' ||
+        proposal.executionEnabled !== true ||
+        proposal.riskLevel !== 'LOW' ||
+        !safeInternalActions.has(proposal.actionType)) {
+      return deny('PROPOSAL_NOT_EXECUTABLE', 'Only approved, execution-enabled, low-risk, tenant-matched internal maintenance actions may pass this gate');
     }
     return allow('PROPOSAL_EXECUTION_GATE_PASSED', 'Execution policy gate passed; the caller remains responsible for audited execution');
   }
