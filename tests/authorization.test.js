@@ -70,6 +70,7 @@ function deploymentFixture() {
     commitSha: change.commitSha,
     environment: 'production',
     digest: 'b'.repeat(64),
+    observedAt: new Date(NOW).toISOString(),
     checks: Object.fromEntries(REQUIRED_DEPLOYMENT_CHECKS.map((name) => [name, 'PASS']))
   };
 
@@ -167,14 +168,14 @@ test('requires an authenticated service principal and an approved low-risk propo
   const blocked = evaluateAuthorization(basicRequest({
     identity: serviceIdentity,
     action: 'EXECUTE_PROPOSAL',
-    proposal: { status: 'PROPOSED', executionEnabled: false, riskLevel: 'LOW' }
+    proposal: { tenantId, systemCode, actionType: 'refresh_kpi_cache', status: 'PROPOSED', executionEnabled: false, riskLevel: 'LOW' }
   }));
   assert.equal(blocked.allowed, false);
 
   const permitted = evaluateAuthorization(basicRequest({
     identity: serviceIdentity,
     action: 'EXECUTE_PROPOSAL',
-    proposal: { status: 'APPROVED', executionEnabled: true, riskLevel: 'LOW' }
+    proposal: { tenantId, systemCode, actionType: 'refresh_kpi_cache', status: 'APPROVED', executionEnabled: true, riskLevel: 'LOW' }
   }));
   assert.equal(permitted.allowed, true);
 });
@@ -231,6 +232,35 @@ test('denies expired approvals and same-person separation-of-duties violations',
   });
   assert.equal(duplicateDecision.allowed, false);
   assert.equal(duplicateDecision.code, 'APPROVAL_QUORUM_NOT_MET');
+});
+
+
+test('proposal execution rejects cross-tenant, high-risk and non-allowlisted effects', () => {
+  const serviceIdentity = identity({
+    subject: 'qqq-service',
+    kind: 'service',
+    roles: ['service_executor']
+  });
+  for (const proposal of [
+    { tenantId: 'other-tenant', systemCode, actionType: 'refresh_kpi_cache', status: 'APPROVED', executionEnabled: true, riskLevel: 'LOW' },
+    { tenantId, systemCode, actionType: 'send_external_payment', status: 'APPROVED', executionEnabled: true, riskLevel: 'LOW' },
+    { tenantId, systemCode, actionType: 'refresh_kpi_cache', status: 'APPROVED', executionEnabled: true, riskLevel: 'HIGH' }
+  ]) {
+    const decision = evaluateAuthorization(basicRequest({
+      identity: serviceIdentity,
+      action: 'EXECUTE_PROPOSAL',
+      proposal
+    }));
+    assert.equal(decision.allowed, false);
+  }
+});
+
+test('denies stale release evidence even when all checks say PASS', () => {
+  const { request, keyRegistry } = deploymentFixture();
+  request.releaseEvidence.observedAt = '2026-12-01T00:00:00.000Z';
+  const decision = evaluateAuthorization(request, { keyRegistry, nowMs: NOW });
+  assert.equal(decision.allowed, false);
+  assert.equal(decision.code, 'RELEASE_EVIDENCE_INCOMPLETE');
 });
 
 test('does not treat a passing policy decision as an executed deployment', () => {
