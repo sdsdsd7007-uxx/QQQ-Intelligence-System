@@ -54,7 +54,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6fa;padding:.6rem
 <div class="row"><div><label for="evDate">Source date</label><input id="evDate" type="date" required></div><div><label for="evOwner">Evidence owner</label><input id="evOwner" required maxlength="80"></div></div>
 <label for="evTrust">Trust label</label><select id="evTrust"><option>UNASSESSED</option><option>PRIMARY_SOURCE</option><option>SECONDARY_SOURCE</option><option>USER_SUPPLIED</option></select>
 <label for="evStatus">Evidence status</label><select id="evStatus"><option>UNKNOWN</option><option>PROPOSED</option><option>REVIEWED</option><option>REJECTED</option></select>
-<label for="evNotes">Notes / limitations</label><textarea id="evNotes" maxlength="400"></textarea>
+<label for="evNotes">Notes / limitations</label><textarea id="evNotes" maxlength="400"></textarea><small>Status is a local user-entered label, not independent verification or proof of reviewer identity.</small>
 <button type="submit">Add evidence record</button></form></article>
 <article class="card"><h2>Evidence register</h2><div id="evidenceList"></div></article></div></section>
 <section id="proposals" class="view" hidden><div class="grid">
