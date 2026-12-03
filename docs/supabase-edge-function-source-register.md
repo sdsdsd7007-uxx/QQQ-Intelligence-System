@@ -7,7 +7,7 @@
 
 ## Deployed functions observed
 
-| Function | Deployed version | Status | JWT verification | Source fingerprint |
+| Function | Deployed version | Status | JWT verification | Deployed bundle fingerprint |
 |---|---:|---|---|---|
 | qqq-read-api | 7 | ACTIVE | true | `df060570e6fe325defb32408dbb7abc866d2c55769e58e04af1beb7d40dbc8b9` |
 | qqq-autopilot-proposals | 3 | ACTIVE | true | `6e8bb8c49c7c1d58cc0b442bc4432c051014e2a3ab413bdc02e1777db81d3a44` |
