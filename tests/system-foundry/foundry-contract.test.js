@@ -5,19 +5,19 @@ const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 
-const htmlPath = path.join(__dirname, '..', 'system-foundry', 'index.html');
+const htmlPath = path.join(__dirname, '..', '..', 'system-foundry', 'index.html');
 const html = fs.readFileSync(htmlPath, 'utf8');
-const script = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/gi)].map(m => m[1]).join('\n');
+const script = html.split('<script>')[1]?.split('</script>')[0] || '';
 
-test('Foundry document has accessible primary sections and bounded intake fields', () => {
+test('document exposes the five main work areas and required intake fields', () => {
   for (const id of ['projects', 'evidence', 'proposals', 'capabilities', 'audit']) {
-    assert.match(html, new RegExp('id="' + id + '"'));
+    assert.ok(html.includes('id="' + id + '"'), 'missing section: ' + id);
   }
   for (const id of ['title', 'goal', 'owner', 'success', 'classification', 'autonomy']) {
-    assert.match(html, new RegExp('id="' + id + '"[^>]*required|<[^>]+id="' + id + '"[^>]*required'));
+    assert.match(html, new RegExp('id="' + id + '"[^>]*required'));
   }
-  assert.match(html, /aria-label="Main sections"/);
-  assert.match(html, /aria-live="polite"/);
+  assert.ok(html.includes('aria-label="Main sections"'));
+  assert.ok(html.includes('aria-live="polite"'));
 });
 
 test('inline application JavaScript parses under the current Node runtime', () => {
@@ -33,29 +33,34 @@ test('inline application JavaScript parses under the current Node runtime', () =
   }
 });
 
-test('prototype remains local-only and avoids dynamic HTML/code execution', () => {
-  assert.match(script, /localStorage/);
-  assert.match(script, /textContent/);
-  assert.doesNotMatch(script, /\\.innerHTML\\s*=|document\\.write\\s*\\(|eval\\s*\\(|new Function\\s*\\(/);
-  assert.doesNotMatch(script, /\\bfetch\\s*\\(|XMLHttpRequest|WebSocket|EventSource|navigator\\.serviceWorker/);
+test('prototype remains local-only and renders user data as text', () => {
+  assert.ok(script.includes('localStorage'));
+  assert.ok(script.includes('textContent'));
+  for (const forbidden of ['innerHTML', 'document.write', 'eval(', 'new Function(', 'XMLHttpRequest', 'WebSocket', 'EventSource', 'navigator.serviceWorker']) {
+    assert.ok(!script.includes(forbidden), 'unexpected dynamic or network capability: ' + forbidden);
+  }
+  assert.doesNotMatch(script, /\bfetch\s*\(/);
 });
 
-test('prototype rejects non-public data and external-action autonomy', () => {
-  assert.match(script, /function safeClass\\(v\\)\\{return \\["PUBLIC_SYNTHETIC"\\]\\.includes\\(v\\);\\}/);
-  assert.match(script, /v\\("autonomy"\\)==="EXTERNAL_ACTION"/);
-  assert.match(html, /CONFIDENTIAL \(blocked\)/);
-  assert.match(html, /External action \(blocked\)/);
+test('prototype restricts projects to synthetic data and non-external autonomy', () => {
+  assert.ok(script.includes('function safeClass(v){return ["PUBLIC_SYNTHETIC"].includes(v);}'));
+  assert.ok(script.includes('v("autonomy")==="EXTERNAL_ACTION"'));
+  assert.ok(html.includes('CONFIDENTIAL (blocked)'));
+  assert.ok(html.includes('External action (blocked)'));
 });
 
-test('import has a size ceiling, record limits and release-state rejection', () => {
-  assert.match(script, /f\\.size>1000000/);
-  assert.match(script, /v\\.projects\\.length>500/);
-  assert.match(script, /v\\.evidence\\.length>2000/);
-  assert.match(script, /RELEASE_BLOCKED\\.includes\\(p\\.state\\)/);
+test('import validates size, record limits, references and evidence status', () => {
+  assert.ok(script.includes('f.size>1000000'));
+  assert.ok(script.includes('v.projects.length>500'));
+  assert.ok(script.includes('v.evidence.length>2000'));
+  assert.ok(script.includes('projectIds.has(x.projectId)'));
+  assert.ok(script.includes('"VERIFIED_BY_REVIEWER"') === false);
+  assert.ok(script.includes('p.state!=="IDEA"'));
 });
 
-test('release approval and release execution remain explicitly blocked', () => {
-  assert.match(script, /const RELEASE_BLOCKED=\\["RELEASE_APPROVED","RELEASED"\\]/);
-  assert.match(html, /production status: HOLD/);
-  assert.match(html, /Release states are blocked in this prototype/);
+test('release approval and release execution are not available in the prototype', () => {
+  assert.ok(html.includes('production status: HOLD'));
+  assert.ok(html.includes('Release states are blocked in this prototype'));
+  assert.ok(!html.includes('RELEASE_APPROVED</option>'));
+  assert.ok(!html.includes('RELEASED</option>'));
 });
