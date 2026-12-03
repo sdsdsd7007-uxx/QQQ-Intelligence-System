@@ -89,6 +89,15 @@ jobs:
           deno check --no-lock --config supabase/functions/qqq-read-api/deno.json supabase/functions/qqq-read-api/index.ts
           deno check --no-lock --config supabase/functions/qqq-autopilot-proposals/deno.json supabase/functions/qqq-autopilot-proposals/index.ts
 
+      - name: Lint captured Supabase Edge Function snapshots
+        id: source_deno_lint
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          deno lint --config supabase/functions/qqq-read-api/deno.json supabase/functions/qqq-read-api/index.ts
+          deno lint --config supabase/functions/qqq-autopilot-proposals/deno.json supabase/functions/qqq-autopilot-proposals/index.ts
+
       - name: Run QQQ governance contract tests on source head
         id: tests
         continue-on-error: true
@@ -129,6 +138,16 @@ jobs:
           deno check --no-lock --config merge-candidate/supabase/functions/qqq-read-api/deno.json merge-candidate/supabase/functions/qqq-read-api/index.ts
           deno check --no-lock --config merge-candidate/supabase/functions/qqq-autopilot-proposals/deno.json merge-candidate/supabase/functions/qqq-autopilot-proposals/index.ts
 
+      - name: Lint Edge Function snapshots on merge candidate
+        if: always() && github.event_name == 'pull_request' && steps.merge_verify.outcome == 'success'
+        id: merge_deno_lint
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          deno lint --config merge-candidate/supabase/functions/qqq-read-api/deno.json merge-candidate/supabase/functions/qqq-read-api/index.ts
+          deno lint --config merge-candidate/supabase/functions/qqq-autopilot-proposals/deno.json merge-candidate/supabase/functions/qqq-autopilot-proposals/index.ts
+
       - name: Run QQQ governance contract tests on merge candidate
         if: always() && github.event_name == 'pull_request' && steps.merge_verify.outcome == 'success'
         id: merge_tests
@@ -155,6 +174,8 @@ jobs:
           DENO_SETUP_STATUS: ${{ steps.deno_setup.outcome }}
           SOURCE_DENO_STATUS: ${{ steps.source_deno_check.outcome }}
           MERGE_DENO_STATUS: ${{ steps.merge_deno_check.outcome }}
+          SOURCE_DENO_LINT_STATUS: ${{ steps.source_deno_lint.outcome }}
+          MERGE_DENO_LINT_STATUS: ${{ steps.merge_deno_lint.outcome }}
         run: |
           set -euo pipefail
           mkdir -p qqq-readiness-evidence
@@ -166,8 +187,9 @@ jobs:
             process.env.VERIFY_STATUS,
             process.env.DENO_SETUP_STATUS,
             process.env.SOURCE_DENO_STATUS,
+            process.env.SOURCE_DENO_LINT_STATUS,
             process.env.SOURCE_TEST_STATUS,
-            ...(isPullRequest ? [process.env.MERGE_VERIFY_STATUS, process.env.MERGE_DENO_STATUS, process.env.MERGE_TEST_STATUS] : [])
+            ...(isPullRequest ? [process.env.MERGE_VERIFY_STATUS, process.env.MERGE_DENO_STATUS, process.env.MERGE_DENO_LINT_STATUS, process.env.MERGE_TEST_STATUS] : [])
           ];
           const technicalStatus = requiredStatuses.every((value) => value === 'success')
             ? 'PASS'
@@ -187,9 +209,11 @@ jobs:
               exact_source_head_checkout: process.env.VERIFY_STATUS || 'NOT_RUN',
               deno_runtime_setup: process.env.DENO_SETUP_STATUS || 'NOT_RUN',
               supabase_edge_function_typecheck_source_head: process.env.SOURCE_DENO_STATUS || 'NOT_RUN',
+              supabase_edge_function_lint_source_head: process.env.SOURCE_DENO_LINT_STATUS || 'NOT_RUN',
               governance_contract_tests_source_head: process.env.SOURCE_TEST_STATUS || 'NOT_RUN',
               exact_merge_candidate_checkout: isPullRequest ? (process.env.MERGE_VERIFY_STATUS || 'NOT_RUN') : 'NOT_APPLICABLE',
               supabase_edge_function_typecheck_merge_candidate: isPullRequest ? (process.env.MERGE_DENO_STATUS || 'NOT_RUN') : 'NOT_APPLICABLE',
+              supabase_edge_function_lint_merge_candidate: isPullRequest ? (process.env.MERGE_DENO_LINT_STATUS || 'NOT_RUN') : 'NOT_APPLICABLE',
               governance_contract_tests_merge_candidate: isPullRequest ? (process.env.MERGE_TEST_STATUS || 'NOT_RUN') : 'NOT_APPLICABLE',
               manual_expected_sha_match: process.env.EXPECTED_SHA ? (process.env.EXPECTED_SHA === sourceSha ? 'PASS' : 'FAIL') : 'NOT_REQUESTED'
             },
@@ -243,9 +267,11 @@ jobs:
           test "$VERIFY_STATUS" = "success"
           test "$DENO_SETUP_STATUS" = "success"
           test "$SOURCE_DENO_STATUS" = "success"
+          test "$SOURCE_DENO_LINT_STATUS" = "success"
           test "$SOURCE_TEST_STATUS" = "success"
           if [[ "$EVENT_NAME" == "pull_request" ]]; then
             test "$MERGE_VERIFY_STATUS" = "success"
             test "$MERGE_DENO_STATUS" = "success"
+            test "$MERGE_DENO_LINT_STATUS" = "success"
             test "$MERGE_TEST_STATUS" = "success"
           fi
