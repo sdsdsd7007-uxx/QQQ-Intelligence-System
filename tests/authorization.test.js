@@ -288,3 +288,36 @@ test('does not treat a passing policy decision as an executed deployment', () =>
   assert.equal(decision.allowed, true);
   assert.match(decision.reason, /does not execute a deployment/i);
 });
+
+
+test('rejects reviewer or release identities backed by a reused signing key', () => {
+  const reviewerKeyReuse = deploymentFixture();
+  reviewerKeyReuse.keyRegistry['reviewer-2'].publicKeyPem =
+    reviewerKeyReuse.keyRegistry['reviewer-1'].publicKeyPem;
+  reviewerKeyReuse.request.approvals[1].signature = crypto.sign(
+    null,
+    Buffer.from(canonicalize(reviewerKeyReuse.request.approvals[1].payload), 'utf8'),
+    reviewerKeyReuse.privateKeys['reviewer-1']
+  ).toString('base64');
+  const reviewerReuseDecision = evaluateAuthorization(
+    reviewerKeyReuse.request,
+    { keyRegistry: reviewerKeyReuse.keyRegistry, nowMs: NOW }
+  );
+  assert.equal(reviewerReuseDecision.allowed, false);
+  assert.equal(reviewerReuseDecision.code, 'APPROVAL_QUORUM_NOT_MET');
+
+  const releaseKeyReuse = deploymentFixture();
+  releaseKeyReuse.keyRegistry['release-owner-1'].publicKeyPem =
+    releaseKeyReuse.keyRegistry['reviewer-1'].publicKeyPem;
+  releaseKeyReuse.request.approvals[2].signature = crypto.sign(
+    null,
+    Buffer.from(canonicalize(releaseKeyReuse.request.approvals[2].payload), 'utf8'),
+    releaseKeyReuse.privateKeys['reviewer-1']
+  ).toString('base64');
+  const releaseReuseDecision = evaluateAuthorization(
+    releaseKeyReuse.request,
+    { keyRegistry: releaseKeyReuse.keyRegistry, nowMs: NOW }
+  );
+  assert.equal(releaseReuseDecision.allowed, false);
+  assert.equal(releaseReuseDecision.code, 'APPROVAL_QUORUM_NOT_MET');
+});
