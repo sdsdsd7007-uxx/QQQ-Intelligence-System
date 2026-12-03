@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:qqq:approval-record:1.0",
+  "title": "QQQ Signed Approval Record",
+  "description": "Canonical approval envelope. Signature is over canonical JSON of payload only; public keys and approver roles come from a trusted server-side registry.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "algorithm",
+    "payload",
+    "signature"
+  ],
+  "properties": {
+    "algorithm": {
+      "const": "Ed25519"
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9+/]+={0,2}$"
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "approvalId",
+        "subject",
+        "changeId",
+        "commitSha",
+        "tenantId",
+        "systemCode",
+        "environment",
+        "decision",
+        "issuedAt",
+        "expiresAt",
+        "releaseEvidenceDigest"
+      ],
+      "properties": {
+        "approvalId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1
+        },
+        "changeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commitSha": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{40}$"
+        },
+        "tenantId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "systemCode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment": {
+          "type": "string",
+          "enum": [
+            "staging",
+            "production"
+          ]
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "APPROVE_REVIEW",
+            "AUTHORIZE_PRODUCTION"
+          ]
+        },
+        "issuedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "releaseEvidenceDigest": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        }
+      }
+    }
+  }
+}
