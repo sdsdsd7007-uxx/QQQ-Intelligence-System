@@ -16,8 +16,20 @@
 - [ ] Clearing local data requires a deliberate confirmation.
 - [ ] No personal data, secrets or production credentials are used.
 
-## Current evidence status
-These are acceptance criteria, not claims that all browser tests have been run. Static review and syntax checks must be recorded separately from browser acceptance.
+## Automated prototype checks
+`node --test tests/system-foundry/*.test.js` checks document structure, required intake fields, inline JavaScript syntax, local-only execution boundaries, safe text rendering, synthetic-data restrictions, import limits and release HOLD. The dedicated workflow runs this suite against the exact pull-request event commit.
+
+## Manual browser acceptance still required
+- [ ] Open the HTML file in a supported browser and navigate all five sections.
+- [ ] Create a synthetic project; confirm it appears in the register and counters.
+- [ ] Attempt confidential classification and external-action autonomy; confirm both are blocked.
+- [ ] Add evidence; confirm it remains unverified unless reviewed outside this prototype.
+- [ ] Create a proposal; confirm it enters the human review queue.
+- [ ] Export and re-import a valid synthetic snapshot.
+- [ ] Try malformed JSON, oversized JSON, invalid project references and a forged verified-evidence status; confirm rejection.
+- [ ] Confirm no network requests occur during normal use.
+
+These checks are not claimed complete until run and recorded. Static tests do not replace browser, security or independent review.
 
 ## Production gate (HOLD)
 Required before any production consideration:
