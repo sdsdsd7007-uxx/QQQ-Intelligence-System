@@ -9,11 +9,11 @@ A local-first, single-user prototype for turning a bounded problem statement int
 - Specialist capability registry with explicit input/output contracts and allowed scope.
 - Proposal workflow: IDEA → SCOPED → DESIGN_REVIEW → SANDBOX_BUILD → TESTED → INDEPENDENT_REVIEW → STAGING_ACCEPTED → ROLLBACK_VERIFIED → RELEASE_APPROVED → RELEASED.
 - Fail-closed guard: a proposal cannot be advanced to RELEASE_APPROVED or RELEASED in this prototype. These states are displayed as controlled future gates only.
-- Append-only-in-app audit event log, JSON export/import and a visible approval queue.
+- Browser-local event history (bounded to 500 entries), JSON export/import and a visible approval queue.
 - No network requests, external connectors, model calls, credentials, production writes or deployment functions.
 
 ## Run
-Open `index.html` in a modern browser. No install, server, account or internet connection is required. Data stays in that browser profile until exported or cleared.
+Open `index.html` in a modern browser. No install, server, account or internet connection is required. Data stays in that browser profile until exported or cleared. The local event history is not tamper-proof or immutable.
 
 ## Safety and limitations
 This is a learning prototype, not a production system, identity provider, authorization service, evidence-verification service or secure multi-user application. Browser storage is editable by the local user and is not tamper-proof. The UI's approval labels do not confer real permissions. Do not enter personal, confidential, regulated or secret data.
