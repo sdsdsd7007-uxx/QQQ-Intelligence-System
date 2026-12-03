@@ -62,3 +62,15 @@ test('edge function import maps exist and source code contains no hard-coded ser
     assert.doesNotMatch(source, /SUPABASE_SERVICE_ROLE_KEY\s*=\s*["'][^"']+["']/);
   }
 });
+
+
+test('source manifest dependency declarations match the exact deployed source snapshots', () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(functionsRoot, 'source-manifest.json'), 'utf8'));
+  for (const fn of manifest.functions) {
+    const source = readFunction(fn.slug);
+    assert.ok(
+      source.includes(`from "${fn.dependency_import}"`),
+      `manifest dependency for ${fn.slug} must match its captured source import`
+    );
+  }
+});
