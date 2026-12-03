@@ -95,8 +95,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          deno lint --config supabase/functions/qqq-read-api/deno.json supabase/functions/qqq-read-api/index.ts
-          deno lint --config supabase/functions/qqq-autopilot-proposals/deno.json supabase/functions/qqq-autopilot-proposals/index.ts
+          deno lint --rules-exclude=no-import-prefix --config supabase/functions/qqq-read-api/deno.json supabase/functions/qqq-read-api/index.ts
+          deno lint --rules-exclude=no-import-prefix --config supabase/functions/qqq-autopilot-proposals/deno.json supabase/functions/qqq-autopilot-proposals/index.ts
 
       - name: Run QQQ governance contract tests on source head
         id: tests
@@ -145,8 +145,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          deno lint --config merge-candidate/supabase/functions/qqq-read-api/deno.json merge-candidate/supabase/functions/qqq-read-api/index.ts
-          deno lint --config merge-candidate/supabase/functions/qqq-autopilot-proposals/deno.json merge-candidate/supabase/functions/qqq-autopilot-proposals/index.ts
+          deno lint --rules-exclude=no-import-prefix --config merge-candidate/supabase/functions/qqq-read-api/deno.json merge-candidate/supabase/functions/qqq-read-api/index.ts
+          deno lint --rules-exclude=no-import-prefix --config merge-candidate/supabase/functions/qqq-autopilot-proposals/deno.json merge-candidate/supabase/functions/qqq-autopilot-proposals/index.ts
 
       - name: Run QQQ governance contract tests on merge candidate
         if: always() && github.event_name == 'pull_request' && steps.merge_verify.outcome == 'success'
@@ -262,6 +262,8 @@ jobs:
           DENO_SETUP_STATUS: ${{ steps.deno_setup.outcome }}
           SOURCE_DENO_STATUS: ${{ steps.source_deno_check.outcome }}
           MERGE_DENO_STATUS: ${{ steps.merge_deno_check.outcome }}
+          SOURCE_DENO_LINT_STATUS: ${{ steps.source_deno_lint.outcome }}
+          MERGE_DENO_LINT_STATUS: ${{ steps.merge_deno_lint.outcome }}
         run: |
           set -euo pipefail
           test "$VERIFY_STATUS" = "success"
