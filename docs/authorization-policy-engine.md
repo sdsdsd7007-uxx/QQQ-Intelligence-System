@@ -67,7 +67,7 @@ Approval records are bound to an evidence digest so changes to the evidence pack
 - reviewer/author separation;
 - service-only low-risk proposal gate;
 - two distinct signed reviewers plus a separate release approver;
-- exact commit/evidence digest matching;
+- exact commit/evidence digest matching and freshness;
 - tampered and expired signature rejection;
 - missing release-gate evidence;
 - decision-versus-execution separation.
