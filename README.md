@@ -7,9 +7,11 @@ QQQ is the governed orchestration, intelligence, learning and recommendation lay
 ## Start here
 
 - [Architecture](docs/architecture.md): system boundaries, operating layers, evidence model and improvement loop.
+- [Isolated external connectivity](docs/isolated-external-connectivity.md): deny-by-default VM/microVM connector cells, gateway-only egress, read-only external operations and acceptance evidence.
+- [External egress policy contract](policies/external-egress-baseline.json): proposed machine-readable isolation baseline; not enforced infrastructure.
 - [Governance and release policy](docs/governance.md): evidence states, separation of duties and release gates.
 - [Evidence record schema](schemas/evidence-record.schema.json): initial versioned evidence metadata contract.
-- [Governance tests](tests/governance.test.js): dependency-free checks for core repository contracts.
+- [Governance tests](tests/governance.test.js) and [isolation-boundary tests](tests/isolation-boundary.test.js): dependency-free repository contract checks.
 
 ## Run the checks
 
@@ -29,4 +31,4 @@ npm test
 
 ## Current limitations
 
-This is a foundation baseline, not an application implementation. External connectors, SIN↔QQQ live linkage, data stores, identity enforcement, policy enforcement, staging, production deployment and rollback have not been verified by this repository.
+This is a foundation baseline, not an application implementation. External connectors, SIN↔QQQ live linkage, data stores, identity enforcement, policy enforcement, staging, production deployment and rollback have not been verified by this repository. The isolated external connectivity files describe a deny-by-default target and testable policy contract only; no VM/microVM, firewall, route, DNS control or egress gateway is deployed or claimed active.
