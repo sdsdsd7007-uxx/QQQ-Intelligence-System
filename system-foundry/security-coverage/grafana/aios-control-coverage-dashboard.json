@@ -554,9 +554,9 @@
       "description": "UNKNOWN until signed-event and hash-chain telemetry is connected.",
       "gridPos": {
         "h": 5,
-        "w": 6,
+        "w": 8,
         "x": 0,
-        "y": 0
+        "y": 31
       },
       "datasource": {
         "type": "postgres",
@@ -617,9 +617,9 @@
       "description": "UNKNOWN until backup and restore-test telemetry is connected.",
       "gridPos": {
         "h": 5,
-        "w": 6,
-        "x": 6,
-        "y": 0
+        "w": 8,
+        "x": 8,
+        "y": 31
       },
       "datasource": {
         "type": "postgres",
@@ -720,6 +720,53 @@
           "displayMode": "list",
           "placement": "bottom",
           "showLegend": true
+        }
+      }
+    },
+    {
+      "id": 13,
+      "type": "table",
+      "title": "Threat → Required Control Matrix",
+      "description": "Shows each required control, its effectiveness weight and latest evidence-backed validation state.",
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 44
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRES}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT t.threat_key,t.threat_name,c.control_key,c.control_name,tc.required,tc.required_weight,tc.effectiveness,cv.enabled,cv.result AS latest_check,cv.valid_until,cv.validated,CASE WHEN cv.control_id IS NULL THEN 'MAPPING TARGET MISSING' WHEN NOT cv.enabled THEN 'DISABLED' WHEN cv.result IS NULL THEN 'NEVER TESTED' WHEN cv.valid_until<=now() THEN 'STALE' WHEN cv.result<>'PASS' THEN 'FAILED' WHEN cv.evidence_ref IS NULL OR cv.evidence_sha256 IS NULL THEN 'EVIDENCE MISSING' ELSE 'VALIDATED' END AS control_state FROM aios_threat_controls tc JOIN aios_threats t USING(threat_id) JOIN aios_security_controls c USING(control_id) JOIN v_aios_control_validation cv USING(control_id) WHERE tc.required ORDER BY t.criticality,c.control_name;"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
         }
       }
     }
