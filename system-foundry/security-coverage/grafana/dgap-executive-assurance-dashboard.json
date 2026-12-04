@@ -1089,7 +1089,7 @@
           "type": "postgres",
           "uid": "${DS_POSTGRES}"
         },
-        "query": "SELECT DISTINCT claim_category FROM ${schema_name:raw}.aios_assurance_claims ORDER BY 1",
+        "query": "SELECT DISTINCT claim_category FROM public.aios_assurance_claims ORDER BY 1",
         "refresh": 2,
         "multi": true,
         "includeAll": true,
@@ -1147,7 +1147,7 @@
           "type": "postgres",
           "uid": "${DS_POSTGRES}"
         },
-        "query": "SELECT DISTINCT environment FROM ${schema_name:raw}.aios_assurance_claims ORDER BY 1",
+        "query": "SELECT DISTINCT environment FROM public.aios_assurance_claims ORDER BY 1",
         "refresh": 2,
         "multi": true,
         "includeAll": true,
