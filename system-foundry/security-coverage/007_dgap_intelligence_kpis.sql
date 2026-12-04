@@ -49,12 +49,11 @@ WITH eligible AS (
   regr_slope(y,extract(epoch FROM day)/86400.0) slope,
   regr_intercept(y,extract(epoch FROM day)/86400.0) intercept,
   regr_sxx(y,extract(epoch FROM day)/86400.0) sxx,
-  regr_syy(y,extract(epoch FROM day)/86400.0) syy,
-  AVG(day) FILTER(WHERE TRUE) latest_day,MAX(day) latest_observation
+  MAX(day) latest_observation
  FROM daily GROUP BY model_id,metric_name,environment,horizon_days,min_observations
 ), residual AS (
- SELECT s.*,sqrt(GREATEST(0,(s.syy - COALESCE((SELECT SUM((d.y-(s.intercept+s.slope*extract(epoch FROM d.day)/86400.0))^2)
- FROM daily d WHERE d.model_id=s.model_id),0))/GREATEST(1,s.n-2)))::numeric residual_sd
+ SELECT s.*,sqrt(GREATEST(0,COALESCE((SELECT SUM((d.y-(s.intercept+s.slope*extract(epoch FROM d.day)/86400.0))^2)
+ FROM daily d WHERE d.model_id=s.model_id),0))/GREATEST(1,s.n-2))::numeric residual_sd
  FROM stats s WHERE s.n>=s.min_observations AND s.slope IS NOT NULL
 ), generated AS (
  SELECT r.model_id,r.metric_name,r.environment,r.latest_observation::timestamptz origin,
