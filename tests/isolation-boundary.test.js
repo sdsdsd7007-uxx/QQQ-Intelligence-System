@@ -74,3 +74,31 @@ test('scope preserves the existing SIN relationship without asserting live integ
   assert.match(design, /existing SIN↔QQQ relationship is preserved/i);
   assert.match(design, /does not create a duplicate SIN integration/i);
 });
+
+test('destination onboarding requires a scoped, time-limited and separately reviewed record', () => {
+  const destinationSchema = schema.properties.network.properties.external_destinations;
+  const itemSchema = destinationSchema.items;
+  const destination = itemSchema.properties;
+  assert.equal(destinationSchema.maxItems, 100);
+  for (const field of [
+    'destination_id', 'origin', 'path_prefixes', 'owner', 'requested_by',
+    'approved_by', 'approval_reference', 'approved_at', 'expires_at',
+    'systems', 'allowed_methods', 'allowed_data_classes',
+    'credential_profile_id', 'purpose'
+  ]) {
+    assert.ok(itemSchema.required.includes(field), `Missing destination approval field: ${field}`);
+  }
+  assert.deepEqual(destination.allowed_methods.const, ['GET', 'HEAD']);
+  assert.deepEqual(destination.allowed_data_classes.const, ['PUBLIC']);
+  assert.match(destination.origin.pattern, /^\^https:\/\//);
+  assert.deepEqual(policy.network.external_destinations, []);
+});
+
+test('parallel runtime review rejects unsafe concurrency and cryptographic shortcuts', () => {
+  const review = fs.readFileSync(path.join(root, 'docs/parallel-runtime-security-review.md'), 'utf8');
+  assert.match(review, /thread-pool starvation\/deadlock/i);
+  assert.match(review, /not a Double Ratchet protocol/i);
+  assert.match(review, /not a Merkle tree/i);
+  assert.match(review, /read-only Unix socket/i);
+  assert.match(review, /PRODUCTION HOLD/i);
+});
