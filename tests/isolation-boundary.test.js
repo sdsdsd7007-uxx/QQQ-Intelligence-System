@@ -186,3 +186,42 @@ test('strategic conceptual tactical intelligence planes preserve traceability an
   assert.match(framework, /A tactical task without an accepted conceptual contract is not executable/);
   assert.match(framework, /Wisdom is not a scalar/);
 });
+
+
+test('KPI dictionary and formula registry are typed, versioned and not self-approved', () => {
+  const kpiSchema = JSON.parse(fs.readFileSync(path.join(root, 'schemas/kpi-definition.schema.json'), 'utf8'));
+  const formulaSchema = JSON.parse(fs.readFileSync(path.join(root, 'schemas/formula-definition.schema.json'), 'utf8'));
+  const kpis = JSON.parse(fs.readFileSync(path.join(root, 'catalogues/qqq-kpi-dictionary.json'), 'utf8'));
+  const formulas = JSON.parse(fs.readFileSync(path.join(root, 'catalogues/qqq-formula-registry.json'), 'utf8'));
+  assert.equal(kpis.status, 'DESIGN_ONLY');
+  assert.equal(kpis.production_enabled, false);
+  assert.equal(formulas.status, 'DESIGN_ONLY');
+  assert.equal(formulas.production_enabled, false);
+  assert.equal(kpiSchema.properties.status.enum.includes('APPROVED'), true);
+  assert.equal(formulaSchema.properties.status.enum.includes('APPROVED'), true);
+  assert.ok(kpis.definitions.length >= 2);
+  assert.ok(formulas.formulas.length >= 3);
+  assert.equal(new Set(kpis.definitions.map(x => x.kpi_id)).size, kpis.definitions.length);
+  assert.equal(new Set(formulas.formulas.map(x => x.formula_id)).size, formulas.formulas.length);
+  assert.ok(kpis.definitions.every(x => x.status === 'PROPOSED' && x.approval.decision === 'NOT_APPROVED'));
+  assert.ok(formulas.formulas.every(x => x.status === 'PROPOSED' && x.approval.decision === 'NOT_APPROVED'));
+  assert.ok(kpis.definitions.every(x => x.owner === 'UNASSIGNED' && x.reviewer === 'INDEPENDENT_REVIEW_REQUIRED'));
+  assert.ok(formulas.formulas.every(x => x.owner === 'UNASSIGNED' && x.reviewer === 'INDEPENDENT_REVIEW_REQUIRED'));
+  assert.ok(formulas.formulas.every(x => x.variables.every(v => v.unit && v.dimension)));
+  assert.ok(formulas.formulas.every(x => x.test_vectors.length >= 2));
+  assert.ok(formulas.formulas.every(x => x.null_unknown_policy === 'PROPAGATE_UNKNOWN'));
+  assert.ok(kpis.definitions.every(x => x.missing_data_policy === 'UNKNOWN_NOT_ZERO'));
+  assert.ok(kpis.definitions.every(x => x.geography === 'UG'));
+  assert.ok(kpiSchema.required.includes('numerator') && kpiSchema.required.includes('denominator'));
+  assert.ok(formulaSchema.required.includes('domain_constraints') && formulaSchema.required.includes('test_vectors'));
+});
+
+test('formula and KPI governance prohibits silent semantic changes and score-based gate bypass', () => {
+  const kpis = JSON.parse(fs.readFileSync(path.join(root, 'catalogues/qqq-kpi-dictionary.json'), 'utf8'));
+  const formulas = JSON.parse(fs.readFileSync(path.join(root, 'catalogues/qqq-formula-registry.json'), 'utf8'));
+  assert.ok(kpis.governance_rules.some(x => /cannot be silently edited/i.test(x)));
+  assert.ok(kpis.governance_rules.some(x => /unknown, null, suppressed/i.test(x)));
+  assert.ok(formulas.rules.some(x => /incompatible dimensions reject/i.test(x)));
+  assert.ok(formulas.rules.some(x => /No divide-by-zero/i.test(x)));
+  assert.ok(formulas.rules.some(x => /independent reviewer/i.test(x)));
+});
