@@ -42,7 +42,7 @@ CREATE TABLE IF NOT EXISTS aios_framework_mappings (
 CREATE OR REPLACE VIEW v_aios_control_validation AS
 SELECT c.control_id,c.control_key,c.control_name,c.control_domain,c.criticality,c.enabled,c.owner,c.coverage_target,
  x.check_id,x.check_key,x.executed_at,x.valid_until,x.result,x.evidence_ref,x.evidence_sha256,x.reviewer,
- (c.enabled AND x.result='PASS' AND x.valid_until>now() AND x.evidence_ref IS NOT NULL AND x.evidence_sha256 IS NOT NULL) AS validated
+ COALESCE(c.enabled AND x.result='PASS' AND x.valid_until>now() AND x.evidence_ref IS NOT NULL AND x.evidence_sha256 IS NOT NULL,FALSE) AS validated
 FROM aios_security_controls c
 LEFT JOIN LATERAL (SELECT q.* FROM aios_control_checks q WHERE q.control_id=c.control_id ORDER BY q.executed_at DESC,q.check_id DESC LIMIT 1) x ON TRUE;
 CREATE OR REPLACE VIEW v_aios_threat_coverage AS
