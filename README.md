@@ -15,6 +15,12 @@ QQQ is the governed orchestration, intelligence, learning and recommendation lay
 - [Evidence record schema](schemas/evidence-record.schema.json): initial versioned evidence metadata contract.
 - [Governance tests](tests/governance.test.js) and [isolation-boundary tests](tests/isolation-boundary.test.js): dependency-free repository contract checks.
 
+
+## Autonomous intelligence and learning
+
+- [Bounded self-intelligence and learning](docs/bounded-self-intelligence-and-learning.md) — governed metacognition, offline learning, candidate evaluation and no-self-promotion rules.
+- [Autonomous self-intelligence security operating model](docs/autonomous-self-intelligence-security-operating-model.md) — trust planes, zero-trust controls, security gates, scheduler limits, incident response and maturity evidence.
+
 ## Run the checks
 
 Requires Node.js 24.
