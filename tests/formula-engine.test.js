@@ -24,6 +24,8 @@ test('MAE requires paired finite observations and explicit matching dimensions',
   assert.equal(evaluateMeanAbsoluteError({ ...base, actual: [1, NaN] }).status, 'INVALID_INPUT');
   assert.equal(evaluateMeanAbsoluteError({ ...base, actualUnit: null }).status, 'HOLD');
   assert.equal(evaluateMeanAbsoluteError({ ...base, actual: [], predicted: [] }).status, 'HOLD');
+  const tooMany = Array(100001).fill(1);
+  assert.equal(evaluateMeanAbsoluteError({ ...base, actual: tooMany, predicted: tooMany }).reason, 'OBSERVATION_LIMIT_EXCEEDED');
 });
 
 test('alignment validates weights, bounds, uncertainty and hard gates before scoring', () => {
@@ -46,4 +48,5 @@ test('Pareto screening preserves trade-offs and rejects missing metric data', ()
   const result = paretoFront(candidates, [{ key: 'impact', direction: 'max' }, { key: 'cost', direction: 'min' }]);
   assert.deepEqual(result.value.sort(), ['balanced', 'high-impact']);
   assert.equal(paretoFront([{ id: 'x', metrics: { impact: 1 } }], [{ key: 'impact', direction: 'max' }, { key: 'cost', direction: 'min' }]).status, 'HOLD');
+  assert.equal(paretoFront(Array(5001).fill({ id: 'x', metrics: { impact: 1, cost: 1 } }), [{ key: 'impact', direction: 'max' }]).reason, 'CANDIDATE_LIMIT_EXCEEDED');
 });
