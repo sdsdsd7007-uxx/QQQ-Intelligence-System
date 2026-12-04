@@ -34,7 +34,7 @@ ORDER BY CASE rec.priority WHEN 'CRITICAL' THEN 1 WHEN 'HIGH' THEN 2 WHEN 'MEDIU
 -- Prediction bounds are approximate 95% intervals (1.96 * residual standard error);
 -- they are not calibrated probabilistic intervals and should be labeled accordingly.
 WITH eligible AS (
- SELECT m.*,date_trunc('day',m.observed_at) day
+ SELECT m.*
  FROM ${schema_name:raw}.aios_forecast_models m
  WHERE m.enabled AND m.model_type='LINEAR_TREND'
 ), daily AS (
@@ -48,7 +48,6 @@ WITH eligible AS (
  SELECT model_id,metric_name,environment,horizon_days,min_observations,COUNT(*) n,
   regr_slope(y,extract(epoch FROM day)/86400.0) slope,
   regr_intercept(y,extract(epoch FROM day)/86400.0) intercept,
-  regr_sxx(y,extract(epoch FROM day)/86400.0) sxx,
   MAX(day) latest_observation
  FROM daily GROUP BY model_id,metric_name,environment,horizon_days,min_observations
 ), residual AS (
