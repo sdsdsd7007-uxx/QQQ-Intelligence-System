@@ -52,7 +52,7 @@ The DGAP extension evolves the existing QQQ/AIOS assurance work into a governed 
 
 - `004_dgap_assurance_platform.sql`: assurance claims, evidence, tests, results, trust assessments, digital-twin nodes/snapshots/dependencies, governance policies, policy-objective links and decision outcomes. Foreign keys use RESTRICT to preserve audit history. Indexes cover FK joins, latest-per-entity time lookups, JSONB metadata/findings and append-heavy time columns (BRIN).
 - `005_dgap_advanced_kpi_queries.sql`: assurance, trust, decision-quality, recovery, governance, control-effectiveness, policy coverage, open gaps, digital-twin health, dependency impact and time-series queries.
-- `grafana/dgap-executive-assurance-dashboard.json`: separate import-ready JSON structure with 18 panels and datasource, schema, category, severity and environment variables.
+- `grafana/dgap-executive-assurance-dashboard.json`: separate import-ready JSON structure with 18 panels and datasource, category, severity and environment filters; SQL schema references are pinned to `public`.
 
 ### DGAP reference architecture
 1. Governance Plane — objectives, policy versions, approvals, owners, KPIs and audit.
@@ -77,7 +77,7 @@ The DGAP extension evolves the existing QQQ/AIOS assurance work into a governed 
 - Digital-twin health uses latest node snapshots and explicitly classifies stale/missing observations as degraded or unknown.
 
 ### Grafana variables and schema safety
-The dashboard includes `DS_POSTGRES`, `schema_name`, `category`, `severity` and `environment`. The schema variable is interpolated with Grafana's `:raw` formatter to support schema portability. Treat this as an administrator-controlled allowlist only: do not expose schema selection to untrusted viewers or populate it from arbitrary user input. Prefer a dedicated read-only DB role with SELECT only on approved views and required tables; do not grant Grafana DDL or write access. Multi-select filters use `:sqlstring`.
+The DGAP dashboard SQL now pins identifiers to the reviewed `public` schema; no dashboard variable is used for raw schema interpolation. If another schema is required, review and change the dashboard SQL as code rather than exposing an editable schema identifier. Keep `DS_POSTGRES` bound to a dedicated read-only identity with SELECT only on approved views/tables; do not grant Grafana DDL or write access. Multi-select value filters use `:sqlstring`.
 
 ### Materialized view refresh
 Migration 004 creates indexed materialized views for assurance, trust, decision quality, recovery, governance and digital-twin KPIs. Schedule refreshes after ingestion/test batches using a dedicated maintenance identity. Each view has a unique index to support `REFRESH MATERIALIZED VIEW CONCURRENTLY`; concurrent refresh still requires a populated view and appropriate PostgreSQL privileges. Monitor refresh age as a first-class freshness KPI.
@@ -95,7 +95,7 @@ Migration 004 creates indexed materialized views for assurance, trust, decision 
 2. Run FK, CHECK, uniqueness, latest-result, freshness, empty-dataset and failed-evidence test cases.
 3. Populate controlled synthetic data only in an isolated test environment; label it synthetic.
 4. Refresh all materialized views and compare results to independently calculated fixtures.
-5. Import both Grafana dashboards into the target Grafana version; bind the PostgreSQL datasource and restrict the schema variable to approved schemas.
+5. Import both Grafana dashboards into the target Grafana version; bind the PostgreSQL datasource and confirm the reviewed SQL schema (`public`) matches the staging schema.
 6. Verify multi-select filters, time macros, NULL/UNKNOWN behavior, read-only grants, query plans and refresh age.
 7. Obtain independent security/privacy and data-governance review before production consideration.
 
@@ -130,7 +130,7 @@ These intervals are approximate residual bands, not statistically calibrated pre
 - Forecast accuracy is measured only after actual values are recorded and linked to forecasts; an empty accuracy sample returns NULL, not 100%.
 
 ### Grafana filters and import
-Import `grafana/dgap-intelligence-foresight-dashboard.json` into the target Grafana instance and bind the PostgreSQL datasource input. Variables include an administrator-controlled `schema_name` allowlist, `environment`, `category` and `severity`. Schema uses raw identifier interpolation and must never be user-controlled. Multi-select filters support an explicit All selection. Use a dedicated read-only analytics role and grant SELECT only on approved views/tables. Dashboard links to other DGAP dashboards are navigation placeholders and should be updated to the actual deployed dashboard UIDs.
+Import `grafana/dgap-intelligence-foresight-dashboard.json` into the target Grafana instance and bind the PostgreSQL datasource input. Variables include `environment`, `category` and `severity`. SQL schema references are pinned to `public`; do not reintroduce raw schema interpolation or a user-editable schema selector. Multi-select filters support an explicit All selection. Use a dedicated read-only analytics role and grant SELECT only on approved views/tables. Dashboard links to other DGAP dashboards are navigation placeholders and should be updated to the actual deployed dashboard UIDs.
 
 ### Migration and validation order
 Apply `001` through `007` in sequence in a disposable PostgreSQL staging database. Migration 006 depends on the governance, objective, decision and DGAP assurance tables introduced by earlier migrations. Test empty and sparse metric series, minimum training sample boundaries, constant-valued series, missing evidence, expired evidence, forecast reruns/upserts, actual value = 0, cyclic dependency graphs, stale observations, unreviewed reasoning and invalid root-cause links. Compare forecast outputs with an independent fixture and test Grafana import against the exact target Grafana version.
