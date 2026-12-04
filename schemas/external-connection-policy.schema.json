@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qqq.example/schemas/external-connection-policy.schema.json",
+  "title": "QQQ External Connection Isolation Policy",
+  "description": "Proposed deny-by-default contract for all external connectivity. A valid document does not prove that infrastructure enforces it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "policy_id",
+    "policy_version",
+    "status",
+    "scope",
+    "decision",
+    "virtualization",
+    "network",
+    "external_operations",
+    "identity_and_secrets",
+    "data_protection",
+    "audit_and_monitoring",
+    "operations",
+    "acceptance"
+  ],
+  "properties": {
+    "policy_id": { "type": "string", "minLength": 1 },
+    "policy_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "status": { "const": "PROPOSED_NOT_ENFORCED" },
+    "scope": {
+      "type": "object",
+      "required": ["systems", "environments", "purpose"],
+      "properties": {
+        "systems": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["Q", "Z", "QZ", "QQQ", "SIN"] }
+        },
+        "environments": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["sandbox", "staging", "production"] }
+        },
+        "purpose": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "decision": {
+      "type": "object",
+      "required": ["default", "unknown_destination", "missing_identity", "missing_contract", "stale_approval", "policy_engine_unavailable", "production_authorization"],
+      "properties": {
+        "default": { "const": "DENY" },
+        "unknown_destination": { "const": "DENY" },
+        "missing_identity": { "const": "DENY" },
+        "missing_contract": { "const": "DENY" },
+        "stale_approval": { "const": "DENY" },
+        "policy_engine_unavailable": { "const": "DENY" },
+        "production_authorization": { "const": false }
+      },
+      "additionalProperties": false
+    },
+    "virtualization": {
+      "type": "object",
+      "required": ["required", "isolation_unit", "container_only_isolation_accepted", "separate_control_and_data_planes", "no_host_network", "no_host_device_access", "no_container_runtime_socket", "no_shared_writable_mounts_between_connectors", "ephemeral_connector_workspace", "immutable_pinned_base_images", "east_west_connector_traffic"],
+      "properties": {
+        "required": { "const": true },
+        "isolation_unit": { "const": "dedicated_vm_or_microvm_per_connector" },
+        "container_only_isolation_accepted": { "const": false },
+        "separate_control_and_data_planes": { "const": true },
+        "no_host_network": { "const": true },
+        "no_host_device_access": { "const": true },
+        "no_container_runtime_socket": { "const": true },
+        "no_shared_writable_mounts_between_connectors": { "const": true },
+        "ephemeral_connector_workspace": { "const": true },
+        "immutable_pinned_base_images": { "const": true },
+        "east_west_connector_traffic": { "const": "DENY" }
+      },
+      "additionalProperties": false
+    },
+    "network": {
+      "type": "object",
+      "required": ["inbound_default", "egress_default", "direct_external_egress", "required_egress_path", "allowed_external_protocols", "allowed_external_ports", "external_destinations", "external_dns_from_connector_cells", "dns_resolver", "reject_ip_literal_destinations", "revalidate_each_redirect", "revalidate_dns_resolution_at_connect_time", "reject_loopback_private_link_local_multicast_and_metadata_ranges", "ipv6_policy_must_match_ipv4_policy", "webhook_ingress", "connector_listeners"],
+      "properties": {
+        "inbound_default": { "const": "DENY" },
+        "egress_default": { "const": "DENY" },
+        "direct_external_egress": { "const": false },
+        "required_egress_path": {
+          "const": ["isolated_connector_vm", "policy_enforcement_point", "central_egress_gateway", "approved_external_endpoint"]
+        },
+        "allowed_external_protocols": { "type": "array", "items": { "const": "HTTPS" } },
+        "allowed_external_ports": { "type": "array", "items": { "const": 443 } },
+        "external_destinations": { "type": "array", "maxItems": 0 },
+        "external_dns_from_connector_cells": { "const": false },
+        "dns_resolver": { "const": "controlled_private_resolver" },
+        "reject_ip_literal_destinations": { "const": true },
+        "revalidate_each_redirect": { "const": true },
+        "revalidate_dns_resolution_at_connect_time": { "const": true },
+        "reject_loopback_private_link_local_multicast_and_metadata_ranges": { "const": true },
+        "ipv6_policy_must_match_ipv4_policy": { "const": true },
+        "webhook_ingress": { "const": "DISABLED_UNTIL_SEPARATELY_APPROVED" },
+        "connector_listeners": { "const": false }
+      },
+      "additionalProperties": false
+    },
+    "external_operations": {
+      "type": "object",
+      "required": ["default_mode", "allowed_http_methods", "state_changing_operations", "allow_post_put_patch_delete_connect_trace", "non_mutating_post_exceptions", "unapproved_api_operations", "redirects", "maximum_response_size_bytes", "maximum_request_rate_per_connector", "maximum_concurrent_requests_per_connector"],
+      "properties": {
+        "default_mode": { "const": "READ_ONLY" },
+        "allowed_http_methods": { "const": ["GET", "HEAD"] },
+        "state_changing_operations": { "const": false },
+        "allow_post_put_patch_delete_connect_trace": { "const": false },
+        "non_mutating_post_exceptions": { "const": "NONE" },
+        "unapproved_api_operations": { "const": "DENY" },
+        "redirects": { "const": "REAUTHORIZE_EACH_HOP" },
+        "maximum_response_size_bytes": { "type": "integer", "minimum": 1, "maximum": 10485760 },
+        "maximum_request_rate_per_connector": { "type": "integer", "minimum": 1, "maximum": 30 },
+        "maximum_concurrent_requests_per_connector": { "type": "integer", "minimum": 1, "maximum": 5 }
+      },
+      "additionalProperties": false
+    },
+    "identity_and_secrets": { "type": "object" },
+    "data_protection": { "type": "object" },
+    "audit_and_monitoring": { "type": "object" },
+    "operations": { "type": "object" },
+    "acceptance": { "type": "object" }
+  }
+}
