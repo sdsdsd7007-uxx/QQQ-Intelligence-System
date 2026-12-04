@@ -60,7 +60,7 @@
   "panels": [
     {
       "id": 1,
-      "title": "AIOS Fitness Index",
+      "title": "Trust Index",
       "type": "stat",
       "description": "Only populated when the underlying trust dimensions are complete.",
       "datasource": {
@@ -118,7 +118,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT overall_fitness AS value FROM ${schema_name:raw}.mv_dgap_trust_kpis",
+          "rawSql": "SELECT ROUND(AVG(trust_score),2) value FROM ${schema_name:raw}.mv_dgap_trust_kpis WHERE environment IN (${environment:sqlstring})",
           "editorMode": "code",
           "datasource": {
             "type": "postgres",
@@ -649,7 +649,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT r.reasoning_type,r.conclusion,r.confidence_score,r.status,l.relationship,l.confidence_score link_confidence,l.validated,n.display_name node_name,d.dependency_type FROM ${schema_name:raw}.aios_root_cause_links l JOIN ${schema_name:raw}.aios_reasoning_chains r USING(reasoning_id) LEFT JOIN ${schema_name:raw}.aios_system_nodes n USING(node_id) LEFT JOIN ${schema_name:raw}.aios_system_dependencies d USING(dependency_id) ORDER BY l.validated DESC,l.confidence_score DESC LIMIT 25",
+          "rawSql": "SELECT r.reasoning_type,r.conclusion,r.confidence_score,r.status,l.relationship,l.confidence_score link_confidence,l.validated,n.display_name node_name,d.dependency_type FROM ${schema_name:raw}.aios_root_cause_links l JOIN ${schema_name:raw}.aios_reasoning_chains r USING(reasoning_id) JOIN ${schema_name:raw}.aios_observations o USING(observation_id) LEFT JOIN ${schema_name:raw}.aios_system_nodes n USING(node_id) LEFT JOIN ${schema_name:raw}.aios_system_dependencies d USING(dependency_id) WHERE o.environment IN (${environment:sqlstring}) AND o.severity IN (${severity:sqlstring}) AND ('All' IN (${category:sqlstring}) OR o.category IN (${category:sqlstring})) ORDER BY l.validated DESC,l.confidence_score DESC LIMIT 25",
           "editorMode": "code",
           "datasource": {
             "type": "postgres",
@@ -964,7 +964,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT observed_at,category,observation_type,severity,observation_text,confidence_score,environment FROM ${schema_name:raw}.aios_observations WHERE severity IN ('CRITICAL','HIGH') AND observed_at>now()-interval '30 days' ORDER BY observed_at DESC LIMIT 25",
+          "rawSql": "SELECT observed_at,category,observation_type,severity,observation_text,confidence_score,environment FROM ${schema_name:raw}.aios_observations WHERE severity IN (${severity:sqlstring}) AND ('All' IN (${category:sqlstring}) OR category IN (${category:sqlstring})) AND environment IN (${environment:sqlstring}) AND observed_at>now()-interval '30 days' ORDER BY observed_at DESC LIMIT 25",
           "editorMode": "code",
           "datasource": {
             "type": "postgres",
@@ -1032,7 +1032,7 @@
           "type": "postgres",
           "uid": "${DS_POSTGRES}"
         },
-        "query": "SELECT DISTINCT environment FROM ${schema_name:raw}.aios_metric_observations ORDER BY 1",
+        "query": "SELECT DISTINCT environment FROM (SELECT environment FROM ${schema_name:raw}.aios_metric_observations UNION SELECT environment FROM ${schema_name:raw}.aios_observations UNION SELECT environment FROM ${schema_name:raw}.aios_assurance_claims) e ORDER BY 1",
         "refresh": 2,
         "multi": true,
         "includeAll": true,
