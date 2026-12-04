@@ -1,4 +1,4 @@
-const test = require('node:test');
+function destinationSchemaSafeOperation(s) {\n  return s.properties.network.properties.external_destinations.items.properties.operation_semantics.const;\n}\n\nconst test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -84,7 +84,7 @@ test('destination onboarding requires a scoped, time-limited and separately revi
     'destination_id', 'origin', 'path_prefixes', 'owner', 'requested_by',
     'approved_by', 'approval_reference', 'approved_at', 'expires_at',
     'systems', 'allowed_methods', 'allowed_data_classes',
-    'credential_profile_id', 'purpose'
+    'credential_profile_id', 'purpose', 'api_contract_reference', 'semantics_review_reference', 'operation_semantics', 'idempotent', 'allowed_query_parameters', 'max_response_bytes', 'max_concurrency', 'rate_limit_per_minute', 'redirect_policy'
   ]) {
     assert.ok(itemSchema.required.includes(field), `Missing destination approval field: ${field}`);
   }
@@ -102,3 +102,4 @@ test('parallel runtime review rejects unsafe concurrency and cryptographic short
   assert.match(review, /read-only Unix socket/i);
   assert.match(review, /PRODUCTION HOLD/i);
 });
+\ntest('HTTP method allowlisting is not treated as proof of side-effect-free semantics', () => {\n  assert.equal(destinationSchemaSafeOperation(schema), 'VERIFIED_READ_ONLY_AND_SIDE_EFFECT_FREE');\n});\n
