@@ -92,8 +92,9 @@ CREATE TABLE IF NOT EXISTS aios_assurance_claim_tests (
 CREATE INDEX IF NOT EXISTS ix_dgap_claim_tests_test ON aios_assurance_claim_tests(test_id,claim_id);
 CREATE TABLE IF NOT EXISTS aios_assurance_results (
  result_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
- test_id UUID NOT NULL REFERENCES aios_assurance_tests(test_id) ON DELETE RESTRICT,
- claim_id UUID NOT NULL REFERENCES aios_assurance_claims(claim_id) ON DELETE RESTRICT,
+ test_id UUID NOT NULL,
+ claim_id UUID NOT NULL,
+ FOREIGN KEY(claim_id,test_id) REFERENCES aios_assurance_claim_tests(claim_id,test_id) ON DELETE RESTRICT,
  status TEXT NOT NULL CHECK(status IN ('VERIFIED','FAILED','INCONCLUSIVE','NOT_RUN')),
  confidence_score NUMERIC(5,2) NOT NULL CHECK(confidence_score BETWEEN 0 AND 100),
  execution_time TIMESTAMPTZ NOT NULL,
