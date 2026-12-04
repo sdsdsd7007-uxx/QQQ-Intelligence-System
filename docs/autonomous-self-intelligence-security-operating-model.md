@@ -122,7 +122,7 @@ The scheduler may autonomously:
 - generate a draft report or pull request;
 - stop, quarantine or roll back a candidate to a previously approved artifact when pre-authorized safety conditions are met.
 
-The scheduler may not:
+The scheduler cannot:
 - create or widen allowlists;
 - acquire credentials or access new sources;
 - change policy, approval thresholds or autonomy level;
