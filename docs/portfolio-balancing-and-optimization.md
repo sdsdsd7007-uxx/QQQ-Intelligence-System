@@ -91,7 +91,16 @@ These are bounded calculation helpers, not a complete portfolio solver. They do 
 
 Each future optimization run should emit an immutable decision packet: input snapshot and hashes, candidate set, rejected/held reasons, constraint set, objective definitions, normalization/weights, scenario assumptions, Pareto frontier, sensitivity results, resource plan, model/code version, reviewer, decision and expiry.
 
-## 8. Acceptance tests
+## 8. New deterministic intelligence functions
+
+The formula library additionally provides two bounded analysis functions:
+
+- `evaluateEvidenceIndependence`: checks evidence record structure, freshness relative to an explicit as-of time, verification state, duplicate IDs and distinct source-family corroboration. It returns accepted source families and explicit rejection reasons. It is a gate report, not a probability that a claim is true. Source-family classification itself requires documented human governance.
+- `analyzeWeightSensitivity`: evaluates candidate rankings across a supplied set of approved weight scenarios. Metrics must already be normalized to [0,1], where higher is better; every scenario must sum to one. Candidates with failed or unknown mandatory gates are not ranked. The output reports ranking per scenario and top-rank frequency so decision-makers can see whether a result is fragile to weighting assumptions. It does not select or approve weights.
+
+Both functions have fixed input-size limits and deterministic outputs. Sensitivity frequency is not a confidence probability and cannot replace domain judgment or independent review.
+
+## 9. Acceptance tests
 
 - unknown values propagate to HOLD;
 - invalid units/dimensions reject;
@@ -104,7 +113,7 @@ Each future optimization run should emit an immutable decision packet: input sna
 - no hard-gate failure can be offset by another objective;
 - deterministic inputs and versions produce reproducible outputs.
 
-## 9. Automation and authority
+## 10. Automation and authority
 
 The engine may validate inputs, calculate approved metrics, generate Pareto candidates, run bounded offline scenarios and produce draft reports. It may not approve weights, change constraints, allocate budget, initiate procurement, alter permissions, contact external parties, create projects, merge code or deploy.
 
