@@ -28,6 +28,13 @@ QQQ is the governed orchestration, intelligence, learning and recommendation lay
 - [Design-only module catalogue](catalogues/qqq-module-catalogue.json) — 26 logical capability modules, all explicitly non-production and without network access.
 - [Module manifest schema](schemas/module-manifest.schema.json) — machine-readable contract for capability metadata.
 
+
+## Mathematical intelligence, sustainability and proactive pilots
+
+- [Mathematical, sustainability and proactive pilot framework](docs/mathematical-sustainability-proactive-pilot-framework.md) — dimensional correctness, uncertainty, optimization, lifecycle impact, proactive pilot loops and governed child-subproject composition.
+- [Proactive pilot catalogue](catalogues/qqq-proactive-pilot-catalogue.json) — eight design-only pilot templates and bounded child-project generation rules.
+- [Pilot proposal schema](schemas/proactive-pilot-proposal.schema.json) — machine-readable contract for complete, measurable, owner-assigned pilot proposals.
+
 ## Run the checks
 
 Requires Node.js 24.
