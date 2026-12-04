@@ -130,3 +130,13 @@ test('meta-learning requires calibrated evidence, independent review and bounded
   assert.match(learning, /freeze promotion/);
   assert.match(learning, /No self-approval\. No self-deployment\. No permission expansion/);
 });
+
+test('autonomous intelligence security model enforces deny-by-default and bounded learning', () => {
+  const model = fs.readFileSync(path.join(root, 'docs/autonomous-self-intelligence-security-operating-model.md'), 'utf8');
+  assert.match(model, /Default autonomy ceiling: A3/);
+  assert.match(model, /Outbound policy: DENY ALL/);
+  assert.match(model, /No fail-open behavior/);
+  assert.match(model, /cannot:[\s\S]*create or widen allowlists/);
+  assert.match(model, /cross-tenant exposure and audit gaps \(target: zero\)/);
+  assert.match(model, /PRODUCTION HOLD/);
+});
