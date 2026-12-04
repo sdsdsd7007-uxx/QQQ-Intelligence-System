@@ -21,6 +21,13 @@ QQQ is the governed orchestration, intelligence, learning and recommendation lay
 - [Bounded self-intelligence and learning](docs/bounded-self-intelligence-and-learning.md) — governed metacognition, offline learning, candidate evaluation and no-self-promotion rules.
 - [Autonomous self-intelligence security operating model](docs/autonomous-self-intelligence-security-operating-model.md) — trust planes, zero-trust controls, security gates, scheduler limits, incident response and maturity evidence.
 
+
+## Modular intelligence architecture
+
+- [Modular intelligence architecture](docs/modular-intelligence-architecture.md) — bounded modules, contract-first interfaces, dependency governance, automated quality gates and safe self-improvement.
+- [Design-only module catalogue](catalogues/qqq-module-catalogue.json) — 26 logical capability modules, all explicitly non-production and without network access.
+- [Module manifest schema](schemas/module-manifest.schema.json) — machine-readable contract for capability metadata.
+
 ## Run the checks
 
 Requires Node.js 24.
