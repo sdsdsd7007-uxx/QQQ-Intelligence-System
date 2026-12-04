@@ -222,7 +222,7 @@ WITH evidence_quality AS (
  GROUP BY l.reasoning_id
 )
 SELECT r.reasoning_id,r.confidence_score model_reported_confidence,
- e.evidence_quality,e.evidence_recency,t.test_pass_rate,s.reliability_score source_reliability,
+ e.evidence_quality,e.evidence_recency,t.test_pass_rate,CASE WHEN se.evidence_id IS NOT NULL THEN s.reliability_score END source_reliability,
  CASE WHEN e.evidence_quality IS NULL OR e.evidence_recency IS NULL OR t.test_pass_rate IS NULL
    OR s.reliability_score IS NULL THEN NULL
  ELSE ROUND((e.evidence_quality*e.evidence_recency*t.test_pass_rate*s.reliability_score)
@@ -232,6 +232,8 @@ JOIN aios_observations o USING(observation_id)
 LEFT JOIN evidence_quality e USING(reasoning_id)
 LEFT JOIN test_quality t USING(reasoning_id)
 LEFT JOIN aios_reasoning_source_reliability s ON s.source_type=o.source_type
- AND s.valid_from<=now() AND (s.valid_until IS NULL OR s.valid_until>now());
+ AND s.valid_from<=now() AND (s.valid_until IS NULL OR s.valid_until>now())
+LEFT JOIN aios_assurance_evidence se ON se.evidence_id=s.evidence_id
+ AND se.integrity_status='VERIFIED' AND (se.valid_until IS NULL OR se.valid_until>now());
 
 COMMIT;
