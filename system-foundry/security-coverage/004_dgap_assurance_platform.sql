@@ -256,15 +256,25 @@ LEFT JOIN required_tests rt USING(claim_id);
 
 -- 9) Materialized executive KPI views. Refresh after ingest/test batches; use CONCURRENTLY where supported.
 CREATE MATERIALIZED VIEW IF NOT EXISTS mv_dgap_assurance_kpis AS
-SELECT COUNT(*) total_claims,
- COUNT(*) FILTER(WHERE assurance_state='ASSURED') verified_claims,
- COUNT(*) FILTER(WHERE assurance_state<>'ASSURED') unassured_claims,
- ROUND(100.0*COUNT(*) FILTER(WHERE assurance_state='ASSURED')/NULLIF(COUNT(*),0),2) claim_verification_pct,
- ROUND(AVG(confidence_score) FILTER(WHERE assurance_state='ASSURED'),2) verified_claim_confidence,
- ROUND(100.0*COUNT(*) FILTER(WHERE assurance_state='ASSURED')/NULLIF(COUNT(*),0)
-  *COALESCE(AVG(confidence_score) FILTER(WHERE assurance_state='ASSURED'),0)/100.0,2) assurance_index,
- COUNT(*) FILTER(WHERE criticality='CRITICAL' AND assurance_state<>'ASSURED') critical_unassured_claims
-FROM v_dgap_claim_assurance;
+WITH evidence_totals AS (
+ SELECT COUNT(*) total_evidence_links,
+  COUNT(*) FILTER(WHERE e.integrity_status='VERIFIED' AND (e.valid_until IS NULL OR e.valid_until>now())) verified_evidence_links
+ FROM aios_assurance_claim_evidence ce JOIN aios_assurance_evidence e USING(evidence_id)
+), claims AS (
+ SELECT COUNT(*) total_claims,
+  COUNT(*) FILTER(WHERE assurance_state='ASSURED') verified_claims,
+  COUNT(*) FILTER(WHERE assurance_state<>'ASSURED') unassured_claims,
+  ROUND(100.0*COUNT(*) FILTER(WHERE assurance_state='ASSURED')/NULLIF(COUNT(*),0),2) claim_verification_pct,
+  ROUND(AVG(confidence_score) FILTER(WHERE assurance_state='ASSURED'),2) verified_claim_confidence,
+  COUNT(*) FILTER(WHERE criticality='CRITICAL' AND assurance_state<>'ASSURED') critical_unassured_claims
+ FROM v_dgap_claim_assurance
+)
+SELECT claims.*,
+ ROUND(100.0*evidence_totals.verified_evidence_links/NULLIF(evidence_totals.total_evidence_links,0),2) evidence_integrity_pct,
+ ROUND((claims.verified_claims::numeric/NULLIF(claims.total_claims,0))
+  *COALESCE(claims.verified_claim_confidence,0)/100.0
+  *(evidence_totals.verified_evidence_links::numeric/NULLIF(evidence_totals.total_evidence_links,0))*100,2) assurance_index
+FROM claims CROSS JOIN evidence_totals;
 CREATE UNIQUE INDEX IF NOT EXISTS ux_mv_dgap_assurance_kpis ON mv_dgap_assurance_kpis((1));
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS mv_dgap_trust_kpis AS
