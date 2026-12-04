@@ -61,7 +61,7 @@
         "decision": "NOT_APPROVED",
         "reference": "",
         "approved_by": "",
-        "approved_at": ""
+        "approved_at": null
       }
     },
     {
@@ -114,7 +114,7 @@
         "decision": "NOT_APPROVED",
         "reference": "",
         "approved_by": "",
-        "approved_at": ""
+        "approved_at": null
       }
     }
   ]
