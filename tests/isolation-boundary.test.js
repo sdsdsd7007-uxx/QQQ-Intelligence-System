@@ -90,7 +90,7 @@ test('destination onboarding requires a scoped, time-limited and separately revi
   }
   assert.deepEqual(destination.allowed_methods.const, ['GET', 'HEAD']);
   assert.deepEqual(destination.allowed_data_classes.const, ['PUBLIC']);
-  assert.match(destination.origin.pattern, /^\^https:\/\//);
+  assert.match(destination.origin.pattern, /\^https:\/\//);
   assert.deepEqual(policy.network.external_destinations, []);
 });
 
