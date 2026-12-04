@@ -93,6 +93,13 @@ class DispatchIntent(BaseModel):
     requested_at: datetime
     lease_expires_at: datetime
 
+    @field_validator("requested_at", "lease_expires_at")
+    @classmethod
+    def aware_dispatch_timestamps(cls, value: datetime) -> datetime:
+        if value.tzinfo is None or value.utcoffset() is None:
+            raise ValueError("dispatch timestamps must be timezone-aware")
+        return value.astimezone(timezone.utc)
+
 
 class SchedulerSettings(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid", strict=True)
@@ -194,7 +201,6 @@ class SchedulerService:
         return dispatches
 
     async def _record(self, job: JobRecord, event_type: EventType, now: datetime, payload: dict) -> None:
-        previous = self._ledger.events[-1].chain_hash() if hasattr(self._ledger, "events") and self._ledger.events else "0" * 64
         event = EventEnvelope.from_payload(
             event_type=event_type,
             producer="qqq.scheduler",
@@ -202,6 +208,6 @@ class SchedulerService:
             correlation_id=job.job_id,
             idempotency_key=f"{job.idempotency_key}:{event_type.value}:{job.attempt}",
             payload={"job_id": str(job.job_id), "occurred_at": now.isoformat(), **payload},
-            previous_hash=previous,
+            previous_hash=await self._ledger.head_hash(),
         )
         await self._ledger.append(event)
