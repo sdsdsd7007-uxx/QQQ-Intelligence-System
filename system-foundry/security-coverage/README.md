@@ -137,3 +137,13 @@ Apply `001` through `007` in sequence in a disposable PostgreSQL staging databas
 
 ### Release boundaries
 The SQL and dashboard JSON are committed reference artifacts, not proof of runtime correctness. No PostgreSQL migration has been executed, no forecast job has been run against real data, no Grafana instance has imported this dashboard, and no production telemetry or evidence source has been connected. Keep PRODUCTION HOLD until staging tests, independent security/privacy review, data provenance checks, least-privilege validation, forecast back-testing, retention/audit review, backup/restore and rollback rehearsal, named ownership and final release approval are complete.
+
+
+#### Evidence-grounded reasoning confidence (vNext)
+Migration 006 adds `aios_reasoning_source_reliability`, `aios_reasoning_test_links` and `v_aios_reasoning_confidence`. The view exposes four separately inspectable 0–100 factors:
+1. Evidence quality — mean confidence of linked evidence that is integrity-verified and current.
+2. Evidence recency — linear freshness score over a 90-day horizon, floored at zero.
+3. Test pass rate — latest result per linked assurance test, with only current VERIFIED results counted as passing.
+4. Source reliability — a current, reviewer-attested score tied to evidence for each observation source type.
+
+Evidence-grounded confidence is the product of the four normalized factors, rescaled to 0–100. If any factor is missing, the composite is NULL rather than assuming 100%. Source reliability values require governance and evidence; they are not inferred from source labels.
