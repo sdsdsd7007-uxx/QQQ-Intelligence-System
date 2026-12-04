@@ -18,6 +18,7 @@ QQQ is the governed orchestration, intelligence, learning and recommendation lay
 ## Autonomous intelligence and learning
 
 - [Bounded self-intelligence and learning](docs/bounded-self-intelligence-and-learning.md) — governed metacognition, offline learning, candidate evaluation and no-self-promotion rules.
+- [Governed cognitive orchestration](docs/governed-cognitive-orchestration.md) — evidence-grounded reasoning stages, bounded jobs, metacognitive review and human authorization.
 - [Autonomous self-intelligence security operating model](docs/autonomous-self-intelligence-security-operating-model.md) — trust planes, zero-trust controls, security gates, scheduler limits, incident response and maturity evidence.
 
 
@@ -31,7 +32,7 @@ QQQ is the governed orchestration, intelligence, learning and recommendation lay
 ## Mathematical intelligence, sustainability and proactive pilots
 
 - [Portfolio balancing and optimization](docs/portfolio-balancing-and-optimization.md) — hard-gated multi-objective planning, Pareto analysis, resource constraints, sensitivity and accountable decisions.
-- [Deterministic formula engine](src/formula-engine.js) and [formula engine tests](tests/formula-engine.test.js) — bounded calculations with explicit HOLD/invalid-input outcomes.
+- [Deterministic formula engine](src/formula-engine.js) and [formula engine tests](tests/formula-engine.test.js) — bounded calculations, independent-evidence checks and weight-sensitivity analysis with explicit HOLD/invalid-input outcomes.
 
 - [Mathematical, sustainability and proactive pilot framework](docs/mathematical-sustainability-proactive-pilot-framework.md) — dimensional correctness, uncertainty, optimization, lifecycle impact, proactive pilot loops and governed child-subproject composition.
 - [Proactive pilot catalogue](catalogues/qqq-proactive-pilot-catalogue.json) — eight design-only pilot templates and bounded child-project generation rules.
