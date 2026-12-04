@@ -182,4 +182,56 @@ CREATE TABLE IF NOT EXISTS aios_value_metrics (
 );
 CREATE INDEX IF NOT EXISTS ix_dgap_value_category_time ON aios_value_metrics(category,environment,measured_at DESC);
 
+
+-- Reviewed source reliability and explicit reasoning/test links make the confidence
+-- model auditable rather than treating a model-supplied confidence as ground truth.
+CREATE TABLE IF NOT EXISTS aios_reasoning_source_reliability (
+ source_type TEXT PRIMARY KEY,
+ reliability_score NUMERIC(5,2) NOT NULL CHECK(reliability_score BETWEEN 0 AND 100),
+ reviewer TEXT NOT NULL,
+ evidence_id UUID NOT NULL REFERENCES aios_assurance_evidence(evidence_id) ON DELETE RESTRICT,
+ valid_from TIMESTAMPTZ NOT NULL,
+ valid_until TIMESTAMPTZ,
+ CHECK(valid_until IS NULL OR valid_until>valid_from)
+);
+CREATE TABLE IF NOT EXISTS aios_reasoning_test_links (
+ reasoning_id UUID NOT NULL REFERENCES aios_reasoning_chains(reasoning_id) ON DELETE RESTRICT,
+ test_id UUID NOT NULL REFERENCES aios_assurance_tests(test_id) ON DELETE RESTRICT,
+ PRIMARY KEY(reasoning_id,test_id)
+);
+CREATE INDEX IF NOT EXISTS ix_dgap_reasoning_test_links_test ON aios_reasoning_test_links(test_id,reasoning_id);
+
+CREATE OR REPLACE VIEW v_aios_reasoning_confidence AS
+WITH evidence_quality AS (
+ SELECT re.reasoning_id,
+  AVG(e.confidence_score) FILTER(WHERE e.integrity_status='VERIFIED'
+   AND (e.valid_until IS NULL OR e.valid_until>now())) evidence_quality,
+  AVG(GREATEST(0,100-(EXTRACT(EPOCH FROM (now()-e.captured_at))/86400.0/90.0*100)))
+   FILTER(WHERE e.integrity_status='VERIFIED' AND (e.valid_until IS NULL OR e.valid_until>now())) evidence_recency
+ FROM aios_reasoning_evidence re JOIN aios_assurance_evidence e USING(evidence_id)
+ GROUP BY re.reasoning_id
+), latest_test AS (
+ SELECT DISTINCT ON (test_id) test_id,status,execution_time,valid_until
+ FROM aios_assurance_results
+ ORDER BY test_id,execution_time DESC,result_id DESC
+), test_quality AS (
+ SELECT l.reasoning_id,
+  100.0*COUNT(*) FILTER(WHERE t.status='VERIFIED' AND (t.valid_until IS NULL OR t.valid_until>now()))
+   /NULLIF(COUNT(*),0) test_pass_rate
+ FROM aios_reasoning_test_links l JOIN latest_test t USING(test_id)
+ GROUP BY l.reasoning_id
+)
+SELECT r.reasoning_id,r.confidence_score model_reported_confidence,
+ e.evidence_quality,e.evidence_recency,t.test_pass_rate,s.reliability_score source_reliability,
+ CASE WHEN e.evidence_quality IS NULL OR e.evidence_recency IS NULL OR t.test_pass_rate IS NULL
+   OR s.reliability_score IS NULL THEN NULL
+ ELSE ROUND((e.evidence_quality*e.evidence_recency*t.test_pass_rate*s.reliability_score)
+   /1000000.0,2) END evidence_grounded_confidence
+FROM aios_reasoning_chains r
+JOIN aios_observations o USING(observation_id)
+LEFT JOIN evidence_quality e USING(reasoning_id)
+LEFT JOIN test_quality t USING(reasoning_id)
+LEFT JOIN aios_reasoning_source_reliability s ON s.source_type=o.source_type
+ AND s.valid_from<=now() AND (s.valid_until IS NULL OR s.valid_until>now());
+
 COMMIT;
