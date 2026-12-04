@@ -51,7 +51,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT assurance_index value FROM ${schema_name:raw}.mv_dgap_assurance_kpis"
+          "rawSql": "SELECT assurance_index value FROM public.mv_dgap_assurance_kpis"
         }
       ],
       "fieldConfig": {
@@ -114,7 +114,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT CASE WHEN security_score IS NULL OR reliability_score IS NULL OR integrity_score IS NULL OR compliance_score IS NULL OR auditability_score IS NULL THEN NULL ELSE ROUND((security_score+reliability_score+integrity_score+compliance_score+auditability_score)/5.0,2) END value FROM ${schema_name:raw}.mv_dgap_trust_kpis WHERE ('${environment:csv}'='All' OR environment IN (${environment:sqlstring})) ORDER BY calculated_at DESC LIMIT 1"
+          "rawSql": "SELECT CASE WHEN security_score IS NULL OR reliability_score IS NULL OR integrity_score IS NULL OR compliance_score IS NULL OR auditability_score IS NULL THEN NULL ELSE ROUND((security_score+reliability_score+integrity_score+compliance_score+auditability_score)/5.0,2) END value FROM public.mv_dgap_trust_kpis WHERE ('${environment:csv}'='All' OR environment IN (${environment:sqlstring})) ORDER BY calculated_at DESC LIMIT 1"
         }
       ],
       "fieldConfig": {
@@ -176,7 +176,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT decision_quality_index value FROM ${schema_name:raw}.mv_dgap_decision_quality"
+          "rawSql": "SELECT decision_quality_index value FROM public.mv_dgap_decision_quality"
         }
       ],
       "fieldConfig": {
@@ -238,7 +238,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT recovery_readiness_index value FROM ${schema_name:raw}.mv_dgap_recovery_kpis"
+          "rawSql": "SELECT recovery_readiness_index value FROM public.mv_dgap_recovery_kpis"
         }
       ],
       "fieldConfig": {
@@ -300,7 +300,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT governance_coverage_pct value FROM ${schema_name:raw}.mv_dgap_governance_kpis"
+          "rawSql": "SELECT governance_coverage_pct value FROM public.mv_dgap_governance_kpis"
         }
       ],
       "fieldConfig": {
@@ -362,7 +362,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT critical_unassured_claims value FROM ${schema_name:raw}.mv_dgap_assurance_kpis"
+          "rawSql": "SELECT critical_unassured_claims value FROM public.mv_dgap_assurance_kpis"
         }
       ],
       "fieldConfig": {
@@ -424,7 +424,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT claim_key,claim_name,claim_category,criticality,environment,owner,assurance_state,evidence_count,verified_evidence_count,required_test_count,verified_test_count,confidence_score FROM ${schema_name:raw}.v_dgap_claim_assurance WHERE ('${category:csv}'='All' OR claim_category IN (${category:sqlstring})) AND ('${severity:csv}'='All' OR criticality IN (${severity:sqlstring})) AND ('${environment:csv}'='All' OR environment IN (${environment:sqlstring})) ORDER BY CASE criticality WHEN 'CRITICAL' THEN 1 WHEN 'HIGH' THEN 2 ELSE 3 END,assurance_state,claim_name"
+          "rawSql": "SELECT claim_key,claim_name,claim_category,criticality,environment,owner,assurance_state,evidence_count,verified_evidence_count,required_test_count,verified_test_count,confidence_score FROM public.v_dgap_claim_assurance WHERE ('${category:csv}'='All' OR claim_category IN (${category:sqlstring})) AND ('${severity:csv}'='All' OR criticality IN (${severity:sqlstring})) AND ('${environment:csv}'='All' OR environment IN (${environment:sqlstring})) ORDER BY CASE criticality WHEN 'CRITICAL' THEN 1 WHEN 'HIGH' THEN 2 ELSE 3 END,assurance_state,claim_name"
         }
       ],
       "fieldConfig": {
@@ -476,7 +476,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT integrity_status,COUNT(*)::numeric value FROM ${schema_name:raw}.aios_assurance_evidence WHERE ('${environment:csv}'='All' OR environment IN (${environment:sqlstring})) GROUP BY integrity_status ORDER BY integrity_status"
+          "rawSql": "SELECT integrity_status,COUNT(*)::numeric value FROM public.aios_assurance_evidence WHERE ('${environment:csv}'='All' OR environment IN (${environment:sqlstring})) GROUP BY integrity_status ORDER BY integrity_status"
         }
       ],
       "fieldConfig": {
@@ -533,7 +533,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT claim_key,claim_name,criticality,owner,gap_reason FROM ${schema_name:raw}.v_dgap_evidence_gaps WHERE ('${severity:csv}'='All' OR criticality IN (${severity:sqlstring})) ORDER BY CASE criticality WHEN 'CRITICAL' THEN 1 WHEN 'HIGH' THEN 2 ELSE 3 END"
+          "rawSql": "SELECT claim_key,claim_name,criticality,owner,gap_reason FROM public.v_dgap_evidence_gaps WHERE ('${severity:csv}'='All' OR criticality IN (${severity:sqlstring})) ORDER BY CASE criticality WHEN 'CRITICAL' THEN 1 WHEN 'HIGH' THEN 2 ELSE 3 END"
         }
       ],
       "fieldConfig": {
@@ -585,7 +585,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT status,COUNT(*)::numeric value FROM ${schema_name:raw}.aios_assurance_results GROUP BY status ORDER BY status"
+          "rawSql": "SELECT status,COUNT(*)::numeric value FROM public.aios_assurance_results GROUP BY status ORDER BY status"
         }
       ],
       "fieldConfig": {
@@ -638,7 +638,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT scope_key,environment,security_score,reliability_score,integrity_score,compliance_score,auditability_score,availability_score,confidence_score,evidence_count,valid_until FROM ${schema_name:raw}.mv_dgap_trust_kpis WHERE ('${environment:csv}'='All' OR environment IN (${environment:sqlstring})) ORDER BY calculated_at DESC"
+          "rawSql": "SELECT scope_key,environment,security_score,reliability_score,integrity_score,compliance_score,auditability_score,availability_score,confidence_score,evidence_count,valid_until FROM public.mv_dgap_trust_kpis WHERE ('${environment:csv}'='All' OR environment IN (${environment:sqlstring})) ORDER BY calculated_at DESC"
         }
       ],
       "fieldConfig": {
@@ -691,7 +691,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "WITH latest AS (SELECT DISTINCT ON(node_id) node_id,state,observed_at FROM ${schema_name:raw}.aios_system_node_snapshots ORDER BY node_id,observed_at DESC) SELECT n.node_type,COUNT(*) nodes,COUNT(*) FILTER(WHERE l.state='HEALTHY' AND l.observed_at>now()-interval '15 minutes') fresh_healthy,COUNT(*) FILTER(WHERE l.state IN('DEGRADED','UNAVAILABLE') OR l.observed_at<=now()-interval '15 minutes' OR l.state IS NULL) degraded_or_unknown FROM ${schema_name:raw}.aios_system_nodes n LEFT JOIN latest l USING(node_id) WHERE ('${environment:csv}'='All' OR n.environment IN (${environment:sqlstring})) GROUP BY n.node_type ORDER BY n.node_type"
+          "rawSql": "WITH latest AS (SELECT DISTINCT ON(node_id) node_id,state,observed_at FROM public.aios_system_node_snapshots ORDER BY node_id,observed_at DESC) SELECT n.node_type,COUNT(*) nodes,COUNT(*) FILTER(WHERE l.state='HEALTHY' AND l.observed_at>now()-interval '15 minutes') fresh_healthy,COUNT(*) FILTER(WHERE l.state IN('DEGRADED','UNAVAILABLE') OR l.observed_at<=now()-interval '15 minutes' OR l.state IS NULL) degraded_or_unknown FROM public.aios_system_nodes n LEFT JOIN latest l USING(node_id) WHERE ('${environment:csv}'='All' OR n.environment IN (${environment:sqlstring})) GROUP BY n.node_type ORDER BY n.node_type"
         }
       ],
       "fieldConfig": {
@@ -743,7 +743,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT src.node_key source_node,src.display_name source_name,d.dependency_type,d.critical,d.single_point_of_failure,d.impact_weight,tgt.node_key dependent_node,tgt.display_name dependent_name FROM ${schema_name:raw}.aios_system_dependencies d JOIN ${schema_name:raw}.aios_system_nodes src ON src.node_id=d.source_node_id JOIN ${schema_name:raw}.aios_system_nodes tgt ON tgt.node_id=d.target_node_id WHERE d.critical OR d.single_point_of_failure ORDER BY d.single_point_of_failure DESC,d.impact_weight DESC"
+          "rawSql": "SELECT src.node_key source_node,src.display_name source_name,d.dependency_type,d.critical,d.single_point_of_failure,d.impact_weight,tgt.node_key dependent_node,tgt.display_name dependent_name FROM public.aios_system_dependencies d JOIN public.aios_system_nodes src ON src.node_id=d.source_node_id JOIN public.aios_system_nodes tgt ON tgt.node_id=d.target_node_id WHERE d.critical OR d.single_point_of_failure ORDER BY d.single_point_of_failure DESC,d.impact_weight DESC"
         }
       ],
       "fieldConfig": {
@@ -795,7 +795,7 @@
         {
           "refId": "A",
           "format": "time_series",
-          "rawSql": "SELECT $__timeGroupAlias(observed_at,'1d'),ROUND(AVG(CASE direction WHEN 'HIGHER_IS_BETTER' THEN LEAST(100,GREATEST(0,100.0*actual_value/NULLIF(expected_value,0))) WHEN 'LOWER_IS_BETTER' THEN CASE WHEN actual_value=0 THEN 100 ELSE LEAST(100,GREATEST(0,100.0*expected_value/NULLIF(actual_value,0))) END WHEN 'TARGET_RANGE' THEN CASE WHEN actual_value BETWEEN target_lower AND target_upper THEN 100 ELSE 0 END END),2) decision_quality FROM ${schema_name:raw}.aios_decision_outcomes WHERE $__timeFilter(observed_at) AND actual_value IS NOT NULL GROUP BY 1 ORDER BY 1"
+          "rawSql": "SELECT $__timeGroupAlias(observed_at,'1d'),ROUND(AVG(CASE direction WHEN 'HIGHER_IS_BETTER' THEN LEAST(100,GREATEST(0,100.0*actual_value/NULLIF(expected_value,0))) WHEN 'LOWER_IS_BETTER' THEN CASE WHEN actual_value=0 THEN 100 ELSE LEAST(100,GREATEST(0,100.0*expected_value/NULLIF(actual_value,0))) END WHEN 'TARGET_RANGE' THEN CASE WHEN actual_value BETWEEN target_lower AND target_upper THEN 100 ELSE 0 END END),2) decision_quality FROM public.aios_decision_outcomes WHERE $__timeFilter(observed_at) AND actual_value IS NOT NULL GROUP BY 1 ORDER BY 1"
         }
       ],
       "fieldConfig": {
@@ -855,7 +855,7 @@
         {
           "refId": "A",
           "format": "time_series",
-          "rawSql": "SELECT $__timeGroupAlias(execution_time,'1d'),COUNT(*) FILTER(WHERE status='VERIFIED') verified,COUNT(*) FILTER(WHERE status='FAILED') failed,COUNT(*) FILTER(WHERE status='INCONCLUSIVE') inconclusive FROM ${schema_name:raw}.aios_assurance_results WHERE $__timeFilter(execution_time) GROUP BY 1 ORDER BY 1"
+          "rawSql": "SELECT $__timeGroupAlias(execution_time,'1d'),COUNT(*) FILTER(WHERE status='VERIFIED') verified,COUNT(*) FILTER(WHERE status='FAILED') failed,COUNT(*) FILTER(WHERE status='INCONCLUSIVE') inconclusive FROM public.aios_assurance_results WHERE $__timeFilter(execution_time) GROUP BY 1 ORDER BY 1"
         }
       ],
       "fieldConfig": {
@@ -914,7 +914,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT p.policy_key,p.policy_name,p.policy_version,p.status,o.objective_key,o.objective_name FROM ${schema_name:raw}.aios_governance_policies p JOIN ${schema_name:raw}.aios_policy_objectives po USING(policy_id) JOIN ${schema_name:raw}.aios_control_objectives o USING(objective_id) ORDER BY p.policy_key,o.objective_key"
+          "rawSql": "SELECT p.policy_key,p.policy_name,p.policy_version,p.status,o.objective_key,o.objective_name FROM public.aios_governance_policies p JOIN public.aios_policy_objectives po USING(policy_id) JOIN public.aios_control_objectives o USING(objective_id) ORDER BY p.policy_key,o.objective_key"
         }
       ],
       "fieldConfig": {
@@ -966,7 +966,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT o.outcome_name,o.expected_value,o.actual_value,o.unit,o.direction,o.observed_at,e.evidence_key,e.integrity_status FROM ${schema_name:raw}.aios_decision_outcomes o LEFT JOIN ${schema_name:raw}.aios_assurance_evidence e USING(evidence_id) ORDER BY o.observed_at DESC NULLS LAST LIMIT 100"
+          "rawSql": "SELECT o.outcome_name,o.expected_value,o.actual_value,o.unit,o.direction,o.observed_at,e.evidence_key,e.integrity_status FROM public.aios_decision_outcomes o LEFT JOIN public.aios_assurance_evidence e USING(evidence_id) ORDER BY o.observed_at DESC NULLS LAST LIMIT 100"
         }
       ],
       "fieldConfig": {
@@ -1018,7 +1018,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT node_key,display_name,node_type,owner,environment,criticality,lifecycle_state,version FROM ${schema_name:raw}.aios_system_nodes WHERE ('${environment:csv}'='All' OR environment IN (${environment:sqlstring})) ORDER BY criticality DESC,node_type,node_key"
+          "rawSql": "SELECT node_key,display_name,node_type,owner,environment,criticality,lifecycle_state,version FROM public.aios_system_nodes WHERE ('${environment:csv}'='All' OR environment IN (${environment:sqlstring})) ORDER BY criticality DESC,node_type,node_key"
         }
       ],
       "fieldConfig": {
@@ -1080,28 +1080,6 @@
           "value": "${DS_POSTGRES}"
         },
         "options": []
-      },
-      {
-        "name": "schema_name",
-        "label": "Database schema (allowlist only)",
-        "type": "custom",
-        "query": "public",
-        "current": {
-          "selected": true,
-          "text": "public",
-          "value": "public"
-        },
-        "options": [
-          {
-            "selected": true,
-            "text": "public",
-            "value": "public"
-          }
-        ],
-        "multi": false,
-        "includeAll": false,
-        "hide": 0,
-        "description": "Only add pre-approved schemas; queries use raw schema interpolation."
       },
       {
         "name": "category",
