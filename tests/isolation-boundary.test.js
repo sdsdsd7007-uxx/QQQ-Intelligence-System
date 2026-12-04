@@ -155,3 +155,24 @@ test('modular capability catalogue remains design-only and non-networked', () =>
   assert.match(architecture, /No module accesses another module's private database tables/);
   assert.match(architecture, /PRODUCTION HOLD/);
 });
+
+test('mathematical sustainability and proactive pilot catalogue is bounded and design-only', () => {
+  const pilots = JSON.parse(fs.readFileSync(path.join(root, 'catalogues/qqq-proactive-pilot-catalogue.json'), 'utf8'));
+  const proposalSchema = JSON.parse(fs.readFileSync(path.join(root, 'schemas/proactive-pilot-proposal.schema.json'), 'utf8'));
+  const framework = fs.readFileSync(path.join(root, 'docs/mathematical-sustainability-proactive-pilot-framework.md'), 'utf8');
+  assert.equal(pilots.status, 'DESIGN_ONLY');
+  assert.equal(pilots.autonomy_ceiling, 'A3');
+  assert.equal(pilots.network_default, 'DENY_ALL');
+  assert.equal(pilots.production_enabled, false);
+  assert.ok(pilots.pilot_templates.length >= 8);
+  assert.ok(pilots.pilot_templates.every(p => p.status === 'TEMPLATE_ONLY' && p.external_communications === false && p.production_enabled === false));
+  assert.equal(pilots.child_subproject_policy.activation_requires_human_approval, true);
+  assert.equal(pilots.child_subproject_policy.unbounded_recursive_generation, false);
+  assert.equal(pilots.child_subproject_policy.max_generation_depth, 3);
+  assert.equal(proposalSchema.properties.status.const, 'DRAFT_PROPOSED');
+  assert.ok(proposalSchema.required.includes('sustainability_safeguards'));
+  assert.ok(proposalSchema.required.includes('units'));
+  assert.match(framework, /Never add or compare incompatible dimensions/);
+  assert.match(framework, /missing data is not zero impact/);
+  assert.match(framework, /PRODUCTION HOLD/);
+});
