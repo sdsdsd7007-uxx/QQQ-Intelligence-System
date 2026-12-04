@@ -1,6 +1,8 @@
 'use strict';
 
 const EPSILON = 1e-9;
+const MAX_OBSERVATIONS = 100000;
+const MAX_CANDIDATES = 5000;
 
 function result(status, value = null, reason = null) {
   return Object.freeze({ status, value, reason });
@@ -35,6 +37,7 @@ function evaluateMeanAbsoluteError(input) {
     return result('INVALID_INPUT', null, 'PAIRED_ARRAYS_REQUIRED');
   }
   if (!actual.length) return result('HOLD', null, 'NO_VALID_PAIRED_OBSERVATIONS');
+  if (actual.length > MAX_OBSERVATIONS) return result('INVALID_INPUT', null, 'OBSERVATION_LIMIT_EXCEEDED');
   if (!actualUnit || !predictedUnit || !actualDimension || !predictedDimension) {
     return result('HOLD', null, 'UNIT_AND_DIMENSION_METADATA_REQUIRED');
   }
@@ -91,6 +94,7 @@ function paretoFront(candidates, metricDirections) {
   if (metricDirections.some(m => !m || !m.key || !['max', 'min'].includes(m.direction))) {
     return result('INVALID_INPUT', null, 'EACH_METRIC_REQUIRES_KEY_AND_MAX_OR_MIN_DIRECTION');
   }
+  if (candidates.length > MAX_CANDIDATES) return result('INVALID_INPUT', null, 'CANDIDATE_LIMIT_EXCEEDED');
   if (candidates.some(c => !c || !c.id || metricDirections.some(m => !finiteNumber(c.metrics?.[m.key])))) {
     return result('HOLD', null, 'MISSING_OR_NON_FINITE_METRIC');
   }
