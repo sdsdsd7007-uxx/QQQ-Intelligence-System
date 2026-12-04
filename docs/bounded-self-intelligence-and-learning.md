@@ -168,3 +168,115 @@ All components follow Strategic / Conceptual / Tactical layers and portfolio →
 6. **Production consideration:** only after exact-head CI, security review, trusted identity, deployed isolation evidence, data governance, monitoring and explicit release approval.
 
 Current status remains **DESIGN PROPOSAL / NOT DEPLOYED / PRODUCTION HOLD**. Repository tests can verify design contracts; they cannot prove deployed infrastructure or real-world model quality.
+
+
+## 12. Meta-learning: learning how to learn
+
+Add a governed meta-learning layer above the specialist engines. Its purpose is to measure which learning methods work for which task classes, detect when the system is out of its depth, and recommend better evaluation strategies. It does not rewrite its own governing code or permissions.
+
+### 12.1 Metacognitive monitor
+
+For every material answer or recommendation, record:
+- task class and intended decision;
+- evidence sufficiency and source independence;
+- confidence calibration and uncertainty decomposition;
+- assumptions, unresolved questions and alternative explanations;
+- model/tool versions and known limitations;
+- whether the result is in-distribution or out-of-distribution;
+- consequence severity and reversibility;
+- what new evidence would change the conclusion.
+
+Use explicit epistemic states: VERIFIED, CORROBORATED, PLAUSIBLE, UNVERIFIED, CONFLICTED, STALE, OUT_OF_DISTRIBUTION and INSUFFICIENT_EVIDENCE. Confidence must not be inferred from fluent language or repeated model agreement.
+
+### 12.2 Active learning and value of information
+
+Prioritize the next evidence request or experiment by expected value of information:
+- expected reduction in decision uncertainty;
+- probability the evidence changes the preferred option;
+- expected impact of a better decision;
+- acquisition cost, latency and privacy/security exposure.
+
+Choose the smallest safe experiment that can distinguish competing hypotheses. Do not query additional external sources unless they are allowlisted and the request is within the approved read-only contract. If the expected value is low or evidence acquisition is unauthorized, stop and report the gap.
+
+### 12.3 Memory consolidation and knowledge lifecycle
+
+Maintain separate, typed records for:
+- observed facts with source citations and timestamps;
+- derived conclusions with method and assumptions;
+- hypotheses with falsification criteria;
+- decisions with approver and rationale;
+- outcomes with measurement window;
+- lessons with applicability boundaries.
+
+Apply expiry, correction propagation, provenance preservation and retention policy. Conflicting facts remain explicitly conflicted until resolved; never silently overwrite them. A learned rule is scoped to the domain and conditions where it was validated.
+
+### 12.4 Causal and counterfactual reasoning
+
+Distinguish correlation, prediction and causation. For causal claims, record the causal graph or assumptions, confounders, identification strategy, intervention scope and sensitivity analysis. Counterfactuals are labelled as simulated estimates, never observed facts. Require domain review before using causal estimates for high-impact recommendations.
+
+### 12.5 Specialist deliberation without false consensus
+
+Use diverse specialist checks (evidence, domain, security, privacy, quantitative, operational) with independent initial assessments. A separate synthesis step compares disagreements and evidence. Do not count multiple calls to the same model, shared data source or copied reasoning as independent corroboration. Preserve dissent and minority explanations in the audit record.
+
+### 12.6 Continual evaluation and drift response
+
+Maintain task-specific frozen benchmarks and rolling production-like shadow sets. Monitor:
+- input, feature, concept and outcome drift;
+- calibration, error and abstention rates;
+- performance by relevant segment and time horizon;
+- source reliability and evidence freshness;
+- model disagreement and novel-case frequency.
+
+On a material drift signal: freeze promotion, quarantine affected candidate versions, fall back to the last approved baseline, open an evidence-backed investigation and request human review. Do not auto-retrain and promote in one step.
+
+### 12.7 Improvement portfolio
+
+The meta-learning engine may create prioritized proposals for:
+- better data quality or source diversity;
+- improved retrieval and context resolution;
+- new benchmark cases;
+- model or prompt alternatives;
+- specialist engine consolidation or retirement;
+- efficiency and resource allocation;
+- better uncertainty communication.
+
+Each proposal includes expected benefit, cost, risk, evidence, evaluation plan, rollback, owner and expiry. A proposal is not an implementation authorization.
+
+### 12.8 Meta-learning acceptance criteria
+
+Before claiming measurable self-improvement, demonstrate on frozen and temporal holdout evaluations:
+1. statistically credible improvement over the approved baseline;
+2. no critical safety, privacy or security regression;
+3. calibrated confidence and appropriate abstention;
+4. reproducible results from versioned data and code;
+5. no leakage between training, validation and test sets;
+6. stable performance under drift and adversarial test cases;
+7. independent review and signed release record.
+
+If improvement is not demonstrated, retain the incumbent model and document the negative result. Never optimize a single metric at the expense of evidence integrity, safety or user outcomes.
+
+## 13. Operational self-learning cycle
+
+A scheduled learning cycle can run in the isolated environment as a proposal pipeline:
+
+**Observe → Triage → Select evidence gap → Form hypotheses → Design bounded test → Run offline evaluation → Independent critique → Compare with baseline → Prepare candidate → Human approval → Shadow monitor → Release decision → Outcome review.**
+
+Every stage has a deadline, compute budget, data budget, stop condition and accountable owner. The scheduler may start only approved offline jobs. It cannot initiate external communications, expand its own budget or promote artifacts.
+
+### Cycle stop conditions
+
+Stop and quarantine the cycle if any of the following occurs:
+- provenance or authorization is missing;
+- source data is poisoned, conflicting or outside retention scope;
+- evaluation data leakage is suspected;
+- security, privacy or fairness gate fails;
+- confidence calibration materially regresses;
+- resource budget or time limit is exceeded;
+- audit record is incomplete;
+- model or dataset artifact cannot be reproduced.
+
+### Release evidence packet
+
+A candidate release packet must contain: model card, dataset manifest, lineage, benchmark version, baseline comparison, uncertainty/calibration report, subgroup analysis where appropriate, red-team results, dependency/SBOM record, signed artifact digest, independent reviewer decision, staged rollout plan, monitoring thresholds and tested rollback evidence.
+
+**No self-approval. No self-deployment. No permission expansion. No autonomous external writes.**
