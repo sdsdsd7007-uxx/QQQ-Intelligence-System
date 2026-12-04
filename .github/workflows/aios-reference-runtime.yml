@@ -1,0 +1,37 @@
+name: AIOS Reference Runtime Checks
+
+on:
+  pull_request:
+    paths:
+      - "system-foundry/reference-runtime/**"
+      - ".github/workflows/aios-reference-runtime.yml"
+  push:
+    branches: [main]
+    paths:
+      - "system-foundry/reference-runtime/**"
+      - ".github/workflows/aios-reference-runtime.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact event revision
+        uses: actions/checkout@v4
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: system-foundry/reference-runtime/pyproject.toml
+      - name: Install isolated package and test dependencies
+        working-directory: system-foundry/reference-runtime
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[test]"
+      - name: Run unit and contract tests
+        working-directory: system-foundry/reference-runtime
+        run: python -m pytest
