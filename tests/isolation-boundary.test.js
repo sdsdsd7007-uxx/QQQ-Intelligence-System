@@ -1,0 +1,76 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.resolve(__dirname, '..');
+const policy = JSON.parse(fs.readFileSync(path.join(root, 'policies/external-egress-baseline.json'), 'utf8'));
+const schema = JSON.parse(fs.readFileSync(path.join(root, 'schemas/external-connection-policy.schema.json'), 'utf8'));
+const design = fs.readFileSync(path.join(root, 'docs/isolated-external-connectivity.md'), 'utf8');
+
+test('external connectivity policy is explicitly proposed, not represented as deployed', () => {
+  assert.equal(policy.status, 'PROPOSED_NOT_ENFORCED');
+  assert.equal(policy.decision.production_authorization, false);
+  assert.equal(policy.operations.production_deployment, 'HOLD');
+  assert.equal(schema.properties.status.const, 'PROPOSED_NOT_ENFORCED');
+});
+
+test('all network paths fail closed and direct external egress is prohibited', () => {
+  assert.equal(policy.decision.default, 'DENY');
+  assert.equal(policy.decision.unknown_destination, 'DENY');
+  assert.equal(policy.decision.policy_engine_unavailable, 'DENY');
+  assert.equal(policy.network.inbound_default, 'DENY');
+  assert.equal(policy.network.egress_default, 'DENY');
+  assert.equal(policy.network.direct_external_egress, false);
+  assert.equal(policy.network.connector_listeners, false);
+  assert.deepEqual(policy.network.external_destinations, []);
+  assert.equal(policy.network.external_dns_from_connector_cells, false);
+});
+
+test('all connector traffic must traverse the central policy-enforced gateway', () => {
+  assert.deepEqual(policy.network.required_egress_path, [
+    'isolated_connector_vm',
+    'policy_enforcement_point',
+    'central_egress_gateway',
+    'approved_external_endpoint'
+  ]);
+  assert.equal(policy.virtualization.required, true);
+  assert.equal(policy.virtualization.isolation_unit, 'dedicated_vm_or_microvm_per_connector');
+  assert.equal(policy.virtualization.container_only_isolation_accepted, false);
+  assert.equal(policy.virtualization.east_west_connector_traffic, 'DENY');
+});
+
+test('external communications are read-only and state-changing methods are disabled', () => {
+  assert.equal(policy.external_operations.default_mode, 'READ_ONLY');
+  assert.deepEqual(policy.external_operations.allowed_http_methods, ['GET', 'HEAD']);
+  assert.equal(policy.external_operations.state_changing_operations, false);
+  assert.equal(policy.external_operations.allow_post_put_patch_delete_connect_trace, false);
+  assert.equal(policy.external_operations.non_mutating_post_exceptions, 'NONE');
+});
+
+test('identity, data protection, audit and emergency controls are mandatory', () => {
+  assert.equal(policy.identity_and_secrets.workload_identity_required, true);
+  assert.equal(policy.identity_and_secrets.mutual_tls_between_internal_services, true);
+  assert.equal(policy.identity_and_secrets.short_lived_scoped_credentials, true);
+  assert.equal(policy.identity_and_secrets.credentials_in_source_control, false);
+  assert.equal(policy.data_protection.external_payloads_are_untrusted, true);
+  assert.equal(policy.data_protection.redaction_and_dlp_before_egress, true);
+  assert.equal(policy.audit_and_monitoring.log_every_connection_decision, true);
+  assert.equal(policy.audit_and_monitoring.append_only_remote_audit_sink, true);
+  assert.equal(policy.operations.global_egress_kill_switch, true);
+  assert.equal(policy.operations.per_connector_disable_switch, true);
+});
+
+test('policy documentation distinguishes design from deployed isolation', () => {
+  assert.match(design, /PROPOSED \/ NOT ENFORCED/);
+  assert.match(design, /not evidence that a virtual network/i);
+  assert.match(design, /No destination is approved by this baseline alone/i);
+  assert.match(design, /independent security review/i);
+  assert.match(design, /production remains HOLD/i);
+});
+
+test('scope preserves the existing SIN relationship without asserting live integration', () => {
+  assert.ok(policy.scope.systems.includes('SIN'));
+  assert.match(design, /existing SIN↔QQQ relationship is preserved/i);
+  assert.match(design, /does not create a duplicate SIN integration/i);
+});
