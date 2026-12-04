@@ -1,5 +1,3 @@
-- [Bounded self-intelligence and continuous learning](docs/bounded-self-intelligence-and-learning.md): evidence-led cognitive loop, isolated learning lifecycle, autonomy gates, evaluation and human-controlled promotion.
-- [Governed cognitive orchestration](docs/governed-cognitive-orchestration.md): systematic cognitive stages, evidence state, bounded job orchestration, metacognition, feedback and automation gates.
 # QQQ Intelligence System
 
 **Repository status:** foundation work in progress; not production-ready.
@@ -31,6 +29,9 @@ QQQ is the governed orchestration, intelligence, learning and recommendation lay
 
 
 ## Mathematical intelligence, sustainability and proactive pilots
+
+- [Portfolio balancing and optimization](docs/portfolio-balancing-and-optimization.md) — hard-gated multi-objective planning, Pareto analysis, resource constraints, sensitivity and accountable decisions.
+- [Deterministic formula engine](src/formula-engine.js) and [formula engine tests](tests/formula-engine.test.js) — bounded calculations with explicit HOLD/invalid-input outcomes.
 
 - [Mathematical, sustainability and proactive pilot framework](docs/mathematical-sustainability-proactive-pilot-framework.md) — dimensional correctness, uncertainty, optimization, lifecycle impact, proactive pilot loops and governed child-subproject composition.
 - [Proactive pilot catalogue](catalogues/qqq-proactive-pilot-catalogue.json) — eight design-only pilot templates and bounded child-project generation rules.
