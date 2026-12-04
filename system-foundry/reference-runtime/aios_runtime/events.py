@@ -118,6 +118,7 @@ class EventEnvelope(BaseModel):
 class EventLedger(Protocol):
     async def append(self, event: EventEnvelope) -> str: ...
     async def verify(self) -> bool: ...
+    async def head_hash(self) -> str: ...
 
 
 class InMemoryAppendOnlyLedger:
@@ -131,11 +132,13 @@ class InMemoryAppendOnlyLedger:
     def events(self) -> tuple[EventEnvelope, ...]:
         return tuple(self._events)
 
+    async def head_hash(self) -> str:
+        return self._events[-1].chain_hash() if self._events else GENESIS_HASH
+
     async def append(self, event: EventEnvelope) -> str:
         if event.idempotency_key in self._idempotency:
             raise ValueError("duplicate event idempotency_key")
-        expected_previous = self._events[-1].chain_hash() if self._events else GENESIS_HASH
-        if event.previous_hash != expected_previous:
+        if event.previous_hash != await self.head_hash():
             raise ValueError("event does not extend the current ledger head")
         self._events.append(event)
         self._idempotency.add(event.idempotency_key)
