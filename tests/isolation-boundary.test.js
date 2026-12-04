@@ -176,3 +176,13 @@ test('mathematical sustainability and proactive pilot catalogue is bounded and d
   assert.match(framework, /missing data is not zero impact/);
   assert.match(framework, /PRODUCTION HOLD/);
 });
+
+test('strategic conceptual tactical intelligence planes preserve traceability and hard gates', () => {
+  const framework = fs.readFileSync(path.join(root, 'docs/mathematical-sustainability-proactive-pilot-framework.md'), 'utf8');
+  for (const term of ['Strategic Intelligence Unit (SIU)', 'Conceptual Intelligence Unit (CIU)', 'Tactical Intelligence Unit (TIU)', 'Evidence-adjusted strategic alignment', 'Traceability coverage', 'Delivery readiness', 'Wisdom decision record', 'HOLD_FOR_EVIDENCE', 'Strategic Outcome → Conceptual Capability → Tactical Work Package']) {
+    assert.ok(framework.includes(term), 'missing framework control: ' + term);
+  }
+  assert.match(framework, /cannot waive legal, safety, rights, budget or ecological hard gates/);
+  assert.match(framework, /A tactical task without an accepted conceptual contract is not executable/);
+  assert.match(framework, /Wisdom is not a scalar/);
+});
