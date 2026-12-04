@@ -33,7 +33,7 @@
         "name": "Reasoning events",
         "target": {
           "format": "table",
-          "rawSql": "SELECT created_at AS time,conclusion AS text,reasoning_type AS tags FROM ${schema_name:raw}.aios_reasoning_chains WHERE $__timeFilter(created_at)",
+          "rawSql": "SELECT created_at AS time,conclusion AS text,reasoning_type AS tags FROM public.aios_reasoning_chains WHERE $__timeFilter(created_at)",
           "refId": "A"
         },
         "type": "tags"
@@ -118,7 +118,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT aios_fitness_index AS value FROM ${schema_name:raw}.v_aios_fitness_index",
+          "rawSql": "SELECT aios_fitness_index AS value FROM public.v_aios_fitness_index",
           "editorMode": "code",
           "datasource": {
             "type": "postgres",
@@ -188,7 +188,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT ROUND(AVG(trust_score),2) value FROM ${schema_name:raw}.mv_dgap_trust_kpis WHERE ('All' IN (${environment:sqlstring}) OR environment IN (${environment:sqlstring}))",
+          "rawSql": "SELECT ROUND(AVG(trust_score),2) value FROM public.mv_dgap_trust_kpis WHERE ('All' IN (${environment:sqlstring}) OR environment IN (${environment:sqlstring}))",
           "editorMode": "code",
           "datasource": {
             "type": "postgres",
@@ -258,7 +258,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT systemic_risk_index value FROM (SELECT ROUND(AVG(LEAST(100,d.impact_weight*10*CASE WHEN d.single_point_of_failure THEN 1.5 ELSE 1 END*CASE n.criticality WHEN 'CRITICAL' THEN 1 WHEN 'HIGH' THEN .8 WHEN 'MEDIUM' THEN .5 ELSE .2 END)),2) systemic_risk_index FROM ${schema_name:raw}.aios_system_dependencies d JOIN ${schema_name:raw}.aios_system_nodes n ON n.node_id=d.target_node_id WHERE d.valid_until IS NULL OR d.valid_until>now()) q",
+          "rawSql": "SELECT systemic_risk_index value FROM (SELECT ROUND(AVG(LEAST(100,d.impact_weight*10*CASE WHEN d.single_point_of_failure THEN 1.5 ELSE 1 END*CASE n.criticality WHEN 'CRITICAL' THEN 1 WHEN 'HIGH' THEN .8 WHEN 'MEDIUM' THEN .5 ELSE .2 END)),2) systemic_risk_index FROM public.aios_system_dependencies d JOIN public.aios_system_nodes n ON n.node_id=d.target_node_id WHERE d.valid_until IS NULL OR d.valid_until>now()) q",
           "editorMode": "code",
           "datasource": {
             "type": "postgres",
@@ -328,7 +328,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT ROUND(AVG(GREATEST(0,100-COALESCE(absolute_percentage_error,CASE WHEN actual_value=0 THEN CASE WHEN absolute_error=0 THEN 0 ELSE 100 END ELSE 100*absolute_error/ABS(actual_value) END))),2) value FROM ${schema_name:raw}.aios_forecast_accuracy",
+          "rawSql": "SELECT ROUND(AVG(GREATEST(0,100-COALESCE(absolute_percentage_error,CASE WHEN actual_value=0 THEN CASE WHEN absolute_error=0 THEN 0 ELSE 100 END ELSE 100*absolute_error/ABS(actual_value) END))),2) value FROM public.aios_forecast_accuracy",
           "editorMode": "code",
           "datasource": {
             "type": "postgres",
@@ -391,7 +391,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT r.reasoning_type,r.status,COUNT(*) records,ROUND(AVG(c.evidence_grounded_confidence),2) evidence_grounded_confidence FROM ${schema_name:raw}.aios_reasoning_chains r LEFT JOIN ${schema_name:raw}.v_aios_reasoning_confidence c USING(reasoning_id) WHERE r.created_at>now()-interval '30 days' GROUP BY 1,2 ORDER BY records DESC",
+          "rawSql": "SELECT r.reasoning_type,r.status,COUNT(*) records,ROUND(AVG(c.evidence_grounded_confidence),2) evidence_grounded_confidence FROM public.aios_reasoning_chains r LEFT JOIN public.v_aios_reasoning_confidence c USING(reasoning_id) WHERE r.created_at>now()-interval '30 days' GROUP BY 1,2 ORDER BY records DESC",
           "editorMode": "code",
           "datasource": {
             "type": "postgres",
@@ -454,7 +454,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT rec.title,rec.priority,rec.status,rec.expected_benefit,rec.expected_risk,rec.expected_cost,r.confidence_score,r.conclusion FROM ${schema_name:raw}.aios_recommendations rec JOIN ${schema_name:raw}.aios_reasoning_chains r USING(reasoning_id) WHERE r.status='REVIEWED' AND rec.status IN ('PROPOSED','UNDER_REVIEW') ORDER BY CASE rec.priority WHEN 'CRITICAL' THEN 1 WHEN 'HIGH' THEN 2 WHEN 'MEDIUM' THEN 3 ELSE 4 END,rec.expected_benefit DESC NULLS LAST LIMIT 15",
+          "rawSql": "SELECT rec.title,rec.priority,rec.status,rec.expected_benefit,rec.expected_risk,rec.expected_cost,r.confidence_score,r.conclusion FROM public.aios_recommendations rec JOIN public.aios_reasoning_chains r USING(reasoning_id) WHERE r.status='REVIEWED' AND rec.status IN ('PROPOSED','UNDER_REVIEW') ORDER BY CASE rec.priority WHEN 'CRITICAL' THEN 1 WHEN 'HIGH' THEN 2 WHEN 'MEDIUM' THEN 3 ELSE 4 END,rec.expected_benefit DESC NULLS LAST LIMIT 15",
           "editorMode": "code",
           "datasource": {
             "type": "postgres",
@@ -520,7 +520,7 @@
         {
           "refId": "A",
           "format": "time_series",
-          "rawSql": "SELECT forecast_date AS time,metric_name,projected_value,lower_bound,upper_bound FROM ${schema_name:raw}.aios_forecasts WHERE metric_name IN ('AIOS_FITNESS_INDEX','SYSTEMIC_RISK_INDEX','RECOVERY_READINESS','THREAT_COVERAGE') AND ('All' IN (${environment:sqlstring}) OR environment IN (${environment:sqlstring})) AND forecast_date BETWEEN CURRENT_DATE AND CURRENT_DATE+90 ORDER BY forecast_date",
+          "rawSql": "SELECT forecast_date AS time,metric_name,projected_value,lower_bound,upper_bound FROM public.aios_forecasts WHERE metric_name IN ('AIOS_FITNESS_INDEX','SYSTEMIC_RISK_INDEX','RECOVERY_READINESS','THREAT_COVERAGE') AND ('All' IN (${environment:sqlstring}) OR environment IN (${environment:sqlstring})) AND forecast_date BETWEEN CURRENT_DATE AND CURRENT_DATE+90 ORDER BY forecast_date",
           "editorMode": "code",
           "datasource": {
             "type": "postgres",
@@ -586,7 +586,7 @@
         {
           "refId": "A",
           "format": "time_series",
-          "rawSql": "SELECT forecast_date AS time,projected_value FROM ${schema_name:raw}.aios_forecasts WHERE metric_name='THREAT_COVERAGE' AND ('All' IN (${environment:sqlstring}) OR environment IN (${environment:sqlstring})) ORDER BY forecast_date",
+          "rawSql": "SELECT forecast_date AS time,projected_value FROM public.aios_forecasts WHERE metric_name='THREAT_COVERAGE' AND ('All' IN (${environment:sqlstring}) OR environment IN (${environment:sqlstring})) ORDER BY forecast_date",
           "editorMode": "code",
           "datasource": {
             "type": "postgres",
@@ -649,7 +649,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT r.reasoning_type,r.conclusion,r.confidence_score,r.status,l.relationship,l.confidence_score link_confidence,l.validated,n.display_name node_name,d.dependency_type FROM ${schema_name:raw}.aios_root_cause_links l JOIN ${schema_name:raw}.aios_reasoning_chains r USING(reasoning_id) JOIN ${schema_name:raw}.aios_observations o USING(observation_id) LEFT JOIN ${schema_name:raw}.aios_system_nodes n USING(node_id) LEFT JOIN ${schema_name:raw}.aios_system_dependencies d USING(dependency_id) WHERE o.('All' IN (${environment:sqlstring}) OR environment IN (${environment:sqlstring})) AND o.severity IN (${severity:sqlstring}) AND ('All' IN (${category:sqlstring}) OR o.category IN (${category:sqlstring})) ORDER BY l.validated DESC,l.confidence_score DESC LIMIT 25",
+          "rawSql": "SELECT r.reasoning_type,r.conclusion,r.confidence_score,r.status,l.relationship,l.confidence_score link_confidence,l.validated,n.display_name node_name,d.dependency_type FROM public.aios_root_cause_links l JOIN public.aios_reasoning_chains r USING(reasoning_id) JOIN public.aios_observations o USING(observation_id) LEFT JOIN public.aios_system_nodes n USING(node_id) LEFT JOIN public.aios_system_dependencies d USING(dependency_id) WHERE o.('All' IN (${environment:sqlstring}) OR environment IN (${environment:sqlstring})) AND o.severity IN (${severity:sqlstring}) AND ('All' IN (${category:sqlstring}) OR o.category IN (${category:sqlstring})) ORDER BY l.validated DESC,l.confidence_score DESC LIMIT 25",
           "editorMode": "code",
           "datasource": {
             "type": "postgres",
@@ -712,7 +712,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "WITH RECURSIVE reach(root_id,node_id,depth,path) AS (SELECT source_node_id,target_node_id,1,ARRAY[source_node_id,target_node_id] FROM ${schema_name:raw}.aios_system_dependencies WHERE valid_until IS NULL OR valid_until>now() UNION ALL SELECT r.root_id,d.target_node_id,r.depth+1,r.path||d.target_node_id FROM reach r JOIN ${schema_name:raw}.aios_system_dependencies d ON d.source_node_id=r.node_id WHERE r.depth<12 AND NOT d.target_node_id=ANY(r.path) AND (d.valid_until IS NULL OR d.valid_until>now())) SELECT n.display_name,n.node_type,n.criticality,COUNT(DISTINCT r.node_id) FILTER(WHERE r.node_id<>n.node_id) downstream_nodes FROM ${schema_name:raw}.aios_system_nodes n LEFT JOIN reach r ON r.root_id=n.node_id GROUP BY n.node_id ORDER BY downstream_nodes DESC LIMIT 20",
+          "rawSql": "WITH RECURSIVE reach(root_id,node_id,depth,path) AS (SELECT source_node_id,target_node_id,1,ARRAY[source_node_id,target_node_id] FROM public.aios_system_dependencies WHERE valid_until IS NULL OR valid_until>now() UNION ALL SELECT r.root_id,d.target_node_id,r.depth+1,r.path||d.target_node_id FROM reach r JOIN public.aios_system_dependencies d ON d.source_node_id=r.node_id WHERE r.depth<12 AND NOT d.target_node_id=ANY(r.path) AND (d.valid_until IS NULL OR d.valid_until>now())) SELECT n.display_name,n.node_type,n.criticality,COUNT(DISTINCT r.node_id) FILTER(WHERE r.node_id<>n.node_id) downstream_nodes FROM public.aios_system_nodes n LEFT JOIN reach r ON r.root_id=n.node_id GROUP BY n.node_id ORDER BY downstream_nodes DESC LIMIT 20",
           "editorMode": "code",
           "datasource": {
             "type": "postgres",
@@ -775,7 +775,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT status,COUNT(*) lessons FROM ${schema_name:raw}.aios_lessons_learned GROUP BY status ORDER BY status",
+          "rawSql": "SELECT status,COUNT(*) lessons FROM public.aios_lessons_learned GROUP BY status ORDER BY status",
           "editorMode": "code",
           "datasource": {
             "type": "postgres",
@@ -838,7 +838,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT category,currency_code,environment,SUM(amount) amount,COUNT(*) evidence_items FROM ${schema_name:raw}.aios_value_metrics WHERE measured_at>=now()-interval '90 days' GROUP BY 1,2,3 ORDER BY category",
+          "rawSql": "SELECT category,currency_code,environment,SUM(amount) amount,COUNT(*) evidence_items FROM public.aios_value_metrics WHERE measured_at>=now()-interval '90 days' GROUP BY 1,2,3 ORDER BY category",
           "editorMode": "code",
           "datasource": {
             "type": "postgres",
@@ -901,7 +901,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT model_key,metric_name,environment,model_type,enabled,lookback_days,horizon_days,version FROM ${schema_name:raw}.aios_forecast_models ORDER BY metric_name,environment",
+          "rawSql": "SELECT model_key,metric_name,environment,model_type,enabled,lookback_days,horizon_days,version FROM public.aios_forecast_models ORDER BY metric_name,environment",
           "editorMode": "code",
           "datasource": {
             "type": "postgres",
@@ -964,7 +964,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT observed_at,category,observation_type,severity,observation_text,confidence_score,environment FROM ${schema_name:raw}.aios_observations WHERE severity IN (${severity:sqlstring}) AND ('All' IN (${category:sqlstring}) OR category IN (${category:sqlstring})) AND ('All' IN (${environment:sqlstring}) OR environment IN (${environment:sqlstring})) AND observed_at>now()-interval '30 days' ORDER BY observed_at DESC LIMIT 25",
+          "rawSql": "SELECT observed_at,category,observation_type,severity,observation_text,confidence_score,environment FROM public.aios_observations WHERE severity IN (${severity:sqlstring}) AND ('All' IN (${category:sqlstring}) OR category IN (${category:sqlstring})) AND ('All' IN (${environment:sqlstring}) OR environment IN (${environment:sqlstring})) AND observed_at>now()-interval '30 days' ORDER BY observed_at DESC LIMIT 25",
           "editorMode": "code",
           "datasource": {
             "type": "postgres",
@@ -1006,7 +1006,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT fitness_state,security_fitness,failed_critical_controls,measured_dimensions,scored_dimensions FROM ${schema_name:raw}.v_aios_fitness_index",
+          "rawSql": "SELECT fitness_state,security_fitness,failed_critical_controls,measured_dimensions,scored_dimensions FROM public.v_aios_fitness_index",
           "editorMode": "code",
           "datasource": {
             "type": "postgres",
@@ -1042,28 +1042,6 @@
           "value": "${DS_POSTGRES}"
         },
         "options": []
-      },
-      {
-        "name": "schema_name",
-        "label": "Database schema (allowlist only)",
-        "type": "custom",
-        "query": "public",
-        "current": {
-          "selected": true,
-          "text": "public",
-          "value": "public"
-        },
-        "options": [
-          {
-            "selected": true,
-            "text": "public",
-            "value": "public"
-          }
-        ],
-        "multi": false,
-        "includeAll": false,
-        "hide": 0,
-        "description": "Administrator allowlist only; raw SQL identifier interpolation."
       },
       {
         "name": "environment",
