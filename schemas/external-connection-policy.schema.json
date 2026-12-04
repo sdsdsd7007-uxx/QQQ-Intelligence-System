@@ -6,19 +6,9 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "policy_id",
-    "policy_version",
-    "status",
-    "scope",
-    "decision",
-    "virtualization",
-    "network",
-    "external_operations",
-    "identity_and_secrets",
-    "data_protection",
-    "audit_and_monitoring",
-    "operations",
-    "acceptance"
+    "policy_id", "policy_version", "status", "scope", "decision",
+    "virtualization", "network", "external_operations", "identity_and_secrets",
+    "data_protection", "audit_and_monitoring", "operations", "acceptance"
   ],
   "properties": {
     "policy_id": { "type": "string", "minLength": 1 },
@@ -28,16 +18,8 @@
       "type": "object",
       "required": ["systems", "environments", "purpose"],
       "properties": {
-        "systems": {
-          "type": "array",
-          "uniqueItems": true,
-          "items": { "enum": ["Q", "Z", "QZ", "QQQ", "SIN"] }
-        },
-        "environments": {
-          "type": "array",
-          "uniqueItems": true,
-          "items": { "enum": ["sandbox", "staging", "production"] }
-        },
+        "systems": { "type": "array", "uniqueItems": true, "items": { "enum": ["Q", "Z", "QZ", "QQQ", "SIN"] } },
+        "environments": { "type": "array", "uniqueItems": true, "items": { "enum": ["sandbox", "staging", "production"] } },
         "purpose": { "type": "string", "minLength": 1 }
       },
       "additionalProperties": false
@@ -81,9 +63,7 @@
         "inbound_default": { "const": "DENY" },
         "egress_default": { "const": "DENY" },
         "direct_external_egress": { "const": false },
-        "required_egress_path": {
-          "const": ["isolated_connector_vm", "policy_enforcement_point", "central_egress_gateway", "approved_external_endpoint"]
-        },
+        "required_egress_path": { "const": ["isolated_connector_vm", "policy_enforcement_point", "central_egress_gateway", "approved_external_endpoint"] },
         "allowed_external_protocols": { "type": "array", "items": { "const": "HTTPS" } },
         "allowed_external_ports": { "type": "array", "items": { "const": 443 } },
         "external_destinations": { "type": "array", "maxItems": 0 },
@@ -116,10 +96,92 @@
       },
       "additionalProperties": false
     },
-    "identity_and_secrets": { "type": "object" },
-    "data_protection": { "type": "object" },
-    "audit_and_monitoring": { "type": "object" },
-    "operations": { "type": "object" },
-    "acceptance": { "type": "object" }
+    "identity_and_secrets": {
+      "type": "object",
+      "required": ["workload_identity_required", "mutual_tls_between_internal_services", "short_lived_scoped_credentials", "credential_source", "credentials_in_source_control", "credentials_in_logs", "credential_sharing_between_connectors", "human_approval_for_new_destination_or_scope"],
+      "properties": {
+        "workload_identity_required": { "const": true },
+        "mutual_tls_between_internal_services": { "const": true },
+        "short_lived_scoped_credentials": { "const": true },
+        "credential_source": { "const": "approved_secret_manager" },
+        "credentials_in_source_control": { "const": false },
+        "credentials_in_logs": { "const": false },
+        "credential_sharing_between_connectors": { "const": false },
+        "human_approval_for_new_destination_or_scope": { "const": true }
+      },
+      "additionalProperties": false
+    },
+    "data_protection": {
+      "type": "object",
+      "required": ["external_payloads_are_untrusted", "data_minimization_required", "sensitive_data_egress", "redaction_and_dlp_before_egress", "malformed_or_oversized_payloads", "content_type_and_schema_validation", "encryption_in_transit", "certificate_validation"],
+      "properties": {
+        "external_payloads_are_untrusted": { "const": true },
+        "data_minimization_required": { "const": true },
+        "sensitive_data_egress": { "const": "DENY_UNLESS_EXPLICITLY_APPROVED" },
+        "redaction_and_dlp_before_egress": { "const": true },
+        "malformed_or_oversized_payloads": { "const": "QUARANTINE" },
+        "content_type_and_schema_validation": { "const": true },
+        "encryption_in_transit": { "const": "TLS_1_2_MINIMUM_TLS_1_3_PREFERRED" },
+        "certificate_validation": { "const": "REQUIRED" }
+      },
+      "additionalProperties": false
+    },
+    "audit_and_monitoring": {
+      "type": "object",
+      "required": ["log_every_connection_decision", "log_destination_identity_method_and_policy_version", "correlation_id_required", "append_only_remote_audit_sink", "secret_redaction_required", "clock_synchronization_required", "alert_on_policy_bypass_or_denial_spike", "audit_sink_unavailable"],
+      "properties": {
+        "log_every_connection_decision": { "const": true },
+        "log_destination_identity_method_and_policy_version": { "const": true },
+        "correlation_id_required": { "const": true },
+        "append_only_remote_audit_sink": { "const": true },
+        "secret_redaction_required": { "const": true },
+        "clock_synchronization_required": { "const": true },
+        "alert_on_policy_bypass_or_denial_spike": { "const": true },
+        "audit_sink_unavailable": { "const": "HOLD_NEW_EXTERNAL_REQUESTS" }
+      },
+      "additionalProperties": false
+    },
+    "operations": {
+      "type": "object",
+      "required": ["global_egress_kill_switch", "per_connector_disable_switch", "quarantine_on_compromise_or_policy_violation", "automatic_recovery_without_review", "external_write_authority", "production_deployment"],
+      "properties": {
+        "global_egress_kill_switch": { "const": true },
+        "per_connector_disable_switch": { "const": true },
+        "quarantine_on_compromise_or_policy_violation": { "const": true },
+        "automatic_recovery_without_review": { "const": false },
+        "external_write_authority": { "const": false },
+        "production_deployment": { "const": "HOLD" }
+      },
+      "additionalProperties": false
+    },
+    "acceptance": {
+      "type": "object",
+      "required": ["required_before_enforcement_claim", "missing_evidence_result", "limited_test_is_not_full_isolation"],
+      "properties": {
+        "required_before_enforcement_claim": {
+          "type": "array",
+          "minItems": 13,
+          "uniqueItems": true,
+          "items": { "enum": [
+            "deployed_virtualization_and_network_boundary_evidence",
+            "deny_all_ingress_and_egress_test",
+            "gateway_only_egress_test",
+            "unapproved_destination_denial_test",
+            "ipv4_and_ipv6_parity_test",
+            "dns_and_redirect_revalidation_test",
+            "cross_connector_isolation_test",
+            "credential_scope_and_expiry_test",
+            "read_only_operation_test",
+            "payload_dlp_and_redaction_test",
+            "immutable_audit_delivery_test",
+            "kill_switch_and_quarantine_drill",
+            "independent_security_review"
+          ]}
+        },
+        "missing_evidence_result": { "const": "HOLD" },
+        "limited_test_is_not_full_isolation": { "const": true }
+      },
+      "additionalProperties": false
+    }
   }
 }
