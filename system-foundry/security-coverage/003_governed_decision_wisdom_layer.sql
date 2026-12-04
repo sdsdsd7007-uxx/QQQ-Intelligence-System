@@ -103,7 +103,7 @@ FROM aios_security_controls c LEFT JOIN LATERAL
  (SELECT x.* FROM aios_control_effectiveness x WHERE x.control_id=c.control_id
   ORDER BY x.tested_at DESC,x.effectiveness_id DESC LIMIT 1) e ON TRUE;
 CREATE OR REPLACE VIEW v_aios_objective_status AS
-SELECT o.objective_id,o.objective_key,o.objective_name,o.owner,o.target_coverage,o.target_residual_risk,o.target_fitness,
+SELECT o.objective_id,o.objective_key,o.objective_name,o.owner,o.business_impact,o.target_coverage,o.target_residual_risk,o.target_fitness,
  COUNT(oc.control_id) mapped_controls,COUNT(oc.control_id) FILTER(WHERE cv.validated) validated_controls,
  COALESCE(ROUND(100.0*COUNT(oc.control_id) FILTER(WHERE cv.validated)/NULLIF(COUNT(oc.control_id),0),2),0) actual_coverage_pct,
  CASE WHEN COUNT(oc.control_id)=0 THEN 'UNMAPPED'
@@ -125,7 +125,7 @@ SELECT SUM(events_created) events_created,SUM(events_signed) events_signed,SUM(e
  SUM(events_failed) events_failed,SUM(hash_chain_breaks) hash_chain_breaks,
  ROUND(100.0*SUM(events_signed)/NULLIF(SUM(events_created),0),2) signed_pct,
  ROUND(100.0*SUM(events_verified)/NULLIF(SUM(events_signed),0),2) verified_pct,
- CASE WHEN COUNT(*)=0 THEN 'UNKNOWN_NOT_CONNECTED'
+ CASE WHEN COUNT(*)=0 OR COALESCE(SUM(events_created),0)=0 THEN 'UNKNOWN_NO_EVENT_DATA'
  WHEN SUM(events_failed)>0 OR SUM(hash_chain_breaks)>0 OR SUM(events_created)<>SUM(events_signed)
  OR SUM(events_signed)<>SUM(events_verified) THEN 'FAIL' ELSE 'PASS' END integrity_state
 FROM aios_event_integrity_checks;
@@ -137,8 +137,10 @@ SELECT COUNT(*) FILTER(WHERE test_type='BACKUP_VERIFICATION') backup_tests,
  CASE WHEN COUNT(*)=0 THEN 'UNKNOWN_NOT_CONNECTED' WHEN COUNT(*) FILTER(WHERE result<>'PASS')>0 THEN 'FAIL' ELSE 'PASS' END readiness_state
 FROM aios_recovery_tests;
 CREATE OR REPLACE VIEW v_aios_systemic_risk AS
-SELECT COUNT(*) FILTER(WHERE critical) critical_dependency_count,
- COUNT(*) FILTER(WHERE single_point_of_failure) single_points_of_failure,COUNT(*) total_dependencies
+SELECT CASE WHEN COUNT(*)=0 THEN NULL ELSE COUNT(*) FILTER(WHERE critical) END critical_dependency_count,
+ CASE WHEN COUNT(*)=0 THEN NULL ELSE COUNT(*) FILTER(WHERE single_point_of_failure) END single_points_of_failure,
+ COUNT(*) total_dependencies,
+ CASE WHEN COUNT(*)=0 THEN 'UNKNOWN_NOT_CONNECTED' ELSE 'MEASURED' END data_state
 FROM aios_dependencies;
 CREATE OR REPLACE VIEW v_aios_improvement_performance AS
 SELECT COUNT(*) FILTER(WHERE status='GAP') open_gaps,COUNT(*) FILTER(WHERE status='PROPOSED') proposals,
@@ -153,10 +155,11 @@ SELECT w.assessment_id,w.threat_id,t.threat_name,w.proposed_action,w.benefit_sco
  LEAST(100,ROUND((w.benefit_score/100.0)*(w.confidence_score/100.0)*(w.reversibility_score/100.0)
  /GREATEST((w.risk_score/100.0)*(w.cost_score/100.0),0.01)*100,2)) wisdom_score,
  w.status,w.expires_at,
- CASE WHEN w.expires_at<=now() THEN 'EXPIRED' WHEN w.status NOT IN ('REVIEWED','APPROVED') THEN 'REVIEW_REQUIRED'
- WHEN NOT EXISTS(SELECT 1 FROM aios_decisions d WHERE d.assessment_id=w.assessment_id AND d.decision='APPROVE')
- THEN 'NO_APPROVAL' ELSE 'HUMAN_APPROVED' END decision_state
-FROM aios_wisdom_assessments w JOIN aios_threats t USING(threat_id);
+ CASE WHEN w.expires_at<=now() THEN 'EXPIRED' WHEN w.status<>'APPROVED' THEN 'REVIEW_REQUIRED'
+ WHEN latest.decision IS DISTINCT FROM 'APPROVE' THEN 'NO_CURRENT_APPROVAL' ELSE 'HUMAN_APPROVED' END decision_state
+FROM aios_wisdom_assessments w JOIN aios_threats t USING(threat_id)
+LEFT JOIN LATERAL (SELECT d.decision FROM aios_decisions d WHERE d.assessment_id=w.assessment_id
+ ORDER BY d.decided_at DESC,d.decision_id DESC LIMIT 1) latest ON TRUE;
 CREATE OR REPLACE VIEW v_aios_fitness_index AS
 WITH sec AS (
  SELECT AVG(score) score FROM (SELECT c.control_domain,
