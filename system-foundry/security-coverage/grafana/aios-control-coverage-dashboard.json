@@ -3,7 +3,7 @@
     {
       "name": "DS_POSTGRES",
       "label": "PostgreSQL",
-      "description": "Read-only datasource for AIOS security coverage",
+      "description": "Read-only AIOS analytics datasource",
       "type": "datasource",
       "pluginId": "postgres",
       "pluginName": "PostgreSQL"
@@ -25,7 +25,7 @@
       }
     ]
   },
-  "description": "AIOS threat, control validation, coverage and residual-risk executive view. Synthetic rows are illustrative only. Unconnected event/recovery telemetry remains UNKNOWN.",
+  "description": "Governed AIOS executive scorecard. Missing evidence remains UNKNOWN; wisdom scores rank proposals but never authorize actions. Synthetic data is not assurance evidence.",
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 1,
@@ -35,13 +35,13 @@
     {
       "id": 1,
       "type": "stat",
-      "title": "Security Fitness Index",
-      "description": "No value/UNKNOWN when critical control gates fail; inspect the failed-controls table.",
+      "title": "AIOS Fitness Index",
+      "description": "North-star score stays UNKNOWN until all eight non-security dimensions have current VERIFIED evidence. Any failed critical control suppresses the composite score.",
       "gridPos": {
-        "h": 5,
-        "w": 6,
         "x": 0,
-        "y": 0
+        "y": 0,
+        "w": 6,
+        "h": 5
       },
       "datasource": {
         "type": "postgres",
@@ -51,7 +51,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "WITH d AS (SELECT c.control_domain,100.0*COUNT(*) FILTER(WHERE cv.validated)/NULLIF(COUNT(*),0) score FROM aios_security_controls c JOIN v_aios_control_validation cv USING(control_id) GROUP BY c.control_domain),g AS (SELECT COUNT(*) FILTER(WHERE c.criticality='CRITICAL' AND NOT cv.validated) failed FROM aios_security_controls c JOIN v_aios_control_validation cv USING(control_id)) SELECT ROUND(AVG(d.score),2) value FROM d CROSS JOIN g GROUP BY g.failed HAVING g.failed=0;"
+          "rawSql": "SELECT aios_fitness_index AS value FROM v_aios_fitness_index"
         }
       ],
       "fieldConfig": {
@@ -69,7 +69,7 @@
               },
               {
                 "color": "yellow",
-                "value": 70
+                "value": 85
               },
               {
                 "color": "green",
@@ -98,13 +98,13 @@
     {
       "id": 2,
       "type": "stat",
-      "title": "Validated Control Coverage",
+      "title": "Security Fitness",
       "description": "",
       "gridPos": {
-        "h": 5,
-        "w": 6,
         "x": 6,
-        "y": 0
+        "y": 0,
+        "w": 3,
+        "h": 5
       },
       "datasource": {
         "type": "postgres",
@@ -114,7 +114,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT validated_control_pct value FROM v_aios_control_coverage_summary;"
+          "rawSql": "SELECT security_fitness AS value FROM v_aios_fitness_index"
         }
       ],
       "fieldConfig": {
@@ -132,7 +132,7 @@
               },
               {
                 "color": "yellow",
-                "value": 70
+                "value": 85
               },
               {
                 "color": "green",
@@ -161,13 +161,13 @@
     {
       "id": 3,
       "type": "stat",
-      "title": "Critical Threats Below 100%",
+      "title": "Threat Coverage",
       "description": "",
       "gridPos": {
-        "h": 5,
-        "w": 6,
-        "x": 12,
-        "y": 0
+        "x": 9,
+        "y": 0,
+        "w": 3,
+        "h": 5
       },
       "datasource": {
         "type": "postgres",
@@ -177,14 +177,14 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT COUNT(*) value FROM v_aios_threat_coverage WHERE criticality='CRITICAL' AND coverage_pct<100;"
+          "rawSql": "SELECT ROUND(AVG(coverage_pct),2) value FROM v_aios_threat_coverage"
         }
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "short",
+          "unit": "percent",
           "min": 0,
-          "max": null,
+          "max": 100,
           "noValue": "UNKNOWN",
           "thresholds": {
             "mode": "absolute",
@@ -195,7 +195,7 @@
               },
               {
                 "color": "yellow",
-                "value": 70
+                "value": 85
               },
               {
                 "color": "green",
@@ -224,13 +224,13 @@
     {
       "id": 4,
       "type": "stat",
-      "title": "Mean Residual Risk",
+      "title": "Effective Controls %",
       "description": "",
       "gridPos": {
-        "h": 5,
-        "w": 6,
-        "x": 18,
-        "y": 0
+        "x": 12,
+        "y": 0,
+        "w": 3,
+        "h": 5
       },
       "datasource": {
         "type": "postgres",
@@ -240,12 +240,12 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT ROUND(AVG(residual_risk),2) value FROM v_aios_threat_coverage;"
+          "rawSql": "SELECT ROUND(100.0*COUNT(*) FILTER(WHERE effectiveness_verified)/NULLIF(COUNT(*),0),2) value FROM v_aios_effective_controls"
         }
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "none",
+          "unit": "percent",
           "min": 0,
           "max": 100,
           "noValue": "UNKNOWN",
@@ -258,7 +258,7 @@
               },
               {
                 "color": "yellow",
-                "value": 70
+                "value": 85
               },
               {
                 "color": "green",
@@ -286,13 +286,14 @@
     },
     {
       "id": 5,
-      "type": "barchart",
-      "title": "Threat Coverage (%)",
+      "type": "stat",
+      "title": "Trust Boundary Coverage",
+      "description": "",
       "gridPos": {
-        "h": 9,
-        "w": 12,
-        "x": 0,
-        "y": 5
+        "x": 15,
+        "y": 0,
+        "w": 3,
+        "h": 5
       },
       "datasource": {
         "type": "postgres",
@@ -302,7 +303,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT threat_name,coverage_pct AS score FROM v_aios_threat_coverage ORDER BY score ASC;"
+          "rawSql": "SELECT coverage_pct value FROM v_aios_trust_boundary_coverage"
         }
       ],
       "fieldConfig": {
@@ -310,6 +311,7 @@
           "unit": "percent",
           "min": 0,
           "max": 100,
+          "noValue": "UNKNOWN",
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -319,7 +321,7 @@
               },
               {
                 "color": "yellow",
-                "value": 80
+                "value": 85
               },
               {
                 "color": "green",
@@ -331,30 +333,30 @@
         "overrides": []
       },
       "options": {
-        "orientation": "horizontal",
-        "showValue": "always",
-        "stacking": "none",
-        "xField": "score",
-        "tooltip": {
-          "mode": "single",
-          "sort": "none"
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
         },
-        "legend": {
-          "displayMode": "hidden",
-          "placement": "bottom"
-        }
+        "textMode": "auto"
       }
     },
     {
       "id": 6,
-      "type": "table",
-      "title": "Threat Register & Residual Risk",
-      "description": "",
+      "type": "stat",
+      "title": "Critical Controls Failed",
+      "description": "Any value above zero is a hard production HOLD gate.",
       "gridPos": {
-        "h": 9,
-        "w": 12,
-        "x": 12,
-        "y": 5
+        "x": 18,
+        "y": 0,
+        "w": 3,
+        "h": 5
       },
       "datasource": {
         "type": "postgres",
@@ -364,90 +366,59 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT threat_key,threat_name,category,criticality,severity,required_controls,validated_controls,coverage_pct,residual_risk,coverage_state FROM v_aios_threat_coverage ORDER BY residual_risk DESC;"
+          "rawSql": "SELECT failed_critical_controls value FROM v_aios_fitness_index"
         }
       ],
       "fieldConfig": {
         "defaults": {
-          "custom": {
-            "align": "auto",
-            "cellOptions": {
-              "type": "auto"
-            },
-            "inspect": false
+          "unit": "none",
+          "min": 0,
+          "noValue": "UNKNOWN",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "yellow",
+                "value": 85
+              },
+              {
+                "color": "green",
+                "value": 95
+              }
+            ]
           }
         },
         "overrides": []
       },
       "options": {
-        "showHeader": true,
-        "cellHeight": "sm",
-        "footer": {
-          "show": false,
-          "reducer": [
-            "sum"
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
           ],
-          "countRows": false,
-          "fields": ""
-        }
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
       }
     },
     {
       "id": 7,
       "type": "table",
-      "title": "Controls Requiring Attention",
+      "title": "Threat Coverage & Residual Risk",
       "description": "",
       "gridPos": {
-        "h": 9,
-        "w": 24,
         "x": 0,
-        "y": 14
-      },
-      "datasource": {
-        "type": "postgres",
-        "uid": "${DS_POSTGRES}"
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "format": "table",
-          "rawSql": "SELECT control_key,control_name,control_domain,criticality,enabled,result latest_result,executed_at,valid_until,evidence_ref,reviewer,CASE WHEN NOT enabled THEN 'DISABLED' WHEN result IS NULL THEN 'NEVER TESTED' WHEN valid_until<=now() THEN 'STALE' WHEN result<>'PASS' THEN 'FAILED' WHEN evidence_ref IS NULL OR evidence_sha256 IS NULL THEN 'EVIDENCE MISSING' ELSE 'VALIDATED' END control_state FROM v_aios_control_validation WHERE NOT validated ORDER BY CASE criticality WHEN 'CRITICAL' THEN 1 WHEN 'HIGH' THEN 2 ELSE 3 END,control_name;"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "custom": {
-            "align": "auto",
-            "cellOptions": {
-              "type": "auto"
-            },
-            "inspect": false
-          }
-        },
-        "overrides": []
-      },
-      "options": {
-        "showHeader": true,
-        "cellHeight": "sm",
-        "footer": {
-          "show": false,
-          "reducer": [
-            "sum"
-          ],
-          "countRows": false,
-          "fields": ""
-        }
-      }
-    },
-    {
-      "id": 8,
-      "type": "barchart",
-      "title": "Control Fitness by Domain",
-      "gridPos": {
-        "h": 8,
+        "y": 5,
         "w": 12,
-        "x": 0,
-        "y": 23
+        "h": 9
       },
       "datasource": {
         "type": "postgres",
@@ -457,14 +428,14 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT c.control_domain,ROUND(100.0*COUNT(*) FILTER(WHERE cv.validated)/NULLIF(COUNT(*),0),2) score FROM aios_security_controls c JOIN v_aios_control_validation cv USING(control_id) GROUP BY c.control_domain ORDER BY score ASC;"
+          "rawSql": "SELECT threat_key,threat_name,criticality,coverage_pct,residual_risk,coverage_state FROM v_aios_threat_coverage WHERE ('${threat_severity}'='All' OR criticality='${threat_severity}') ORDER BY residual_risk DESC"
         }
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "percent",
+          "unit": "none",
           "min": 0,
-          "max": 100,
+          "noValue": "UNKNOWN",
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -474,7 +445,800 @@
               },
               {
                 "color": "yellow",
-                "value": 80
+                "value": 85
+              },
+              {
+                "color": "green",
+                "value": 95
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      }
+    },
+    {
+      "id": 8,
+      "type": "bargauge",
+      "title": "Highest Residual Risk",
+      "description": "",
+      "gridPos": {
+        "x": 12,
+        "y": 5,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRES}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT threat_name,residual_risk AS value FROM v_aios_threat_coverage ORDER BY value DESC LIMIT 12"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "min": 0,
+          "noValue": "UNKNOWN",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "yellow",
+                "value": 85
+              },
+              {
+                "color": "green",
+                "value": 95
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "gradient",
+        "showUnfilled": true
+      }
+    },
+    {
+      "id": 9,
+      "type": "table",
+      "title": "Control Attention Queue",
+      "description": "",
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRES}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT control_key,control_name,control_domain,criticality,enabled,result,executed_at,valid_until,evidence_ref,reviewer FROM v_aios_control_validation WHERE NOT validated AND ('${control_domain}'='All' OR control_domain='${control_domain}') ORDER BY CASE criticality WHEN 'CRITICAL' THEN 1 WHEN 'HIGH' THEN 2 ELSE 3 END,control_name"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "min": 0,
+          "noValue": "UNKNOWN",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "yellow",
+                "value": 85
+              },
+              {
+                "color": "green",
+                "value": 95
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      }
+    },
+    {
+      "id": 10,
+      "type": "table",
+      "title": "Control Effectiveness — Performance, Not Existence",
+      "description": "",
+      "gridPos": {
+        "x": 12,
+        "y": 14,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRES}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT control_key,control_name,success_rate,false_positive_rate,false_negative_rate,sample_size,effectiveness_verified FROM v_aios_effective_controls ORDER BY effectiveness_verified,success_rate"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "min": 0,
+          "noValue": "UNKNOWN",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "yellow",
+                "value": 85
+              },
+              {
+                "color": "green",
+                "value": 95
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      }
+    },
+    {
+      "id": 11,
+      "type": "table",
+      "title": "Objectives & Business Impact Alignment",
+      "description": "",
+      "gridPos": {
+        "x": 0,
+        "y": 23,
+        "w": 24,
+        "h": 8
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRES}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT objective_key,objective_name,owner,target_coverage,actual_coverage_pct,mapped_controls,validated_controls,objective_state FROM v_aios_objective_status WHERE ('${objective_key}'='All' OR objective_key='${objective_key}') ORDER BY objective_state,objective_name"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "min": 0,
+          "noValue": "UNKNOWN",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "yellow",
+                "value": 85
+              },
+              {
+                "color": "green",
+                "value": 95
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      }
+    },
+    {
+      "id": 12,
+      "type": "stat",
+      "title": "Events Signed %",
+      "description": "",
+      "gridPos": {
+        "x": 0,
+        "y": 31,
+        "w": 4,
+        "h": 5
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRES}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT signed_pct value FROM v_aios_event_integrity"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "noValue": "UNKNOWN",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "yellow",
+                "value": 85
+              },
+              {
+                "color": "green",
+                "value": 95
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 13,
+      "type": "stat",
+      "title": "Events Verified %",
+      "description": "",
+      "gridPos": {
+        "x": 4,
+        "y": 31,
+        "w": 4,
+        "h": 5
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRES}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT verified_pct value FROM v_aios_event_integrity"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "noValue": "UNKNOWN",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "yellow",
+                "value": 85
+              },
+              {
+                "color": "green",
+                "value": 95
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 14,
+      "type": "stat",
+      "title": "Recovery Readiness",
+      "description": "",
+      "gridPos": {
+        "x": 8,
+        "y": 31,
+        "w": 4,
+        "h": 5
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRES}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT readiness_pct value FROM v_aios_recovery_readiness"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "noValue": "UNKNOWN",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "yellow",
+                "value": 85
+              },
+              {
+                "color": "green",
+                "value": 95
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 15,
+      "type": "stat",
+      "title": "Unprotected / Unknown Boundaries",
+      "description": "",
+      "gridPos": {
+        "x": 12,
+        "y": 31,
+        "w": 4,
+        "h": 5
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRES}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT unprotected_or_unknown value FROM v_aios_trust_boundary_coverage"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "min": 0,
+          "noValue": "UNKNOWN",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "yellow",
+                "value": 85
+              },
+              {
+                "color": "green",
+                "value": 95
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 16,
+      "type": "stat",
+      "title": "Critical Dependencies",
+      "description": "",
+      "gridPos": {
+        "x": 16,
+        "y": 31,
+        "w": 4,
+        "h": 5
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRES}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT critical_dependency_count value FROM v_aios_systemic_risk"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "min": 0,
+          "noValue": "UNKNOWN",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "yellow",
+                "value": 85
+              },
+              {
+                "color": "green",
+                "value": 95
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 17,
+      "type": "stat",
+      "title": "Single Points of Failure",
+      "description": "",
+      "gridPos": {
+        "x": 20,
+        "y": 31,
+        "w": 4,
+        "h": 5
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRES}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT single_points_of_failure value FROM v_aios_systemic_risk"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "min": 0,
+          "noValue": "UNKNOWN",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "yellow",
+                "value": 85
+              },
+              {
+                "color": "green",
+                "value": 95
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 18,
+      "type": "table",
+      "title": "Wisdom — Ranked Actions (Not Auto-Approved)",
+      "description": "Ranking supports review only. A separate accountable decision and authorized execution workflow are mandatory.",
+      "gridPos": {
+        "x": 0,
+        "y": 36,
+        "w": 14,
+        "h": 9
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRES}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT threat_name,proposed_action,wisdom_score,benefit_score,confidence_score,reversibility_score,risk_score,cost_score,decision_state,expires_at FROM v_aios_wise_actions ORDER BY wisdom_score DESC LIMIT 20"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "min": 0,
+          "noValue": "UNKNOWN",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "yellow",
+                "value": 85
+              },
+              {
+                "color": "green",
+                "value": 95
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      }
+    },
+    {
+      "id": 19,
+      "type": "table",
+      "title": "Continuous Improvement Loop",
+      "description": "",
+      "gridPos": {
+        "x": 14,
+        "y": 36,
+        "w": 10,
+        "h": 9
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRES}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT * FROM v_aios_improvement_performance"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "min": 0,
+          "noValue": "UNKNOWN",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "yellow",
+                "value": 85
+              },
+              {
+                "color": "green",
+                "value": 95
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      }
+    },
+    {
+      "id": 20,
+      "type": "table",
+      "title": "Systemic Dependency Exposure",
+      "description": "",
+      "gridPos": {
+        "x": 0,
+        "y": 45,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRES}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT source_component,target_component,critical,single_point_of_failure,owner FROM aios_dependencies ORDER BY critical DESC,single_point_of_failure DESC"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "min": 0,
+          "noValue": "UNKNOWN",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "yellow",
+                "value": 85
+              },
+              {
+                "color": "green",
+                "value": 95
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      }
+    },
+    {
+      "id": 21,
+      "type": "barchart",
+      "title": "Executive Fitness Dimensions",
+      "description": "",
+      "gridPos": {
+        "x": 12,
+        "y": 45,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRES}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "WITH s AS (SELECT 'SECURITY' dimension,security_fitness score FROM v_aios_fitness_index UNION ALL SELECT dimension,score FROM (SELECT DISTINCT ON (dimension) dimension,score FROM aios_fitness_measurements WHERE status='VERIFIED' AND valid_until>now() ORDER BY dimension,measured_at DESC) d) SELECT dimension,score FROM s ORDER BY score"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "noValue": "UNKNOWN",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "yellow",
+                "value": 85
               },
               {
                 "color": "green",
@@ -490,10 +1254,6 @@
         "showValue": "always",
         "stacking": "none",
         "xField": "score",
-        "tooltip": {
-          "mode": "single",
-          "sort": "none"
-        },
         "legend": {
           "displayMode": "hidden",
           "placement": "bottom"
@@ -501,187 +1261,15 @@
       }
     },
     {
-      "id": 9,
-      "type": "table",
-      "title": "Framework Mapping Inventory — Not Compliance",
-      "description": "Crosswalk inventory only; not an audit opinion, certification or legal compliance conclusion.",
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 23
-      },
-      "datasource": {
-        "type": "postgres",
-        "uid": "${DS_POSTGRES}"
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "format": "table",
-          "rawSql": "SELECT framework,COUNT(DISTINCT control_id) mapped_controls,COUNT(DISTINCT reference_code) mapped_references,'MAPPING ONLY — NOT COMPLIANCE' assurance_boundary FROM aios_framework_mappings GROUP BY framework ORDER BY framework;"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "custom": {
-            "align": "auto",
-            "cellOptions": {
-              "type": "auto"
-            },
-            "inspect": false
-          }
-        },
-        "overrides": []
-      },
-      "options": {
-        "showHeader": true,
-        "cellHeight": "sm",
-        "footer": {
-          "show": false,
-          "reducer": [
-            "sum"
-          ],
-          "countRows": false,
-          "fields": ""
-        }
-      }
-    },
-    {
-      "id": 10,
-      "type": "stat",
-      "title": "Event Integrity",
-      "description": "UNKNOWN until signed-event and hash-chain telemetry is connected.",
-      "gridPos": {
-        "h": 5,
-        "w": 8,
-        "x": 0,
-        "y": 31
-      },
-      "datasource": {
-        "type": "postgres",
-        "uid": "${DS_POSTGRES}"
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "format": "table",
-          "rawSql": "SELECT NULL::numeric value;"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "percent",
-          "min": 0,
-          "max": 100,
-          "noValue": "UNKNOWN",
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "red",
-                "value": 0
-              },
-              {
-                "color": "yellow",
-                "value": 70
-              },
-              {
-                "color": "green",
-                "value": 95
-              }
-            ]
-          }
-        },
-        "overrides": []
-      },
-      "options": {
-        "colorMode": "value",
-        "graphMode": "area",
-        "justifyMode": "center",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "textMode": "auto"
-      }
-    },
-    {
-      "id": 11,
-      "type": "stat",
-      "title": "Recovery Readiness",
-      "description": "UNKNOWN until backup and restore-test telemetry is connected.",
-      "gridPos": {
-        "h": 5,
-        "w": 8,
-        "x": 8,
-        "y": 31
-      },
-      "datasource": {
-        "type": "postgres",
-        "uid": "${DS_POSTGRES}"
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "format": "table",
-          "rawSql": "SELECT NULL::numeric value;"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "percent",
-          "min": 0,
-          "max": 100,
-          "noValue": "UNKNOWN",
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "red",
-                "value": 0
-              },
-              {
-                "color": "yellow",
-                "value": 70
-              },
-              {
-                "color": "green",
-                "value": 95
-              }
-            ]
-          }
-        },
-        "overrides": []
-      },
-      "options": {
-        "colorMode": "value",
-        "graphMode": "area",
-        "justifyMode": "center",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "textMode": "auto"
-      }
-    },
-    {
-      "id": 12,
+      "id": 22,
       "type": "timeseries",
       "title": "Control Check Outcomes",
+      "description": "",
       "gridPos": {
-        "h": 8,
-        "w": 24,
         "x": 0,
-        "y": 36
+        "y": 53,
+        "w": 24,
+        "h": 8
       },
       "datasource": {
         "type": "postgres",
@@ -691,22 +1279,30 @@
         {
           "refId": "A",
           "format": "time_series",
-          "rawSql": "SELECT $__timeGroupAlias(executed_at,'1d'),COUNT(*) FILTER(WHERE result='PASS') passed,COUNT(*) FILTER(WHERE result='FAIL') failed,COUNT(*) FILTER(WHERE result IN('ERROR','SKIPPED')) errors_or_skipped FROM aios_control_checks WHERE $__timeFilter(executed_at) GROUP BY 1 ORDER BY 1;"
+          "rawSql": "SELECT $__timeGroupAlias(executed_at,'1d'),COUNT(*) FILTER(WHERE result='PASS') passed,COUNT(*) FILTER(WHERE result='FAIL') failed,COUNT(*) FILTER(WHERE result IN('ERROR','SKIPPED')) errors_or_skipped FROM aios_control_checks WHERE $__timeFilter(executed_at) GROUP BY 1 ORDER BY 1"
         }
       ],
       "fieldConfig": {
         "defaults": {
-          "custom": {
-            "drawStyle": "line",
-            "lineInterpolation": "linear",
-            "lineWidth": 2,
-            "fillOpacity": 12,
-            "showPoints": "auto",
-            "pointSize": 5,
-            "stacking": {
-              "mode": "none",
-              "group": "A"
-            }
+          "unit": "none",
+          "min": 0,
+          "noValue": "UNKNOWN",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "yellow",
+                "value": 85
+              },
+              {
+                "color": "green",
+                "value": 95
+              }
+            ]
           }
         },
         "overrides": []
@@ -722,81 +1318,119 @@
           "showLegend": true
         }
       }
-    },
-    {
-      "id": 13,
-      "type": "table",
-      "title": "Threat → Required Control Matrix",
-      "description": "Shows each required control, its effectiveness weight and latest evidence-backed validation state.",
-      "gridPos": {
-        "h": 9,
-        "w": 24,
-        "x": 0,
-        "y": 44
-      },
-      "datasource": {
-        "type": "postgres",
-        "uid": "${DS_POSTGRES}"
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "format": "table",
-          "rawSql": "SELECT t.threat_key,t.threat_name,c.control_key,c.control_name,tc.required,tc.required_weight,tc.effectiveness,cv.enabled,cv.result AS latest_check,cv.valid_until,cv.validated,CASE WHEN cv.control_id IS NULL THEN 'MAPPING TARGET MISSING' WHEN NOT cv.enabled THEN 'DISABLED' WHEN cv.result IS NULL THEN 'NEVER TESTED' WHEN cv.valid_until<=now() THEN 'STALE' WHEN cv.result<>'PASS' THEN 'FAILED' WHEN cv.evidence_ref IS NULL OR cv.evidence_sha256 IS NULL THEN 'EVIDENCE MISSING' ELSE 'VALIDATED' END AS control_state FROM aios_threat_controls tc JOIN aios_threats t USING(threat_id) JOIN aios_security_controls c USING(control_id) JOIN v_aios_control_validation cv USING(control_id) WHERE tc.required ORDER BY t.criticality,c.control_name;"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "custom": {
-            "align": "auto",
-            "cellOptions": {
-              "type": "auto"
-            },
-            "inspect": false
-          }
-        },
-        "overrides": []
-      },
-      "options": {
-        "showHeader": true,
-        "cellHeight": "sm",
-        "footer": {
-          "show": false,
-          "reducer": [
-            "sum"
-          ],
-          "countRows": false,
-          "fields": ""
-        }
-      }
     }
   ],
   "refresh": "5m",
   "schemaVersion": 39,
   "tags": [
     "AIOS",
+    "QQQ",
     "Security",
     "Governance",
-    "Control-Coverage",
+    "Wisdom",
+    "Executive-Fitness",
     "DRAFT"
   ],
   "templating": {
     "list": [
       {
+        "name": "DS_POSTGRES",
+        "label": "PostgreSQL datasource",
+        "type": "datasource",
+        "query": "postgres",
+        "refresh": 1,
+        "hide": 0,
+        "multi": false,
+        "includeAll": false,
         "current": {
           "selected": true,
           "text": "PostgreSQL",
           "value": "${DS_POSTGRES}"
         },
-        "hide": 0,
-        "includeAll": false,
-        "label": "Datasource",
+        "options": []
+      },
+      {
+        "name": "threat_severity",
+        "label": "Threat severity",
+        "type": "custom",
+        "query": "All,CRITICAL,HIGH,MEDIUM,LOW",
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "All"
+        },
+        "options": [
+          {
+            "selected": true,
+            "text": "All",
+            "value": "All"
+          },
+          {
+            "selected": false,
+            "text": "CRITICAL",
+            "value": "CRITICAL"
+          },
+          {
+            "selected": false,
+            "text": "HIGH",
+            "value": "HIGH"
+          },
+          {
+            "selected": false,
+            "text": "MEDIUM",
+            "value": "MEDIUM"
+          },
+          {
+            "selected": false,
+            "text": "LOW",
+            "value": "LOW"
+          }
+        ],
         "multi": false,
-        "name": "DS_POSTGRES",
+        "includeAll": false,
+        "hide": 0
+      },
+      {
+        "name": "control_domain",
+        "label": "Control domain",
+        "type": "query",
+        "datasource": {
+          "type": "postgres",
+          "uid": "${DS_POSTGRES}"
+        },
+        "query": "SELECT DISTINCT control_domain FROM aios_security_controls ORDER BY 1",
+        "refresh": 2,
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "All"
+        },
         "options": [],
-        "query": "postgres",
-        "refresh": 1,
-        "type": "datasource"
+        "includeAll": true,
+        "allValue": "All",
+        "multi": false,
+        "hide": 0
+      },
+      {
+        "name": "objective_key",
+        "label": "Objective",
+        "type": "query",
+        "datasource": {
+          "type": "postgres",
+          "uid": "${DS_POSTGRES}"
+        },
+        "query": "SELECT objective_key FROM aios_control_objectives WHERE status='ACTIVE' ORDER BY 1",
+        "refresh": 2,
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "All"
+        },
+        "options": [],
+        "includeAll": true,
+        "allValue": "All",
+        "multi": false,
+        "hide": 0
       }
     ]
   },
@@ -806,7 +1440,7 @@
   },
   "timepicker": {},
   "timezone": "browser",
-  "title": "AIOS — Control Coverage & Residual Risk",
-  "uid": "aios-control-coverage",
+  "title": "AIOS — Executive Fitness, Control Coverage & Wisdom",
+  "uid": "aios-executive-wisdom",
   "version": 1
 }
