@@ -61,8 +61,8 @@ SELECT * FROM ${schema_name:raw}.mv_dgap_digital_twin_kpis;
 -- 8 Effective control index: success minus false negatives and false positives, floor at zero.
 -- Only current, evidence-backed tests count.
 SELECT COUNT(*) tested_controls,
- ROUND(AVG(GREATEST(0,success_rate-COALESCE(false_negative_rate,0)-COALESCE(false_positive_rate,0))),2)
-  FILTER(WHERE effectiveness_verified) control_effectiveness_index,
+ ROUND(AVG(GREATEST(0,success_rate-COALESCE(false_negative_rate,0)-COALESCE(false_positive_rate,0)))
+  FILTER(WHERE effectiveness_verified),2) control_effectiveness_index,
  ROUND(100.0*COUNT(*) FILTER(WHERE effectiveness_verified)/NULLIF(COUNT(*),0),2) verified_effective_controls_pct
 FROM ${schema_name:raw}.v_aios_effective_controls;
 
