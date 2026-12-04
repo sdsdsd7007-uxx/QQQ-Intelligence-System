@@ -1051,7 +1051,7 @@
           "type": "postgres",
           "uid": "${DS_POSTGRES}"
         },
-        "query": "SELECT DISTINCT environment FROM (SELECT environment FROM ${schema_name:raw}.aios_metric_observations UNION SELECT environment FROM ${schema_name:raw}.aios_observations UNION SELECT environment FROM ${schema_name:raw}.aios_assurance_claims) e ORDER BY 1",
+        "query": "SELECT DISTINCT environment FROM (SELECT environment FROM public.aios_metric_observations UNION SELECT environment FROM public.aios_observations UNION SELECT environment FROM public.aios_assurance_claims) e ORDER BY 1",
         "refresh": 2,
         "multi": true,
         "includeAll": true,
@@ -1072,7 +1072,7 @@
           "type": "postgres",
           "uid": "${DS_POSTGRES}"
         },
-        "query": "SELECT DISTINCT category FROM ${schema_name:raw}.aios_observations ORDER BY 1",
+        "query": "SELECT DISTINCT category FROM public.aios_observations ORDER BY 1",
         "refresh": 2,
         "multi": true,
         "includeAll": true,
