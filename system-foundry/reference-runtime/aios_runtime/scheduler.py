@@ -1,8 +1,8 @@
 """Governed scheduler core.
 
-The scheduler claims due work and writes an idempotent dispatch intent. It does
-not execute jobs, invoke external systems, or treat a score as authorization.
-Repository methods must provide atomic claim/outbox semantics in a real adapter.
+The scheduler claims due work and commits an idempotent dispatch intent. It does
+not execute jobs or invoke external systems. A production repository must make
+claim, outbox insertion and event append atomic in one database transaction.
 """
 from __future__ import annotations
 
@@ -117,8 +117,13 @@ class SchedulerRepository(Protocol):
         ...
 
     async def release_to_hold(self, job_id: UUID, *, reason: str) -> None: ...
-    async def insert_dispatch_outbox(self, intent: DispatchIntent) -> bool:
-        """Insert once by idempotency key; return False for an existing intent."""
+
+    async def commit_dispatch(self, intent: DispatchIntent, event: EventEnvelope) -> bool:
+        """Atomically append event + insert outbox row; deduplicate by intent key.
+
+        Return False when the idempotency key already exists. The event store
+        and outbox must share one transaction and one durable ledger head.
+        """
         ...
 
 
@@ -188,17 +193,29 @@ class SchedulerService:
                 requested_at=instant,
                 lease_expires_at=lease_until,
             )
-            inserted = await self._repository.insert_dispatch_outbox(intent)
-            if not inserted:
-                # Existing outbox record means a duplicate tick; do not dispatch twice.
-                continue
-            await self._record(job, EventType.JOB_DISPATCHED, instant, {
+            event = self._build_event(job, EventType.JOB_DISPATCHED, instant, {
                 "attempt": job.attempt,
                 "idempotency_key": job.idempotency_key,
                 "policy_version": decision.policy_version,
             })
-            dispatches.append(intent)
+            # The adapter must commit the outbox and this event atomically.
+            inserted = await self._repository.commit_dispatch(intent, event)
+            if inserted:
+                dispatches.append(intent)
         return dispatches
+
+    def _build_event(self, job: JobRecord, event_type: EventType, now: datetime, payload: dict) -> EventEnvelope:
+        return EventEnvelope.from_payload(
+            event_type=event_type,
+            producer="qqq.scheduler",
+            aggregate_id=str(job.job_id),
+            correlation_id=job.job_id,
+            idempotency_key=f"{job.idempotency_key}:{event_type.value}:{job.attempt}",
+            payload={"job_id": str(job.job_id), "occurred_at": now.isoformat(), **payload},
+            previous_hash=self._ledger.events[-1].chain_hash()
+            if hasattr(self._ledger, "events") and self._ledger.events
+            else "0" * 64,
+        )
 
     async def _record(self, job: JobRecord, event_type: EventType, now: datetime, payload: dict) -> None:
         event = EventEnvelope.from_payload(
