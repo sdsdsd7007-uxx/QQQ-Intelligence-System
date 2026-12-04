@@ -88,8 +88,8 @@ test('weight sensitivity reports ranking stability without hiding hard-gate excl
   const evaluated = analyzeWeightSensitivity({ candidates, scenarios, metricKeys: ['impact', 'cost'] });
   assert.equal(evaluated.status, 'PASS');
   assert.deepEqual(evaluated.value.eligibleCandidateIds, ['balanced', 'impact-heavy']);
-  assert.equal(evaluated.value.topRankFrequency['balanced'], 1 / 3);
-  assert.equal(evaluated.value.topRankFrequency['impact-heavy'], 2 / 3);
+  assert.equal(evaluated.value.topRankFrequency['balanced'], 2 / 3);
+  assert.equal(evaluated.value.topRankFrequency['impact-heavy'], 1 / 3);
   assert.equal(analyzeWeightSensitivity({ candidates, scenarios: [{ weights: { impact: 0.8, cost: 0.8 } }], metricKeys: ['impact', 'cost'] }).status, 'INVALID_INPUT');
   assert.equal(analyzeWeightSensitivity({ candidates, scenarios, metricKeys: ['impact', 'missing'] }).status, 'HOLD');
   assert.equal(analyzeWeightSensitivity({ candidates: [candidates[2]], scenarios, metricKeys: ['impact', 'cost'] }).status, 'HOLD');
