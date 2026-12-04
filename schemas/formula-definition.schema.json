@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qqq.invalid/schemas/formula-definition.schema.json",
+  "title": "QQQ governed formula definition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "formula_id",
+    "name",
+    "version",
+    "status",
+    "expression",
+    "variables",
+    "output",
+    "assumptions",
+    "domain_constraints",
+    "null_unknown_policy",
+    "test_vectors",
+    "owner",
+    "reviewer",
+    "approval"
+  ],
+  "properties": {
+    "formula_id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_-]{2,63}$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "status": {
+      "enum": [
+        "DRAFT",
+        "PROPOSED",
+        "APPROVED",
+        "RETIRED"
+      ]
+    },
+    "expression": {
+      "type": "string",
+      "minLength": 3
+    },
+    "variables": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "symbol",
+          "meaning",
+          "unit",
+          "dimension"
+        ],
+        "properties": {
+          "symbol": {
+            "type": "string"
+          },
+          "meaning": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "dimension": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unit",
+        "dimension",
+        "interpretation"
+      ],
+      "properties": {
+        "unit": {
+          "type": "string"
+        },
+        "dimension": {
+          "type": "string"
+        },
+        "interpretation": {
+          "type": "string"
+        }
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "domain_constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "null_unknown_policy": {
+      "enum": [
+        "PROPAGATE_UNKNOWN",
+        "REJECT_INPUT",
+        "EXPLICIT_NOT_APPLICABLE"
+      ]
+    },
+    "test_vectors": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "case_id",
+          "inputs",
+          "expected",
+          "expected_status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "case_id": {
+            "type": "string"
+          },
+          "inputs": {
+            "type": "object"
+          },
+          "expected": {},
+          "expected_status": {
+            "enum": [
+              "PASS",
+              "HOLD",
+              "REJECT"
+            ]
+          }
+        }
+      }
+    },
+    "owner": {
+      "type": "string"
+    },
+    "reviewer": {
+      "type": "string"
+    },
+    "approval": {
+      "type": "object",
+      "required": [
+        "decision",
+        "reference"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "decision": {
+          "enum": [
+            "NOT_APPROVED",
+            "APPROVED"
+          ]
+        },
+        "reference": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
