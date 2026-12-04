@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qqq.invalid/schemas/kpi-definition.schema.json",
+  "title": "QQQ governed KPI definition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kpi_id",
+    "name",
+    "version",
+    "status",
+    "owner",
+    "reviewer",
+    "purpose",
+    "numerator",
+    "denominator",
+    "unit",
+    "dimension",
+    "population",
+    "geography",
+    "boundary",
+    "period",
+    "baseline",
+    "target",
+    "source_ids",
+    "uncertainty",
+    "aggregation",
+    "missing_data_policy",
+    "approval"
+  ],
+  "properties": {
+    "kpi_id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_-]{2,63}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 3
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "status": {
+      "enum": [
+        "DRAFT",
+        "PROPOSED",
+        "APPROVED",
+        "RETIRED"
+      ]
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 10
+    },
+    "numerator": {
+      "$ref": "#/$defs/measure"
+    },
+    "denominator": {
+      "$ref": "#/$defs/measure"
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dimension": {
+      "type": "string",
+      "minLength": 1
+    },
+    "population": {
+      "type": "string",
+      "minLength": 1
+    },
+    "geography": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "boundary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "period": {
+      "type": "string",
+      "minLength": 1
+    },
+    "baseline": {
+      "$ref": "#/$defs/value"
+    },
+    "target": {
+      "$ref": "#/$defs/value"
+    },
+    "source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "uncertainty": {
+      "type": "object",
+      "required": [
+        "method",
+        "value_or_interval",
+        "limitations"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "type": "string"
+        },
+        "value_or_interval": {},
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "aggregation": {
+      "enum": [
+        "SUM",
+        "MEAN",
+        "MEDIAN",
+        "WEIGHTED_MEAN",
+        "RATIO_OF_SUMS",
+        "LAST_OBSERVATION",
+        "NON_AGGREGATABLE"
+      ]
+    },
+    "missing_data_policy": {
+      "enum": [
+        "UNKNOWN_NOT_ZERO",
+        "EXPLICIT_NULL",
+        "SUPPRESSED",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "approval": {
+      "type": "object",
+      "required": [
+        "decision",
+        "reference",
+        "approved_by",
+        "approved_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "decision": {
+          "enum": [
+            "NOT_APPROVED",
+            "APPROVED"
+          ]
+        },
+        "reference": {
+          "type": "string"
+        },
+        "approved_by": {
+          "type": "string"
+        },
+        "approved_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "measure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "definition",
+        "unit",
+        "dimension"
+      ],
+      "properties": {
+        "definition": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "dimension": {
+          "type": "string"
+        }
+      }
+    },
+    "value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit",
+        "as_of"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": "string"
+        },
+        "as_of": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}
