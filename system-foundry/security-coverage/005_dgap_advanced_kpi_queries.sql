@@ -21,7 +21,7 @@ SELECT COUNT(*) total_claims,COUNT(*) FILTER(WHERE assurance_state='ASSURED') ve
  ROUND(100.0*evidence.verified_links/NULLIF(evidence.total_links,0),2) evidence_integrity_pct,
  ROUND((100.0*COUNT(*) FILTER(WHERE assurance_state='ASSURED')/NULLIF(COUNT(*),0))
  *COALESCE(AVG(confidence_score) FILTER(WHERE assurance_state='ASSURED'),0)/100.0
- *COALESCE(evidence.verified_links::numeric/NULLIF(evidence.total_links,0),0),2) assurance_index
+ *(evidence.verified_links::numeric/NULLIF(evidence.total_links,0)),2) assurance_index
 FROM claims CROSS JOIN evidence GROUP BY evidence.total_links,evidence.verified_links;
 
 -- 2 Claim register / assurance gaps
