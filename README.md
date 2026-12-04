@@ -7,6 +7,7 @@ QQQ is the governed orchestration, intelligence, learning and recommendation lay
 ## Start here
 
 - [Architecture](docs/architecture.md): system boundaries, operating layers, evidence model and improvement loop.
+- [Parallel runtime security review](docs/parallel-runtime-security-review.md): production-readiness review of the dual-plane, process/thread pools, ratchet, ledger, telemetry socket and Firecracker launcher.
 - [Isolated external connectivity](docs/isolated-external-connectivity.md): deny-by-default VM/microVM connector cells, gateway-only egress, read-only external operations and acceptance evidence.
 - [External egress policy contract](policies/external-egress-baseline.json): proposed machine-readable isolation baseline; not enforced infrastructure.
 - [Governance and release policy](docs/governance.md): evidence states, separation of duties and release gates.
