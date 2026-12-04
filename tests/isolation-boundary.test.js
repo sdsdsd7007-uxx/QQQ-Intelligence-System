@@ -1,4 +1,8 @@
-function destinationSchemaSafeOperation(s) {\n  return s.properties.network.properties.external_destinations.items.properties.operation_semantics.const;\n}\n\nconst test = require('node:test');
+function destinationSchemaSafeOperation(s) {
+  return s.properties.network.properties.external_destinations.items.properties.operation_semantics.const;
+}
+
+const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -102,4 +106,7 @@ test('parallel runtime review rejects unsafe concurrency and cryptographic short
   assert.match(review, /read-only Unix socket/i);
   assert.match(review, /PRODUCTION HOLD/i);
 });
-\ntest('HTTP method allowlisting is not treated as proof of side-effect-free semantics', () => {\n  assert.equal(destinationSchemaSafeOperation(schema), 'VERIFIED_READ_ONLY_AND_SIDE_EFFECT_FREE');\n});\n
+
+test('HTTP method allowlisting is not treated as proof of side-effect-free semantics', () => {
+  assert.equal(destinationSchemaSafeOperation(schema), 'VERIFIED_READ_ONLY_AND_SIDE_EFFECT_FREE');
+});
