@@ -27,10 +27,11 @@ def sample_job(**overrides):
 def sample_fitness(**overrides):
     values = dict(
         correctness=95, security_privacy=95, policy_compliance=100,
-        reliability_recovery=90, evidence_provenance=95, learning_validity=90,
-        maintainability=85, efficiency=80, measured_value=90, confidence=95,
-        sample_size=30, measurement_window="last-30-days", baseline_version="b1",
-        evidence_refs=("sha256:abc",), critical_gates={"security": GateState.PASS, "policy": GateState.PASS},
+        reliability=90, resilience=92, observability=91, evidence_provenance=95,
+        learning_validity=90, maintainability=85, cost_efficiency=80, measured_value=90,
+        confidence=95, sample_size=30, measurement_window="last-30-days",
+        baseline_version="b1", evidence_refs=("sha256:abc",),
+        critical_gates={"security": GateState.PASS, "policy": GateState.PASS},
     )
     values.update(overrides)
     return FitnessInput(**values)
@@ -79,6 +80,9 @@ def test_fitness_critical_failure_cannot_be_averaged_away():
     assert result.fitness_index > 80
     assert result.disposition == "QUARANTINE"
     assert result.gate_state is GateState.FAIL
+    assert "observability" in result.dimension_scores
+    assert "resilience" in result.dimension_scores
+    assert "cost_efficiency" in result.dimension_scores
 
 
 def test_fitness_unknown_or_missing_evidence_yields_hold():
@@ -94,10 +98,16 @@ def test_fitness_low_confidence_never_becomes_approval():
 
 
 def test_wisdom_inputs_are_bounded_and_formula_is_capped():
-    score = WisdomAssessment(benefit=90, confidence=90, reversibility=90, risk=10, cost=10)
+    score = WisdomAssessment(
+        truth_score=95, clarity_score=95, benefit=90, confidence=90,
+        reversibility=90, risk=10, cost=10,
+    )
     assert 0 <= score.wisdom_index <= 100
     with pytest.raises(ValidationError):
-        WisdomAssessment(benefit=101, confidence=90, reversibility=90, risk=10, cost=10)
+        WisdomAssessment(
+            truth_score=95, clarity_score=95, benefit=101, confidence=90,
+            reversibility=90, risk=10, cost=10,
+        )
 
 
 class FakeRepository:
@@ -117,7 +127,6 @@ class FakeRepository:
     async def commit_dispatch(self, intent, event):
         if intent.idempotency_key in self.outbox:
             return False
-        # Test adapter simulates one transaction by appending before exposing outbox.
         await self.ledger.append(event)
         self.outbox[intent.idempotency_key] = intent
         return True
