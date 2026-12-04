@@ -2,22 +2,17 @@
 -- PostgreSQL 14+. Schema variable must be a trusted administrator-controlled allowlist.
 -- All model outputs are advisory. No query authorizes a production action.
 
--- 1) Explainable reasoning confidence, weighted by linked verified evidence.
-WITH evidence AS (
- SELECT re.reasoning_id,
-  SUM(re.contribution_weight) FILTER(WHERE e.integrity_status='VERIFIED'
-   AND (e.valid_until IS NULL OR e.valid_until>now())) verified_weight,
-  SUM(re.contribution_weight) total_weight
- FROM ${schema_name:raw}.aios_reasoning_evidence re
- JOIN ${schema_name:raw}.aios_assurance_evidence e USING(evidence_id)
- GROUP BY re.reasoning_id
-)
+-- 1) Explainable reasoning confidence, with all four evidence factors exposed.
 SELECT r.reasoning_type,r.status,
- ROUND(AVG(r.confidence_score * COALESCE(e.verified_weight/NULLIF(e.total_weight,0),0)),2) evidence_adjusted_confidence,
+ ROUND(AVG(c.evidence_grounded_confidence),2) evidence_grounded_confidence,
+ ROUND(AVG(c.evidence_quality),2) evidence_quality,
+ ROUND(AVG(c.evidence_recency),2) evidence_recency,
+ ROUND(AVG(c.test_pass_rate),2) test_pass_rate,
+ ROUND(AVG(c.source_reliability),2) source_reliability,
  COUNT(*) reasoning_count
 FROM ${schema_name:raw}.aios_reasoning_chains r
-LEFT JOIN evidence e USING(reasoning_id)
-WHERE r.created_at >= now()-interval '30 days'
+JOIN ${schema_name:raw}.v_aios_reasoning_confidence c USING(reasoning_id)
+WHERE r.created_at>=now()-interval '30 days'
 GROUP BY r.reasoning_type,r.status ORDER BY reasoning_count DESC;
 
 -- 2) Top recommendations: advisory queue, only reviewed reasoning can be promoted.
