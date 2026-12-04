@@ -124,10 +124,11 @@ ORDER BY l.validated DESC,l.confidence_score DESC,r.created_at DESC;
 -- 8) Systemic risk indicator; explicitly a prioritization heuristic, not actuarial loss.
 SELECT ROUND(AVG(LEAST(100,(COALESCE(d.impact_weight,1)*10)
  * CASE WHEN d.single_point_of_failure THEN 1.5 ELSE 1 END
- * CASE d.criticality WHEN 'CRITICAL' THEN 1.0 WHEN 'HIGH' THEN .8 WHEN 'MEDIUM' THEN .5 ELSE .2 END)),2)
+ * CASE n.criticality WHEN 'CRITICAL' THEN 1.0 WHEN 'HIGH' THEN .8 WHEN 'MEDIUM' THEN .5 ELSE .2 END)),2)
  systemic_risk_index,
  COUNT(*) FILTER(WHERE d.critical AND d.single_point_of_failure) critical_single_points
 FROM ${schema_name:raw}.aios_system_dependencies d
+JOIN ${schema_name:raw}.aios_system_nodes n ON n.node_id=d.target_node_id
 WHERE d.valid_until IS NULL OR d.valid_until>now();
 
 -- 9) Lessons and value.
