@@ -140,3 +140,18 @@ test('autonomous intelligence security model enforces deny-by-default and bounde
   assert.match(model, /cross-tenant exposure and audit gaps \(target: zero\)/);
   assert.match(model, /PRODUCTION HOLD/);
 });
+
+test('modular capability catalogue remains design-only and non-networked', () => {
+  const catalogue = JSON.parse(fs.readFileSync(path.join(root, 'catalogues/qqq-module-catalogue.json'), 'utf8'));
+  const schema = JSON.parse(fs.readFileSync(path.join(root, 'schemas/module-manifest.schema.json'), 'utf8'));
+  const architecture = fs.readFileSync(path.join(root, 'docs/modular-intelligence-architecture.md'), 'utf8');
+  assert.equal(catalogue.status, 'DESIGN_ONLY');
+  assert.deepEqual(catalogue.canonical_systems, ['Q', 'Z', 'QZ', 'QQQ', 'SIN']);
+  assert.ok(catalogue.modules.length >= 20);
+  assert.equal(new Set(catalogue.modules.map(m => m.module_id)).size, catalogue.modules.length);
+  assert.ok(catalogue.modules.every(m => m.lifecycle_state === 'DESIGN_ONLY' && m.production_enabled === false && m.network_requirement === 'NONE' && m.autonomy_ceiling === 'A3'));
+  assert.equal(schema.properties.status.const, 'DESIGN_ONLY');
+  assert.match(architecture, /Policy and authorization are enforced outside the model/);
+  assert.match(architecture, /No module accesses another module's private database tables/);
+  assert.match(architecture, /PRODUCTION HOLD/);
+});
