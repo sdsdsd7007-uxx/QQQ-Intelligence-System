@@ -225,3 +225,16 @@ test('formula and KPI governance prohibits silent semantic changes and score-bas
   assert.ok(formulas.rules.some(x => /No divide-by-zero/i.test(x)));
   assert.ok(formulas.rules.some(x => /independent reviewer/i.test(x)));
 });
+
+test('governed cognitive orchestration is systematic, bounded and evidence-led', () => {
+  const cognitive = fs.readFileSync(path.join(root, 'docs/governed-cognitive-orchestration.md'), 'utf8');
+  for (const term of ['SENSE', 'GROUND', 'ASSESS', 'MODEL', 'PLAN', 'CHALLENGE', 'DECIDE', 'AUTHORIZE', 'EXECUTE', 'OBSERVE', 'LEARN', 'REVALIDATE']) {
+    assert.ok(cognitive.includes(term), 'missing cognitive stage: ' + term);
+  }
+  assert.match(cognitive, /Default autonomy ceiling: A3/);
+  assert.match(cognitive, /Unknown is not zero/);
+  assert.match(cognitive, /A retry creates a linked attempt/);
+  assert.match(cognitive, /cannot approve its own output/);
+  assert.match(cognitive, /Never self-authorized/i);
+  assert.match(cognitive, /PRODUCTION HOLD/);
+});
