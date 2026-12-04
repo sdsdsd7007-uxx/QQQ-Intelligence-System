@@ -98,3 +98,42 @@ Migration 004 creates indexed materialized views for assurance, trust, decision 
 5. Import both Grafana dashboards into the target Grafana version; bind the PostgreSQL datasource and restrict the schema variable to approved schemas.
 6. Verify multi-select filters, time macros, NULL/UNKNOWN behavior, read-only grants, query plans and refresh age.
 7. Obtain independent security/privacy and data-governance review before production consideration.
+
+
+## DGAP vNext: Reasoning, Foresight & Intelligence
+Migrations 006–007 extend the existing DGAP assurance foundation with explainable reasoning, forecast generation, dependency/root-cause analysis, lessons learned and value metrics. This remains an additive QQQ/AIOS domain capability; it does not create a second orchestration or execution platform.
+
+### New artifacts
+- `006_dgap_reasoning_foresight.sql`: observations, reasoning chains, reasoning-to-evidence links, human-reviewed recommendations, forecast model registry, metric observations, generated forecasts, forecast accuracy, root-cause/dependency links, lessons learned and value metrics. Foreign keys preserve source history with RESTRICT; time-series and relationship indexes support dashboard workloads.
+- `007_dgap_intelligence_kpis.sql`: evidence-adjusted reasoning confidence, reviewed recommendations, automated OLS trend forecast generation, forecast accuracy, forecast time series, recursive dependency reachability, root-cause candidates, systemic-risk heuristic, lessons and value aggregation.
+- `grafana/dgap-intelligence-foresight-dashboard.json`: 15-panel Grafana dashboard with AIOS Fitness and Trust Index, reasoning confidence, systemic risk, forecast accuracy, reviewed recommendations, forecast bands, root-cause links, dependency blast radius, lessons, value metrics, forecast registry and observation severity filters.
+
+### Reasoning controls
+A reasoning chain stores its observation, explicit premise, conclusion, method/version, confidence, limitations and review status. A reasoning record is a hypothesis until reviewed; correlated dependencies are not represented as proven causes. Evidence links include contribution weights and use evidence integrity status and expiry. Recommendations are advisory; only reviewed reasoning appears in the promoted recommendation queue. The dashboard does not execute recommendations.
+
+### Forecast generation
+Register an enabled `LINEAR_TREND` model in `aios_forecast_models`, then append metric observations to `aios_metric_observations`. Run the forecast-generation statement in section 3 of `007_dgap_intelligence_kpis.sql` from a controlled scheduler identity. It:
+- aggregates observations into daily means over the configured lookback;
+- requires the model's minimum number of daily observations;
+- fits an ordinary least-squares linear trend using PostgreSQL regression aggregates;
+- projects each future day up to the configured horizon;
+- writes an approximate 95% residual interval and model diagnostics;
+- upserts by model, forecast origin and target date.
+
+These intervals are approximate residual bands, not statistically calibrated prediction intervals. Linear trend extrapolation is a simple baseline; it does not model seasonality, regime changes, autocorrelation, causal effects or uncertainty in model selection. Forecasts must be back-tested against held-out actuals and monitored for drift before being used in decisions. No forecasts are generated automatically by the dashboard itself.
+
+### Confidence, root cause and systemic risk
+- Reasoning confidence is stored alongside method and limitations; evidence-adjusted confidence weights confidence by the share of linked evidence that is integrity-verified and current.
+- Root-cause links distinguish contribution, correlation, precedence, blocking and amplification; a link is not a causal finding until independently validated.
+- Dependency blast radius uses cycle-safe recursive reachability with a bounded depth. It is an impact-analysis aid, not a full graph-theoretic fault simulator.
+- Systemic risk is an explicitly labeled prioritization heuristic derived from dependency impact, single-point-of-failure flags and target-node criticality. It is not a calibrated probability or expected-loss estimate.
+- Forecast accuracy is measured only after actual values are recorded and linked to forecasts; an empty accuracy sample returns NULL, not 100%.
+
+### Grafana filters and import
+Import `grafana/dgap-intelligence-foresight-dashboard.json` into the target Grafana instance and bind the PostgreSQL datasource input. Variables include an administrator-controlled `schema_name` allowlist, `environment`, `category` and `severity`. Schema uses raw identifier interpolation and must never be user-controlled. Multi-select filters support an explicit All selection. Use a dedicated read-only analytics role and grant SELECT only on approved views/tables. Dashboard links to other DGAP dashboards are navigation placeholders and should be updated to the actual deployed dashboard UIDs.
+
+### Migration and validation order
+Apply `001` through `007` in sequence in a disposable PostgreSQL staging database. Migration 006 depends on the governance, objective, decision and DGAP assurance tables introduced by earlier migrations. Test empty and sparse metric series, minimum training sample boundaries, constant-valued series, missing evidence, expired evidence, forecast reruns/upserts, actual value = 0, cyclic dependency graphs, stale observations, unreviewed reasoning and invalid root-cause links. Compare forecast outputs with an independent fixture and test Grafana import against the exact target Grafana version.
+
+### Release boundaries
+The SQL and dashboard JSON are committed reference artifacts, not proof of runtime correctness. No PostgreSQL migration has been executed, no forecast job has been run against real data, no Grafana instance has imported this dashboard, and no production telemetry or evidence source has been connected. Keep PRODUCTION HOLD until staging tests, independent security/privacy review, data provenance checks, least-privilege validation, forecast back-testing, retention/audit review, backup/restore and rollback rehearsal, named ownership and final release approval are complete.
