@@ -1,0 +1,121 @@
+{
+  "catalogue_id": "QQQ-KPI-DICTIONARY",
+  "version": "0.1.0",
+  "status": "DESIGN_ONLY",
+  "production_enabled": false,
+  "governance_rules": [
+    "KPI definitions are versioned; approved definitions cannot be silently edited.",
+    "A changed numerator, denominator, population, geography, boundary, period or unit creates a new version and requires review.",
+    "UNKNOWN, null, suppressed, not-applicable and zero are distinct states.",
+    "Ratios are computed from compatible numerator and denominator dimensions and matching scope.",
+    "No weighted score can override legal, safety, rights, privacy or ecological hard gates."
+  ],
+  "definitions": [
+    {
+      "kpi_id": "EVIDENCE_PROVENANCE_COVERAGE",
+      "name": "Evidence provenance coverage",
+      "version": "1.0.0",
+      "status": "PROPOSED",
+      "owner": "UNASSIGNED",
+      "reviewer": "INDEPENDENT_REVIEW_REQUIRED",
+      "purpose": "Share of required evidence records with complete provenance metadata.",
+      "numerator": {
+        "definition": "Required evidence records with verified source, timestamp and lineage",
+        "unit": "record",
+        "dimension": "count"
+      },
+      "denominator": {
+        "definition": "All required evidence records in the same scope",
+        "unit": "record",
+        "dimension": "count"
+      },
+      "unit": "1",
+      "dimension": "dimensionless_ratio",
+      "population": "Required evidence records",
+      "geography": "UG",
+      "boundary": "Named project evidence set",
+      "period": "Per review snapshot",
+      "baseline": {
+        "value": null,
+        "unit": "1",
+        "as_of": "2026-12-04T00:00:00Z"
+      },
+      "target": {
+        "value": 1,
+        "unit": "1",
+        "as_of": "2026-12-04T00:00:00Z"
+      },
+      "source_ids": [
+        "EVIDENCE_REGISTER"
+      ],
+      "uncertainty": {
+        "method": "Completeness audit",
+        "value_or_interval": null,
+        "limitations": [
+          "Depends on completeness of the required-evidence register"
+        ]
+      },
+      "aggregation": "RATIO_OF_SUMS",
+      "missing_data_policy": "UNKNOWN_NOT_ZERO",
+      "approval": {
+        "decision": "NOT_APPROVED",
+        "reference": "",
+        "approved_by": "",
+        "approved_at": ""
+      }
+    },
+    {
+      "kpi_id": "FORMULA_TEST_PASS_RATE",
+      "name": "Formula test pass rate",
+      "version": "1.0.0",
+      "status": "PROPOSED",
+      "owner": "UNASSIGNED",
+      "reviewer": "INDEPENDENT_REVIEW_REQUIRED",
+      "purpose": "Share of approved formula test vectors passing a deterministic evaluation.",
+      "numerator": {
+        "definition": "Passing formula test vectors",
+        "unit": "test",
+        "dimension": "count"
+      },
+      "denominator": {
+        "definition": "All applicable formula test vectors",
+        "unit": "test",
+        "dimension": "count"
+      },
+      "unit": "1",
+      "dimension": "dimensionless_ratio",
+      "population": "Versioned formula test vectors",
+      "geography": "UG",
+      "boundary": "Formula registry release candidate",
+      "period": "Per CI run",
+      "baseline": {
+        "value": null,
+        "unit": "1",
+        "as_of": "2026-12-04T00:00:00Z"
+      },
+      "target": {
+        "value": 1,
+        "unit": "1",
+        "as_of": "2026-12-04T00:00:00Z"
+      },
+      "source_ids": [
+        "FORMULA_CI"
+      ],
+      "uncertainty": {
+        "method": "Deterministic test execution",
+        "value_or_interval": null,
+        "limitations": [
+          "Passing tests do not prove domain validity or production acceptance"
+        ]
+      },
+      "aggregation": "RATIO_OF_SUMS",
+      "missing_data_policy": "UNKNOWN_NOT_ZERO",
+      "approval": {
+        "decision": "NOT_APPROVED",
+        "reference": "",
+        "approved_by": "",
+        "approved_at": ""
+      }
+    }
+  ]
+}
