@@ -110,3 +110,13 @@ test('parallel runtime review rejects unsafe concurrency and cryptographic short
 test('HTTP method allowlisting is not treated as proof of side-effect-free semantics', () => {
   assert.equal(destinationSchemaSafeOperation(schema), 'VERIFIED_READ_ONLY_AND_SIDE_EFFECT_FREE');
 });
+
+test('self-learning remains evidence-led, isolated and unable to self-authorize', () => {
+  const learning = fs.readFileSync(path.join(root, 'docs/bounded-self-intelligence-and-learning.md'), 'utf8');
+  assert.match(learning, /Default ceiling is A3/);
+  assert.match(learning, /A system cannot promote itself/);
+  assert.match(learning, /no direct network route/);
+  assert.match(learning, /may not automatically:[\s\S]*merge its own changes, approve its own pull requests or deploy itself/);
+  assert.match(learning, /INSUFFICIENT_EVIDENCE \/ HOLD/);
+  assert.match(learning, /PRODUCTION HOLD/);
+});
