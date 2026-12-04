@@ -64,7 +64,7 @@ async def test_event_ledger_is_append_only_and_detects_duplicate_keys():
         await ledger.append(duplicate)
 
 
-def test_event_requires_aware_time_and_canonical_payload():
+def test_event_requires_canonical_payload():
     with pytest.raises(ValidationError):
         EventEnvelope(
             event_type=EventType.JOB_SCHEDULED, producer="test", aggregate_id="job",
@@ -101,8 +101,9 @@ def test_wisdom_inputs_are_bounded_and_formula_is_capped():
 
 
 class FakeRepository:
-    def __init__(self, jobs):
+    def __init__(self, jobs, ledger):
         self.jobs = jobs
+        self.ledger = ledger
         self.held = []
         self.outbox = {}
 
@@ -113,9 +114,11 @@ class FakeRepository:
     async def release_to_hold(self, job_id, *, reason):
         self.held.append((job_id, reason))
 
-    async def insert_dispatch_outbox(self, intent):
+    async def commit_dispatch(self, intent, event):
         if intent.idempotency_key in self.outbox:
             return False
+        # Test adapter simulates one transaction by appending before exposing outbox.
+        await self.ledger.append(event)
         self.outbox[intent.idempotency_key] = intent
         return True
 
@@ -135,7 +138,8 @@ class FakePolicy:
 @pytest.mark.asyncio
 async def test_scheduler_dispatches_only_policy_allowed_jobs_and_emits_event():
     job = sample_job()
-    repo, ledger = FakeRepository([job]), InMemoryAppendOnlyLedger()
+    ledger = InMemoryAppendOnlyLedger()
+    repo = FakeRepository([job], ledger)
     service = SchedulerService(repo, FakePolicy(), ledger, SchedulerSettings(batch_size=5))
     intents = await service.tick(now=NOW)
     assert len(intents) == 1
@@ -148,7 +152,8 @@ async def test_scheduler_dispatches_only_policy_allowed_jobs_and_emits_event():
 @pytest.mark.asyncio
 async def test_scheduler_holds_on_policy_uncertainty_or_denial():
     job = sample_job()
-    repo, ledger = FakeRepository([job]), InMemoryAppendOnlyLedger()
+    ledger = InMemoryAppendOnlyLedger()
+    repo = FakeRepository([job], ledger)
     service = SchedulerService(repo, FakePolicy(PolicyOutcome.REVIEW_REQUIRED), ledger)
     assert await service.tick(now=NOW) == []
     assert repo.held[0][1] == "TEST_POLICY"
@@ -158,7 +163,8 @@ async def test_scheduler_holds_on_policy_uncertainty_or_denial():
 @pytest.mark.asyncio
 async def test_scheduler_holds_expired_jobs():
     job = sample_job(deadline_at=NOW - timedelta(seconds=1))
-    repo, ledger = FakeRepository([job]), InMemoryAppendOnlyLedger()
+    ledger = InMemoryAppendOnlyLedger()
+    repo = FakeRepository([job], ledger)
     service = SchedulerService(repo, FakePolicy(), ledger)
     assert await service.tick(now=NOW) == []
     assert repo.held[0][1] == "DEADLINE_EXPIRED"
@@ -171,7 +177,8 @@ async def test_scheduler_does_not_dispatch_when_policy_service_fails():
             raise RuntimeError("policy unavailable")
 
     job = sample_job()
-    repo, ledger = FakeRepository([job]), InMemoryAppendOnlyLedger()
+    ledger = InMemoryAppendOnlyLedger()
+    repo = FakeRepository([job], ledger)
     service = SchedulerService(repo, BrokenPolicy(), ledger)
     assert await service.tick(now=NOW) == []
     assert repo.held[0][1] == "POLICY_UNAVAILABLE"
