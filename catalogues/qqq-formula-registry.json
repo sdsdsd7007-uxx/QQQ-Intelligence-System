@@ -1,0 +1,238 @@
+{
+  "registry_id": "QQQ-FORMULA-REGISTRY",
+  "version": "0.1.0",
+  "status": "DESIGN_ONLY",
+  "production_enabled": false,
+  "rules": [
+    "Formulas are proposals until approved by an accountable owner and independent reviewer.",
+    "Every variable carries a unit and physical or semantic dimension.",
+    "Incompatible dimensions reject; no silent conversions or implicit assumptions.",
+    "Missing and unknown inputs propagate to HOLD unless the formula explicitly defines a safe alternative.",
+    "No divide-by-zero, implicit zero-fill, silent rounding or unversioned weight changes.",
+    "Formula changes require version increment, test vectors and approval evidence."
+  ],
+  "formulas": [
+    {
+      "formula_id": "TRACEABILITY_COVERAGE",
+      "name": "Traceability coverage",
+      "version": "1.0.0",
+      "status": "PROPOSED",
+      "expression": "linked_required_elements / total_required_elements",
+      "variables": [
+        {
+          "symbol": "linked_required_elements",
+          "meaning": "Required elements with validated links",
+          "unit": "element",
+          "dimension": "count"
+        },
+        {
+          "symbol": "total_required_elements",
+          "meaning": "All required elements in scope",
+          "unit": "element",
+          "dimension": "count"
+        }
+      ],
+      "output": {
+        "unit": "1",
+        "dimension": "dimensionless_ratio",
+        "interpretation": "Fraction of required elements traceably linked."
+      },
+      "assumptions": [
+        "Both counts use the same scope and snapshot."
+      ],
+      "domain_constraints": [
+        "0 <= linked_required_elements <= total_required_elements",
+        "total_required_elements > 0"
+      ],
+      "null_unknown_policy": "PROPAGATE_UNKNOWN",
+      "test_vectors": [
+        {
+          "case_id": "complete",
+          "inputs": {
+            "linked_required_elements": 10,
+            "total_required_elements": 10
+          },
+          "expected": 1,
+          "expected_status": "PASS"
+        },
+        {
+          "case_id": "empty_denominator",
+          "inputs": {
+            "linked_required_elements": 0,
+            "total_required_elements": 0
+          },
+          "expected": null,
+          "expected_status": "HOLD"
+        }
+      ],
+      "owner": "UNASSIGNED",
+      "reviewer": "INDEPENDENT_REVIEW_REQUIRED",
+      "approval": {
+        "decision": "NOT_APPROVED",
+        "reference": ""
+      }
+    },
+    {
+      "formula_id": "MEAN_ABSOLUTE_ERROR",
+      "name": "Mean absolute error",
+      "version": "1.0.0",
+      "status": "PROPOSED",
+      "expression": "sum(abs(actual_i - predicted_i)) / n",
+      "variables": [
+        {
+          "symbol": "actual_i",
+          "meaning": "Observed value for case i",
+          "unit": "domain-defined",
+          "dimension": "domain-defined"
+        },
+        {
+          "symbol": "predicted_i",
+          "meaning": "Predicted value for case i",
+          "unit": "same as actual_i",
+          "dimension": "same as actual_i"
+        },
+        {
+          "symbol": "n",
+          "meaning": "Number of valid paired observations",
+          "unit": "observation",
+          "dimension": "count"
+        }
+      ],
+      "output": {
+        "unit": "same as input values",
+        "dimension": "same as input values",
+        "interpretation": "Average absolute prediction error; compare against a naive baseline on a frozen holdout."
+      },
+      "assumptions": [
+        "Actual and predicted values share unit, population, geography and time basis.",
+        "Only valid paired observations are included."
+      ],
+      "domain_constraints": [
+        "n > 0",
+        "All paired values are finite",
+        "No train/evaluation leakage"
+      ],
+      "null_unknown_policy": "PROPAGATE_UNKNOWN",
+      "test_vectors": [
+        {
+          "case_id": "simple",
+          "inputs": {
+            "actual": [
+              2,
+              4
+            ],
+            "predicted": [
+              1,
+              6
+            ]
+          },
+          "expected": 1.5,
+          "expected_status": "PASS"
+        },
+        {
+          "case_id": "empty",
+          "inputs": {
+            "actual": [],
+            "predicted": []
+          },
+          "expected": null,
+          "expected_status": "HOLD"
+        }
+      ],
+      "owner": "UNASSIGNED",
+      "reviewer": "INDEPENDENT_REVIEW_REQUIRED",
+      "approval": {
+        "decision": "NOT_APPROVED",
+        "reference": ""
+      }
+    },
+    {
+      "formula_id": "EVIDENCE_ADJUSTED_ALIGNMENT",
+      "name": "Evidence-adjusted strategic alignment",
+      "version": "1.0.0",
+      "status": "PROPOSED",
+      "expression": "sum(weight_i * normalized_score_i * evidence_maturity_i)",
+      "variables": [
+        {
+          "symbol": "weight_i",
+          "meaning": "Approved normalized weight for criterion i",
+          "unit": "1",
+          "dimension": "dimensionless"
+        },
+        {
+          "symbol": "normalized_score_i",
+          "meaning": "Criterion score on [0,1]",
+          "unit": "1",
+          "dimension": "dimensionless"
+        },
+        {
+          "symbol": "evidence_maturity_i",
+          "meaning": "Evidence maturity on [0,1]",
+          "unit": "1",
+          "dimension": "dimensionless"
+        }
+      ],
+      "output": {
+        "unit": "1",
+        "dimension": "dimensionless_score",
+        "interpretation": "Screening diagnostic only; never offsets a hard-gate failure."
+      },
+      "assumptions": [
+        "Weights are approved and sum to 1.",
+        "Scores and evidence maturity are normalized to [0,1]."
+      ],
+      "domain_constraints": [
+        "All weights >= 0",
+        "sum(weights) = 1",
+        "Any failed mandatory gate independently yields HOLD"
+      ],
+      "null_unknown_policy": "PROPAGATE_UNKNOWN",
+      "test_vectors": [
+        {
+          "case_id": "balanced",
+          "inputs": {
+            "weights": [
+              0.5,
+              0.5
+            ],
+            "scores": [
+              1,
+              0.5
+            ],
+            "maturity": [
+              1,
+              1
+            ]
+          },
+          "expected": 0.75,
+          "expected_status": "PASS"
+        },
+        {
+          "case_id": "missing_evidence",
+          "inputs": {
+            "weights": [
+              0.5,
+              0.5
+            ],
+            "scores": [
+              1,
+              0.5
+            ],
+            "maturity": [
+              1,
+              null
+            ]
+          },
+          "expected": null,
+          "expected_status": "HOLD"
+        }
+      ],
+      "owner": "UNASSIGNED",
+      "reviewer": "INDEPENDENT_REVIEW_REQUIRED",
+      "approval": {
+        "decision": "NOT_APPROVED",
+        "reference": ""
+      }
+    }
+  ]
+}

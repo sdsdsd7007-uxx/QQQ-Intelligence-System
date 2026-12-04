@@ -34,6 +34,10 @@ Each material node, component, variable, relationship, source and external conne
 
 Use the evidence record schema in `schemas/evidence-record.schema.json` as the initial metadata contract. It is a metadata schema, not a full evidence vault or cryptographic trust system.
 
+## External connectivity boundary
+
+All third-party and cross-boundary communications must use the isolated connector and egress-gateway pattern in [Isolated External Connectivity](isolated-external-connectivity.md), governed by [the deny-by-default policy contract](../policies/external-egress-baseline.json). Direct external routes from core services and connector workloads are prohibited by design. The policy is currently proposed and not enforced; deployed network and virtualization evidence is still required.
+
 ## Temporal and storage concerns
 
 Separate concerns logically before selecting infrastructure:
