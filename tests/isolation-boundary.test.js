@@ -120,3 +120,13 @@ test('self-learning remains evidence-led, isolated and unable to self-authorize'
   assert.match(learning, /INSUFFICIENT_EVIDENCE \/ HOLD/);
   assert.match(learning, /PRODUCTION HOLD/);
 });
+
+test('meta-learning requires calibrated evidence, independent review and bounded promotion', () => {
+  const learning = fs.readFileSync(path.join(root, 'docs/bounded-self-intelligence-and-learning.md'), 'utf8');
+  assert.match(learning, /learning how to learn/);
+  assert.match(learning, /OUT_OF_DISTRIBUTION/);
+  assert.match(learning, /expected value of information/);
+  assert.match(learning, /Do not count multiple calls to the same model/);
+  assert.match(learning, /freeze promotion/);
+  assert.match(learning, /No self-approval\. No self-deployment\. No permission expansion/);
+});
