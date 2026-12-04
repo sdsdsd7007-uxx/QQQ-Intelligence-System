@@ -1,3 +1,4 @@
+- [Bounded self-intelligence and continuous learning](docs/bounded-self-intelligence-and-learning.md): evidence-led cognitive loop, isolated learning lifecycle, autonomy gates, evaluation and human-controlled promotion.
 # QQQ Intelligence System
 
 **Repository status:** foundation work in progress; not production-ready.
