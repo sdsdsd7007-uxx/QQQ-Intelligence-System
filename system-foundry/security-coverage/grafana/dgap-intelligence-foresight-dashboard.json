@@ -188,7 +188,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT ROUND(AVG(trust_score),2) value FROM ${schema_name:raw}.mv_dgap_trust_kpis WHERE environment IN (${environment:sqlstring})",
+          "rawSql": "SELECT ROUND(AVG(trust_score),2) value FROM ${schema_name:raw}.mv_dgap_trust_kpis WHERE ('All' IN (${environment:sqlstring}) OR environment IN (${environment:sqlstring}))",
           "editorMode": "code",
           "datasource": {
             "type": "postgres",
@@ -520,7 +520,7 @@
         {
           "refId": "A",
           "format": "time_series",
-          "rawSql": "SELECT forecast_date AS time,metric_name,projected_value,lower_bound,upper_bound FROM ${schema_name:raw}.aios_forecasts WHERE metric_name IN ('AIOS_FITNESS_INDEX','SYSTEMIC_RISK_INDEX','RECOVERY_READINESS','THREAT_COVERAGE') AND environment IN (${environment:sqlstring}) AND forecast_date BETWEEN CURRENT_DATE AND CURRENT_DATE+90 ORDER BY forecast_date",
+          "rawSql": "SELECT forecast_date AS time,metric_name,projected_value,lower_bound,upper_bound FROM ${schema_name:raw}.aios_forecasts WHERE metric_name IN ('AIOS_FITNESS_INDEX','SYSTEMIC_RISK_INDEX','RECOVERY_READINESS','THREAT_COVERAGE') AND ('All' IN (${environment:sqlstring}) OR environment IN (${environment:sqlstring})) AND forecast_date BETWEEN CURRENT_DATE AND CURRENT_DATE+90 ORDER BY forecast_date",
           "editorMode": "code",
           "datasource": {
             "type": "postgres",
@@ -586,7 +586,7 @@
         {
           "refId": "A",
           "format": "time_series",
-          "rawSql": "SELECT forecast_date AS time,projected_value FROM ${schema_name:raw}.aios_forecasts WHERE metric_name='THREAT_COVERAGE' AND environment IN (${environment:sqlstring}) ORDER BY forecast_date",
+          "rawSql": "SELECT forecast_date AS time,projected_value FROM ${schema_name:raw}.aios_forecasts WHERE metric_name='THREAT_COVERAGE' AND ('All' IN (${environment:sqlstring}) OR environment IN (${environment:sqlstring})) ORDER BY forecast_date",
           "editorMode": "code",
           "datasource": {
             "type": "postgres",
@@ -649,7 +649,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT r.reasoning_type,r.conclusion,r.confidence_score,r.status,l.relationship,l.confidence_score link_confidence,l.validated,n.display_name node_name,d.dependency_type FROM ${schema_name:raw}.aios_root_cause_links l JOIN ${schema_name:raw}.aios_reasoning_chains r USING(reasoning_id) JOIN ${schema_name:raw}.aios_observations o USING(observation_id) LEFT JOIN ${schema_name:raw}.aios_system_nodes n USING(node_id) LEFT JOIN ${schema_name:raw}.aios_system_dependencies d USING(dependency_id) WHERE o.environment IN (${environment:sqlstring}) AND o.severity IN (${severity:sqlstring}) AND ('All' IN (${category:sqlstring}) OR o.category IN (${category:sqlstring})) ORDER BY l.validated DESC,l.confidence_score DESC LIMIT 25",
+          "rawSql": "SELECT r.reasoning_type,r.conclusion,r.confidence_score,r.status,l.relationship,l.confidence_score link_confidence,l.validated,n.display_name node_name,d.dependency_type FROM ${schema_name:raw}.aios_root_cause_links l JOIN ${schema_name:raw}.aios_reasoning_chains r USING(reasoning_id) JOIN ${schema_name:raw}.aios_observations o USING(observation_id) LEFT JOIN ${schema_name:raw}.aios_system_nodes n USING(node_id) LEFT JOIN ${schema_name:raw}.aios_system_dependencies d USING(dependency_id) WHERE o.('All' IN (${environment:sqlstring}) OR environment IN (${environment:sqlstring})) AND o.severity IN (${severity:sqlstring}) AND ('All' IN (${category:sqlstring}) OR o.category IN (${category:sqlstring})) ORDER BY l.validated DESC,l.confidence_score DESC LIMIT 25",
           "editorMode": "code",
           "datasource": {
             "type": "postgres",
@@ -964,7 +964,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT observed_at,category,observation_type,severity,observation_text,confidence_score,environment FROM ${schema_name:raw}.aios_observations WHERE severity IN (${severity:sqlstring}) AND ('All' IN (${category:sqlstring}) OR category IN (${category:sqlstring})) AND environment IN (${environment:sqlstring}) AND observed_at>now()-interval '30 days' ORDER BY observed_at DESC LIMIT 25",
+          "rawSql": "SELECT observed_at,category,observation_type,severity,observation_text,confidence_score,environment FROM ${schema_name:raw}.aios_observations WHERE severity IN (${severity:sqlstring}) AND ('All' IN (${category:sqlstring}) OR category IN (${category:sqlstring})) AND ('All' IN (${environment:sqlstring}) OR environment IN (${environment:sqlstring})) AND observed_at>now()-interval '30 days' ORDER BY observed_at DESC LIMIT 25",
           "editorMode": "code",
           "datasource": {
             "type": "postgres",
