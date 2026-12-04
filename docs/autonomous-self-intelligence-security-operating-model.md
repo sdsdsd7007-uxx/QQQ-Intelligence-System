@@ -21,6 +21,8 @@ Build an evidence-led system that can continuously observe approved internal sig
 
 Network policy is enforced outside the workload (host/hypervisor, firewall and gateway), not by prompt instructions, application flags or container labels alone. Connector workers cannot reach each other, the host control socket, metadata services or internal control-plane endpoints.
 
+**Outbound policy: DENY ALL by default.** Any narrowly scoped exception requires an approved destination, semantic read-only operation, isolated connector boundary, named owner, expiry and independent review. No direct worker egress is permitted.
+
 ## 3. Continuous closed-loop intelligence
 
 Run the following as separately observable, bounded stages:
