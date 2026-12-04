@@ -1,0 +1,125 @@
+{
+  "$schema": "../schemas/external-connection-policy.schema.json",
+  "policy_id": "QQQ-EXT-CONNECTIVITY-BASELINE",
+  "policy_version": "1.0.0",
+  "status": "PROPOSED_NOT_ENFORCED",
+  "scope": {
+    "systems": ["Q", "Z", "QZ", "QQQ", "SIN"],
+    "environments": ["sandbox", "staging", "production"],
+    "purpose": "Constrain all third-party and cross-boundary communications to an isolated, explicitly authorized connector environment."
+  },
+  "decision": {
+    "default": "DENY",
+    "unknown_destination": "DENY",
+    "missing_identity": "DENY",
+    "missing_contract": "DENY",
+    "stale_approval": "DENY",
+    "policy_engine_unavailable": "DENY",
+    "production_authorization": false
+  },
+  "virtualization": {
+    "required": true,
+    "isolation_unit": "dedicated_vm_or_microvm_per_connector",
+    "container_only_isolation_accepted": false,
+    "separate_control_and_data_planes": true,
+    "no_host_network": true,
+    "no_host_device_access": true,
+    "no_container_runtime_socket": true,
+    "no_shared_writable_mounts_between_connectors": true,
+    "ephemeral_connector_workspace": true,
+    "immutable_pinned_base_images": true,
+    "east_west_connector_traffic": "DENY"
+  },
+  "network": {
+    "inbound_default": "DENY",
+    "egress_default": "DENY",
+    "direct_external_egress": false,
+    "required_egress_path": [
+      "isolated_connector_vm",
+      "policy_enforcement_point",
+      "central_egress_gateway",
+      "approved_external_endpoint"
+    ],
+    "allowed_external_protocols": ["HTTPS"],
+    "allowed_external_ports": [443],
+    "external_destinations": [],
+    "external_dns_from_connector_cells": false,
+    "dns_resolver": "controlled_private_resolver",
+    "reject_ip_literal_destinations": true,
+    "revalidate_each_redirect": true,
+    "revalidate_dns_resolution_at_connect_time": true,
+    "reject_loopback_private_link_local_multicast_and_metadata_ranges": true,
+    "ipv6_policy_must_match_ipv4_policy": true,
+    "webhook_ingress": "DISABLED_UNTIL_SEPARATELY_APPROVED",
+    "connector_listeners": false
+  },
+  "external_operations": {
+    "default_mode": "READ_ONLY",
+    "allowed_http_methods": ["GET", "HEAD"],
+    "state_changing_operations": false,
+    "allow_post_put_patch_delete_connect_trace": false,
+    "non_mutating_post_exceptions": "NONE",
+    "unapproved_api_operations": "DENY",
+    "redirects": "REAUTHORIZE_EACH_HOP",
+    "maximum_response_size_bytes": 10485760,
+    "maximum_request_rate_per_connector": 30,
+    "maximum_concurrent_requests_per_connector": 5
+  },
+  "identity_and_secrets": {
+    "workload_identity_required": true,
+    "mutual_tls_between_internal_services": true,
+    "short_lived_scoped_credentials": true,
+    "credential_source": "approved_secret_manager",
+    "credentials_in_source_control": false,
+    "credentials_in_logs": false,
+    "credential_sharing_between_connectors": false,
+    "human_approval_for_new_destination_or_scope": true
+  },
+  "data_protection": {
+    "external_payloads_are_untrusted": true,
+    "data_minimization_required": true,
+    "sensitive_data_egress": "DENY_UNLESS_EXPLICITLY_APPROVED",
+    "redaction_and_dlp_before_egress": true,
+    "malformed_or_oversized_payloads": "QUARANTINE",
+    "content_type_and_schema_validation": true,
+    "encryption_in_transit": "TLS_1_2_MINIMUM_TLS_1_3_PREFERRED",
+    "certificate_validation": "REQUIRED"
+  },
+  "audit_and_monitoring": {
+    "log_every_connection_decision": true,
+    "log_destination_identity_method_and_policy_version": true,
+    "correlation_id_required": true,
+    "append_only_remote_audit_sink": true,
+    "secret_redaction_required": true,
+    "clock_synchronization_required": true,
+    "alert_on_policy_bypass_or_denial_spike": true,
+    "audit_sink_unavailable": "HOLD_NEW_EXTERNAL_REQUESTS"
+  },
+  "operations": {
+    "global_egress_kill_switch": true,
+    "per_connector_disable_switch": true,
+    "quarantine_on_compromise_or_policy_violation": true,
+    "automatic_recovery_without_review": false,
+    "external_write_authority": false,
+    "production_deployment": "HOLD"
+  },
+  "acceptance": {
+    "required_before_enforcement_claim": [
+      "deployed_virtualization_and_network_boundary_evidence",
+      "deny_all_ingress_and_egress_test",
+      "gateway_only_egress_test",
+      "unapproved_destination_denial_test",
+      "ipv4_and_ipv6_parity_test",
+      "dns_and_redirect_revalidation_test",
+      "cross_connector_isolation_test",
+      "credential_scope_and_expiry_test",
+      "read_only_operation_test",
+      "payload_dlp_and_redaction_test",
+      "immutable_audit_delivery_test",
+      "kill_switch_and_quarantine_drill",
+      "independent_security_review"
+    ],
+    "missing_evidence_result": "HOLD",
+    "limited_test_is_not_full_isolation": true
+  }
+}
