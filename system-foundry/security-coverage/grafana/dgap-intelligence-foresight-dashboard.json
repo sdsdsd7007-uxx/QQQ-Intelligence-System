@@ -340,9 +340,9 @@
     },
     {
       "id": 5,
-      "title": "Reasoning by Type & Status",
+      "title": "Reasoning Confidence by Type & Status",
       "type": "table",
-      "description": "",
+      "description": "Four-factor evidence-grounded confidence; missing evidence/test/source-reliability factors remain NULL.",
       "datasource": {
         "type": "postgres",
         "uid": "${DS_POSTGRES}"
@@ -391,7 +391,7 @@
         {
           "refId": "A",
           "format": "table",
-          "rawSql": "SELECT reasoning_type,status,COUNT(*) records,ROUND(AVG(confidence_score),2) mean_confidence FROM ${schema_name:raw}.aios_reasoning_chains WHERE created_at>now()-interval '30 days' GROUP BY 1,2 ORDER BY records DESC",
+          "rawSql": "SELECT r.reasoning_type,r.status,COUNT(*) records,ROUND(AVG(c.evidence_grounded_confidence),2) evidence_grounded_confidence FROM ${schema_name:raw}.aios_reasoning_chains r LEFT JOIN ${schema_name:raw}.v_aios_reasoning_confidence c USING(reasoning_id) WHERE r.created_at>now()-interval '30 days' GROUP BY 1,2 ORDER BY records DESC",
           "editorMode": "code",
           "datasource": {
             "type": "postgres",
