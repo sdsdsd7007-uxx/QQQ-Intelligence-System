@@ -99,12 +99,12 @@
       "id": 2,
       "type": "stat",
       "title": "Trust Index",
-      "description": "",
+      "description": "Equal-weight average of five required trust dimensions; missing component means UNKNOWN.",
       "gridPos": {
         "x": 4,
         "y": 0,
         "w": 4,
-        "h": "percent"
+        "h": 5
       },
       "datasource": {
         "type": "postgres",
@@ -119,7 +119,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "Equal-weight average of five required trust dimensions; missing component means UNKNOWN.",
+          "unit": "percent",
           "min": 0,
           "noValue": "UNKNOWN",
           "thresholds": {
@@ -166,7 +166,7 @@
         "x": 8,
         "y": 0,
         "w": 4,
-        "h": "percent"
+        "h": 5
       },
       "datasource": {
         "type": "postgres",
@@ -228,7 +228,7 @@
         "x": 12,
         "y": 0,
         "w": 4,
-        "h": "percent"
+        "h": 5
       },
       "datasource": {
         "type": "postgres",
@@ -290,7 +290,7 @@
         "x": 16,
         "y": 0,
         "w": 4,
-        "h": "percent"
+        "h": 5
       },
       "datasource": {
         "type": "postgres",
@@ -347,12 +347,12 @@
       "id": 6,
       "type": "stat",
       "title": "Critical Unassured Claims",
-      "description": "",
+      "description": "Any critical unassured claim should be triaged; this is not an automatic deployment decision.",
       "gridPos": {
         "x": 20,
         "y": 0,
         "w": 4,
-        "h": "none"
+        "h": 5
       },
       "datasource": {
         "type": "postgres",
@@ -367,7 +367,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "Any critical unassured claim should be triaged; this is not an automatic deployment decision.",
+          "unit": "none",
           "min": 0,
           "noValue": "UNKNOWN",
           "thresholds": {
