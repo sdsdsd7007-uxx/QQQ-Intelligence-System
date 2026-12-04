@@ -6,202 +6,641 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "policy_id", "policy_version", "status", "scope", "decision",
-    "virtualization", "network", "external_operations", "identity_and_secrets",
-    "data_protection", "audit_and_monitoring", "operations", "acceptance"
+    "policy_id",
+    "policy_version",
+    "status",
+    "scope",
+    "decision",
+    "virtualization",
+    "network",
+    "external_operations",
+    "identity_and_secrets",
+    "data_protection",
+    "audit_and_monitoring",
+    "operations",
+    "acceptance"
   ],
   "properties": {
-    "policy_id": { "type": "string", "minLength": 1 },
-    "policy_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
-    "status": { "const": "PROPOSED_NOT_ENFORCED" },
+    "policy_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policy_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "status": {
+      "const": "PROPOSED_NOT_ENFORCED"
+    },
     "scope": {
       "type": "object",
-      "required": ["systems", "environments", "purpose"],
+      "required": [
+        "systems",
+        "environments",
+        "purpose"
+      ],
       "properties": {
-        "systems": { "type": "array", "uniqueItems": true, "items": { "enum": ["Q", "Z", "QZ", "QQQ", "SIN"] } },
-        "environments": { "type": "array", "uniqueItems": true, "items": { "enum": ["sandbox", "staging", "production"] } },
-        "purpose": { "type": "string", "minLength": 1 }
+        "systems": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "Q",
+              "Z",
+              "QZ",
+              "QQQ",
+              "SIN"
+            ]
+          }
+        },
+        "environments": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "sandbox",
+              "staging",
+              "production"
+            ]
+          }
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        }
       },
       "additionalProperties": false
     },
     "decision": {
       "type": "object",
-      "required": ["default", "unknown_destination", "missing_identity", "missing_contract", "stale_approval", "policy_engine_unavailable", "production_authorization"],
+      "required": [
+        "default",
+        "unknown_destination",
+        "missing_identity",
+        "missing_contract",
+        "stale_approval",
+        "policy_engine_unavailable",
+        "production_authorization"
+      ],
       "properties": {
-        "default": { "const": "DENY" },
-        "unknown_destination": { "const": "DENY" },
-        "missing_identity": { "const": "DENY" },
-        "missing_contract": { "const": "DENY" },
-        "stale_approval": { "const": "DENY" },
-        "policy_engine_unavailable": { "const": "DENY" },
-        "production_authorization": { "const": false }
+        "default": {
+          "const": "DENY"
+        },
+        "unknown_destination": {
+          "const": "DENY"
+        },
+        "missing_identity": {
+          "const": "DENY"
+        },
+        "missing_contract": {
+          "const": "DENY"
+        },
+        "stale_approval": {
+          "const": "DENY"
+        },
+        "policy_engine_unavailable": {
+          "const": "DENY"
+        },
+        "production_authorization": {
+          "const": false
+        }
       },
       "additionalProperties": false
     },
     "virtualization": {
       "type": "object",
-      "required": ["required", "isolation_unit", "container_only_isolation_accepted", "separate_control_and_data_planes", "no_host_network", "no_host_device_access", "no_container_runtime_socket", "no_shared_writable_mounts_between_connectors", "ephemeral_connector_workspace", "immutable_pinned_base_images", "east_west_connector_traffic"],
+      "required": [
+        "required",
+        "isolation_unit",
+        "container_only_isolation_accepted",
+        "separate_control_and_data_planes",
+        "no_host_network",
+        "no_host_device_access",
+        "no_container_runtime_socket",
+        "no_shared_writable_mounts_between_connectors",
+        "ephemeral_connector_workspace",
+        "immutable_pinned_base_images",
+        "east_west_connector_traffic"
+      ],
       "properties": {
-        "required": { "const": true },
-        "isolation_unit": { "const": "dedicated_vm_or_microvm_per_connector" },
-        "container_only_isolation_accepted": { "const": false },
-        "separate_control_and_data_planes": { "const": true },
-        "no_host_network": { "const": true },
-        "no_host_device_access": { "const": true },
-        "no_container_runtime_socket": { "const": true },
-        "no_shared_writable_mounts_between_connectors": { "const": true },
-        "ephemeral_connector_workspace": { "const": true },
-        "immutable_pinned_base_images": { "const": true },
-        "east_west_connector_traffic": { "const": "DENY" }
+        "required": {
+          "const": true
+        },
+        "isolation_unit": {
+          "const": "dedicated_vm_or_microvm_per_connector"
+        },
+        "container_only_isolation_accepted": {
+          "const": false
+        },
+        "separate_control_and_data_planes": {
+          "const": true
+        },
+        "no_host_network": {
+          "const": true
+        },
+        "no_host_device_access": {
+          "const": true
+        },
+        "no_container_runtime_socket": {
+          "const": true
+        },
+        "no_shared_writable_mounts_between_connectors": {
+          "const": true
+        },
+        "ephemeral_connector_workspace": {
+          "const": true
+        },
+        "immutable_pinned_base_images": {
+          "const": true
+        },
+        "east_west_connector_traffic": {
+          "const": "DENY"
+        }
       },
       "additionalProperties": false
     },
     "network": {
       "type": "object",
-      "required": ["inbound_default", "egress_default", "direct_external_egress", "required_egress_path", "allowed_external_protocols", "allowed_external_ports", "external_destinations", "external_dns_from_connector_cells", "dns_resolver", "reject_ip_literal_destinations", "revalidate_each_redirect", "revalidate_dns_resolution_at_connect_time", "reject_loopback_private_link_local_multicast_and_metadata_ranges", "ipv6_policy_must_match_ipv4_policy", "webhook_ingress", "connector_listeners"],
+      "required": [
+        "inbound_default",
+        "egress_default",
+        "direct_external_egress",
+        "required_egress_path",
+        "allowed_external_protocols",
+        "allowed_external_ports",
+        "external_destinations",
+        "external_dns_from_connector_cells",
+        "dns_resolver",
+        "reject_ip_literal_destinations",
+        "revalidate_each_redirect",
+        "revalidate_dns_resolution_at_connect_time",
+        "reject_loopback_private_link_local_multicast_and_metadata_ranges",
+        "ipv6_policy_must_match_ipv4_policy",
+        "webhook_ingress",
+        "connector_listeners"
+      ],
       "properties": {
-        "inbound_default": { "const": "DENY" },
-        "egress_default": { "const": "DENY" },
-        "direct_external_egress": { "const": false },
-        "required_egress_path": { "const": ["isolated_connector_vm", "policy_enforcement_point", "central_egress_gateway", "approved_external_endpoint"] },
-        "allowed_external_protocols": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "const": "HTTPS" } },
-        "allowed_external_ports": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "const": 443 } },
+        "inbound_default": {
+          "const": "DENY"
+        },
+        "egress_default": {
+          "const": "DENY"
+        },
+        "direct_external_egress": {
+          "const": false
+        },
+        "required_egress_path": {
+          "const": [
+            "isolated_connector_vm",
+            "policy_enforcement_point",
+            "central_egress_gateway",
+            "approved_external_endpoint"
+          ]
+        },
+        "allowed_external_protocols": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "const": "HTTPS"
+          }
+        },
+        "allowed_external_ports": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "const": 443
+          }
+        },
         "external_destinations": {
           "type": "array",
           "maxItems": 100,
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["destination_id", "origin", "path_prefixes", "owner", "requested_by", "approved_by", "approval_reference", "approved_at", "expires_at", "systems", "allowed_methods", "allowed_data_classes", "credential_profile_id", "purpose"],
+            "required": [
+              "destination_id",
+              "origin",
+              "path_prefixes",
+              "owner",
+              "requested_by",
+              "approved_by",
+              "approval_reference",
+              "approved_at",
+              "expires_at",
+              "systems",
+              "allowed_methods",
+              "allowed_data_classes",
+              "credential_profile_id",
+              "purpose",
+              "api_contract_reference",
+              "semantics_review_reference",
+              "operation_semantics",
+              "idempotent",
+              "allowed_query_parameters",
+              "max_response_bytes",
+              "max_concurrency",
+              "rate_limit_per_minute",
+              "redirect_policy"
+            ],
             "properties": {
-              "destination_id": { "type": "string", "minLength": 3, "maxLength": 100 },
-              "origin": { "type": "string", "format": "uri", "pattern": "^https://[A-Za-z0-9.-]+(?::443)?$" },
-              "path_prefixes": { "type": "array", "minItems": 1, "maxItems": 20, "uniqueItems": true, "items": { "type": "string", "pattern": "^/" } },
-              "owner": { "type": "string", "minLength": 2 },
-              "requested_by": { "type": "string", "minLength": 2 },
-              "approved_by": { "type": "string", "minLength": 2 },
-              "approval_reference": { "type": "string", "minLength": 3 },
-              "approved_at": { "type": "string", "format": "date-time" },
-              "expires_at": { "type": "string", "format": "date-time" },
-              "systems": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["Q", "Z", "QZ", "QQQ", "SIN"] } },
-              "allowed_methods": { "const": ["GET", "HEAD"] },
-              "allowed_data_classes": { "const": ["PUBLIC"] },
-              "credential_profile_id": { "type": "string", "minLength": 3 },
-              "purpose": { "type": "string", "minLength": 10 }
+              "destination_id": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 100
+              },
+              "origin": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://[A-Za-z0-9.-]+(?::443)?$"
+              },
+              "path_prefixes": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 20,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^/"
+                }
+              },
+              "owner": {
+                "type": "string",
+                "minLength": 2
+              },
+              "requested_by": {
+                "type": "string",
+                "minLength": 2
+              },
+              "approved_by": {
+                "type": "string",
+                "minLength": 2
+              },
+              "approval_reference": {
+                "type": "string",
+                "minLength": 3
+              },
+              "approved_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "expires_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "systems": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "enum": [
+                    "Q",
+                    "Z",
+                    "QZ",
+                    "QQQ",
+                    "SIN"
+                  ]
+                }
+              },
+              "allowed_methods": {
+                "const": [
+                  "GET",
+                  "HEAD"
+                ]
+              },
+              "allowed_data_classes": {
+                "const": [
+                  "PUBLIC"
+                ]
+              },
+              "credential_profile_id": {
+                "type": "string",
+                "minLength": 3
+              },
+              "purpose": {
+                "type": "string",
+                "minLength": 10
+              },
+              "api_contract_reference": {
+                "type": "string",
+                "minLength": 5
+              },
+              "semantics_review_reference": {
+                "type": "string",
+                "minLength": 5
+              },
+              "operation_semantics": {
+                "const": "VERIFIED_READ_ONLY_AND_SIDE_EFFECT_FREE"
+              },
+              "idempotent": {
+                "const": true
+              },
+              "allowed_query_parameters": {
+                "type": "array",
+                "maxItems": 50,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+                }
+              },
+              "max_response_bytes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10485760
+              },
+              "max_concurrency": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "rate_limit_per_minute": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 30
+              },
+              "redirect_policy": {
+                "const": "SAME_REGISTERED_ORIGIN_AFTER_REAUTHORIZE"
+              }
             }
           }
         },
-        "external_dns_from_connector_cells": { "const": false },
-        "dns_resolver": { "const": "controlled_private_resolver" },
-        "reject_ip_literal_destinations": { "const": true },
-        "revalidate_each_redirect": { "const": true },
-        "revalidate_dns_resolution_at_connect_time": { "const": true },
-        "reject_loopback_private_link_local_multicast_and_metadata_ranges": { "const": true },
-        "ipv6_policy_must_match_ipv4_policy": { "const": true },
-        "webhook_ingress": { "const": "DISABLED_UNTIL_SEPARATELY_APPROVED" },
-        "connector_listeners": { "const": false }
+        "external_dns_from_connector_cells": {
+          "const": false
+        },
+        "dns_resolver": {
+          "const": "controlled_private_resolver"
+        },
+        "reject_ip_literal_destinations": {
+          "const": true
+        },
+        "revalidate_each_redirect": {
+          "const": true
+        },
+        "revalidate_dns_resolution_at_connect_time": {
+          "const": true
+        },
+        "reject_loopback_private_link_local_multicast_and_metadata_ranges": {
+          "const": true
+        },
+        "ipv6_policy_must_match_ipv4_policy": {
+          "const": true
+        },
+        "webhook_ingress": {
+          "const": "DISABLED_UNTIL_SEPARATELY_APPROVED"
+        },
+        "connector_listeners": {
+          "const": false
+        }
       },
       "additionalProperties": false
     },
     "external_operations": {
       "type": "object",
-      "required": ["default_mode", "allowed_http_methods", "state_changing_operations", "allow_post_put_patch_delete_connect_trace", "non_mutating_post_exceptions", "unapproved_api_operations", "redirects", "maximum_response_size_bytes", "maximum_request_rate_per_connector", "maximum_concurrent_requests_per_connector"],
+      "required": [
+        "default_mode",
+        "allowed_http_methods",
+        "state_changing_operations",
+        "allow_post_put_patch_delete_connect_trace",
+        "non_mutating_post_exceptions",
+        "unapproved_api_operations",
+        "redirects",
+        "maximum_response_size_bytes",
+        "maximum_request_rate_per_connector",
+        "maximum_concurrent_requests_per_connector"
+      ],
       "properties": {
-        "default_mode": { "const": "READ_ONLY" },
-        "allowed_http_methods": { "const": ["GET", "HEAD"] },
-        "state_changing_operations": { "const": false },
-        "allow_post_put_patch_delete_connect_trace": { "const": false },
-        "non_mutating_post_exceptions": { "const": "NONE" },
-        "unapproved_api_operations": { "const": "DENY" },
-        "redirects": { "const": "REAUTHORIZE_EACH_HOP" },
-        "maximum_response_size_bytes": { "type": "integer", "minimum": 1, "maximum": 10485760 },
-        "maximum_request_rate_per_connector": { "type": "integer", "minimum": 1, "maximum": 30 },
-        "maximum_concurrent_requests_per_connector": { "type": "integer", "minimum": 1, "maximum": 5 }
+        "default_mode": {
+          "const": "READ_ONLY"
+        },
+        "allowed_http_methods": {
+          "const": [
+            "GET",
+            "HEAD"
+          ]
+        },
+        "state_changing_operations": {
+          "const": false
+        },
+        "allow_post_put_patch_delete_connect_trace": {
+          "const": false
+        },
+        "non_mutating_post_exceptions": {
+          "const": "NONE"
+        },
+        "unapproved_api_operations": {
+          "const": "DENY"
+        },
+        "redirects": {
+          "const": "REAUTHORIZE_EACH_HOP"
+        },
+        "maximum_response_size_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10485760
+        },
+        "maximum_request_rate_per_connector": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "maximum_concurrent_requests_per_connector": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        }
       },
       "additionalProperties": false
     },
     "identity_and_secrets": {
       "type": "object",
-      "required": ["workload_identity_required", "mutual_tls_between_internal_services", "short_lived_scoped_credentials", "credential_source", "credentials_in_source_control", "credentials_in_logs", "credential_sharing_between_connectors", "human_approval_for_new_destination_or_scope"],
+      "required": [
+        "workload_identity_required",
+        "mutual_tls_between_internal_services",
+        "short_lived_scoped_credentials",
+        "credential_source",
+        "credentials_in_source_control",
+        "credentials_in_logs",
+        "credential_sharing_between_connectors",
+        "human_approval_for_new_destination_or_scope"
+      ],
       "properties": {
-        "workload_identity_required": { "const": true },
-        "mutual_tls_between_internal_services": { "const": true },
-        "short_lived_scoped_credentials": { "const": true },
-        "credential_source": { "const": "approved_secret_manager" },
-        "credentials_in_source_control": { "const": false },
-        "credentials_in_logs": { "const": false },
-        "credential_sharing_between_connectors": { "const": false },
-        "human_approval_for_new_destination_or_scope": { "const": true }
+        "workload_identity_required": {
+          "const": true
+        },
+        "mutual_tls_between_internal_services": {
+          "const": true
+        },
+        "short_lived_scoped_credentials": {
+          "const": true
+        },
+        "credential_source": {
+          "const": "approved_secret_manager"
+        },
+        "credentials_in_source_control": {
+          "const": false
+        },
+        "credentials_in_logs": {
+          "const": false
+        },
+        "credential_sharing_between_connectors": {
+          "const": false
+        },
+        "human_approval_for_new_destination_or_scope": {
+          "const": true
+        }
       },
       "additionalProperties": false
     },
     "data_protection": {
       "type": "object",
-      "required": ["external_payloads_are_untrusted", "data_minimization_required", "sensitive_data_egress", "redaction_and_dlp_before_egress", "malformed_or_oversized_payloads", "content_type_and_schema_validation", "encryption_in_transit", "certificate_validation"],
+      "required": [
+        "external_payloads_are_untrusted",
+        "data_minimization_required",
+        "sensitive_data_egress",
+        "redaction_and_dlp_before_egress",
+        "malformed_or_oversized_payloads",
+        "content_type_and_schema_validation",
+        "encryption_in_transit",
+        "certificate_validation"
+      ],
       "properties": {
-        "external_payloads_are_untrusted": { "const": true },
-        "data_minimization_required": { "const": true },
-        "sensitive_data_egress": { "const": "DENY_UNLESS_EXPLICITLY_APPROVED" },
-        "redaction_and_dlp_before_egress": { "const": true },
-        "malformed_or_oversized_payloads": { "const": "QUARANTINE" },
-        "content_type_and_schema_validation": { "const": true },
-        "encryption_in_transit": { "const": "TLS_1_2_MINIMUM_TLS_1_3_PREFERRED" },
-        "certificate_validation": { "const": "REQUIRED" }
+        "external_payloads_are_untrusted": {
+          "const": true
+        },
+        "data_minimization_required": {
+          "const": true
+        },
+        "sensitive_data_egress": {
+          "const": "DENY_UNLESS_EXPLICITLY_APPROVED"
+        },
+        "redaction_and_dlp_before_egress": {
+          "const": true
+        },
+        "malformed_or_oversized_payloads": {
+          "const": "QUARANTINE"
+        },
+        "content_type_and_schema_validation": {
+          "const": true
+        },
+        "encryption_in_transit": {
+          "const": "TLS_1_2_MINIMUM_TLS_1_3_PREFERRED"
+        },
+        "certificate_validation": {
+          "const": "REQUIRED"
+        }
       },
       "additionalProperties": false
     },
     "audit_and_monitoring": {
       "type": "object",
-      "required": ["log_every_connection_decision", "log_destination_identity_method_and_policy_version", "correlation_id_required", "append_only_remote_audit_sink", "secret_redaction_required", "clock_synchronization_required", "alert_on_policy_bypass_or_denial_spike", "audit_sink_unavailable"],
+      "required": [
+        "log_every_connection_decision",
+        "log_destination_identity_method_and_policy_version",
+        "correlation_id_required",
+        "append_only_remote_audit_sink",
+        "secret_redaction_required",
+        "clock_synchronization_required",
+        "alert_on_policy_bypass_or_denial_spike",
+        "audit_sink_unavailable"
+      ],
       "properties": {
-        "log_every_connection_decision": { "const": true },
-        "log_destination_identity_method_and_policy_version": { "const": true },
-        "correlation_id_required": { "const": true },
-        "append_only_remote_audit_sink": { "const": true },
-        "secret_redaction_required": { "const": true },
-        "clock_synchronization_required": { "const": true },
-        "alert_on_policy_bypass_or_denial_spike": { "const": true },
-        "audit_sink_unavailable": { "const": "HOLD_NEW_EXTERNAL_REQUESTS" }
+        "log_every_connection_decision": {
+          "const": true
+        },
+        "log_destination_identity_method_and_policy_version": {
+          "const": true
+        },
+        "correlation_id_required": {
+          "const": true
+        },
+        "append_only_remote_audit_sink": {
+          "const": true
+        },
+        "secret_redaction_required": {
+          "const": true
+        },
+        "clock_synchronization_required": {
+          "const": true
+        },
+        "alert_on_policy_bypass_or_denial_spike": {
+          "const": true
+        },
+        "audit_sink_unavailable": {
+          "const": "HOLD_NEW_EXTERNAL_REQUESTS"
+        }
       },
       "additionalProperties": false
     },
     "operations": {
       "type": "object",
-      "required": ["global_egress_kill_switch", "per_connector_disable_switch", "quarantine_on_compromise_or_policy_violation", "automatic_recovery_without_review", "external_write_authority", "production_deployment"],
+      "required": [
+        "global_egress_kill_switch",
+        "per_connector_disable_switch",
+        "quarantine_on_compromise_or_policy_violation",
+        "automatic_recovery_without_review",
+        "external_write_authority",
+        "production_deployment"
+      ],
       "properties": {
-        "global_egress_kill_switch": { "const": true },
-        "per_connector_disable_switch": { "const": true },
-        "quarantine_on_compromise_or_policy_violation": { "const": true },
-        "automatic_recovery_without_review": { "const": false },
-        "external_write_authority": { "const": false },
-        "production_deployment": { "const": "HOLD" }
+        "global_egress_kill_switch": {
+          "const": true
+        },
+        "per_connector_disable_switch": {
+          "const": true
+        },
+        "quarantine_on_compromise_or_policy_violation": {
+          "const": true
+        },
+        "automatic_recovery_without_review": {
+          "const": false
+        },
+        "external_write_authority": {
+          "const": false
+        },
+        "production_deployment": {
+          "const": "HOLD"
+        }
       },
       "additionalProperties": false
     },
     "acceptance": {
       "type": "object",
-      "required": ["required_before_enforcement_claim", "missing_evidence_result", "limited_test_is_not_full_isolation"],
+      "required": [
+        "required_before_enforcement_claim",
+        "missing_evidence_result",
+        "limited_test_is_not_full_isolation"
+      ],
       "properties": {
         "required_before_enforcement_claim": {
-          "type": "array", "minItems": 13, "uniqueItems": true,
-          "items": { "enum": [
-            "deployed_virtualization_and_network_boundary_evidence",
-            "deny_all_ingress_and_egress_test",
-            "gateway_only_egress_test",
-            "unapproved_destination_denial_test",
-            "ipv4_and_ipv6_parity_test",
-            "dns_and_redirect_revalidation_test",
-            "cross_connector_isolation_test",
-            "credential_scope_and_expiry_test",
-            "read_only_operation_test",
-            "payload_dlp_and_redaction_test",
-            "immutable_audit_delivery_test",
-            "kill_switch_and_quarantine_drill",
-            "independent_security_review"
-          ]}
+          "type": "array",
+          "minItems": 13,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "deployed_virtualization_and_network_boundary_evidence",
+              "deny_all_ingress_and_egress_test",
+              "gateway_only_egress_test",
+              "unapproved_destination_denial_test",
+              "ipv4_and_ipv6_parity_test",
+              "dns_and_redirect_revalidation_test",
+              "cross_connector_isolation_test",
+              "credential_scope_and_expiry_test",
+              "read_only_operation_test",
+              "payload_dlp_and_redaction_test",
+              "immutable_audit_delivery_test",
+              "kill_switch_and_quarantine_drill",
+              "independent_security_review"
+            ]
+          }
         },
-        "missing_evidence_result": { "const": "HOLD" },
-        "limited_test_is_not_full_isolation": { "const": true }
+        "missing_evidence_result": {
+          "const": "HOLD"
+        },
+        "limited_test_is_not_full_isolation": {
+          "const": true
+        }
       },
       "additionalProperties": false
     }
