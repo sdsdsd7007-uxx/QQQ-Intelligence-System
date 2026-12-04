@@ -12,7 +12,7 @@ Every connection crossing the Q / Z / QZ / QQQ / SIN trust boundary must origina
 
 The existing SIN↔QQQ relationship is preserved as an existing relationship to verify. This policy does not create a duplicate SIN integration, infer that it is live, or grant it new authority.
 
-This is a security target architecture and repository policy contract. It is **not** evidence that a virtual network, hypervisor, gateway, firewall, proxy, identity service, or deployed connector cell currently exists.
+This is a security target architecture and repository policy contract. It is not evidence that a virtual network, hypervisor, gateway, firewall, proxy, identity service, or deployed connector cell currently exists.
 
 ## 2. Target architecture
 
