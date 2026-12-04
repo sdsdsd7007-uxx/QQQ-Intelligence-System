@@ -43,7 +43,7 @@ The network firewall or virtual network policy must enforce this boundary indepe
 
 ## 4. External operations — read-only
 
-All external connections start in READ_ONLY mode. The default allowed HTTP methods are GET and HEAD only. State-changing operations, writes, administrative operations, remote shell, file upload, arbitrary callback and control-plane commands are denied. There are no exceptions in the initial policy.
+All external connections start in READ_ONLY mode. The default allowed HTTP methods are GET and HEAD only. State-changing operations, writes, administrative operations, remote shell, file upload, arbitrary callback and control-plane commands are denied. There are no exceptions in the initial policy.\n\nAn HTTP verb is not proof of harmless semantics: a poorly designed GET endpoint can still mutate remote state. Before onboarding a destination, independently verify the exact endpoint and parameter contract, confirm that the operation is read-only, idempotent and side-effect-free, and record the API-contract and semantic-review references in its time-limited approval record. Reject endpoints whose effects cannot be established.
 
 Some vendors expose read queries through POST. Those are still blocked by this baseline. A future exception would require a separate versioned contract proving that the exact endpoint is non-mutating, narrow credentials, independent security review and explicit approval. No implicit exception is allowed.
 
