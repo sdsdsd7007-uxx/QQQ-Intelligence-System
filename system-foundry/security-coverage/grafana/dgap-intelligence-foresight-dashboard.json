@@ -60,9 +60,9 @@
   "panels": [
     {
       "id": 1,
-      "title": "Trust Index",
+      "title": "AIOS Fitness Index",
       "type": "stat",
-      "description": "Only populated when the underlying trust dimensions are complete.",
+      "description": "Nine-dimension weighted index; NULL while evidence is incomplete or a critical control gate is open.",
       "datasource": {
         "type": "postgres",
         "uid": "${DS_POSTGRES}"
@@ -70,7 +70,77 @@
       "gridPos": {
         "x": 0,
         "y": 0,
-        "w": 6,
+        "w": 5,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 50
+              },
+              {
+                "color": "green",
+                "value": 80
+              }
+            ]
+          },
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT aios_fitness_index AS value FROM ${schema_name:raw}.v_aios_fitness_index",
+          "editorMode": "code",
+          "datasource": {
+            "type": "postgres",
+            "uid": "${DS_POSTGRES}"
+          }
+        }
+      ],
+      "transparent": false
+    },
+    {
+      "id": 2,
+      "title": "Trust Index",
+      "type": "stat",
+      "description": "",
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRES}"
+      },
+      "gridPos": {
+        "x": 5,
+        "y": 0,
+        "w": 5,
         "h": 4
       },
       "fieldConfig": {
@@ -129,76 +199,6 @@
       "transparent": false
     },
     {
-      "id": 2,
-      "title": "Reasoning Confidence",
-      "type": "stat",
-      "description": "",
-      "datasource": {
-        "type": "postgres",
-        "uid": "${DS_POSTGRES}"
-      },
-      "gridPos": {
-        "x": 6,
-        "y": 0,
-        "w": 4,
-        "h": 4
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "percent",
-          "color": {
-            "mode": "thresholds"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "red",
-                "value": null
-              },
-              {
-                "color": "orange",
-                "value": 50
-              },
-              {
-                "color": "green",
-                "value": 80
-              }
-            ]
-          },
-          "custom": {}
-        },
-        "overrides": []
-      },
-      "options": {
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "orientation": "auto",
-        "textMode": "auto",
-        "colorMode": "value",
-        "graphMode": "area",
-        "justifyMode": "auto"
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "format": "table",
-          "rawSql": "SELECT ROUND(AVG(confidence_score),2) value FROM ${schema_name:raw}.aios_reasoning_chains WHERE created_at>now()-interval '30 days'",
-          "editorMode": "code",
-          "datasource": {
-            "type": "postgres",
-            "uid": "${DS_POSTGRES}"
-          }
-        }
-      ],
-      "transparent": false
-    },
-    {
       "id": 3,
       "title": "Systemic Risk Index",
       "type": "stat",
@@ -210,7 +210,7 @@
       "gridPos": {
         "x": 10,
         "y": 0,
-        "w": 3,
+        "w": 5,
         "h": 4
       },
       "fieldConfig": {
@@ -278,7 +278,7 @@
         "uid": "${DS_POSTGRES}"
       },
       "gridPos": {
-        "x": 13,
+        "x": 15,
         "y": 0,
         "w": 5,
         "h": 4
@@ -973,6 +973,47 @@
         }
       ],
       "transparent": false
+    },
+    {
+      "id": 15,
+      "title": "Fitness Gate State",
+      "type": "table",
+      "description": "Critical-control gate and evidence completeness state behind AIOS Fitness.",
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRES}"
+      },
+      "gridPos": {
+        "x": 20,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT fitness_state,security_fitness,failed_critical_controls,measured_dimensions,scored_dimensions FROM ${schema_name:raw}.v_aios_fitness_index",
+          "editorMode": "code",
+          "datasource": {
+            "type": "postgres",
+            "uid": "${DS_POSTGRES}"
+          }
+        }
+      ]
     }
   ],
   "refresh": "1m",
