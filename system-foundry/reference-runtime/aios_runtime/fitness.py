@@ -23,11 +23,13 @@ class FitnessInput(BaseModel):
     correctness: float = Field(ge=0, le=100)
     security_privacy: float = Field(ge=0, le=100)
     policy_compliance: float = Field(ge=0, le=100)
-    reliability_recovery: float = Field(ge=0, le=100)
+    reliability: float = Field(ge=0, le=100)
+    resilience: float = Field(ge=0, le=100)
+    observability: float = Field(ge=0, le=100)
     evidence_provenance: float = Field(ge=0, le=100)
     learning_validity: float = Field(ge=0, le=100)
     maintainability: float = Field(ge=0, le=100)
-    efficiency: float = Field(ge=0, le=100)
+    cost_efficiency: float = Field(ge=0, le=100)
     measured_value: float = Field(ge=0, le=100)
     confidence: float = Field(ge=0, le=100)
     sample_size: int = Field(ge=0)
@@ -52,18 +54,20 @@ class FitnessAssessment(BaseModel):
 
 
 class FitnessEvaluator:
-    """Weighted vector; critical failures/unknowns cannot be averaged away."""
+    """Weighted quality vector; critical failures/unknowns cannot be averaged away."""
 
     DEFAULT_WEIGHTS = {
-        "correctness": 0.18,
-        "security_privacy": 0.16,
-        "policy_compliance": 0.16,
-        "reliability_recovery": 0.14,
-        "evidence_provenance": 0.12,
-        "learning_validity": 0.08,
+        "correctness": 0.13,
+        "security_privacy": 0.14,
+        "policy_compliance": 0.13,
+        "reliability": 0.12,
+        "resilience": 0.08,
+        "observability": 0.10,
+        "evidence_provenance": 0.10,
+        "learning_validity": 0.06,
         "maintainability": 0.06,
-        "efficiency": 0.05,
-        "measured_value": 0.05,
+        "cost_efficiency": 0.04,
+        "measured_value": 0.04,
     }
 
     def __init__(self, weights: Mapping[str, float] | None = None) -> None:
@@ -108,10 +112,12 @@ class FitnessEvaluator:
 
 
 class WisdomAssessment(BaseModel):
-    """All five numeric inputs are on a declared 0..100 scale."""
+    """All seven numeric inputs use 0..100 scales; truth/clarity are explicit."""
 
     model_config = ConfigDict(frozen=True, extra="forbid", strict=True)
 
+    truth_score: float = Field(ge=0, le=100)
+    clarity_score: float = Field(ge=0, le=100)
     benefit: float = Field(ge=0, le=100)
     confidence: float = Field(ge=0, le=100)
     reversibility: float = Field(ge=0, le=100)
@@ -120,14 +126,22 @@ class WisdomAssessment(BaseModel):
 
     @model_validator(mode="after")
     def finite_values(self) -> "WisdomAssessment":
-        values = [self.benefit, self.confidence, self.reversibility, self.risk, self.cost]
+        values = [
+            self.truth_score, self.clarity_score, self.benefit, self.confidence,
+            self.reversibility, self.risk, self.cost,
+        ]
         if any(value != value or value in (float("inf"), float("-inf")) for value in values):
             raise ValueError("all wisdom inputs must be finite")
         return self
 
     @property
     def wisdom_index(self) -> float:
+        # Truth and clarity are explicit factors, not inferred from model confidence.
         raw = (
-            self.benefit * (self.confidence / 100.0) * (self.reversibility / 100.0)
+            (self.truth_score / 100.0)
+            * (self.clarity_score / 100.0)
+            * self.benefit
+            * (self.confidence / 100.0)
+            * (self.reversibility / 100.0)
         ) / (max(self.risk, 1.0) / 100.0) / (max(self.cost, 1.0) / 100.0)
         return round(min(100.0, raw), 2)
