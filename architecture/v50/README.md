@@ -86,3 +86,16 @@ curl -X POST http://127.0.0.1:8787/v1/agent-jobs \
 ## Applying the SQL
 
 Do not apply `model/enterprise-v50.sql` to a shared or production database directly. First validate it on a disposable PostgreSQL 17 database, obtain a SQL/security review, test tenant isolation and migration rollback, then prepare a separate migration with the actual Q identity provider and reviewed least-privilege policies. This reference DDL intentionally creates no API-role grants or RLS policies.
+
+## Strategic autopilots
+
+- `autopilots/autopilot-catalogue.json`: ten operational workflows such as evidence sentinel, KPI steward and scenario lab.
+- `autopilots/strategic-autopilot-layer.json`: ten executive-facing copilots: Truth, Knowledge, Principles, Contradictions, Wisdom, Governance, Future Readiness, Risk, Decision Quality and Continuous Improvement. Each reuses the existing operational units; no duplicate services or root systems are created.
+- `autopilots/strategic-autopilot-speaker-notes.md`: presenter notes and control explanations for each strategic copilot.
+- `autopilots/autopilot-maturity-roadmap.json`: six acceptance-based maturity levels (M0–M5); no calendar dates or achieved levels are assumed.
+- `autopilots/autopilot-dashboard.html`: executive autopilot dashboard. Every autopilot starts UNASSESSED; no green status is fabricated.
+- `control-plane/autopilot-planner.js`: resolves transitive dependencies, validates unit-specific contexts and policy/role limits, then records a proposal-only plan.
+
+Local API routes include `/autopilots`, `/v1/autopilots`, `/v1/autopilot-maturity`, `/v1/autopilot-speaker-notes`, `/v1/autopilots/plan`, and `/v1/autopilot-plans`.
+
+A plan request must include scoped context for each operational unit in the resolved dependency graph, with evidence references and a unique idempotency key. Missing inputs, blocked dependencies or policy failures produce HOLD. A complete plan is still a proposal; this API has no scheduler or worker.
