@@ -137,8 +137,19 @@ function buildAutopilotPlan(input, plans = new Map(), now = new Date()) {
     return { decision: 'HOLD', reason: 'Context supplied for a unit outside the resolved dependency composition.', unexpected_contexts: unexpectedContexts };
   }
 
+  const requestFingerprint = fingerprint({
+    strategic_autopilot_id: input.strategic_autopilot_id,
+    actor: input.actor,
+    tenant_id: input.tenant_id,
+    correlation_id: input.correlation_id,
+    network: input.network,
+    context_by_autopilot: input.context_by_autopilot
+  });
   const existing = plans.get(input.idempotency_key);
-  if (existing) return { decision: 'IDEMPOTENT_REPLAY', plan: existing };
+  if (existing) {
+    if (existing.input_fingerprint === requestFingerprint) return { decision: 'IDEMPOTENT_REPLAY', plan: existing };
+    return { decision: 'HOLD', reason: 'Idempotency key was already used with a different plan payload.' };
+  }
 
   const taskStates = new Map();
   const tasks = [];
@@ -195,6 +206,8 @@ function buildAutopilotPlan(input, plans = new Map(), now = new Date()) {
       dependencies: unit.dependencies || [],
       input_fingerprint: context ? fingerprint(context) : null,
       required_inputs: unit.required_inputs,
+      evidence_status: 'NOT_VERIFIED',
+      preflight_status: 'SCHEMA_AND_ROLE_POLICY_ONLY',
       state,
       policy_decision: policy ? policy.decision : 'NOT_EVALUATED',
       execution_authorized: false,
@@ -214,7 +227,9 @@ function buildAutopilotPlan(input, plans = new Map(), now = new Date()) {
     correlation_id: input.correlation_id,
     requester_ref: input.actor,
     idempotency_key: input.idempotency_key,
-    input_fingerprint: fingerprint(input.context_by_autopilot),
+    input_fingerprint: requestFingerprint,
+    evidence_status: 'NOT_VERIFIED',
+    evidence_validation: 'NOT_PERFORMED_NO_SOURCE_CONNECTOR',
     state: blocked.length ? 'HOLD' : 'PROPOSED_NOT_EXECUTED',
     tasks,
     task_count: tasks.length,
@@ -229,6 +244,7 @@ function buildAutopilotPlan(input, plans = new Map(), now = new Date()) {
       'Plan creation does not start a worker, queue or scheduler.',
       'Identity and role labels are not cryptographically authenticated by this local prototype.',
       'All tasks remain proposals; no source data is changed.',
+      'Required input shapes and local role policy are checked; referenced evidence content is not fetched or verified.',
       'A complete proposal is not approval or release authorization.'
     ]
   });
