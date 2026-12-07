@@ -53,28 +53,30 @@ test('dependency cache remains bounded and refreshes recently used entries', () 
   const { OPERATIONAL_CATALOGUE } = require('../architecture/v50/control-plane/autopilot-planner');
   const ids = OPERATIONAL_CATALOGUE.autopilots.map((item) => item.autopilot_id);
   const hotKey = [ids[0]];
-  resolveDependencyOrder(hotKey);
   const before = getDependencyCacheStats();
+  const generatedKeys = [];
 
-  let generated = 0;
   outer: for (const a of ids) {
     for (const b of ids) {
       for (const d of ids) {
-        const roots = [a, b, d];
-        if (JSON.stringify(roots) === JSON.stringify(hotKey)) continue;
-        resolveDependencyOrder(roots);
-        generated += 1;
-        if (generated >= 140) break outer;
+        generatedKeys.push([a, b, d]);
+        if (generatedKeys.length >= 140) break outer;
       }
     }
   }
+
+  for (const roots of generatedKeys.slice(0, 100)) resolveDependencyOrder(roots);
+  // Touch the hot key after the first wave; an LRU cache must retain it
+  // while the remaining 40 distinct entries are inserted.
+  resolveDependencyOrder(hotKey);
+  for (const roots of generatedKeys.slice(100)) resolveDependencyOrder(roots);
 
   const full = getDependencyCacheStats();
   assert.equal(full.entries, full.max_entries);
   const hitsBeforeHotRead = full.hits;
   resolveDependencyOrder(hotKey);
   const afterHotRead = getDependencyCacheStats();
-  assert.equal(afterHotRead.hits, hitsBeforeHotRead + 1, 'recently used entry should remain cached');
+  assert.equal(afterHotRead.hits, hitsBeforeHotRead + 1, 'recently refreshed entry should remain cached');
   assert.ok(afterHotRead.entries <= 128);
-  assert.ok(full.misses >= before.misses + 140);
+  assert.ok(full.misses >= before.misses + 141);
 });
