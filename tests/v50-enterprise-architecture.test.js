@@ -7,6 +7,7 @@ const path = require('node:path');
 const { evaluateControlRequest, evaluateSeparationOfDuties, evaluateReleaseGates, RELEASE_GATES } = require('../architecture/v50/control-plane/policy');
 const { createJobProposal } = require('../architecture/v50/control-plane/engine');
 const { createApiServer } = require('../architecture/v50/control-plane/server');
+const { buildAutopilotPlan, resolveDependencyOrder, STRATEGIC_LAYER, ROADMAP } = require('../architecture/v50/control-plane/autopilot-planner');
 
 const root = path.join(__dirname, '../architecture/v50');
 const kpis = JSON.parse(fs.readFileSync(path.join(root, 'catalogues/v50-kpi-catalogue.json'), 'utf8'));
@@ -19,6 +20,7 @@ const stateMachine = JSON.parse(fs.readFileSync(path.join(root, 'control-plane/j
 const scorecard = JSON.parse(fs.readFileSync(path.join(root, 'catalogues/operating-fitness-scorecard.json'), 'utf8'));
 const kpiSchema = JSON.parse(fs.readFileSync(path.join(root, 'schemas/v50-kpi-catalogue.schema.json'), 'utf8'));
 const sqlModel = fs.readFileSync(path.join(root, 'model/enterprise-v50.sql'), 'utf8');
+const speakerNotes = fs.readFileSync(path.join(root, 'autopilots/strategic-autopilot-speaker-notes.md'), 'utf8');
 const tenant = '123e4567-e89b-12d3-a456-426614174000';
 const correlation = '123e4567-e89b-12d3-a456-426614174001';
 
@@ -36,6 +38,96 @@ function request(overrides = {}) {
     ...overrides
   };
 }
+
+
+function validAutopilotContexts(strategicAutopilotId) {
+  const strategic = STRATEGIC_LAYER.autopilots.find((item) => item.autopilot_id === strategicAutopilotId);
+  const ordered = resolveDependencyOrder(strategic.maps_to);
+  const base = require('../architecture/v50/control-plane/autopilot-planner').OPERATIONAL_CATALOGUE;
+  const result = {};
+  for (const unit of ordered) {
+    const context = {};
+    for (const key of unit.required_inputs) {
+      if (key === 'evidence_refs' || key.endsWith('_refs') || key === 'kpi_ids') context[key] = ['REF-' + key.toUpperCase()];
+      else if (key === 'as_of') context[key] = '2026-12-07T00:00:00.000Z';
+      else if (key === 'scenario_inputs') context[key] = { scenario: 'baseline' };
+      else context[key] = key.toUpperCase() + '-VALUE';
+    }
+    result[unit.autopilot_id] = context;
+  }
+  return result;
+}
+
+test('strategic autopilot layer has ten named profiles with presenter notes and reuse mapping', () => {
+  assert.equal(STRATEGIC_LAYER.autopilots.length, 10);
+  for (const item of STRATEGIC_LAYER.autopilots) {
+    assert.ok(item.maps_to.length > 0, item.autopilot_id);
+    assert.ok(item.speaker_notes.length > 120, item.autopilot_id);
+    assert.ok(item.stop_conditions.length > 0, item.autopilot_id);
+    assert.equal(item.dashboard_state, 'UNASSESSED');
+    assert.ok(speakerNotes.includes(item.name));
+  }
+});
+
+test('autopilot maturity roadmap is gated, dated by acceptance not calendar and unassessed', () => {
+  assert.equal(ROADMAP.maturity_levels.length, 6);
+  assert.deepEqual(ROADMAP.maturity_levels.map((item) => item.level), ['M0','M1','M2','M3','M4','M5']);
+  assert.equal(ROADMAP.scheduling, 'NO_DATES_COMMITTED');
+  assert.ok(ROADMAP.promotion_rule.includes('unknown evidence means HOLD'));
+});
+
+test('autopilot planner expands dependencies, checks role policy and creates proposals only', () => {
+  const plans = new Map();
+  const id = 'STRAT_AP01_TRUTH';
+  const contexts = validAutopilotContexts(id);
+  const input = {
+    strategic_autopilot_id: id,
+    actor: 'test-requester',
+    tenant_id: tenant,
+    correlation_id: correlation,
+    network: false,
+    context_by_autopilot: contexts,
+    idempotency_key: 'truth-plan-test-001'
+  };
+  const first = buildAutopilotPlan(input, plans, new Date('2026-12-07T01:00:00Z'));
+  const replay = buildAutopilotPlan(input, plans, new Date('2026-12-07T01:01:00Z'));
+  assert.equal(first.decision, 'PROPOSED_NOT_EXECUTED');
+  assert.ok(first.plan.task_count >= 4);
+  assert.equal(first.plan.held_task_count, 0);
+  assert.ok(first.plan.tasks.every((item) => item.execution_authorized === false && item.worker_started === false && item.network_enabled === false));
+  assert.equal(replay.decision, 'IDEMPOTENT_REPLAY');
+  assert.equal(plans.size, 1);
+});
+
+test('autopilot planner holds when a dependency context is missing and rejects extra contexts', () => {
+  const plans = new Map();
+  const input = {
+    strategic_autopilot_id: 'STRAT_AP01_TRUTH',
+    actor: 'test-requester',
+    tenant_id: tenant,
+    correlation_id: correlation,
+    network: false,
+    context_by_autopilot: {},
+    idempotency_key: 'truth-plan-missing-001'
+  };
+  const held = buildAutopilotPlan(input, plans, new Date('2026-12-07T01:00:00Z'));
+  assert.equal(held.decision, 'HOLD');
+  assert.ok(held.plan.held_task_count > 0);
+  assert.equal(held.plan.execution_authorized, false);
+  const extra = buildAutopilotPlan({...input, context_by_autopilot:{UNKNOWN_UNIT:{evidence_refs:['x']}, AP01_EVIDENCE_SENTINEL:{}}},new Map());
+  assert.equal(extra.decision,'HOLD');
+  assert.ok(extra.unexpected_contexts.includes('UNKNOWN_UNIT'));
+});
+
+test('dependency resolver detects cycles and unknown dependency nodes', () => {
+  const cyclic = {autopilots:[
+    {autopilot_id:'A',dependencies:['B']},
+    {autopilot_id:'B',dependencies:['A']}
+  ]};
+  assert.throws(() => resolveDependencyOrder(['A'],cyclic),/cycle/i);
+  const unknown = {autopilots:[{autopilot_id:'A',dependencies:['MISSING']}]};
+  assert.throws(() => resolveDependencyOrder(['A'],unknown),/Unknown/i);
+});
 
 test('V50 KPI catalogue is complete, unique, proposed and has no invented targets', () => {
   assert.equal(kpis.status, 'DESIGN_ONLY');
@@ -83,7 +175,7 @@ test('event schema is parseable, versioned and carries actor, scope and provenan
 
 test('OpenAPI declares local-only API endpoints without an execution or deployment route', () => {
   assert.equal(openapi.openapi, '3.1.0');
-  for (const route of ['/dashboard','/health','/openapi.json','/v1/architecture','/v1/roles','/v1/scorecard','/v1/kpis','/v1/dashboards','/v1/control/evaluate','/v1/agent-jobs']) {
+  for (const route of ['/dashboard','/autopilots','/health','/openapi.json','/v1/architecture','/v1/roles','/v1/scorecard','/v1/kpis','/v1/dashboards','/v1/autopilots','/v1/autopilot-maturity','/v1/autopilot-speaker-notes','/v1/autopilot-plans','/v1/autopilots/plan','/v1/control/evaluate','/v1/agent-jobs']) {
     assert.ok(openapi.paths[route], route);
   }
   const allRoutes = Object.keys(openapi.paths).join(' ');
@@ -198,6 +290,22 @@ test('loopback API serves reference contracts and policy evaluation', async () =
     const dashboardPage = await fetch(base + '/dashboard');
     assert.equal(dashboardPage.status, 200);
     assert.equal((await dashboardPage.text()).includes('Enterprise Intelligence Workbench'), true);
+
+    const autopilotDashboard = await fetch(base + '/autopilots');
+    assert.equal(autopilotDashboard.status, 200);
+    assert.equal((await autopilotDashboard.text()).includes('Executive Autopilot Dashboard'), true);
+
+    const autopilotsResponse = await fetch(base + '/v1/autopilots');
+    assert.equal(autopilotsResponse.status, 200);
+    assert.equal((await autopilotsResponse.json()).strategic_autopilots.length, 10);
+
+    const maturityResponse = await fetch(base + '/v1/autopilot-maturity');
+    assert.equal(maturityResponse.status, 200);
+    assert.equal((await maturityResponse.json()).assessments.every((item) => item.current_level === 'UNASSESSED'), true);
+
+    const speakerResponse = await fetch(base + '/v1/autopilot-speaker-notes');
+    assert.equal(speakerResponse.status, 200);
+    assert.equal((await speakerResponse.json()).strategic_autopilot_count, 10);
 
     const health = await fetch(base + '/health');
     assert.equal(health.status, 200);
