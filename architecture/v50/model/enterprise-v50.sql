@@ -13,7 +13,8 @@ COMMENT ON SCHEMA qqq_v50 IS 'QQQ V50 reference model; proposed and not deployed
 CREATE TABLE qqq_v50.enterprise_node (
   node_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   tenant_id uuid NOT NULL,
-  canonical_domain text NOT NULL CHECK (canonical_domain IN ('Q','Z','QZ','QQQ','SIN','SAADA')),
+  canonical_domain text NOT NULL CHECK (canonical_domain IN ('Q','Z','QZ','QQQ','SIN')),
+  integration_ref text,
   node_type text NOT NULL CHECK (node_type IN ('THEME','CAPABILITY','PROGRAMME','PROJECT','WORKSTREAM','TASK','DELIVERABLE','VALUE_STREAM','POLICY','GOAL','KNOWLEDGE_ASSET','DECISION','RISK','SCENARIO','AGENT_ROLE')),
   stable_code text NOT NULL,
   name text NOT NULL,
@@ -86,6 +87,8 @@ CREATE TABLE qqq_v50.event_record (
   correlation_id uuid NOT NULL,
   idempotency_key text,
   policy_version_ref text,
+  data_classification text NOT NULL DEFAULT 'INTERNAL' CHECK (data_classification IN ('PUBLIC','INTERNAL','CONFIDENTIAL','RESTRICTED')),
+  retention_until timestamptz,
   evidence_refs jsonb NOT NULL DEFAULT '[]'::jsonb CHECK (jsonb_typeof(evidence_refs) = 'array'),
   payload jsonb NOT NULL DEFAULT '{}'::jsonb CHECK (jsonb_typeof(payload) = 'object'),
   UNIQUE (tenant_id, event_id),
@@ -234,6 +237,10 @@ CREATE INDEX enterprise_edge_from_idx ON qqq_v50.enterprise_edge (tenant_id, fro
 CREATE INDEX enterprise_edge_to_idx ON qqq_v50.enterprise_edge (tenant_id, to_node_id, edge_type);
 CREATE INDEX event_record_tenant_time_idx ON qqq_v50.event_record (tenant_id, occurred_at DESC);
 CREATE INDEX evidence_reference_subject_idx ON qqq_v50.evidence_reference (tenant_id, subject_node_id, observed_at DESC);
+CREATE INDEX decision_record_subject_idx ON qqq_v50.decision_record (tenant_id, subject_node_id);
+CREATE INDEX approval_record_decision_idx ON qqq_v50.approval_record (tenant_id, decision_id);
+CREATE INDEX scenario_run_subject_idx ON qqq_v50.scenario_run (tenant_id, subject_node_id);
+CREATE INDEX kpi_observation_fk_idx ON qqq_v50.kpi_observation (tenant_id, kpi_id, kpi_version);
 CREATE INDEX decision_record_state_idx ON qqq_v50.decision_record (tenant_id, state, created_at DESC);
 CREATE INDEX agent_job_proposal_state_idx ON qqq_v50.agent_job_proposal (tenant_id, state, created_at DESC);
 CREATE INDEX kpi_observation_lookup_idx ON qqq_v50.kpi_observation (tenant_id, kpi_id, period_end DESC);
