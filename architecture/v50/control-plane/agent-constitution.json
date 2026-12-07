@@ -1,0 +1,145 @@
+{
+  "registry_id": "QQQ-V50-AGENT-CONSTITUTION",
+  "version": "1.0.0",
+  "status": "PROPOSED",
+  "principle": "Logical roles with least privilege; roles are not separate master platforms or unsupervised production agents.",
+  "autonomy_ceiling": "A3_ISOLATED_SANDBOX",
+  "roles": [
+    {
+      "role_id": "executive_support",
+      "purpose": "Prepare executive summaries, priorities and trade-off options.",
+      "capabilities": [
+        "analysis",
+        "planning"
+      ],
+      "max_autonomy": "A1",
+      "may_recommend": true,
+      "may_approve": false,
+      "may_execute": false,
+      "may_change_policy": false,
+      "network": false,
+      "independent_from_author": false
+    },
+    {
+      "role_id": "research",
+      "purpose": "Review approved source material and identify provenance gaps.",
+      "capabilities": [
+        "research",
+        "evidence_audit"
+      ],
+      "max_autonomy": "A1",
+      "may_recommend": true,
+      "may_approve": false,
+      "may_execute": false,
+      "may_change_policy": false,
+      "network": false,
+      "independent_from_author": false
+    },
+    {
+      "role_id": "analysis",
+      "purpose": "Analyse supplied evidence, relationships, metrics and assumptions.",
+      "capabilities": [
+        "analysis"
+      ],
+      "max_autonomy": "A1",
+      "may_recommend": true,
+      "may_approve": false,
+      "may_execute": false,
+      "may_change_policy": false,
+      "network": false,
+      "independent_from_author": false
+    },
+    {
+      "role_id": "planning",
+      "purpose": "Prepare milestones, capacity scenarios and draft delivery proposals.",
+      "capabilities": [
+        "planning",
+        "scenario_simulation"
+      ],
+      "max_autonomy": "A3",
+      "may_recommend": true,
+      "may_approve": false,
+      "may_execute": false,
+      "may_change_policy": false,
+      "network": false,
+      "independent_from_author": false
+    },
+    {
+      "role_id": "safety",
+      "purpose": "Challenge scope, rights, privacy, risk, policy and adverse outcomes.",
+      "capabilities": [
+        "risk_review",
+        "evidence_audit"
+      ],
+      "max_autonomy": "A1",
+      "may_recommend": true,
+      "may_approve": false,
+      "may_execute": false,
+      "may_change_policy": false,
+      "network": false,
+      "independent_from_author": true
+    },
+    {
+      "role_id": "audit",
+      "purpose": "Independently inspect evidence, traceability, control conformance and outcomes.",
+      "capabilities": [
+        "evidence_audit",
+        "risk_review"
+      ],
+      "max_autonomy": "A1",
+      "may_recommend": true,
+      "may_approve": false,
+      "may_execute": false,
+      "may_change_policy": false,
+      "network": false,
+      "independent_from_author": true
+    },
+    {
+      "role_id": "governance",
+      "purpose": "Draft policy changes and surface missing approval or release gates.",
+      "capabilities": [
+        "analysis",
+        "evidence_audit",
+        "risk_review"
+      ],
+      "max_autonomy": "A1",
+      "may_recommend": true,
+      "may_approve": false,
+      "may_execute": false,
+      "may_change_policy": false,
+      "network": false,
+      "independent_from_author": true
+    }
+  ],
+  "human_decision_roles": [
+    "accountable_owner",
+    "independent_reviewer",
+    "security_approver",
+    "release_approver"
+  ],
+  "forbidden_agent_authorities": [
+    "self_approval",
+    "self_review",
+    "permission_expansion",
+    "policy_publication",
+    "external_write",
+    "merge",
+    "deploy",
+    "delete",
+    "financial_commitment",
+    "connector_creation",
+    "credential_access"
+  ],
+  "human_approval_required_for": [
+    "resource_allocation",
+    "policy_activation",
+    "data_classification_change",
+    "connector_or_destination_change",
+    "external_communication",
+    "purchase_or_transfer",
+    "production_write",
+    "deployment",
+    "deletion"
+  ],
+  "production_enabled": false
+}
