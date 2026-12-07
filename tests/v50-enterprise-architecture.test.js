@@ -14,6 +14,8 @@ const dashboards = JSON.parse(fs.readFileSync(path.join(root, 'dashboards/v50-da
 const graph = JSON.parse(fs.readFileSync(path.join(root, 'model/graph-model.json'), 'utf8'));
 const eventSchema = JSON.parse(fs.readFileSync(path.join(root, 'events/event-envelope.schema.json'), 'utf8'));
 const openapi = JSON.parse(fs.readFileSync(path.join(root, 'openapi/v50-control-plane.openapi.json'), 'utf8'));
+const roles = JSON.parse(fs.readFileSync(path.join(root, 'control-plane/agent-constitution.json'), 'utf8'));
+const stateMachine = JSON.parse(fs.readFileSync(path.join(root, 'control-plane/job-state-machine.json'), 'utf8'));
 const kpiSchema = JSON.parse(fs.readFileSync(path.join(root, 'schemas/v50-kpi-catalogue.schema.json'), 'utf8'));
 const sqlModel = fs.readFileSync(path.join(root, 'model/enterprise-v50.sql'), 'utf8');
 const tenant = '123e4567-e89b-12d3-a456-426614174000';
@@ -79,7 +81,7 @@ test('event schema is parseable, versioned and carries actor, scope and provenan
 
 test('OpenAPI declares local-only API endpoints without an execution or deployment route', () => {
   assert.equal(openapi.openapi, '3.1.0');
-  for (const route of ['/health','/openapi.json','/v1/architecture','/v1/kpis','/v1/dashboards','/v1/control/evaluate','/v1/agent-jobs']) {
+  for (const route of ['/health','/openapi.json','/v1/architecture','/v1/roles','/v1/kpis','/v1/dashboards','/v1/control/evaluate','/v1/agent-jobs']) {
     assert.ok(openapi.paths[route], route);
   }
   const allRoutes = Object.keys(openapi.paths).join(' ');
@@ -112,6 +114,19 @@ test('policy permits only a bounded isolated simulation proposal', () => {
   assert.equal(result.allowed, true);
   assert.equal(result.execution_authorized, false);
   assert.equal(result.constraints.side_effects, false);
+});
+
+test('agent constitution gives no agent approval, execution or policy-publishing authority', () => {
+  assert.equal(roles.roles.length, 7);
+  for (const role of roles.roles) {
+    assert.equal(role.may_approve, false, role.role_id);
+    assert.equal(role.may_execute, false, role.role_id);
+    assert.equal(role.may_change_policy, false, role.role_id);
+    assert.equal(role.network, false, role.role_id);
+  }
+  assert.ok(roles.forbidden_agent_authorities.includes('self_approval'));
+  assert.equal(stateMachine.production_enabled, false);
+  assert.ok(stateMachine.excluded_states.includes('RUNNING'));
 });
 
 test('separation of duties rejects self-review and self-approval', () => {
@@ -168,6 +183,14 @@ test('loopback API serves reference contracts and policy evaluation', async () =
     assert.equal(health.status, 200);
     assert.equal((await health.json()).production_enabled, false);
 
+    const openapiResponse = await fetch(base + '/openapi.json');
+    assert.equal(openapiResponse.status, 200);
+    assert.equal((await openapiResponse.json()).openapi, '3.1.0');
+
+    const rolesResponse = await fetch(base + '/v1/roles');
+    assert.equal(rolesResponse.status, 200);
+    assert.equal((await rolesResponse.json()).roles.length, 7);
+
     const kpiResponse = await fetch(base + '/v1/kpis');
     assert.equal(kpiResponse.status, 200);
     assert.equal((await kpiResponse.json()).definitions.length, 20);
@@ -179,6 +202,20 @@ test('loopback API serves reference contracts and policy evaluation', async () =
     });
     assert.equal(response.status, 200);
     assert.equal((await response.json()).execution_authorized, false);
+
+    const jobResponse = await fetch(base + '/v1/agent-jobs', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        capability: 'analysis', purpose: 'Review supplied evidence and draft options', actor: 'local-reviewer',
+        tenant_id: tenant, correlation_id: correlation, requested_autonomy: 'A1', environment: 'local_offline',
+        network: false, input_refs: ['EV-LOCAL-1'], idempotency_key: 'integration-test-proposal'
+      })
+    });
+    assert.equal(jobResponse.status, 202);
+    const proposal = await jobResponse.json();
+    assert.equal(proposal.job.worker_started, false);
+    assert.equal(proposal.job.execution_authorized, false);
 
     const denied = await fetch(base + '/v1/control/evaluate', {
       method: 'POST',
