@@ -5,12 +5,16 @@ on:
     branches:
       - main
       - feat/qqq-isolated-external-connectivity-20261204
+      - docs/q-qz-qqq-subproject-portfolio-20261207
+      - feat/qqq-ops-toolkit-readonly-v1-20261207
   push:
     branches:
       - main
       - feature/qqq-release-readiness-gate-20261202
       - feature/qqq-foundation-and-merge-verification-20261202
       - docs/q-qz-qqq-subproject-portfolio-20261207
+      - feat/qqq-ops-toolkit-readonly-v1-20261207
+      - feat/qqq-secure-algorithm-intelligence-cycle7-20261207
   workflow_dispatch:
     inputs:
       expected_sha:
@@ -34,7 +38,7 @@ jobs:
       - name: Checkout exact event commit
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
 
       - name: Set up Node.js 24
@@ -54,9 +58,9 @@ jobs:
         shell: bash
         env:
           EXPECTED_SHA: ${{ inputs.expected_sha }}
-          EVENT_SHA: ${{ github.sha }}
+          EVENT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           EVENT_NAME: ${{ github.event_name }}
-          REF_NAME: ${{ github.ref_name }}
+          REF_NAME: ${{ github.head_ref || github.ref_name }}
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EVENT_SHA"
@@ -120,7 +124,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: qqq-release-readiness-evidence-${{ github.sha }}
+          name: qqq-release-readiness-evidence-${{ github.event.pull_request.head.sha || github.sha }}
           path: qqq-readiness-evidence/evidence.json
           if-no-files-found: warn
           retention-days: 30
