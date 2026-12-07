@@ -210,6 +210,26 @@
           }
         }
       }
+    },
+    "/openapi.json": {
+      "get": {
+        "tags": [
+          "Reference"
+        ],
+        "summary": "OpenAPI contract for this local service",
+        "responses": {
+          "200": {
+            "description": "OpenAPI 3.1 document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
