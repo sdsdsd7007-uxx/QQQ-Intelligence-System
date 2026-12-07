@@ -37,8 +37,22 @@ function fingerprint(value) {
   return createHash('sha256').update(JSON.stringify(canonicalize(value))).digest('hex');
 }
 
+const DEFAULT_DEPENDENCY_ORDER_CACHE = new Map();
+const MAX_DEPENDENCY_CACHE_ENTRIES = 128;
+let dependencyCacheHits = 0;
+let dependencyCacheMisses = 0;
+
 function resolveDependencyOrder(rootIds, catalogue = OPERATIONAL_CATALOGUE) {
-  const lookup = new Map(catalogue.autopilots.map((item) => [item.autopilot_id, item]));
+  const useDefaultCache = catalogue === OPERATIONAL_CATALOGUE;
+  const cacheKey = useDefaultCache ? JSON.stringify(rootIds) : null;
+  if (useDefaultCache && DEFAULT_DEPENDENCY_ORDER_CACHE.has(cacheKey)) {
+    dependencyCacheHits += 1;
+    return DEFAULT_DEPENDENCY_ORDER_CACHE.get(cacheKey).slice();
+  }
+
+  const lookup = useDefaultCache
+    ? OPERATIONAL_LOOKUP
+    : new Map(catalogue.autopilots.map((item) => [item.autopilot_id, item]));
   const visiting = new Set();
   const visited = new Set();
   const ordered = [];
@@ -56,7 +70,25 @@ function resolveDependencyOrder(rootIds, catalogue = OPERATIONAL_CATALOGUE) {
   }
 
   for (const id of rootIds) visit(id);
+
+  if (useDefaultCache) {
+    dependencyCacheMisses += 1;
+    if (DEFAULT_DEPENDENCY_ORDER_CACHE.size >= MAX_DEPENDENCY_CACHE_ENTRIES) {
+      const oldestKey = DEFAULT_DEPENDENCY_ORDER_CACHE.keys().next().value;
+      DEFAULT_DEPENDENCY_ORDER_CACHE.delete(oldestKey);
+    }
+    DEFAULT_DEPENDENCY_ORDER_CACHE.set(cacheKey, Object.freeze(ordered.slice()));
+  }
   return ordered;
+}
+
+function getDependencyCacheStats() {
+  return {
+    hits: dependencyCacheHits,
+    misses: dependencyCacheMisses,
+    entries: DEFAULT_DEPENDENCY_ORDER_CACHE.size,
+    max_entries: MAX_DEPENDENCY_CACHE_ENTRIES
+  };
 }
 
 function validateContext(context, requiredInputs) {
@@ -257,6 +289,7 @@ module.exports = {
   STRATEGIC_LAYER,
   ROADMAP,
   resolveDependencyOrder,
+  getDependencyCacheStats,
   validateContext,
   buildAutopilotPlan
 };
