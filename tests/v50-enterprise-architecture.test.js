@@ -14,6 +14,8 @@ const dashboards = JSON.parse(fs.readFileSync(path.join(root, 'dashboards/v50-da
 const graph = JSON.parse(fs.readFileSync(path.join(root, 'model/graph-model.json'), 'utf8'));
 const eventSchema = JSON.parse(fs.readFileSync(path.join(root, 'events/event-envelope.schema.json'), 'utf8'));
 const openapi = JSON.parse(fs.readFileSync(path.join(root, 'openapi/v50-control-plane.openapi.json'), 'utf8'));
+const kpiSchema = JSON.parse(fs.readFileSync(path.join(root, 'schemas/v50-kpi-catalogue.schema.json'), 'utf8'));
+const sqlModel = fs.readFileSync(path.join(root, 'model/enterprise-v50.sql'), 'utf8');
 const tenant = '123e4567-e89b-12d3-a456-426614174000';
 const correlation = '123e4567-e89b-12d3-a456-426614174001';
 
@@ -33,6 +35,8 @@ function request(overrides = {}) {
 
 test('V50 KPI catalogue is complete, unique, proposed and has no invented targets', () => {
   assert.equal(kpis.status, 'DESIGN_ONLY');
+  assert.equal(kpis.definition_source_schema, 'architecture/v50/schemas/v50-kpi-catalogue.schema.json');
+  assert.equal(kpiSchema.$id, 'urn:qqq:v50:kpi-catalogue:1.0.0');
   assert.equal(kpis.definitions.length, 20);
   const ids = kpis.definitions.map((item) => item.kpi_id);
   assert.equal(new Set(ids).size, ids.length);
@@ -75,7 +79,7 @@ test('event schema is parseable, versioned and carries actor, scope and provenan
 
 test('OpenAPI declares local-only API endpoints without an execution or deployment route', () => {
   assert.equal(openapi.openapi, '3.1.0');
-  for (const route of ['/health','/v1/architecture','/v1/kpis','/v1/dashboards','/v1/control/evaluate','/v1/agent-jobs']) {
+  for (const route of ['/health','/openapi.json','/v1/architecture','/v1/kpis','/v1/dashboards','/v1/control/evaluate','/v1/agent-jobs']) {
     assert.ok(openapi.paths[route], route);
   }
   const allRoutes = Object.keys(openapi.paths).join(' ');
@@ -93,6 +97,7 @@ test('policy denies network, unknown fields, high autonomy and consequential act
   assert.equal(evaluateControlRequest(request({ network: true })).decision, 'HOLD');
   assert.equal(evaluateControlRequest(request({ unexpected: 'value' })).decision, 'HOLD');
   assert.equal(evaluateControlRequest(request({ requested_autonomy: 'A4' })).decision, 'HOLD');
+  assert.equal(evaluateControlRequest(request({ requested_autonomy: 'toString' })).decision, 'HOLD');
   assert.equal(evaluateControlRequest(request({ action: 'execute' })).decision, 'HOLD');
   assert.equal(evaluateControlRequest(request({ action: 'simulate', capability: 'scenario_simulation', requested_autonomy: 'A3', environment: 'local_offline' })).decision, 'HOLD');
 });
@@ -183,5 +188,27 @@ test('loopback API serves reference contracts and policy evaluation', async () =
     assert.equal(denied.status, 403);
   } finally {
     await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
+  }
+});
+
+test('SQL reference model is tenant-scoped and fail-closed by default', () => {
+  assert.equal((sqlModel.match(/CREATE TABLE qqq_v50\\./g) || []).length, 11);
+  assert.equal((sqlModel.match(/ENABLE ROW LEVEL SECURITY/g) || []).length, 11);
+  assert.equal((sqlModel.match(/FORCE ROW LEVEL SECURITY/g) || []).length, 11);
+  assert.equal(/CREATE POLICY/i.test(sqlModel), false);
+  assert.equal(/GRANT .* TO (PUBLIC|anon|authenticated)/i.test(sqlModel), false);
+  assert.equal(sqlModel.includes("canonical_domain IN ('Q','Z','QZ','QQQ','SIN')"), true);
+  assert.equal(sqlModel.includes('integration_ref text'), true);
+});
+
+test('V50 KPI schema defines required non-production proposal fields', () => {
+  const required = kpiSchema.$defs.kpi.required;
+  for (const field of ['kpi_id','version','theory_version','formula_id','baseline','target','source_ids','owner','independent_reviewer','status','production_enabled']) {
+    assert.ok(required.includes(field), field);
+  }
+  for (const item of kpis.definitions) {
+    assert.ok(new RegExp(kpiSchema.$defs.kpi.properties.kpi_id.pattern).test(item.kpi_id));
+    assert.ok(new RegExp(kpiSchema.$defs.kpi.properties.version.pattern).test(item.version));
+    assert.equal(item.formula_status, 'SPECIFICATION_ONLY');
   }
 });
