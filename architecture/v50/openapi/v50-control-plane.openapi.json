@@ -403,42 +403,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "additionalProperties": false,
-                "required": [
-                  "strategic_autopilot_id",
-                  "actor",
-                  "tenant_id",
-                  "correlation_id",
-                  "network",
-                  "context_by_autopilot",
-                  "idempotency_key"
-                ],
-                "properties": {
-                  "strategic_autopilot_id": {
-                    "type": "string"
-                  },
-                  "actor": {
-                    "type": "string"
-                  },
-                  "tenant_id": {
-                    "type": "string",
-                    "format": "uuid"
-                  },
-                  "correlation_id": {
-                    "type": "string",
-                    "format": "uuid"
-                  },
-                  "network": {
-                    "const": false
-                  },
-                  "context_by_autopilot": {
-                    "type": "object"
-                  },
-                  "idempotency_key": {
-                    "type": "string"
-                  }
-                }
+                "$ref": "#/components/schemas/AutopilotPlanRequest"
               }
             }
           }
@@ -449,7 +414,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/AutopilotPlanResponse"
                 }
               }
             }
@@ -459,7 +424,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/AutopilotPlanResponse"
                 }
               }
             }
@@ -469,7 +434,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/AutopilotPlanResponse"
                 }
               }
             }
@@ -744,6 +709,114 @@
           },
           "execution_enabled": {
             "const": false
+          }
+        }
+      },
+      "AutopilotPlanRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "strategic_autopilot_id",
+          "actor",
+          "tenant_id",
+          "correlation_id",
+          "network",
+          "context_by_autopilot",
+          "idempotency_key"
+        ],
+        "properties": {
+          "strategic_autopilot_id": {
+            "type": "string",
+            "enum": [
+              "STRAT_AP01_TRUTH",
+              "STRAT_AP02_KNOWLEDGE",
+              "STRAT_AP03_PRINCIPLES",
+              "STRAT_AP04_CONTRADICTIONS",
+              "STRAT_AP05_WISDOM",
+              "STRAT_AP06_GOVERNANCE",
+              "STRAT_AP07_FUTURE_READINESS",
+              "STRAT_AP08_RISK",
+              "STRAT_AP09_DECISION_QUALITY",
+              "STRAT_AP10_CONTINUOUS_IMPROVEMENT"
+            ]
+          },
+          "actor": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tenant_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "correlation_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "network": {
+            "const": false
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "context_by_autopilot": {
+            "type": "object",
+            "description": "Keyed by operational autopilot IDs in the transitive dependency closure. Each unit must include its required_inputs. Extra keys cause HOLD.",
+            "additionalProperties": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "AutopilotPlanResponse": {
+        "type": "object",
+        "required": [
+          "decision"
+        ],
+        "properties": {
+          "decision": {
+            "enum": [
+              "PROPOSED_NOT_EXECUTED",
+              "HOLD",
+              "IDEMPOTENT_REPLAY"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "plan": {
+            "type": "object",
+            "properties": {
+              "plan_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "state": {
+                "type": "string"
+              },
+              "tasks": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "evidence_status": {
+                "const": "NOT_VERIFIED"
+              },
+              "evidence_validation": {
+                "const": "NOT_PERFORMED_NO_SOURCE_CONNECTOR"
+              },
+              "execution_authorized": {
+                "const": false
+              },
+              "workers_started": {
+                "const": false
+              },
+              "network_enabled": {
+                "const": false
+              }
+            }
           }
         }
       }
