@@ -70,10 +70,22 @@ test('strategic autopilot layer has ten named profiles with presenter notes and 
   }
 });
 
+test('strategic autopilot metrics remain proposals and avoid universal composite truth/wisdom scores', () => {
+  const truth = STRATEGIC_LAYER.autopilots.find((item) => item.autopilot_id === 'STRAT_AP01_TRUTH');
+  const knowledge = STRATEGIC_LAYER.autopilots.find((item) => item.autopilot_id === 'STRAT_AP02_KNOWLEDGE');
+  assert.ok(truth.proposed_metrics.some((metric) => metric.name.startsWith('Truth Index')));
+  assert.ok(truth.proposed_metrics.some((metric) => metric.name.startsWith('Source Trust Score')));
+  assert.ok(knowledge.proposed_metrics.some((metric) => metric.name === 'Knowledge freshness'));
+  assert.ok(STRATEGIC_LAYER.autopilots.every((item) => item.metric_state === 'PROPOSED_NOT_REGISTERED'));
+  assert.equal(STRATEGIC_LAYER.autopilot_fitness_model.method, 'HARD_GATES_THEN_DIMENSION_VECTOR');
+  assert.ok(STRATEGIC_LAYER.autopilot_fitness_model.rule.includes('Do not multiply'));
+});
+
 test('autopilot maturity roadmap is gated, dated by acceptance not calendar and unassessed', () => {
   assert.equal(ROADMAP.maturity_levels.length, 6);
   assert.deepEqual(ROADMAP.maturity_levels.map((item) => item.level), ['M0','M1','M2','M3','M4','M5']);
   assert.equal(ROADMAP.scheduling, 'NO_DATES_COMMITTED');
+  assert.equal(ROADMAP.individual_sequences.length, 10);
   assert.ok(ROADMAP.promotion_rule.includes('unknown evidence means HOLD'));
 });
 
@@ -195,6 +207,8 @@ test('event schema is parseable, versioned and carries actor, scope and provenan
 
 test('OpenAPI declares local-only API endpoints without an execution or deployment route', () => {
   assert.equal(openapi.openapi, '3.1.0');
+  assert.ok(openapi.components.schemas.AutopilotPlanRequest);
+  assert.ok(openapi.components.schemas.AutopilotPlanResponse);
   for (const route of ['/dashboard','/autopilots','/health','/openapi.json','/v1/architecture','/v1/roles','/v1/scorecard','/v1/kpis','/v1/dashboards','/v1/autopilots','/v1/autopilot-maturity','/v1/autopilot-speaker-notes','/v1/autopilot-plans','/v1/autopilots/plan','/v1/control/evaluate','/v1/agent-jobs']) {
     assert.ok(openapi.paths[route], route);
   }
