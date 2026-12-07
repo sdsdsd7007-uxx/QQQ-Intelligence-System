@@ -20,10 +20,11 @@ test('identical entities and relationships match without mutations', () => {
   assert.equal(result.controls.merges_performed, false);
   assert.equal(result.controls.synchronization_performed, false);
 });
-test('local-only and remote-only records are proposals, never synchronized', () => {
+test('unmatched records are proposals requiring review, not sync successes', () => {
   const result = analyzeReconciliation({ local: snapshot([entity('local-only')]), remote: snapshot([entity('remote-only')]) });
   assert.equal(result.counts.local_only, 1);
   assert.equal(result.counts.remote_only, 1);
+  assert.equal(result.decision, 'PROPOSAL_REVIEW');
   assert.equal(result.controls.synchronization_performed, false);
 });
 test('same-version content differences produce HOLD', () => {
