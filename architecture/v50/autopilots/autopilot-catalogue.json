@@ -1,0 +1,386 @@
+{
+  "catalogue_id": "QQQ-V50-AUTOPILOT-CATALOGUE",
+  "version": "1.0.0",
+  "status": "DESIGN_ONLY",
+  "architecture_rule": "These are reusable governed workflows under one shared orchestrator, not ten separate agent services or master platforms.",
+  "schedule_enabled": false,
+  "execution_enabled": false,
+  "network_enabled": false,
+  "default_decision": "HOLD_ON_UNKNOWN",
+  "default_autonomy_ceiling": "A3",
+  "idempotency_required": true,
+  "common_controls": [
+    "All source data must be supplied through approved evidence references.",
+    "Every plan is tenant- and scope-bound, versioned and expiring.",
+    "Every autopilot plan is PROPOSED_NOT_EXECUTED.",
+    "No autopilot may approve itself, alter policy, grant permissions, write externally, merge, deploy, purchase, send, delete, synchronize or create connectors.",
+    "Unknown, stale, contradictory or out-of-scope evidence causes HOLD.",
+    "All outputs must include source lineage, assumptions, uncertainty, stop reason and accountable owner.",
+    "The orchestrator must reject cycles and unknown dependencies before a plan is recorded.",
+    "No scheduler or worker is configured; trigger declarations are proposals only."
+  ],
+  "dependency_graph_acyclic": true,
+  "autopilots": [
+    {
+      "autopilot_id": "AP01_EVIDENCE_SENTINEL",
+      "name": "Evidence Sentinel",
+      "version": "1.0.0",
+      "purpose": "Inspect evidence provenance, freshness, completeness, duplication and conflicting claims.",
+      "role_id": "audit",
+      "capability": "evidence_audit",
+      "max_autonomy": "A1",
+      "environment": "local_offline",
+      "dependencies": [],
+      "required_inputs": [
+        "evidence_refs",
+        "scope_ref",
+        "as_of"
+      ],
+      "outputs": [
+        "evidence_quality_report",
+        "missing_provenance_list",
+        "staleness_and_conflict_flags"
+      ],
+      "kpi_ids": [
+        "V36_GRAPH_LINEAGE_COMPLETENESS",
+        "V42_CLAIM_INDEPENDENT_CORROBORATION"
+      ],
+      "stop_conditions": [
+        "Any source is untrusted or rights status is unknown for restricted use.",
+        "Evidence snapshot scope or timestamps are missing.",
+        "Conflicting claims cannot be reconciled."
+      ],
+      "human_checkpoint": "An accountable evidence owner accepts any classification or correction; the autopilot only reports.",
+      "schedule": "MANUAL_OR_EVENT_PROPOSAL_ONLY"
+    },
+    {
+      "autopilot_id": "AP02_RELATIONSHIP_RECONCILER",
+      "name": "Relationship Reconciler",
+      "version": "1.0.0",
+      "purpose": "Compare supplied snapshots and identify duplicate, orphan, cross-scope, content and version conflicts.",
+      "role_id": "audit",
+      "capability": "evidence_audit",
+      "max_autonomy": "A1",
+      "environment": "local_offline",
+      "dependencies": [
+        "AP01_EVIDENCE_SENTINEL"
+      ],
+      "required_inputs": [
+        "evidence_refs",
+        "scope_ref",
+        "as_of",
+        "snapshot_refs"
+      ],
+      "outputs": [
+        "relationship_diff",
+        "duplicate_candidates",
+        "orphan_candidates",
+        "conflict_report"
+      ],
+      "kpi_ids": [
+        "V36_GRAPH_LINEAGE_COMPLETENESS",
+        "V42_CLAIM_INDEPENDENT_CORROBORATION"
+      ],
+      "stop_conditions": [
+        "Tenant or scope identity is incomplete.",
+        "Cross-tenant or orphan edge appears.",
+        "Same-version content conflict is detected."
+      ],
+      "human_checkpoint": "No merge, sync or canonical-ID rewrite; a human owner reviews proposed mappings.",
+      "schedule": "MANUAL_OR_EVENT_PROPOSAL_ONLY"
+    },
+    {
+      "autopilot_id": "AP03_KPI_STEWARD",
+      "name": "KPI Steward",
+      "version": "1.0.0",
+      "purpose": "Check KPI definitions, units, populations, periods, source references, missingness and freshness.",
+      "role_id": "analysis",
+      "capability": "analysis",
+      "max_autonomy": "A1",
+      "environment": "local_offline",
+      "dependencies": [
+        "AP01_EVIDENCE_SENTINEL"
+      ],
+      "required_inputs": [
+        "evidence_refs",
+        "scope_ref",
+        "as_of",
+        "kpi_ids"
+      ],
+      "outputs": [
+        "kpi_quality_report",
+        "unit_and_scope_mismatches",
+        "missing_measurement_register"
+      ],
+      "kpi_ids": [
+        "V31_MANAGEMENT_OUTCOME_PER_HOUR",
+        "V32_EXECUTIVE_PRIORITY_COVERAGE",
+        "V50_MANDATORY_GATE_COMPLETENESS"
+      ],
+      "stop_conditions": [
+        "A ratio has incompatible numerator and denominator scope or units.",
+        "A zero denominator is presented as a valid ratio.",
+        "UNKNOWN is coerced to zero."
+      ],
+      "human_checkpoint": "KPI definition, target, baseline and weight changes require accountable owner and independent review.",
+      "schedule": "MANUAL_OR_EVENT_PROPOSAL_ONLY"
+    },
+    {
+      "autopilot_id": "AP04_POLICY_GUARDIAN",
+      "name": "Policy Guardian",
+      "version": "1.0.0",
+      "purpose": "Identify expired, unapproved, conflicting or out-of-scope policy references and control gaps.",
+      "role_id": "governance",
+      "capability": "risk_review",
+      "max_autonomy": "A1",
+      "environment": "local_offline",
+      "dependencies": [
+        "AP01_EVIDENCE_SENTINEL"
+      ],
+      "required_inputs": [
+        "evidence_refs",
+        "scope_ref",
+        "as_of",
+        "policy_refs"
+      ],
+      "outputs": [
+        "policy_gap_report",
+        "expired_policy_list",
+        "required_approval_map"
+      ],
+      "kpi_ids": [
+        "V38_ORCHESTRATION_POLICY_CONFORMANCE",
+        "V41_POLICY_REVIEW_CURRENCY",
+        "V43_SEPARATION_OF_DUTIES_COMPLIANCE"
+      ],
+      "stop_conditions": [
+        "Identity or approval provenance cannot be verified.",
+        "A required policy is expired or unavailable.",
+        "The request attempts to change or publish policy."
+      ],
+      "human_checkpoint": "The autopilot may propose a policy change but cannot approve, publish or activate it.",
+      "schedule": "MANUAL_OR_EVENT_PROPOSAL_ONLY"
+    },
+    {
+      "autopilot_id": "AP05_PORTFOLIO_NAVIGATOR",
+      "name": "Portfolio Navigator",
+      "version": "1.0.0",
+      "purpose": "Prepare evidence-based portfolio options with dependency, capacity, value and risk visibility.",
+      "role_id": "planning",
+      "capability": "planning",
+      "max_autonomy": "A1",
+      "environment": "local_offline",
+      "dependencies": [
+        "AP02_RELATIONSHIP_RECONCILER",
+        "AP03_KPI_STEWARD",
+        "AP04_POLICY_GUARDIAN"
+      ],
+      "required_inputs": [
+        "evidence_refs",
+        "scope_ref",
+        "as_of",
+        "portfolio_ref"
+      ],
+      "outputs": [
+        "portfolio_options",
+        "dependency_path",
+        "capacity_and_constraint_gaps",
+        "tradeoff_summary"
+      ],
+      "kpi_ids": [
+        "V32_EXECUTIVE_PRIORITY_COVERAGE",
+        "V34_BENEFIT_REALIZATION_RATIO",
+        "V35_CAPABILITY_EVIDENCE_MATURITY"
+      ],
+      "stop_conditions": [
+        "Budget or capacity is unknown but treated as available.",
+        "Mandatory constraints or dependencies are unresolved.",
+        "A weighted ranking is requested without approved normalization and weights."
+      ],
+      "human_checkpoint": "No budgets, funding, staffing, procurement or priority assignments are changed.",
+      "schedule": "MANUAL_OR_EVENT_PROPOSAL_ONLY"
+    },
+    {
+      "autopilot_id": "AP06_SCENARIO_LAB",
+      "name": "Scenario Lab",
+      "version": "1.0.0",
+      "purpose": "Prepare isolated, bounded scenario and sensitivity-analysis proposals using supplied or synthetic data.",
+      "role_id": "planning",
+      "capability": "scenario_simulation",
+      "max_autonomy": "A3",
+      "environment": "isolated_sandbox",
+      "dependencies": [
+        "AP05_PORTFOLIO_NAVIGATOR"
+      ],
+      "required_inputs": [
+        "evidence_refs",
+        "scope_ref",
+        "as_of",
+        "scenario_inputs"
+      ],
+      "outputs": [
+        "scenario_matrix",
+        "assumption_register",
+        "sensitivity_report",
+        "uncertainty_statement"
+      ],
+      "kpi_ids": [
+        "V37_SIMULATION_HOLDOUT_MAE",
+        "V48_MULTI_HORIZON_SCENARIO_COVERAGE"
+      ],
+      "stop_conditions": [
+        "The sandbox is not explicitly isolated and credential-free.",
+        "Simulation inputs are not versioned or their units are incompatible.",
+        "Simulated outputs could be mistaken for observed facts."
+      ],
+      "human_checkpoint": "No scenario output changes live plans, budgets, controls or production systems.",
+      "schedule": "MANUAL_OR_EVENT_PROPOSAL_ONLY"
+    },
+    {
+      "autopilot_id": "AP07_RESILIENCE_WATCH",
+      "name": "Resilience Watch",
+      "version": "1.0.0",
+      "purpose": "Review recovery objectives, continuity dependencies, exercise evidence and unresolved resilience risks.",
+      "role_id": "safety",
+      "capability": "risk_review",
+      "max_autonomy": "A1",
+      "environment": "local_offline",
+      "dependencies": [
+        "AP01_EVIDENCE_SENTINEL",
+        "AP04_POLICY_GUARDIAN"
+      ],
+      "required_inputs": [
+        "evidence_refs",
+        "scope_ref",
+        "as_of",
+        "service_refs"
+      ],
+      "outputs": [
+        "resilience_gap_report",
+        "recovery_objective_status",
+        "exercise_proposals"
+      ],
+      "kpi_ids": [
+        "V46_RESILIENCE_EXERCISE_SUCCESS",
+        "V50_MANDATORY_GATE_COMPLETENESS"
+      ],
+      "stop_conditions": [
+        "No approved recovery objective exists for the service.",
+        "Exercise evidence is missing or cannot be independently verified.",
+        "A proposed test would affect live systems."
+      ],
+      "human_checkpoint": "The autopilot cannot initiate failover, restore, shutdown or live resilience tests.",
+      "schedule": "MANUAL_OR_EVENT_PROPOSAL_ONLY"
+    },
+    {
+      "autopilot_id": "AP08_LEARNING_LOOP_AUDITOR",
+      "name": "Learning Loop Auditor",
+      "version": "1.0.0",
+      "purpose": "Compare pre-registered expectations with verified outcomes and identify learning gaps.",
+      "role_id": "audit",
+      "capability": "evidence_audit",
+      "max_autonomy": "A1",
+      "environment": "local_offline",
+      "dependencies": [
+        "AP01_EVIDENCE_SENTINEL",
+        "AP03_KPI_STEWARD"
+      ],
+      "required_inputs": [
+        "evidence_refs",
+        "scope_ref",
+        "as_of",
+        "decision_refs",
+        "outcome_refs"
+      ],
+      "outputs": [
+        "forecast_outcome_comparison",
+        "lesson_candidates",
+        "calibration_gaps"
+      ],
+      "kpi_ids": [
+        "V40_DECISION_OUTCOME_REVIEW_RATE",
+        "V44_LEARNING_LOOP_CLOSURE",
+        "V45_IMPROVEMENT_ACCEPTANCE_YIELD"
+      ],
+      "stop_conditions": [
+        "Outcome evidence is not linked to the original decision and forecast vintage.",
+        "The model-generated lesson is treated as verified fact.",
+        "Training or policy promotion is requested."
+      ],
+      "human_checkpoint": "No model, prompt, policy or capability is automatically promoted.",
+      "schedule": "MANUAL_OR_EVENT_PROPOSAL_ONLY"
+    },
+    {
+      "autopilot_id": "AP09_VALUE_STREAM_ANALYST",
+      "name": "Value Stream Analyst",
+      "version": "1.0.0",
+      "purpose": "Prepare a read-only value-stream flow analysis of waiting, throughput, lead time, rework and verified outcomes.",
+      "role_id": "analysis",
+      "capability": "analysis",
+      "max_autonomy": "A1",
+      "environment": "local_offline",
+      "dependencies": [
+        "AP01_EVIDENCE_SENTINEL",
+        "AP03_KPI_STEWARD"
+      ],
+      "required_inputs": [
+        "evidence_refs",
+        "scope_ref",
+        "as_of",
+        "process_refs"
+      ],
+      "outputs": [
+        "flow_bottleneck_report",
+        "lead_time_profile",
+        "quality_and_rework_summary"
+      ],
+      "kpi_ids": [
+        "V31_MANAGEMENT_OUTCOME_PER_HOUR",
+        "V39_VALUE_STREAM_LEAD_TIME",
+        "V34_BENEFIT_REALIZATION_RATIO"
+      ],
+      "stop_conditions": [
+        "Event timestamps cannot be reconciled to the same process scope.",
+        "Output volume is used as a proxy for beneficial outcome without validation.",
+        "Sensitive worker-level performance data is outside approved purpose."
+      ],
+      "human_checkpoint": "No workflow, employee assignment, SLA or process configuration is changed.",
+      "schedule": "MANUAL_OR_EVENT_PROPOSAL_ONLY"
+    },
+    {
+      "autopilot_id": "AP10_MEMORY_CURATOR",
+      "name": "Organizational Memory Curator",
+      "version": "1.0.0",
+      "purpose": "Find missing ownership, source, rationale, review date, correction history and retention metadata in decision memory.",
+      "role_id": "research",
+      "capability": "research",
+      "max_autonomy": "A1",
+      "environment": "local_offline",
+      "dependencies": [
+        "AP01_EVIDENCE_SENTINEL"
+      ],
+      "required_inputs": [
+        "evidence_refs",
+        "scope_ref",
+        "as_of",
+        "memory_refs"
+      ],
+      "outputs": [
+        "memory_completeness_report",
+        "correction_candidates",
+        "retention_review_queue"
+      ],
+      "kpi_ids": [
+        "V33_DECISION_MEMORY_COMPLETENESS",
+        "V47_INTELLIGENCE_ASSET_GOVERNANCE"
+      ],
+      "stop_conditions": [
+        "Retention or rights rules are unknown.",
+        "A candidate would rewrite or delete an authoritative memory item.",
+        "Source provenance or effective-time history is missing."
+      ],
+      "human_checkpoint": "No memory item is rewritten, deleted, approved or made authoritative by the autopilot.",
+      "schedule": "MANUAL_OR_EVENT_PROPOSAL_ONLY"
+    }
+  ]
+}
