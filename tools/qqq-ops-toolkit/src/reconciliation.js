@@ -40,10 +40,13 @@ function validateSnapshot(snapshot, label, errors) {
   relationships.forEach((x, i) => validateItem(x, EDGE_FIELDS, EDGE_FIELDS, label + '.relationships[' + i + ']', errors));
   const ids = new Set();
   for (const x of entities) if (plain(x) && nonEmpty(x.id)) { if (ids.has(x.id)) errors.push(label + ' contains duplicate entity id ' + x.id + '.'); ids.add(x.id); }
-  const keys = new Set();
-  for (const x of relationships) if (plain(x) && nonEmpty(x.source_id) && nonEmpty(x.target_id) && nonEmpty(x.type)) {
+  const edgeIds = new Set(), keys = new Set();
+  for (const x of relationships) if (plain(x) && nonEmpty(x.id) && nonEmpty(x.source_id) && nonEmpty(x.target_id) && nonEmpty(x.type)) {
+    if (edgeIds.has(x.id)) errors.push(label + ' contains duplicate relationship id ' + x.id + '.');
+    edgeIds.add(x.id);
     const key = x.source_id + '\u0000' + x.target_id + '\u0000' + x.type;
-    if (keys.has(key)) errors.push(label + ' contains duplicate relationship identity.'); keys.add(key);
+    if (keys.has(key)) errors.push(label + ' contains duplicate relationship identity.');
+    keys.add(key);
   }
   return { entities, relationships };
 }
@@ -121,11 +124,13 @@ function analyzeReconciliation(input) {
     cross_tenant_relationships: all.filter((x) => x.status === 'CROSS_TENANT').length
   };
   const requiresHold = counts.conflicts + counts.version_divergence + counts.identifier_divergence + counts.review_required + counts.orphan_relationships + counts.cross_tenant_relationships > 0;
+  const hasUnmatched = counts.local_only + counts.remote_only > 0;
+  const decision = requiresHold ? 'HOLD' : (hasUnmatched ? 'PROPOSAL_REVIEW' : 'NO_CONFLICTS_FOUND');
   return {
-    valid: true, decision: requiresHold ? 'HOLD' : 'NO_CONFLICTS_FOUND', mode: 'OFFLINE_READ_ONLY', as_of: input.as_of || null,
+    valid: true, decision, mode: 'OFFLINE_READ_ONLY', as_of: input.as_of || null,
     counts, entity_results: entityResults, relationship_results: relationshipResults,
     controls: { network_access: false, writes_performed: false, merges_performed: false, synchronization_performed: false, external_connections_used: false, recommendations_only: true },
-    limitations: ['Only supplied snapshots are compared; no endpoint is fetched.', 'No-conflict output is not permission to merge, overwrite or synchronize.', 'Unmatched records are proposals only; version and identity divergence require independent review.']
+    limitations: ['Only supplied snapshots are compared; no endpoint is fetched.', 'No-conflict output is not permission to merge, overwrite or synchronize.', 'Unmatched records require proposal review; version and identity divergence require independent review.']
   };
 }
 module.exports = { analyzeReconciliation };
