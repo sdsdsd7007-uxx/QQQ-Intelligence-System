@@ -81,7 +81,7 @@ test('event schema is parseable, versioned and carries actor, scope and provenan
 
 test('OpenAPI declares local-only API endpoints without an execution or deployment route', () => {
   assert.equal(openapi.openapi, '3.1.0');
-  for (const route of ['/health','/openapi.json','/v1/architecture','/v1/roles','/v1/kpis','/v1/dashboards','/v1/control/evaluate','/v1/agent-jobs']) {
+  for (const route of ['/dashboard','/health','/openapi.json','/v1/architecture','/v1/roles','/v1/kpis','/v1/dashboards','/v1/control/evaluate','/v1/agent-jobs']) {
     assert.ok(openapi.paths[route], route);
   }
   const allRoutes = Object.keys(openapi.paths).join(' ');
@@ -179,6 +179,10 @@ test('loopback API serves reference contracts and policy evaluation', async () =
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const base = 'http://127.0.0.1:' + server.address().port;
   try {
+    const dashboardPage = await fetch(base + '/dashboard');
+    assert.equal(dashboardPage.status, 200);
+    assert.equal((await dashboardPage.text()).includes('Enterprise Intelligence Workbench'), true);
+
     const health = await fetch(base + '/health');
     assert.equal(health.status, 200);
     assert.equal((await health.json()).production_enabled, false);
