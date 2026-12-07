@@ -29,11 +29,11 @@ Use one shared identity, evidence, policy and audit foundation. Each subproject 
 | ID | Subproject | Scope and intended outcome | Existing module alignment | Dependencies |
 |---|---|---|---|---|
 | Q-01 | Knowledge & Reference Library | Governed knowledge assets, reference documents, versioned concepts, search metadata and reusable knowledge links. Outcome: discoverable knowledge with source lineage. | `knowledge.context`, `knowledge.lifecycle` | Q-02, Q-03 |
-| Q-02 | Source Registry & Provenance | Source identity, owner, permitted use, capture metadata, freshness, content fingerprint and source-family independence. Outcome: every material claim can be traced to its origin. | `evidence.sources`, `evidence.ingestion`, `governance.audit` | Q-04, Q-05 |
+| Q-02 | Source Registry & Provenance | Source identity, owner, permitted use, capture metadata, freshness, content fingerprint and source-family independence. Outcome: every material claim can be traced to its origin. | `evidence.sources`, `evidence.ingestion`, `governance.audit` | Q-01 |
 | Q-03 | Data Catalogue, Ontology & Taxonomy | Canonical entities, domain vocabulary, definitions, units, geographic identifiers, classifications and semantic mappings. Outcome: consistent interpretation across Q, QZ and QQQ. | `knowledge.context`, `quality.integrity` | Q-01, Q-02 |
-| Q-04 | Identity, Access & Permissions | Human/service/agent identity mapping, tenant membership, least privilege, role-to-system grants and access review. Outcome: every operation is attributable and scoped. | `governance.identity` | Q-05 |
-| Q-05 | Policy, Law, Standards & Compliance | Versioned policy obligations, standards mapping, data-use conditions, retention rules and approval requirements. Legal interpretations require qualified review. Outcome: policy requirements become testable constraints. | `governance.policy`, `governance.approvals` | Q-02, Q-04 |
-| Q-06 | Evidence Verification, Approval & Audit | Evidence quality review, verification results, decision records, reviewer separation and append-only audit references. Outcome: evidence status is distinct from action status and approval. | `governance.audit`, `governance.approvals`, `evidence.ingestion` | Q-02, Q-04, Q-05 |
+| Q-04 | Identity, Access & Permissions | Human/service/agent identity mapping, tenant membership, least privilege, role-to-system grants and access review. Outcome: every operation is attributable and scoped. | `governance.identity` | None (foundation) |
+| Q-05 | Policy, Law, Standards & Compliance | Versioned policy obligations, standards mapping, data-use conditions, retention rules and approval requirements. Legal interpretations require qualified review. Outcome: policy requirements become testable constraints. | `governance.policy`, `governance.approvals` | Q-04 |
+| Q-06 | Evidence Verification, Approval & Audit | Evidence quality review, verification results, decision records, reviewer separation and append-only audit references. Outcome: evidence status is distinct from action status and approval. | `governance.audit`, `governance.approvals`, `evidence.ingestion` | Q-02, Q-05 |
 | Q-07 | Research, Lessons & Memory Lifecycle | Research records, findings, lessons learned, reusable patterns, memory expiry and correction workflows. Outcome: learning is attributable, reviewable and reversible. | `knowledge.lifecycle`, `learning.registry`, `knowledge.context` | Q-01, Q-02, Q-06 |
 | Q-08 | Privacy, Classification & Retention | Data classification, purpose limitation, minimization, redaction, retention schedules, deletion evidence and privacy review. Outcome: data handling follows approved purpose and retention boundaries. | `governance.policy`, `governance.audit`, `governance.identity` | Q-04, Q-05, Q-06 |
 
@@ -158,3 +158,8 @@ A subproject may move from proposal to an instantiated planning record only when
 A subproject may move beyond planning only through separate tests, review and approval. Any missing or contradictory mandatory evidence results in HOLD.
 
 **Current decision: PROPOSED / NOT RUN / EXECUTION AUTHORIZATION FALSE / PRODUCTION HOLD.**
+
+
+## 11. Dependency graph integrity
+
+The machine-readable catalogue uses prerequisite-only dependency edges. The graph is required to be acyclic; shared capabilities are represented through module alignment rather than reverse prerequisite edges. Automated tests include a cycle-detection check.
