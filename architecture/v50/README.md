@@ -10,6 +10,7 @@
 - `openapi/v50-control-plane.openapi.json`: API contract served at `/openapi.json`.
 - `control-plane/`: local Node.js API, default-deny policy evaluator and proposal-only agent job registry.
 - `catalogues/v50-kpi-catalogue.json`: 20 proposed KPI definitions covering V31–V50.
+- `catalogues/operating-fitness-scorecard.json`: 11 hard gates and 14 separate KPI dimensions; no default composite score.
 - `dashboards/v50-dashboard-spec.json`: seven read-only dashboard specifications.
 
 ## Run locally
@@ -27,6 +28,7 @@ curl http://127.0.0.1:8787/dashboard
 curl http://127.0.0.1:8787/health
 curl http://127.0.0.1:8787/v1/architecture
 curl http://127.0.0.1:8787/v1/roles
+curl http://127.0.0.1:8787/v1/scorecard
 curl http://127.0.0.1:8787/v1/kpis
 curl http://127.0.0.1:8787/v1/dashboards
 curl http://127.0.0.1:8787/openapi.json
