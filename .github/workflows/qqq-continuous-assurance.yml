@@ -1,0 +1,174 @@
+name: QQQ Continuous Assurance Engine
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches:
+      - '**'
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: "Optional exact commit SHA required for this run"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qqq-continuous-assurance-${{ github.workflow }}-${{ github.event.pull_request.head.ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  assurance:
+    name: Exact-head continuous assurance
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout exact event commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+
+      - name: Run repository test suite
+        id: tests
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! -f package.json ]]; then
+            echo "package.json is missing; no test command can be established." >&2
+            exit 1
+          fi
+          node -e "const p=require('./package.json'); if (!p.scripts || !p.scripts.test) process.exit(2)"
+          npm test
+
+      - name: Run optional planner benchmark
+        id: benchmark
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -f scripts/benchmark-v50-planner.js ]]; then
+            node scripts/benchmark-v50-planner.js 20000 > /tmp/qqq-planner-benchmark.json
+            cat /tmp/qqq-planner-benchmark.json
+            echo "benchmark_status=PASS" >> "$GITHUB_OUTPUT"
+          else
+            echo '{"status":"NOT_AVAILABLE","reason":"No planner benchmark script exists at this commit."}' > /tmp/qqq-planner-benchmark.json
+            echo "benchmark_status=NOT_AVAILABLE" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Verify exact event head and repository integrity
+        id: exact
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+          EVENT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          actual="$(git rev-parse HEAD)"
+          test "$actual" = "$EVENT_SHA"
+          if [[ -n "$EXPECTED_SHA" ]]; then
+            test "$actual" = "$EXPECTED_SHA"
+          fi
+          test -s README.md
+          test -s docs/governance.md
+          test -s schemas/evidence-record.schema.json
+          node -e "JSON.parse(require('node:fs').readFileSync('schemas/evidence-record.schema.json','utf8'))"
+          echo "verified_sha=$actual" >> "$GITHUB_OUTPUT"
+
+      - name: Create machine-readable assurance evidence
+        if: always()
+        env:
+          TEST_OUTCOME: ${{ steps.tests.outcome }}
+          BENCHMARK_OUTCOME: ${{ steps.benchmark.outcome }}
+          BENCHMARK_STATUS: ${{ steps.benchmark.outputs.benchmark_status }}
+          EXACT_OUTCOME: ${{ steps.exact.outcome }}
+          EVENT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_REF: ${{ github.head_ref || github.ref_name }}
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const benchmarkPath = '/tmp/qqq-planner-benchmark.json';
+          let benchmark = {status: 'NOT_AVAILABLE'};
+          try { benchmark = JSON.parse(fs.readFileSync(benchmarkPath, 'utf8')); } catch {}
+          const testPass = process.env.TEST_OUTCOME === 'success';
+          const exactPass = process.env.EXACT_OUTCOME === 'success';
+          const benchmarkRequired = process.env.BENCHMARK_STATUS !== 'NOT_AVAILABLE';
+          const benchmarkPass = !benchmarkRequired || process.env.BENCHMARK_OUTCOME === 'success';
+          const technicalPass = testPass && exactPass && benchmarkPass;
+          const evidence = {
+            schema_version: '1.0',
+            engine: 'QQQ_CONTINUOUS_ASSURANCE',
+            event: process.env.EVENT_NAME,
+            ref: process.env.EVENT_REF,
+            event_commit_sha: process.env.EVENT_SHA,
+            expected_sha: process.env.EXPECTED_SHA || null,
+            checks: {
+              repository_tests: testPass ? 'PASS' : 'FAIL',
+              exact_event_head: exactPass ? 'PASS' : 'FAIL',
+              planner_benchmark: process.env.BENCHMARK_STATUS || 'NOT_AVAILABLE',
+              benchmark_step: process.env.BENCHMARK_OUTCOME || 'UNKNOWN'
+            },
+            performance_diagnostic: benchmark,
+            technical_gate: technicalPass ? 'PASS' : 'FAIL',
+            independent_review: 'NOT_VERIFIED',
+            integration_acceptance: 'NOT_RUN',
+            staging_acceptance: 'NOT_RUN',
+            rollback_readiness: 'NOT_VERIFIED',
+            trusted_production_authorization: false,
+            production_release: 'HOLD',
+            production_authorized: false,
+            limitations: [
+              'This engine verifies only checks implemented and present at the exact commit.',
+              'A passing technical gate is not independent review or operational acceptance.',
+              'Missing benchmark tooling is reported as NOT_AVAILABLE, not as a pass.',
+              'The engine never deploys, merges, changes permissions, or authorizes production.'
+            ]
+          };
+          fs.mkdirSync('qqq-assurance-evidence', {recursive: true});
+          fs.writeFileSync('qqq-assurance-evidence/evidence.json', JSON.stringify(evidence, null, 2) + '\n');
+          fs.writeFileSync('qqq-assurance-evidence/summary.md',
+            '# QQQ Continuous Assurance\n\n' +
+            '- Commit: `' + process.env.EVENT_SHA + '`\n' +
+            '- Technical gate: **' + evidence.technical_gate + '**\n' +
+            '- Production decision: **HOLD**\n' +
+            '- Independent review: **NOT VERIFIED**\n');
+          console.log(JSON.stringify(evidence, null, 2));
+          NODE
+
+      - name: Upload assurance evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qqq-continuous-assurance-${{ github.event.pull_request.head.sha || github.sha }}
+          path: qqq-assurance-evidence/
+          if-no-files-found: warn
+          retention-days: 90
+
+      - name: Enforce technical gate
+        if: always()
+        env:
+          TEST_OUTCOME: ${{ steps.tests.outcome }}
+          EXACT_OUTCOME: ${{ steps.exact.outcome }}
+          BENCHMARK_OUTCOME: ${{ steps.benchmark.outcome }}
+          BENCHMARK_STATUS: ${{ steps.benchmark.outputs.benchmark_status }}
+        run: |
+          set -euo pipefail
+          test "$TEST_OUTCOME" = "success"
+          test "$EXACT_OUTCOME" = "success"
+          if [[ "$BENCHMARK_STATUS" != "NOT_AVAILABLE" ]]; then
+            test "$BENCHMARK_OUTCOME" = "success"
+          fi
