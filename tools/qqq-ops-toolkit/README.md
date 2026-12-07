@@ -29,3 +29,6 @@ node tools/qqq-ops-toolkit/cli.js validate-evidence ./evidence-sample.json
 ## Status
 
 Prototype only: LOCAL / OFFLINE / READ_ONLY / NOT_CONNECTED. Production use is prohibited until security review, identity integration, policy enforcement, tests, staging acceptance, rollback evidence and explicit release approval are complete.
+
+
+The CI workflow checks the pull-request head SHA (not the synthetic merge ref) and records production readiness as HOLD until the independent gates are satisfied.
