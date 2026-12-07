@@ -110,6 +110,7 @@ test('policy permits only a bounded isolated simulation proposal', () => {
   const result = evaluateControlRequest(request({
     action: 'simulate',
     capability: 'scenario_simulation',
+    role_id: 'planning',
     requested_autonomy: 'A3',
     environment: 'isolated_sandbox'
   }));
