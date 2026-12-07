@@ -230,6 +230,26 @@
           }
         }
       }
+    },
+    "/v1/roles": {
+      "get": {
+        "tags": [
+          "Reference"
+        ],
+        "summary": "V50 logical agent roles and forbidden authorities",
+        "responses": {
+          "200": {
+            "description": "Agent constitution",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
