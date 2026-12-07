@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "status": "DESIGN_ONLY",
   "extends_existing_catalogue": "catalogues/qqq-kpi-dictionary.json",
-  "definition_source_schema": "schemas/kpi-definition.schema.json",
+  "definition_source_schema": "architecture/v50/schemas/v50-kpi-catalogue.schema.json",
   "canonical_domain": "QQQ",
   "governance_rules": [
     "This is an extension, not a replacement of the existing QQQ KPI dictionary.",
@@ -75,7 +75,9 @@
       "independent_reviewer": "REQUIRED",
       "status": "PROPOSED",
       "data_connection": "NOT_CONNECTED",
-      "production_enabled": false
+      "production_enabled": false,
+      "formula_id": "V50_V31_MANAGEMENT_OUTCOME_PER_HOUR_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
     },
     {
       "kpi_id": "V32_EXECUTIVE_PRIORITY_COVERAGE",
@@ -118,7 +120,9 @@
       "independent_reviewer": "REQUIRED",
       "status": "PROPOSED",
       "data_connection": "NOT_CONNECTED",
-      "production_enabled": false
+      "production_enabled": false,
+      "formula_id": "V50_V32_EXECUTIVE_PRIORITY_COVERAGE_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
     },
     {
       "kpi_id": "V33_DECISION_MEMORY_COMPLETENESS",
@@ -161,7 +165,9 @@
       "independent_reviewer": "REQUIRED",
       "status": "PROPOSED",
       "data_connection": "NOT_CONNECTED",
-      "production_enabled": false
+      "production_enabled": false,
+      "formula_id": "V50_V33_DECISION_MEMORY_COMPLETENESS_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
     },
     {
       "kpi_id": "V34_BENEFIT_REALIZATION_RATIO",
@@ -204,7 +210,9 @@
       "independent_reviewer": "REQUIRED",
       "status": "PROPOSED",
       "data_connection": "NOT_CONNECTED",
-      "production_enabled": false
+      "production_enabled": false,
+      "formula_id": "V50_V34_BENEFIT_REALIZATION_RATIO_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
     },
     {
       "kpi_id": "V35_CAPABILITY_EVIDENCE_MATURITY",
@@ -247,7 +255,9 @@
       "independent_reviewer": "REQUIRED",
       "status": "PROPOSED",
       "data_connection": "NOT_CONNECTED",
-      "production_enabled": false
+      "production_enabled": false,
+      "formula_id": "V50_V35_CAPABILITY_EVIDENCE_MATURITY_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
     },
     {
       "kpi_id": "V36_GRAPH_LINEAGE_COMPLETENESS",
@@ -290,7 +300,9 @@
       "independent_reviewer": "REQUIRED",
       "status": "PROPOSED",
       "data_connection": "NOT_CONNECTED",
-      "production_enabled": false
+      "production_enabled": false,
+      "formula_id": "V50_V36_GRAPH_LINEAGE_COMPLETENESS_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
     },
     {
       "kpi_id": "V37_SIMULATION_HOLDOUT_MAE",
@@ -333,7 +345,9 @@
       "independent_reviewer": "REQUIRED",
       "status": "PROPOSED",
       "data_connection": "NOT_CONNECTED",
-      "production_enabled": false
+      "production_enabled": false,
+      "formula_id": "V50_V37_SIMULATION_HOLDOUT_MAE_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
     },
     {
       "kpi_id": "V38_ORCHESTRATION_POLICY_CONFORMANCE",
@@ -376,7 +390,9 @@
       "independent_reviewer": "REQUIRED",
       "status": "PROPOSED",
       "data_connection": "NOT_CONNECTED",
-      "production_enabled": false
+      "production_enabled": false,
+      "formula_id": "V50_V38_ORCHESTRATION_POLICY_CONFORMANCE_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
     },
     {
       "kpi_id": "V39_VALUE_STREAM_LEAD_TIME",
@@ -419,7 +435,9 @@
       "independent_reviewer": "REQUIRED",
       "status": "PROPOSED",
       "data_connection": "NOT_CONNECTED",
-      "production_enabled": false
+      "production_enabled": false,
+      "formula_id": "V50_V39_VALUE_STREAM_LEAD_TIME_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
     },
     {
       "kpi_id": "V40_DECISION_OUTCOME_REVIEW_RATE",
@@ -462,7 +480,9 @@
       "independent_reviewer": "REQUIRED",
       "status": "PROPOSED",
       "data_connection": "NOT_CONNECTED",
-      "production_enabled": false
+      "production_enabled": false,
+      "formula_id": "V50_V40_DECISION_OUTCOME_REVIEW_RATE_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
     },
     {
       "kpi_id": "V41_POLICY_REVIEW_CURRENCY",
@@ -505,7 +525,9 @@
       "independent_reviewer": "REQUIRED",
       "status": "PROPOSED",
       "data_connection": "NOT_CONNECTED",
-      "production_enabled": false
+      "production_enabled": false,
+      "formula_id": "V50_V41_POLICY_REVIEW_CURRENCY_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
     },
     {
       "kpi_id": "V42_CLAIM_INDEPENDENT_CORROBORATION",
@@ -548,7 +570,9 @@
       "independent_reviewer": "REQUIRED",
       "status": "PROPOSED",
       "data_connection": "NOT_CONNECTED",
-      "production_enabled": false
+      "production_enabled": false,
+      "formula_id": "V50_V42_CLAIM_INDEPENDENT_CORROBORATION_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
     },
     {
       "kpi_id": "V43_SEPARATION_OF_DUTIES_COMPLIANCE",
@@ -591,7 +615,9 @@
       "independent_reviewer": "REQUIRED",
       "status": "PROPOSED",
       "data_connection": "NOT_CONNECTED",
-      "production_enabled": false
+      "production_enabled": false,
+      "formula_id": "V50_V43_SEPARATION_OF_DUTIES_COMPLIANCE_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
     },
     {
       "kpi_id": "V44_LEARNING_LOOP_CLOSURE",
@@ -634,7 +660,9 @@
       "independent_reviewer": "REQUIRED",
       "status": "PROPOSED",
       "data_connection": "NOT_CONNECTED",
-      "production_enabled": false
+      "production_enabled": false,
+      "formula_id": "V50_V44_LEARNING_LOOP_CLOSURE_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
     },
     {
       "kpi_id": "V45_IMPROVEMENT_ACCEPTANCE_YIELD",
@@ -677,7 +705,9 @@
       "independent_reviewer": "REQUIRED",
       "status": "PROPOSED",
       "data_connection": "NOT_CONNECTED",
-      "production_enabled": false
+      "production_enabled": false,
+      "formula_id": "V50_V45_IMPROVEMENT_ACCEPTANCE_YIELD_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
     },
     {
       "kpi_id": "V46_RESILIENCE_EXERCISE_SUCCESS",
@@ -720,7 +750,9 @@
       "independent_reviewer": "REQUIRED",
       "status": "PROPOSED",
       "data_connection": "NOT_CONNECTED",
-      "production_enabled": false
+      "production_enabled": false,
+      "formula_id": "V50_V46_RESILIENCE_EXERCISE_SUCCESS_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
     },
     {
       "kpi_id": "V47_INTELLIGENCE_ASSET_GOVERNANCE",
@@ -763,7 +795,9 @@
       "independent_reviewer": "REQUIRED",
       "status": "PROPOSED",
       "data_connection": "NOT_CONNECTED",
-      "production_enabled": false
+      "production_enabled": false,
+      "formula_id": "V50_V47_INTELLIGENCE_ASSET_GOVERNANCE_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
     },
     {
       "kpi_id": "V48_MULTI_HORIZON_SCENARIO_COVERAGE",
@@ -806,7 +840,9 @@
       "independent_reviewer": "REQUIRED",
       "status": "PROPOSED",
       "data_connection": "NOT_CONNECTED",
-      "production_enabled": false
+      "production_enabled": false,
+      "formula_id": "V50_V48_MULTI_HORIZON_SCENARIO_COVERAGE_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
     },
     {
       "kpi_id": "V49_STEWARDSHIP_REVIEW_COVERAGE",
@@ -849,7 +885,9 @@
       "independent_reviewer": "REQUIRED",
       "status": "PROPOSED",
       "data_connection": "NOT_CONNECTED",
-      "production_enabled": false
+      "production_enabled": false,
+      "formula_id": "V50_V49_STEWARDSHIP_REVIEW_COVERAGE_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
     },
     {
       "kpi_id": "V50_MANDATORY_GATE_COMPLETENESS",
@@ -892,7 +930,10 @@
       "independent_reviewer": "REQUIRED",
       "status": "PROPOSED",
       "data_connection": "NOT_CONNECTED",
-      "production_enabled": false
+      "production_enabled": false,
+      "formula_id": "V50_V50_MANDATORY_GATE_COMPLETENESS_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
     }
-  ]
+  ],
+  "schema_version": "1.0.0"
 }
