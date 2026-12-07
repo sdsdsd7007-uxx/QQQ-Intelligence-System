@@ -43,3 +43,21 @@ test('all declared dependencies resolve to an existing subproject ID', () => {
     for (const dep of x.dependencies) assert.ok(ids.has(dep), x.subproject_id + ' has unresolved dependency ' + dep);
   }
 });
+
+test('subproject dependency graph is acyclic', () => {
+  const file = path.resolve(__dirname, '../catalogues/q-qz-qqq-subproject-portfolio.json');
+  const c = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const byId = new Map(c.records.map(x => [x.subproject_id, x]));
+  const visiting = new Set();
+  const visited = new Set();
+  function visit(id) {
+    if (visiting.has(id)) throw new Error('Dependency cycle detected at ' + id);
+    if (visited.has(id)) return;
+    visiting.add(id);
+    for (const dep of byId.get(id).dependencies) visit(dep);
+    visiting.delete(id);
+    visited.add(id);
+  }
+  for (const id of byId.keys()) visit(id);
+  assert.equal(visited.size, c.records.length);
+});
