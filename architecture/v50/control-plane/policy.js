@@ -1,5 +1,11 @@
 'use strict';
 
+const fs = require('node:fs');
+const path = require('node:path');
+const ROLE_REGISTRY_PATH = path.join(__dirname, 'agent-constitution.json');
+const ROLE_REGISTRY = JSON.parse(fs.readFileSync(ROLE_REGISTRY_PATH, 'utf8'));
+const ROLE_LOOKUP = new Map(ROLE_REGISTRY.roles.map((role) => [role.role_id, role]));
+
 const CAPABILITY_MAX_AUTONOMY = Object.freeze({
   research: 'A1',
   analysis: 'A1',
@@ -12,7 +18,7 @@ const AUTONOMY_ORDER = Object.freeze({ A0: 0, A1: 1, A2: 2, A3: 3, A4: 4, A5: 5 
 const ALLOWED_ACTIONS = new Set(['observe', 'analyze', 'recommend', 'simulate']);
 const ALLOWED_FIELDS = new Set([
   'action', 'capability', 'actor', 'requested_autonomy', 'environment',
-  'network', 'tenant_id', 'correlation_id', 'purpose'
+  'network', 'tenant_id', 'correlation_id', 'purpose', 'role_id'
 ]);
 const BLOCKED_ACTIONS = new Set([
   'execute', 'write', 'delete', 'deploy', 'publish', 'merge', 'sync',
@@ -43,10 +49,10 @@ function evaluateControlRequest(request) {
   if (!isPlainObject(request)) return hold('Request must be a plain object.');
   const unknown = Object.keys(request).filter((key) => !ALLOWED_FIELDS.has(key));
   if (unknown.length) return hold('Unknown fields are rejected by default.', { unknown_fields: unknown });
-  const required = ['action', 'capability', 'actor', 'requested_autonomy', 'environment', 'network', 'tenant_id', 'correlation_id'];
+  const required = ['action', 'capability', 'actor', 'role_id', 'requested_autonomy', 'environment', 'network', 'tenant_id', 'correlation_id'];
   const missing = required.filter((key) => !Object.prototype.hasOwnProperty.call(request, key));
   if (missing.length) return hold('Required fields are missing.', { missing_fields: missing });
-  if (typeof request.action !== 'string' || typeof request.capability !== 'string' || typeof request.actor !== 'string') {
+  if (typeof request.action !== 'string' || typeof request.capability !== 'string' || typeof request.actor !== 'string' || typeof request.role_id !== 'string') {
     return hold('Action, capability and actor must be strings.');
   }
   if (typeof request.requested_autonomy !== 'string' || !Object.prototype.hasOwnProperty.call(AUTONOMY_ORDER, request.requested_autonomy)) {
@@ -67,7 +73,14 @@ function evaluateControlRequest(request) {
   if (!Object.prototype.hasOwnProperty.call(CAPABILITY_MAX_AUTONOMY, capability)) {
     return hold('Capability is not registered in the V50 logical capability set.');
   }
-  if (AUTONOMY_ORDER[request.requested_autonomy] > AUTONOMY_ORDER[CAPABILITY_MAX_AUTONOMY[capability]]) {
+  const role = ROLE_LOOKUP.get(request.role_id);
+  if (!role) return hold('Agent role is not registered in the V50 constitution.');
+  if (!role.capabilities.includes(capability)) return hold('The registered role is not permitted to request this capability.');
+  if (role.may_approve !== false || role.may_execute !== false || role.may_change_policy !== false || role.network !== false) {
+    return hold('The role registry violates the non-execution V50 constitution.');
+  }
+  const capabilityCeiling = Math.min(AUTONOMY_ORDER[CAPABILITY_MAX_AUTONOMY[capability]], AUTONOMY_ORDER[role.max_autonomy]);
+  if (AUTONOMY_ORDER[request.requested_autonomy] > capabilityCeiling) {
     return hold('Requested autonomy exceeds the capability ceiling.');
   }
 
