@@ -1,4 +1,4 @@
-# QQQ Governance Rules Engine v1.0
+# QQQ Governance Rules Engine v1.0.1
 
 ## Purpose
 A deterministic, fail-closed evaluator for the QQQ governance baseline. It converts the rules into 24 individually traceable checks and returns PASS/HOLD findings with a concise decision summary.
@@ -6,7 +6,7 @@ A deterministic, fail-closed evaluator for the QQQ governance baseline. It conve
 ## Rule families
 - Evidence: completeness, provenance, verification status, freshness, and UNKNOWN handling.
 - Governance: owner, version, history, and explicit permissions.
-- Separation of duties: distinct author/reviewer and verified reviewer identity.
+- Separation of duties: author, reviewer and release approver must be three distinct identities; reviewer and release-approver identity verification are explicit requirements.
 - Integrity and testing: exact commit SHA and exact-head test evidence.
 - Operations and resilience: integration acceptance, staging acceptance, and rollback proof.
 - Security and release: trusted identity, scoped authorization, explicit release approval, and production-action guard.
