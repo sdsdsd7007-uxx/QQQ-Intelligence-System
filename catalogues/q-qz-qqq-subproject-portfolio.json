@@ -1,0 +1,524 @@
+{
+  "catalogue_id": "QZ-QQQ-SUBPROJECT-PORTFOLIO",
+  "schema_version": "1.0",
+  "observed_at": "2026-12-07",
+  "disposition": "DESIGN_ONLY",
+  "counts": {
+    "Q": 8,
+    "QZ": 6,
+    "QQQ": 6,
+    "total": 20
+  },
+  "architecture_boundaries": {
+    "Q": "Knowledge, evidence provenance, identity, policy, permissions, approvals, privacy and audit foundations.",
+    "Z": "Strategic pillars, objectives, outcomes and impact.",
+    "QZ": "Contracts, integrations, telemetry, reconciliation and assurance.",
+    "QQQ": "Orchestration, intelligence, learning, analysis and recommendations.",
+    "SIN": "Existing QQQ strategic-intelligence workstream; preserve relationship and do not infer live runtime connectivity."
+  },
+  "hierarchy": [
+    "Portfolio",
+    "Project",
+    "Domain",
+    "Workstream",
+    "Subproject",
+    "Work package",
+    "Task",
+    "Deliverable",
+    "Evidence record"
+  ],
+  "records": [
+    {
+      "subproject_id": "Q-01",
+      "domain": "Q",
+      "name": "Knowledge & Reference Library",
+      "purpose": "Governed knowledge assets, versioned concepts and source-linked reference material.",
+      "existing_module_alignment": [
+        "knowledge.context",
+        "knowledge.lifecycle"
+      ],
+      "dependencies": [],
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DRAFT_PROPOSED",
+      "action_state": "NOT_RUN",
+      "evidence_status": "UNKNOWN",
+      "execution_authorized": false,
+      "autonomy_ceiling": "A3",
+      "network_requirement": "NONE",
+      "production_enabled": false
+    },
+    {
+      "subproject_id": "Q-02",
+      "domain": "Q",
+      "name": "Source Registry & Provenance",
+      "purpose": "Source ownership, permitted use, capture metadata, freshness and fingerprints.",
+      "existing_module_alignment": [
+        "evidence.sources",
+        "evidence.ingestion",
+        "governance.audit"
+      ],
+      "dependencies": [
+        "Q-01"
+      ],
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DRAFT_PROPOSED",
+      "action_state": "NOT_RUN",
+      "evidence_status": "UNKNOWN",
+      "execution_authorized": false,
+      "autonomy_ceiling": "A3",
+      "network_requirement": "NONE",
+      "production_enabled": false
+    },
+    {
+      "subproject_id": "Q-03",
+      "domain": "Q",
+      "name": "Data Catalogue, Ontology & Taxonomy",
+      "purpose": "Canonical entities, definitions, units, classifications and semantic mappings.",
+      "existing_module_alignment": [
+        "knowledge.context",
+        "quality.integrity"
+      ],
+      "dependencies": [
+        "Q-01",
+        "Q-02"
+      ],
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DRAFT_PROPOSED",
+      "action_state": "NOT_RUN",
+      "evidence_status": "UNKNOWN",
+      "execution_authorized": false,
+      "autonomy_ceiling": "A3",
+      "network_requirement": "NONE",
+      "production_enabled": false
+    },
+    {
+      "subproject_id": "Q-04",
+      "domain": "Q",
+      "name": "Identity, Access & Permissions",
+      "purpose": "Human and workload identities, tenant membership, least privilege and access reviews.",
+      "existing_module_alignment": [
+        "governance.identity"
+      ],
+      "dependencies": [],
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DRAFT_PROPOSED",
+      "action_state": "NOT_RUN",
+      "evidence_status": "UNKNOWN",
+      "execution_authorized": false,
+      "autonomy_ceiling": "A3",
+      "network_requirement": "NONE",
+      "production_enabled": false
+    },
+    {
+      "subproject_id": "Q-05",
+      "domain": "Q",
+      "name": "Policy, Law, Standards & Compliance",
+      "purpose": "Versioned obligations, data-use conditions, retention and approval requirements.",
+      "existing_module_alignment": [
+        "governance.policy",
+        "governance.approvals"
+      ],
+      "dependencies": [
+        "Q-04"
+      ],
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DRAFT_PROPOSED",
+      "action_state": "NOT_RUN",
+      "evidence_status": "UNKNOWN",
+      "execution_authorized": false,
+      "autonomy_ceiling": "A3",
+      "network_requirement": "NONE",
+      "production_enabled": false
+    },
+    {
+      "subproject_id": "Q-06",
+      "domain": "Q",
+      "name": "Evidence Verification, Approval & Audit",
+      "purpose": "Evidence reviews, decision records, reviewer separation and audit references.",
+      "existing_module_alignment": [
+        "governance.audit",
+        "governance.approvals",
+        "evidence.ingestion"
+      ],
+      "dependencies": [
+        "Q-02",
+        "Q-05"
+      ],
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DRAFT_PROPOSED",
+      "action_state": "NOT_RUN",
+      "evidence_status": "UNKNOWN",
+      "execution_authorized": false,
+      "autonomy_ceiling": "A3",
+      "network_requirement": "NONE",
+      "production_enabled": false
+    },
+    {
+      "subproject_id": "Q-07",
+      "domain": "Q",
+      "name": "Research, Lessons & Memory Lifecycle",
+      "purpose": "Research findings, reusable lessons, memory expiry and correction workflows.",
+      "existing_module_alignment": [
+        "knowledge.lifecycle",
+        "learning.registry",
+        "knowledge.context"
+      ],
+      "dependencies": [
+        "Q-01",
+        "Q-02",
+        "Q-06"
+      ],
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DRAFT_PROPOSED",
+      "action_state": "NOT_RUN",
+      "evidence_status": "UNKNOWN",
+      "execution_authorized": false,
+      "autonomy_ceiling": "A3",
+      "network_requirement": "NONE",
+      "production_enabled": false
+    },
+    {
+      "subproject_id": "Q-08",
+      "domain": "Q",
+      "name": "Privacy, Classification & Retention",
+      "purpose": "Purpose limitation, minimization, redaction, retention schedules and privacy review.",
+      "existing_module_alignment": [
+        "governance.policy",
+        "governance.audit",
+        "governance.identity"
+      ],
+      "dependencies": [
+        "Q-04",
+        "Q-05",
+        "Q-06"
+      ],
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DRAFT_PROPOSED",
+      "action_state": "NOT_RUN",
+      "evidence_status": "UNKNOWN",
+      "execution_authorized": false,
+      "autonomy_ceiling": "A3",
+      "network_requirement": "NONE",
+      "production_enabled": false
+    },
+    {
+      "subproject_id": "QZ-01",
+      "domain": "QZ",
+      "name": "API & Interface Contract Registry",
+      "purpose": "Versioned interface specifications, schemas, compatibility rules and contract tests.",
+      "existing_module_alignment": [
+        "runtime.gateway",
+        "quality.integrity"
+      ],
+      "dependencies": [
+        "Q-03",
+        "Q-05"
+      ],
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DRAFT_PROPOSED",
+      "action_state": "NOT_RUN",
+      "evidence_status": "UNKNOWN",
+      "execution_authorized": false,
+      "autonomy_ceiling": "A3",
+      "network_requirement": "NONE",
+      "production_enabled": false
+    },
+    {
+      "subproject_id": "QZ-02",
+      "domain": "QZ",
+      "name": "Integration & Synchronization Control",
+      "purpose": "Approved connector inventory, sync direction, checkpoints, idempotency and failure quarantine.",
+      "existing_module_alignment": [
+        "runtime.gateway",
+        "runtime.scheduler"
+      ],
+      "dependencies": [
+        "Q-04",
+        "QZ-01"
+      ],
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DRAFT_PROPOSED",
+      "action_state": "NOT_RUN",
+      "evidence_status": "UNKNOWN",
+      "execution_authorized": false,
+      "autonomy_ceiling": "A3",
+      "network_requirement": "NONE",
+      "production_enabled": false
+    },
+    {
+      "subproject_id": "QZ-03",
+      "domain": "QZ",
+      "name": "Data Lineage & Reconciliation",
+      "purpose": "End-to-end lineage, matching, duplicate detection, reconciliation and conflict queues.",
+      "existing_module_alignment": [
+        "quality.integrity",
+        "evidence.sources"
+      ],
+      "dependencies": [
+        "Q-02",
+        "Q-03",
+        "QZ-01",
+        "QZ-02"
+      ],
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DRAFT_PROPOSED",
+      "action_state": "NOT_RUN",
+      "evidence_status": "UNKNOWN",
+      "execution_authorized": false,
+      "autonomy_ceiling": "A3",
+      "network_requirement": "NONE",
+      "production_enabled": false
+    },
+    {
+      "subproject_id": "QZ-04",
+      "domain": "QZ",
+      "name": "Telemetry, KPIs & Observability",
+      "purpose": "SLOs, freshness, latency, completeness, failures, trace correlation and KPI contracts.",
+      "existing_module_alignment": [
+        "operations.telemetry",
+        "learning.drift"
+      ],
+      "dependencies": [
+        "Q-06",
+        "QZ-02",
+        "QZ-03"
+      ],
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DRAFT_PROPOSED",
+      "action_state": "NOT_RUN",
+      "evidence_status": "UNKNOWN",
+      "execution_authorized": false,
+      "autonomy_ceiling": "A3",
+      "network_requirement": "NONE",
+      "production_enabled": false
+    },
+    {
+      "subproject_id": "QZ-05",
+      "domain": "QZ",
+      "name": "Integration Security & Acceptance",
+      "purpose": "Identity propagation, authorization, tenant isolation and positive/negative acceptance tests.",
+      "existing_module_alignment": [
+        "governance.identity",
+        "governance.policy",
+        "runtime.gateway",
+        "quality.integrity"
+      ],
+      "dependencies": [
+        "Q-04",
+        "Q-05",
+        "QZ-01",
+        "QZ-02"
+      ],
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DRAFT_PROPOSED",
+      "action_state": "NOT_RUN",
+      "evidence_status": "UNKNOWN",
+      "execution_authorized": false,
+      "autonomy_ceiling": "A3",
+      "network_requirement": "NONE",
+      "production_enabled": false
+    },
+    {
+      "subproject_id": "QZ-06",
+      "domain": "QZ",
+      "name": "Release, Incident & Assurance",
+      "purpose": "Change impact, independent review, staging acceptance, incident response and rollback evidence.",
+      "existing_module_alignment": [
+        "runtime.release",
+        "operations.recovery",
+        "operations.telemetry",
+        "governance.approvals"
+      ],
+      "dependencies": [
+        "Q-06",
+        "QZ-04",
+        "QZ-05"
+      ],
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DRAFT_PROPOSED",
+      "action_state": "NOT_RUN",
+      "evidence_status": "UNKNOWN",
+      "execution_authorized": false,
+      "autonomy_ceiling": "A3",
+      "network_requirement": "NONE",
+      "production_enabled": false
+    },
+    {
+      "subproject_id": "QQQ-01",
+      "domain": "QQQ",
+      "name": "AI Models, Agents & Evaluation",
+      "purpose": "Model and agent inventory, intended-use boundaries, evaluation and safety tests.",
+      "existing_module_alignment": [
+        "intelligence.specialists",
+        "learning.evaluation",
+        "runtime.sandbox",
+        "operations.capacity"
+      ],
+      "dependencies": [
+        "Q-04",
+        "Q-05",
+        "Q-08",
+        "QZ-05"
+      ],
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DRAFT_PROPOSED",
+      "action_state": "NOT_RUN",
+      "evidence_status": "UNKNOWN",
+      "execution_authorized": false,
+      "autonomy_ceiling": "A3",
+      "network_requirement": "NONE",
+      "production_enabled": false
+    },
+    {
+      "subproject_id": "QQQ-02",
+      "domain": "QQQ",
+      "name": "Intelligent Orchestration & Automation",
+      "purpose": "Task routing, workflow planning, specialist coordination and human approval handoffs.",
+      "existing_module_alignment": [
+        "intelligence.router",
+        "intelligence.coordinator",
+        "runtime.scheduler"
+      ],
+      "dependencies": [
+        "Q-04",
+        "Q-05",
+        "QZ-01",
+        "QZ-05"
+      ],
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DRAFT_PROPOSED",
+      "action_state": "NOT_RUN",
+      "evidence_status": "UNKNOWN",
+      "execution_authorized": false,
+      "autonomy_ceiling": "A3",
+      "network_requirement": "NONE",
+      "production_enabled": false
+    },
+    {
+      "subproject_id": "QQQ-03",
+      "domain": "QQQ",
+      "name": "Multisource Research & Domain Intelligence",
+      "purpose": "Approved-source discovery, evidence synthesis, contradiction analysis and confidence labels.",
+      "existing_module_alignment": [
+        "intelligence.hypothesis",
+        "evidence.sources",
+        "knowledge.context",
+        "evidence.ingestion"
+      ],
+      "dependencies": [
+        "Q-01",
+        "Q-02",
+        "Q-03",
+        "Q-06",
+        "QZ-03"
+      ],
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DRAFT_PROPOSED",
+      "action_state": "NOT_RUN",
+      "evidence_status": "UNKNOWN",
+      "execution_authorized": false,
+      "autonomy_ceiling": "A3",
+      "network_requirement": "NONE",
+      "production_enabled": false
+    },
+    {
+      "subproject_id": "QQQ-04",
+      "domain": "QQQ",
+      "name": "Scenario, Risk, Forecasting & Foresight",
+      "purpose": "Assumption registers, scenario design, forecast calibration and sensitivity analysis.",
+      "existing_module_alignment": [
+        "intelligence.forecast",
+        "intelligence.hypothesis",
+        "learning.drift"
+      ],
+      "dependencies": [
+        "Q-02",
+        "Q-03",
+        "QZ-03",
+        "QZ-04"
+      ],
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DRAFT_PROPOSED",
+      "action_state": "NOT_RUN",
+      "evidence_status": "UNKNOWN",
+      "execution_authorized": false,
+      "autonomy_ceiling": "A3",
+      "network_requirement": "NONE",
+      "production_enabled": false
+    },
+    {
+      "subproject_id": "QQQ-05",
+      "domain": "QQQ",
+      "name": "Decision & Recommendation Intelligence",
+      "purpose": "Alternatives, evidence, expected outcomes, recommendation rationale and review triggers.",
+      "existing_module_alignment": [
+        "intelligence.decision",
+        "governance.approvals",
+        "learning.meta"
+      ],
+      "dependencies": [
+        "Q-05",
+        "Q-06",
+        "QZ-04",
+        "QZ-05"
+      ],
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DRAFT_PROPOSED",
+      "action_state": "NOT_RUN",
+      "evidence_status": "UNKNOWN",
+      "execution_authorized": false,
+      "autonomy_ceiling": "A3",
+      "network_requirement": "NONE",
+      "production_enabled": false
+    },
+    {
+      "subproject_id": "QQQ-06",
+      "domain": "QQQ",
+      "name": "Continuous Learning, Simulation, Optimization & Value",
+      "purpose": "Offline simulations, bounded formula evaluation, outcome tracking and improvement loops.",
+      "existing_module_alignment": [
+        "learning.meta",
+        "learning.drift",
+        "learning.evaluation",
+        "operations.capacity",
+        "runtime.sandbox"
+      ],
+      "dependencies": [
+        "Q-06",
+        "Q-07",
+        "Q-08",
+        "QZ-03",
+        "QZ-04",
+        "QZ-06"
+      ],
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DRAFT_PROPOSED",
+      "action_state": "NOT_RUN",
+      "evidence_status": "UNKNOWN",
+      "execution_authorized": false,
+      "autonomy_ceiling": "A3",
+      "network_requirement": "NONE",
+      "production_enabled": false
+    }
+  ]
+}
