@@ -12,6 +12,7 @@ on:
       - feature/qqq-release-readiness-gate-20261202
       - feature/qqq-foundation-and-merge-verification-20261202
       - docs/q-qz-qqq-subproject-portfolio-20261207
+      - feat/qqq-ops-toolkit-readonly-v1-20261207
   workflow_dispatch:
     inputs:
       expected_sha:
