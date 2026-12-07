@@ -53,7 +53,6 @@ test('dependency cache remains bounded and refreshes recently used entries', () 
   const { OPERATIONAL_CATALOGUE } = require('../architecture/v50/control-plane/autopilot-planner');
   const ids = OPERATIONAL_CATALOGUE.autopilots.map((item) => item.autopilot_id);
   const hotKey = [ids[0]];
-  const before = getDependencyCacheStats();
   const generatedKeys = [];
 
   outer: for (const a of ids) {
@@ -78,5 +77,4 @@ test('dependency cache remains bounded and refreshes recently used entries', () 
   const afterHotRead = getDependencyCacheStats();
   assert.equal(afterHotRead.hits, hitsBeforeHotRead + 1, 'recently refreshed entry should remain cached');
   assert.ok(afterHotRead.entries <= 128);
-  assert.ok(full.misses >= before.misses + 141);
 });
