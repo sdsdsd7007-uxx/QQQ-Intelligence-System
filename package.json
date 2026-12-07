@@ -4,6 +4,6 @@
   "private": true,
   "description": "Governance and evidence foundation for QQQ; not a production application.",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test tests/*.test.js"
   }
 }

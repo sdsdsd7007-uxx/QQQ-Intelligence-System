@@ -7,9 +7,38 @@ QQQ is the governed orchestration, intelligence, learning and recommendation lay
 ## Start here
 
 - [Architecture](docs/architecture.md): system boundaries, operating layers, evidence model and improvement loop.
+- [Parallel runtime security review](docs/parallel-runtime-security-review.md): production-readiness review of the dual-plane, process/thread pools, ratchet, ledger, telemetry socket and Firecracker launcher.
+- [Isolated external connectivity](docs/isolated-external-connectivity.md): deny-by-default VM/microVM connector cells, gateway-only egress, read-only external operations and acceptance evidence.
+- [External egress policy contract](policies/external-egress-baseline.json): proposed machine-readable isolation baseline; not enforced infrastructure.
 - [Governance and release policy](docs/governance.md): evidence states, separation of duties and release gates.
 - [Evidence record schema](schemas/evidence-record.schema.json): initial versioned evidence metadata contract.
-- [Governance tests](tests/governance.test.js): dependency-free checks for core repository contracts.
+- [Governance tests](tests/governance.test.js) and [isolation-boundary tests](tests/isolation-boundary.test.js): dependency-free repository contract checks.
+
+
+## Autonomous intelligence and learning
+
+- [Bounded self-intelligence and learning](docs/bounded-self-intelligence-and-learning.md) — governed metacognition, offline learning, candidate evaluation and no-self-promotion rules.
+- [Governed cognitive orchestration](docs/governed-cognitive-orchestration.md) — evidence-grounded reasoning stages, bounded jobs, metacognitive review and human authorization.
+- [Autonomous self-intelligence security operating model](docs/autonomous-self-intelligence-security-operating-model.md) — trust planes, zero-trust controls, security gates, scheduler limits, incident response and maturity evidence.
+
+
+## Modular intelligence architecture
+
+- [Modular intelligence architecture](docs/modular-intelligence-architecture.md) — bounded modules, contract-first interfaces, dependency governance, automated quality gates and safe self-improvement.
+- [Design-only module catalogue](catalogues/qqq-module-catalogue.json) — 26 logical capability modules, all explicitly non-production and without network access.
+- [Module manifest schema](schemas/module-manifest.schema.json) — machine-readable contract for capability metadata.
+
+
+## Mathematical intelligence, sustainability and proactive pilots
+
+- [Portfolio balancing and optimization](docs/portfolio-balancing-and-optimization.md) — hard-gated multi-objective planning, Pareto analysis, resource constraints, sensitivity and accountable decisions.
+- [Deterministic formula engine](src/formula-engine.js) and [formula engine tests](tests/formula-engine.test.js) — bounded calculations, independent-evidence checks and weight-sensitivity analysis with explicit HOLD/invalid-input outcomes.
+
+- [Mathematical, sustainability and proactive pilot framework](docs/mathematical-sustainability-proactive-pilot-framework.md) — dimensional correctness, uncertainty, optimization, lifecycle impact, proactive pilot loops and governed child-subproject composition.
+- [Proactive pilot catalogue](catalogues/qqq-proactive-pilot-catalogue.json) — eight design-only pilot templates and bounded child-project generation rules.
+- [Pilot proposal schema](schemas/proactive-pilot-proposal.schema.json) — machine-readable contract for complete, measurable, owner-assigned pilot proposals.
+- [Governed KPI dictionary](catalogues/qqq-kpi-dictionary.json) and [KPI schema](schemas/kpi-definition.schema.json) — versioned numerator/denominator, units, scope, uncertainty and approval contracts.
+- [Formula registry](catalogues/qqq-formula-registry.json) and [formula schema](schemas/formula-definition.schema.json) — typed variables, dimensional constraints, assumptions, null handling and test vectors.
 
 ## Run the checks
 
@@ -29,4 +58,4 @@ npm test
 
 ## Current limitations
 
-This is a foundation baseline, not an application implementation. External connectors, SIN↔QQQ live linkage, data stores, identity enforcement, policy enforcement, staging, production deployment and rollback have not been verified by this repository.
+This is a foundation baseline, not an application implementation. External connectors, SIN↔QQQ live linkage, data stores, identity enforcement, policy enforcement, staging, production deployment and rollback have not been verified by this repository. The isolated external connectivity files describe a deny-by-default target and testable policy contract only; no VM/microVM, firewall, route, DNS control or egress gateway is deployed or claimed active.
