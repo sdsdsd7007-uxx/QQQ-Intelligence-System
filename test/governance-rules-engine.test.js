@@ -73,7 +73,7 @@ test('limited tests require distinct full integration evidence',()=>{
  assert.equal(result.findings.find(x=>x.rule_id==='GOV-021').status,'HOLD');
 });
 test('invalid context and malformed clock do not crash or authorize production',()=>{
- for(const input of [null,[],{now:'not-a-date'}]){
+ for(const input of [null,[],{now:'not-a-date'},{now:1e300}]){
   const result=evaluate(input);
   assert.equal(result.decision,'HOLD');
   assert.equal(result.production_authorized,false);
