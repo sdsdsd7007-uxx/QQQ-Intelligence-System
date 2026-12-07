@@ -312,7 +312,8 @@
           "environment",
           "network",
           "tenant_id",
-          "correlation_id"
+          "correlation_id",
+          "role_id"
         ],
         "properties": {
           "action": {
@@ -364,6 +365,18 @@
           },
           "purpose": {
             "type": "string"
+          },
+          "role_id": {
+            "type": "string",
+            "enum": [
+              "executive_support",
+              "research",
+              "analysis",
+              "planning",
+              "safety",
+              "audit",
+              "governance"
+            ]
           }
         }
       },
@@ -402,7 +415,8 @@
           "requested_autonomy",
           "environment",
           "network",
-          "idempotency_key"
+          "idempotency_key",
+          "role_id"
         ],
         "properties": {
           "capability": {
@@ -457,6 +471,18 @@
           "idempotency_key": {
             "type": "string",
             "minLength": 1
+          },
+          "role_id": {
+            "type": "string",
+            "enum": [
+              "executive_support",
+              "research",
+              "analysis",
+              "planning",
+              "safety",
+              "audit",
+              "governance"
+            ]
           }
         }
       },
