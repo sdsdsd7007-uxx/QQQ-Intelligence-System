@@ -270,6 +270,26 @@
           }
         }
       }
+    },
+    "/v1/scorecard": {
+      "get": {
+        "tags": [
+          "Reference"
+        ],
+        "summary": "Hard-gate-first operating fitness scorecard",
+        "responses": {
+          "200": {
+            "description": "11 mandatory gates and 14 separate KPI dimensions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
