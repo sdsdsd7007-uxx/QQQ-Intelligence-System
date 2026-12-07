@@ -16,7 +16,7 @@ const RULES = Object.freeze([
   { id:'GOV-013', name:'Staging acceptance complete', group:'operations', check:c=>c.staging?.status==='PASS'&&nonempty(c.staging?.evidence_ref) },
   { id:'GOV-014', name:'Rollback tested', group:'resilience', check:c=>c.rollback?.status==='PASS'&&nonempty(c.rollback?.evidence_ref) },
   { id:'GOV-015', name:'Trusted scoped authorization', group:'security', check:c=>c.authorization?.trusted_identity===true&&c.authorization?.scope_approved===true },
-  { id:'GOV-016', name:'Explicit release approval', group:'release', check:c=>c.release?.approved===true&&nonempty(c.release?.approver)&&distinct(c.author,c.release?.approver) },
+  { id:'GOV-016', name:'Independent release approval', group:'release', check:c=>c.release?.approved===true&&c.release?.approver_identity_verified===true&&distinct(c.author,c.reviewer)&&distinct(c.author,c.release?.approver)&&distinct(c.reviewer,c.release?.approver) },
   { id:'GOV-017', name:'Architecture layer declared', group:'architecture', check:c=>['STRATEGIC','CONCEPTUAL','TACTICAL'].includes(c.architecture?.layer) },
   { id:'GOV-018', name:'Hierarchy path declared', group:'architecture', check:c=>Array.isArray(c.architecture?.path)&&c.architecture.path.length>=2&&c.architecture.path.every(nonempty) },
   { id:'GOV-019', name:'Canonical platform boundary respected', group:'architecture', check:c=>c.architecture?.duplicate_master_platform===false },
