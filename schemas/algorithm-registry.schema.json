@@ -20,7 +20,7 @@
     },
     "version": {
       "type": "string",
-      "pattern": "^\\\\d+\\\\.\\\\d+\\\\.\\\\d+$"
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
     },
     "status": {
       "const": "DESIGN_ONLY"
@@ -70,7 +70,7 @@
         "properties": {
           "algorithm_id": {
             "type": "string",
-            "pattern": "^[a-z]+\\\\.[a-z0-9-]+$"
+            "pattern": "^[a-z]+\\.[a-z0-9-]+$"
           },
           "name": {
             "type": "string",
