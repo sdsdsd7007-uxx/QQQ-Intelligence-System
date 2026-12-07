@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qqq.local/schemas/algorithm-registry.schema.json",
+  "title": "QQQ Algorithm Registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "registry_id",
+    "version",
+    "status",
+    "canonical_domain",
+    "integration_contracts",
+    "principles",
+    "algorithm_count",
+    "algorithms"
+  ],
+  "properties": {
+    "registry_id": {
+      "const": "QQQ-ALGORITHM-INTELLIGENCE"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\\\d+\\\\.\\\\d+\\\\.\\\\d+$"
+    },
+    "status": {
+      "const": "DESIGN_ONLY"
+    },
+    "canonical_domain": {
+      "const": "QQQ"
+    },
+    "integration_contracts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "principles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "algorithm_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "algorithms": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "algorithm_id",
+          "name",
+          "category",
+          "purpose",
+          "inputs",
+          "outputs",
+          "complexity",
+          "constraints",
+          "test_status",
+          "evidence_status",
+          "version",
+          "owner",
+          "independent_reviewer",
+          "lifecycle_state",
+          "production_enabled"
+        ],
+        "properties": {
+          "algorithm_id": {
+            "type": "string",
+            "pattern": "^[a-z]+\\\\.[a-z0-9-]+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "outputs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "complexity": {
+            "type": "string"
+          },
+          "constraints": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "test_status": {
+            "enum": [
+              "NOT_RUN",
+              "PASS",
+              "FAIL",
+              "INCONCLUSIVE"
+            ]
+          },
+          "evidence_status": {
+            "enum": [
+              "NOT_VERIFIED",
+              "VERIFIED",
+              "CONFLICTED",
+              "STALE"
+            ]
+          },
+          "version": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "independent_reviewer": {
+            "type": "string"
+          },
+          "lifecycle_state": {
+            "const": "DESIGN_ONLY"
+          },
+          "production_enabled": {
+            "const": false
+          }
+        }
+      }
+    }
+  }
+}
