@@ -62,7 +62,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          npm run benchmark -- 20000 | tee qqq-planner-benchmark.json
+          npm run benchmark -- 20000 | tee /tmp/qqq-planner-benchmark.json
 
       - name: Verify exact head and repository integrity
         id: verify
@@ -94,7 +94,7 @@ jobs:
           const schema = JSON.parse(fs.readFileSync('schemas/evidence-record.schema.json', 'utf8'));
           if (!/QQQ/i.test(readme)) throw new Error('README does not identify the QQQ project');
           if (!schema.required.includes('evidence_status')) throw new Error('Evidence schema is missing evidence_status');
-          const benchmark = JSON.parse(fs.readFileSync('qqq-planner-benchmark.json', 'utf8'));
+          const benchmark = JSON.parse(fs.readFileSync('/tmp/qqq-planner-benchmark.json', 'utf8'));
           const evidence = {
             schema_version: '1.0',
             gate: 'qqq-release-readiness-evidence',
@@ -139,8 +139,6 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: qqq-release-readiness-evidence-${{ github.event.pull_request.head.sha || github.sha }}
-          path: |
-            qqq-readiness-evidence/evidence.json
-            qqq-planner-benchmark.json
+          path: qqq-readiness-evidence/evidence.json
           if-no-files-found: warn
           retention-days: 30
