@@ -1,4 +1,4 @@
-# QQQ Governance Rules Engine v1.0.1
+# QQQ Governance Rules Engine v1.0.2
 
 ## Purpose
 A deterministic, fail-closed evaluator for the QQQ governance baseline. It converts the rules into 24 individually traceable checks and returns PASS/HOLD findings with a concise decision summary.
@@ -11,7 +11,16 @@ A deterministic, fail-closed evaluator for the QQQ governance baseline. It conve
 - Operations and resilience: integration acceptance, staging acceptance, and rollback proof.
 - Security and release: trusted identity, scoped authorization, explicit release approval, and production-action guard.
 - Architecture: Strategic/Conceptual/Tactical layer, hierarchy path, and no duplicate master platform.
-- Change control and autonomy: design/execution separation, no test-to-integration inflation, and no automation self-approval.
+- Change control and autonomy: design/execution separation, evidence independence between test and integration claims, and no automation self-approval.
+
+## Validation hardening in v1.0.2
+- Required evidence fields must be non-empty strings; whitespace-only values do not satisfy evidence completeness.
+- Evidence source must be a structured object with non-empty system and reference strings.
+- Permission declarations must be an array containing only non-empty strings. An explicit empty array represents no granted permissions.
+- Audit history must be an array of structured records.
+- Limited test scope cannot be represented as integration acceptance. If integration is marked PASS after limited tests, it must carry a FULL integration scope and a distinct evidence reference from the test evidence.
+- Malformed context and invalid clock inputs fail closed without crashing the evaluator.
+- The evaluator remains caller-context-only and cannot authenticate evidence or identities.
 
 ## Interface
 `const { evaluate, RULES } = require('./src/governance-rules-engine');`
