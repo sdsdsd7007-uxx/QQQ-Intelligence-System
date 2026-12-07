@@ -108,17 +108,34 @@ function evaluateControlRequest(request) {
 
 function evaluateSeparationOfDuties({ author, requester, reviewer, approver } = {}) {
   const actors = { author, requester, reviewer, approver };
-  const missing = Object.entries(actors).filter(([, value]) => typeof value !== 'string' || value.trim() === '').map(([key]) => key);
+  const missing = Object.entries(actors)
+    .filter(([, value]) => typeof value !== 'string' || value.trim() === '')
+    .map(([key]) => key);
   if (missing.length) return hold('All four role identities are required for this high-impact approval pattern.', { missing });
-  if (reviewer === author) return hold('Independent reviewer must differ from the author.');
-  if (approver === author || approver === reviewer || approver === requester) {
-    return hold('Release approver must be distinct from author, reviewer and requester.');
+
+  // Compare normalized identity references so whitespace or letter-case differences
+  // cannot accidentally satisfy a separation-of-duties rule.
+  const normalized = Object.fromEntries(
+    Object.entries(actors).map(([role, value]) => [role, value.trim().toLowerCase()])
+  );
+  const rolesByIdentity = new Map();
+  for (const [role, identity] of Object.entries(normalized)) {
+    const roles = rolesByIdentity.get(identity) || [];
+    roles.push(role);
+    rolesByIdentity.set(identity, roles);
+  }
+  const duplicateRoles = Array.from(rolesByIdentity.values()).filter((roles) => roles.length > 1);
+  if (duplicateRoles.length) {
+    return hold(
+      'Requester, author, independent reviewer and release approver must all be distinct identities.',
+      { duplicate_roles: duplicateRoles }
+    );
   }
   return {
     decision: 'SEPARATION_OF_DUTIES_CHECK_PASSED',
     allowed: true,
     execution_authorized: false,
-    reason: 'Role identities are distinct; identity authenticity and authorization still require a trusted provider.'
+    reason: 'All four normalized role identities are distinct; identity authenticity and authorization still require a trusted provider.'
   };
 }
 
