@@ -8,6 +8,7 @@ on:
       - docs/q-qz-qqq-subproject-portfolio-20261207
       - feat/qqq-ops-toolkit-readonly-v1-20261207
       - feat/qqq-algorithm-registry-stack-pr22-20261207
+      - perf/v50-planner-cache-20261207
   push:
     branches:
       - main
@@ -17,6 +18,7 @@ on:
       - feat/qqq-ops-toolkit-readonly-v1-20261207
       - feat/qqq-secure-algorithm-intelligence-cycle7-20261207
       - feat/v50-enterprise-control-plane-20261207
+      - perf/v50-planner-cache-20261207
   workflow_dispatch:
     inputs:
       expected_sha:
@@ -55,6 +57,13 @@ jobs:
           set -euo pipefail
           npm test
 
+      - name: Run planner performance diagnostic
+        id: benchmark
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run benchmark -- 20000 | tee qqq-planner-benchmark.json
+
       - name: Verify exact head and repository integrity
         id: verify
         shell: bash
@@ -85,6 +94,7 @@ jobs:
           const schema = JSON.parse(fs.readFileSync('schemas/evidence-record.schema.json', 'utf8'));
           if (!/QQQ/i.test(readme)) throw new Error('README does not identify the QQQ project');
           if (!schema.required.includes('evidence_status')) throw new Error('Evidence schema is missing evidence_status');
+          const benchmark = JSON.parse(fs.readFileSync('qqq-planner-benchmark.json', 'utf8'));
           const evidence = {
             schema_version: '1.0',
             gate: 'qqq-release-readiness-evidence',
@@ -99,11 +109,13 @@ jobs:
               architecture_and_governance_docs: 'PASS',
               evidence_schema_parse: 'PASS',
               governance_contract_tests: 'PASS',
+              planner_benchmark: 'PASS',
               working_tree_clean: 'PASS',
               node_runtime: process.version
             },
             application_test_suite: 'NOT_IMPLEMENTED',
             governance_contract_tests: 'PASS',
+            performance_benchmark: benchmark,
             integration_acceptance: 'NOT_RUN',
             independent_review: 'NOT_VERIFIED',
             staging_acceptance: 'NOT_RUN',
@@ -127,6 +139,8 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: qqq-release-readiness-evidence-${{ github.event.pull_request.head.sha || github.sha }}
-          path: qqq-readiness-evidence/evidence.json
+          path: |
+            qqq-readiness-evidence/evidence.json
+            qqq-planner-benchmark.json
           if-no-files-found: warn
           retention-days: 30
