@@ -327,7 +327,8 @@ test('loopback API serves reference contracts and policy evaluation', async () =
 
     const autopilotDashboard = await fetch(base + '/autopilots');
     assert.equal(autopilotDashboard.status, 200);
-    assert.equal((await autopilotDashboard.text()).includes('Executive Autopilot Dashboard'), true);
+    const autopilotDashboardText = await autopilotDashboard.text();
+    assert.equal(autopilotDashboardText.includes('Executive Autopilot Dashboard'), true);
 
     const autopilotsResponse = await fetch(base + '/v1/autopilots');
     assert.equal(autopilotsResponse.status, 200);
@@ -349,8 +350,8 @@ test('loopback API serves reference contracts and policy evaluation', async () =
       item.decision === 'HOLD'
     ), true);
     assert.equal(maturityPayload.roadmap.individual_sequences.length, 10);
-    assert.equal((await autopilotDashboard.text()).includes('Individual autopilot maturity paths'), true);
-    assert.equal((await autopilotDashboard.text()).includes('Maturity assessment'), true);
+    assert.equal(autopilotDashboardText.includes('Individual autopilot maturity paths'), true);
+    assert.equal(autopilotDashboardText.includes('Maturity assessment'), true);
 
     const speakerResponse = await fetch(base + '/v1/autopilot-speaker-notes');
     assert.equal(speakerResponse.status, 200);
