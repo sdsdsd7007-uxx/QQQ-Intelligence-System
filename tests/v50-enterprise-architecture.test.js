@@ -7,7 +7,7 @@ const path = require('node:path');
 const { evaluateControlRequest, evaluateSeparationOfDuties, evaluateReleaseGates, RELEASE_GATES } = require('../architecture/v50/control-plane/policy');
 const { createJobProposal } = require('../architecture/v50/control-plane/engine');
 const { createApiServer } = require('../architecture/v50/control-plane/server');
-const { buildAutopilotPlan, resolveDependencyOrder, STRATEGIC_LAYER, ROADMAP } = require('../architecture/v50/control-plane/autopilot-planner');
+const { buildAutopilotPlan, resolveDependencyOrder, STRATEGIC_LAYER, ROADMAP, OPERATIONAL_CATALOGUE } = require('../architecture/v50/control-plane/autopilot-planner');
 
 const root = path.join(__dirname, '../architecture/v50');
 const kpis = JSON.parse(fs.readFileSync(path.join(root, 'catalogues/v50-kpi-catalogue.json'), 'utf8'));
@@ -43,7 +43,6 @@ function request(overrides = {}) {
 function validAutopilotContexts(strategicAutopilotId) {
   const strategic = STRATEGIC_LAYER.autopilots.find((item) => item.autopilot_id === strategicAutopilotId);
   const ordered = resolveDependencyOrder(strategic.maps_to);
-  const base = require('../architecture/v50/control-plane/autopilot-planner').OPERATIONAL_CATALOGUE;
   const result = {};
   for (const unit of ordered) {
     const context = {};
@@ -60,8 +59,10 @@ function validAutopilotContexts(strategicAutopilotId) {
 
 test('strategic autopilot layer has ten named profiles with presenter notes and reuse mapping', () => {
   assert.equal(STRATEGIC_LAYER.autopilots.length, 10);
+  const operationalIds = new Set(OPERATIONAL_CATALOGUE.autopilots.map((item) => item.autopilot_id));
   for (const item of STRATEGIC_LAYER.autopilots) {
     assert.ok(item.maps_to.length > 0, item.autopilot_id);
+    for (const operationalId of item.maps_to) assert.ok(operationalIds.has(operationalId), operationalId);
     assert.ok(item.speaker_notes.length > 120, item.autopilot_id);
     assert.ok(item.stop_conditions.length > 0, item.autopilot_id);
     assert.equal(item.dashboard_state, 'UNASSESSED');
@@ -97,6 +98,20 @@ test('autopilot planner expands dependencies, checks role policy and creates pro
   assert.ok(first.plan.tasks.every((item) => item.execution_authorized === false && item.worker_started === false && item.network_enabled === false));
   assert.equal(replay.decision, 'IDEMPOTENT_REPLAY');
   assert.equal(plans.size, 1);
+});
+
+test('all ten strategic copilots resolve to valid proposal-only dependency plans', () => {
+  for (const strategic of STRATEGIC_LAYER.autopilots) {
+    const result = buildAutopilotPlan({
+      strategic_autopilot_id: strategic.autopilot_id,
+      actor: 'test-requester', tenant_id: tenant, correlation_id: correlation, network: false,
+      context_by_autopilot: validAutopilotContexts(strategic.autopilot_id),
+      idempotency_key: 'all-' + strategic.autopilot_id
+    }, new Map(), new Date('2026-12-07T01:00:00Z'));
+    assert.equal(result.decision, 'PROPOSED_NOT_EXECUTED', strategic.autopilot_id + ': ' + JSON.stringify(result));
+    assert.equal(result.plan.execution_authorized, false);
+    assert.ok(result.plan.tasks.every((task) => task.state === 'READY_TO_PROPOSE'));
+  }
 });
 
 test('autopilot planner holds when a dependency context is missing and rejects extra contexts', () => {
@@ -306,6 +321,26 @@ test('loopback API serves reference contracts and policy evaluation', async () =
     const speakerResponse = await fetch(base + '/v1/autopilot-speaker-notes');
     assert.equal(speakerResponse.status, 200);
     assert.equal((await speakerResponse.json()).strategic_autopilot_count, 10);
+
+    const planResponse = await fetch(base + '/v1/autopilots/plan', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        strategic_autopilot_id: 'STRAT_AP01_TRUTH',
+        actor: 'api-test-requester',
+        tenant_id: tenant,
+        correlation_id: correlation,
+        network: false,
+        context_by_autopilot: validAutopilotContexts('STRAT_AP01_TRUTH'),
+        idempotency_key: 'api-truth-plan-test'
+      })
+    });
+    assert.equal(planResponse.status, 202);
+    const planPayload = await planResponse.json();
+    assert.equal(planPayload.plan.execution_authorized, false);
+    assert.equal(planPayload.plan.workers_started, false);
+    const planListResponse = await fetch(base + '/v1/autopilot-plans');
+    assert.equal((await planListResponse.json()).items.length, 1);
 
     const health = await fetch(base + '/health');
     assert.equal(health.status, 200);
