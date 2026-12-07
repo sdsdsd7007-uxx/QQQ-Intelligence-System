@@ -26,6 +26,7 @@ function request(overrides = {}) {
     action: 'recommend',
     capability: 'analysis',
     actor: 'test-analyst',
+    role_id: 'analysis',
     requested_autonomy: 'A1',
     environment: 'local_offline',
     network: false,
@@ -100,6 +101,7 @@ test('policy denies network, unknown fields, high autonomy and consequential act
   assert.equal(evaluateControlRequest(request({ unexpected: 'value' })).decision, 'HOLD');
   assert.equal(evaluateControlRequest(request({ requested_autonomy: 'A4' })).decision, 'HOLD');
   assert.equal(evaluateControlRequest(request({ requested_autonomy: 'toString' })).decision, 'HOLD');
+  assert.equal(evaluateControlRequest(request({ capability: 'scenario_simulation', action: 'simulate', role_id: 'research', requested_autonomy: 'A3', environment: 'isolated_sandbox' })).decision, 'HOLD');
   assert.equal(evaluateControlRequest(request({ action: 'execute' })).decision, 'HOLD');
   assert.equal(evaluateControlRequest(request({ action: 'simulate', capability: 'scenario_simulation', requested_autonomy: 'A3', environment: 'local_offline' })).decision, 'HOLD');
 });
@@ -155,6 +157,7 @@ test('agent jobs create proposals only and enforce idempotency', () => {
     capability: 'analysis',
     purpose: 'Review supplied evidence and draft options',
     actor: 'analyst-1',
+    role_id: 'analysis',
     tenant_id: tenant,
     correlation_id: correlation,
     requested_autonomy: 'A1',
@@ -211,7 +214,7 @@ test('loopback API serves reference contracts and policy evaluation', async () =
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
-        capability: 'analysis', purpose: 'Review supplied evidence and draft options', actor: 'local-reviewer',
+        capability: 'analysis', purpose: 'Review supplied evidence and draft options', actor: 'local-reviewer', role_id: 'analysis',
         tenant_id: tenant, correlation_id: correlation, requested_autonomy: 'A1', environment: 'local_offline',
         network: false, input_refs: ['EV-LOCAL-1'], idempotency_key: 'integration-test-proposal'
       })
