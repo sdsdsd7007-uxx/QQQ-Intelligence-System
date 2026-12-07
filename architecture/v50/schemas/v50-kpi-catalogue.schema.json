@@ -1,0 +1,279 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:qqq:v50:kpi-catalogue:1.0.0",
+  "title": "QQQ V50 KPI extension catalogue",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "catalogue_id",
+    "schema_version",
+    "version",
+    "status",
+    "canonical_domain",
+    "governance_rules",
+    "executive_method",
+    "counts",
+    "definitions"
+  ],
+  "properties": {
+    "catalogue_id": {
+      "const": "QQQ-V50-KPI-EXTENSION"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "status": {
+      "const": "DESIGN_ONLY"
+    },
+    "definition_source_schema": {
+      "type": "string"
+    },
+    "extends_existing_catalogue": {
+      "type": "string"
+    },
+    "canonical_domain": {
+      "const": "QQQ"
+    },
+    "governance_rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "executive_method": {
+      "type": "object",
+      "required": [
+        "name",
+        "steps",
+        "disallowed",
+        "missing_value_policy"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "disallowed": {
+          "type": "string"
+        },
+        "missing_value_policy": {
+          "const": "UNKNOWN_NOT_ZERO"
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "theory_versions",
+        "kpis",
+        "approved",
+        "production_enabled"
+      ],
+      "properties": {
+        "theory_versions": {
+          "const": 20
+        },
+        "kpis": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "approved": {
+          "const": 0
+        },
+        "production_enabled": {
+          "const": 0
+        }
+      }
+    },
+    "definitions": {
+      "type": "array",
+      "minItems": 20,
+      "items": {
+        "$ref": "#/$defs/kpi"
+      }
+    }
+  },
+  "$defs": {
+    "value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "state"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "state": {
+          "enum": [
+            "NOT_MEASURED",
+            "UNSET",
+            "OBSERVED",
+            "UNKNOWN",
+            "SUPPRESSED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      }
+    },
+    "kpi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kpi_id",
+        "version",
+        "theory_version",
+        "name",
+        "formula_id",
+        "formula",
+        "formula_status",
+        "unit",
+        "direction",
+        "population",
+        "scope",
+        "cadence",
+        "baseline",
+        "target",
+        "source_ids",
+        "evidence_requirements",
+        "uncertainty",
+        "aggregation",
+        "missing_value_policy",
+        "owner",
+        "independent_reviewer",
+        "status",
+        "data_connection",
+        "production_enabled"
+      ],
+      "properties": {
+        "kpi_id": {
+          "type": "string",
+          "pattern": "^V(3[1-9]|4[0-9]|50)_[A-Z0-9_]+$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "theory_version": {
+          "type": "string",
+          "pattern": "^V(3[1-9]|4[0-9]|50)$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 3
+        },
+        "formula_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "formula": {
+          "type": "string",
+          "minLength": 3
+        },
+        "formula_status": {
+          "const": "SPECIFICATION_ONLY"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "direction": {
+          "enum": [
+            "MAXIMIZE",
+            "MINIMIZE",
+            "MONITOR"
+          ]
+        },
+        "population": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cadence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "baseline": {
+          "$ref": "#/$defs/value"
+        },
+        "target": {
+          "$ref": "#/$defs/value"
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "evidence_requirements": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "uncertainty": {
+          "type": "object",
+          "required": [
+            "method",
+            "interval",
+            "limitations"
+          ],
+          "properties": {
+            "method": {
+              "type": "string"
+            },
+            "interval": {},
+            "limitations": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "aggregation": {
+          "type": "string"
+        },
+        "missing_value_policy": {
+          "const": "UNKNOWN_NOT_ZERO"
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "independent_reviewer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "const": "PROPOSED"
+        },
+        "data_connection": {
+          "const": "NOT_CONNECTED"
+        },
+        "production_enabled": {
+          "const": false
+        }
+      }
+    }
+  }
+}
