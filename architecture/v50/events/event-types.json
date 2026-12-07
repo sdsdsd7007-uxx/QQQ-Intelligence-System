@@ -149,6 +149,99 @@
         "lesson_ref",
         "review_ref"
       ]
+    },
+    {
+      "type": "autopilot.plan.proposed",
+      "subject": "autopilot_plan",
+      "required_payload": [
+        "strategic_autopilot_id",
+        "plan_id",
+        "input_fingerprint",
+        "execution_authorized"
+      ]
+    },
+    {
+      "type": "autopilot.plan.held",
+      "subject": "autopilot_plan",
+      "required_payload": [
+        "strategic_autopilot_id",
+        "plan_id",
+        "hold_reasons",
+        "evidence_status"
+      ]
+    },
+    {
+      "type": "autopilot.output.recorded",
+      "subject": "autopilot_output",
+      "required_payload": [
+        "autopilot_id",
+        "output_ref",
+        "source_refs",
+        "evidence_status"
+      ]
+    },
+    {
+      "type": "autopilot.maturity.assessed",
+      "subject": "autopilot_assessment",
+      "required_payload": [
+        "autopilot_id",
+        "level",
+        "acceptance_evidence_refs",
+        "reviewer_ref",
+        "decision"
+      ]
+    },
+    {
+      "type": "autopilot.recommendation.reviewed",
+      "subject": "autopilot_recommendation",
+      "required_payload": [
+        "recommendation_ref",
+        "reviewer_ref",
+        "review_outcome",
+        "reviewed_at"
+      ]
+    },
+    {
+      "type": "principle.candidate.proposed",
+      "subject": "principle_candidate",
+      "required_payload": [
+        "candidate_ref",
+        "supporting_evidence_refs",
+        "counterexample_refs",
+        "owner_ref"
+      ]
+    },
+    {
+      "type": "contradiction.registered",
+      "subject": "contradiction_record",
+      "required_payload": [
+        "contradiction_ref",
+        "affected_node_refs",
+        "severity_method",
+        "owner_ref"
+      ]
+    },
+    {
+      "type": "decision.outcome.reviewed",
+      "subject": "decision_record",
+      "required_payload": [
+        "decision_ref",
+        "forecast_ref",
+        "outcome_ref",
+        "variance_method",
+        "review_ref"
+      ]
+    },
+    {
+      "type": "improvement.initiative.proposed",
+      "subject": "improvement_initiative",
+      "required_payload": [
+        "initiative_ref",
+        "baseline_ref",
+        "target_ref",
+        "cost_assumptions",
+        "acceptance_criteria"
+      ]
     }
   ],
   "controls": {
@@ -160,7 +253,9 @@
     "commands_not_executable_by_event_consumer": true,
     "unknown_event_type": "QUARANTINE",
     "schema_drift": "HOLD",
-    "no_secrets_or_raw_personal_data": true
+    "no_secrets_or_raw_personal_data": true,
+    "event_count": 24,
+    "side_effects_from_event_consumer": false
   },
   "production_enabled": false
 }
