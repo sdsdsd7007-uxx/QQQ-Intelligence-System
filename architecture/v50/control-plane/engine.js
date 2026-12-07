@@ -12,12 +12,12 @@ function createJobProposal(input, jobs = new Map(), now = new Date()) {
     return { decision: 'HOLD', error: 'Job request must be a JSON object.' };
   }
   const allowed = new Set([
-    'capability', 'purpose', 'actor', 'tenant_id', 'correlation_id',
+    'capability', 'purpose', 'actor', 'role_id', 'tenant_id', 'correlation_id',
     'requested_autonomy', 'environment', 'network', 'input_refs', 'idempotency_key'
   ]);
   const unknown = Object.keys(input).filter((key) => !allowed.has(key));
   if (unknown.length) return { decision: 'HOLD', error: 'Unknown job fields are rejected.', unknown_fields: unknown };
-  const required = ['capability', 'purpose', 'actor', 'tenant_id', 'correlation_id', 'requested_autonomy', 'environment', 'network', 'idempotency_key'];
+  const required = ['capability', 'purpose', 'actor', 'role_id', 'tenant_id', 'correlation_id', 'requested_autonomy', 'environment', 'network', 'idempotency_key'];
   const missing = required.filter((key) => !Object.prototype.hasOwnProperty.call(input, key));
   if (missing.length) return { decision: 'HOLD', error: 'Required job fields are missing.', missing_fields: missing };
   if (typeof input.capability !== 'string' || !ALLOWED_JOB_CAPABILITIES.has(input.capability)) {
@@ -44,6 +44,7 @@ function createJobProposal(input, jobs = new Map(), now = new Date()) {
     action,
     capability: input.capability,
     actor: input.actor,
+    role_id: input.role_id,
     tenant_id: input.tenant_id,
     correlation_id: input.correlation_id,
     requested_autonomy: input.requested_autonomy,
@@ -60,6 +61,7 @@ function createJobProposal(input, jobs = new Map(), now = new Date()) {
     capability: input.capability,
     purpose: input.purpose,
     requester_ref: input.actor,
+    role_id: input.role_id,
     tenant_id: input.tenant_id,
     correlation_id: input.correlation_id,
     input_refs: refs.slice(),
