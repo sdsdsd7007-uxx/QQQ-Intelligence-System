@@ -335,7 +335,22 @@ test('loopback API serves reference contracts and policy evaluation', async () =
 
     const maturityResponse = await fetch(base + '/v1/autopilot-maturity');
     assert.equal(maturityResponse.status, 200);
-    assert.equal((await maturityResponse.json()).assessments.every((item) => item.current_level === 'UNASSESSED'), true);
+    const maturityPayload = await maturityResponse.json();
+    assert.equal(maturityPayload.assessments.length, 10);
+    assert.equal(maturityPayload.assessments.every((item) =>
+      item.current_level === 'UNASSESSED' &&
+      item.target_level === 'M1' &&
+      item.evidence_status === 'UNKNOWN' &&
+      item.owner === 'UNASSIGNED' &&
+      item.independent_reviewer === 'REQUIRED' &&
+      item.last_assessed_at === null &&
+      item.blockers.length > 0 &&
+      item.next_acceptance_criteria.length === 1 &&
+      item.decision === 'HOLD'
+    ), true);
+    assert.equal(maturityPayload.roadmap.individual_sequences.length, 10);
+    assert.equal((await autopilotDashboard.text()).includes('Individual autopilot maturity paths'), true);
+    assert.equal((await autopilotDashboard.text()).includes('Maturity assessment'), true);
 
     const speakerResponse = await fetch(base + '/v1/autopilot-speaker-notes');
     assert.equal(speakerResponse.status, 200);
