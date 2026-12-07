@@ -33,13 +33,20 @@ details{border-top:1px solid #edf0f4;margin-top:13px;padding-top:10px}
 summary{cursor:pointer;font-size:12px;font-weight:750;color:#344862}
 .notes{font-size:12px;line-height:1.65;color:#46566d;margin-top:9px}
 .roadmap-wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.maturity-panel{margin-top:12px;border:1px solid #e0e6ef;border-radius:10px;padding:12px;background:#f8fafc}
+.maturity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.maturity-item{min-width:0}.maturity-item b{display:block;color:#718096;font-size:10px;text-transform:uppercase;letter-spacing:.05em}
+.maturity-item span{display:block;margin-top:3px;font-size:12px;color:#344862;overflow-wrap:anywhere}
+.sequence-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sequence{border:1px solid #e0e6ef;border-radius:10px;padding:12px;background:#fff}
+.sequence summary{font-size:12px}.sequence ol{margin:9px 0 0}
 .level{border:1px solid #e0e6ef;border-radius:10px;padding:13px}
 .level b{display:block;font-size:12px}.level strong{display:block;margin:6px 0;font-size:14px}
 ul{padding-left:18px;font-size:12px;line-height:1.6;color:#52627a}
 .error{display:none;background:#fff0ef;color:#86231d;padding:12px;border-radius:8px;margin:12px 0}
 footer{margin-top:24px;color:#69778b;font-size:12px}
-@media(max-width:800px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.roadmap-wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.roadmap-wrap{grid-template-columns:1fr}}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.roadmap-wrap,.sequence-wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.roadmap-wrap,.sequence-wrap{grid-template-columns:1fr}.maturity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -64,11 +71,12 @@ footer{margin-top:24px;color:#69778b;font-size:12px}
  </div>
  <section><h2>Strategic autopilots</h2><div id="cards" class="grid"></div></section>
  <section style="margin-top:26px"><h2>Autopilot maturity roadmap</h2><p class="muted">M0–M5 are evidence-based gates, not calendar promises. Every autopilot begins UNASSESSED; progression requires documented acceptance evidence and independent review.</p><div id="roadmap" class="roadmap-wrap"></div></section>
+ <section style="margin-top:26px"><h2>Individual autopilot maturity paths</h2><p class="muted">Each path advances through its own M1–M5 acceptance sequence. These are proposed steps; no maturity promotion is recorded.</p><div id="sequences" class="sequence-wrap"></div></section>
  <footer>QQQ V50 local reference UI · Profiles and speaker notes are proposals · Data status and maturity are not yet assessed · Dashboard is read-only.</footer>
 </main>
 <script>
 'use strict';
-const state={items:[],levels:[],query:'',filter:'all'};
+const state={items:[],levels:[],sequences:[],assessments:{},query:'',filter:'all'};
 const byId=id=>document.getElementById(id);
 const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
 const category=id=>id.includes('TRUTH')||id.includes('KNOWLEDGE')||id.includes('PRINCIPLES')||id.includes('CONTRADICTIONS')?'evidence':id.includes('GOVERNANCE')||id.includes('RISK')?'governance':id.includes('FUTURE')?'future':'decisions';
@@ -86,6 +94,32 @@ function renderCards(){
   const left=make('div');left.append(make('h3','',a.name),make('div','muted',a.autopilot_id));
   head.append(left,make('span','tag',a.dashboard_state||'UNASSESSED'));card.append(head);
   card.append(make('p','',a.mission));
+  const assessment=state.assessments[a.autopilot_id]||{};
+  const panel=make('section','maturity-panel');
+  panel.append(make('h4','', 'Maturity assessment'));
+  const fields=[
+   ['Current level',assessment.current_level||'UNASSESSED'],
+   ['Target level',assessment.target_level||'M1'],
+   ['Evidence',assessment.evidence_status||'UNKNOWN'],
+   ['Accountable owner',assessment.owner||'UNASSIGNED'],
+   ['Independent reviewer',assessment.independent_reviewer||'REQUIRED'],
+   ['Decision',assessment.decision||'HOLD'],
+   ['Last assessed',assessment.last_assessed_at||'NOT ASSESSED']
+  ];
+  const maturityGrid=make('div','maturity-grid');
+  for(const [label,value] of fields){
+   const field=make('div','maturity-item');
+   field.append(make('b','',label),make('span','',String(value)));
+   maturityGrid.append(field);
+  }
+  panel.append(maturityGrid);
+  const blockers=make('ul');
+  for(const item of assessment.blockers||[])blockers.append(make('li','',item));
+  if(blockers.children.length){panel.append(make('h4','', 'Current blockers'));panel.append(blockers);}
+  const next=make('ul');
+  for(const item of assessment.next_acceptance_criteria||[])next.append(make('li','',item));
+  if(next.children.length){panel.append(make('h4','', 'Next acceptance criterion'));panel.append(next);}
+  card.append(panel);
   card.append(make('h4','', 'Operational capabilities reused'));chips(card,a.maps_to);
   card.append(make('h4','', 'Monitoring scope'));chips(card,a.monitors);
   card.append(make('h4','', 'Outputs'));chips(card,a.outputs);
@@ -109,6 +143,16 @@ function renderRoadmap(){
   box.append(list);target.append(box);
  }
 }
+function renderSequences(){
+ const target=byId('sequences');target.replaceChildren();
+ for(const path of state.sequences){
+  const box=make('details','sequence');
+  box.append(make('summary','',path.autopilot_id+' · '+path.priority));
+  const list=make('ol');
+  for(const [index,step] of (path.sequence||[]).entries())list.append(make('li','', 'M'+(index+1)+': '+step));
+  box.append(list);target.append(box);
+ }
+}
 async function load(){
  byId('error').style.display='none';byId('reload').disabled=true;
  try{
@@ -116,6 +160,8 @@ async function load(){
   if(!a.ok||!m.ok)throw new Error('Autopilot API is unavailable.');
   const ao=await a.json(),mo=await m.json();
   state.items=ao.strategic_autopilots||[];
+  state.assessments=Object.fromEntries((mo.assessments||[]).map(item=>[item.autopilot_id,item]));
+  state.sequences=mo.roadmap.individual_sequences||[];
   // Speaker notes are loaded from a separate traceable document endpoint.
   const n=await fetch('/v1/autopilot-speaker-notes',{cache:'no-store'});
   if(n.ok){
@@ -127,7 +173,7 @@ async function load(){
    }
   }
   state.levels=mo.roadmap.maturity_levels||[];
-  renderCards();renderRoadmap();
+  renderCards();renderRoadmap();renderSequences();
  }catch(e){byId('error').textContent=e.message;byId('error').style.display='block';}
  finally{byId('reload').disabled=false;}
 }
