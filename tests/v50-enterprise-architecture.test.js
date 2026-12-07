@@ -270,12 +270,21 @@ test('agent constitution gives no agent approval, execution or policy-publishing
   assert.ok(stateMachine.excluded_states.includes('RUNNING'));
 });
 
-test('separation of duties rejects self-review and self-approval', () => {
+test('separation of duties requires four distinct normalized identities', () => {
   assert.equal(evaluateSeparationOfDuties({
     author: 'a', requester: 'r', reviewer: 'a', approver: 'p'
   }).decision, 'HOLD');
   assert.equal(evaluateSeparationOfDuties({
     author: 'a', requester: 'r', reviewer: 'i', approver: 'a'
+  }).decision, 'HOLD');
+  assert.equal(evaluateSeparationOfDuties({
+    author: 'a', requester: 'a', reviewer: 'i', approver: 'p'
+  }).decision, 'HOLD');
+  assert.equal(evaluateSeparationOfDuties({
+    author: 'a', requester: 'r', reviewer: 'r', approver: 'p'
+  }).decision, 'HOLD');
+  assert.equal(evaluateSeparationOfDuties({
+    author: 'Alice', requester: 'requester', reviewer: ' alice ', approver: 'approver'
   }).decision, 'HOLD');
   assert.equal(evaluateSeparationOfDuties({
     author: 'a', requester: 'r', reviewer: 'i', approver: 'p'
@@ -307,12 +316,18 @@ test('agent jobs create proposals only and enforce idempotency', () => {
   };
   const first = createJobProposal(input, jobs, new Date('2026-12-07T00:00:00Z'));
   const second = createJobProposal(input, jobs, new Date('2026-12-07T00:00:01Z'));
+  const changedPayload = createJobProposal({
+    ...input,
+    purpose: 'A different request with the same key'
+  }, jobs, new Date('2026-12-07T00:00:02Z'));
   assert.equal(first.decision, 'PROPOSAL_CREATED');
   assert.equal(first.job.state, 'PROPOSED');
   assert.equal(first.job.execution_authorized, false);
   assert.equal(first.job.worker_started, false);
   assert.equal(first.job.network_enabled, false);
   assert.equal(second.decision, 'IDEMPOTENT_REPLAY');
+  assert.equal(changedPayload.decision, 'HOLD');
+  assert.match(changedPayload.error, /different request payload/i);
   assert.equal(jobs.size, 1);
 });
 
