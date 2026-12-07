@@ -114,8 +114,10 @@ function createApiServer({ jobs = new Map(), plans = new Map() } = {}) {
             mission: item.mission,
             maps_to: item.maps_to,
             dashboard_state: item.dashboard_state,
+            monitors: item.monitors,
             outputs: item.outputs,
-            proposed_metrics: item.proposed_metrics
+            proposed_metrics: item.proposed_metrics,
+            stop_conditions: item.stop_conditions
           })),
           execution_enabled: false,
           network_enabled: false
