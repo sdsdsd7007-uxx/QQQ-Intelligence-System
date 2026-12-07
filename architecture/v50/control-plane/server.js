@@ -9,6 +9,7 @@ const { createJobProposal } = require('./engine');
 const ROOT = path.resolve(__dirname, '..');
 const KPI_PATH = path.join(ROOT, 'catalogues', 'v50-kpi-catalogue.json');
 const DASHBOARD_PATH = path.join(ROOT, 'dashboards', 'v50-dashboard-spec.json');
+const OPENAPI_PATH = path.join(ROOT, 'openapi', 'v50-control-plane.openapi.json');
 const MAX_BODY_BYTES = 16 * 1024;
 
 function readJson(file) {
@@ -72,6 +73,9 @@ function createApiServer({ jobs = new Map() } = {}) {
       }
       if (req.method === 'GET' && url.pathname === '/v1/dashboards') {
         return send(res, 200, readJson(DASHBOARD_PATH));
+      }
+      if (req.method === 'GET' && url.pathname === '/openapi.json') {
+        return send(res, 200, readJson(OPENAPI_PATH));
       }
       if (req.method === 'POST' && url.pathname === '/v1/control/evaluate') {
         const body = await readBody(req);
