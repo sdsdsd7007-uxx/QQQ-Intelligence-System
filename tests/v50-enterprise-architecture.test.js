@@ -229,7 +229,7 @@ test('loopback API serves reference contracts and policy evaluation', async () =
 });
 
 test('SQL reference model is tenant-scoped and fail-closed by default', () => {
-  assert.equal((sqlModel.match(/CREATE TABLE qqq_v50\\./g) || []).length, 11);
+  assert.equal(sqlModel.split('\n').filter((line) => line.startsWith('CREATE TABLE qqq_v50.')).length, 11);
   assert.equal((sqlModel.match(/ENABLE ROW LEVEL SECURITY/g) || []).length, 11);
   assert.equal((sqlModel.match(/FORCE ROW LEVEL SECURITY/g) || []).length, 11);
   assert.equal(/CREATE POLICY/i.test(sqlModel), false);
