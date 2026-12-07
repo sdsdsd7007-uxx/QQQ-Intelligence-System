@@ -49,7 +49,7 @@ function evaluateControlRequest(request) {
   if (typeof request.action !== 'string' || typeof request.capability !== 'string' || typeof request.actor !== 'string') {
     return hold('Action, capability and actor must be strings.');
   }
-  if (typeof request.requested_autonomy !== 'string' || !(request.requested_autonomy in AUTONOMY_ORDER)) {
+  if (typeof request.requested_autonomy !== 'string' || !Object.prototype.hasOwnProperty.call(AUTONOMY_ORDER, request.requested_autonomy)) {
     return hold('Autonomy level is invalid.');
   }
   if (request.network !== false) return hold('Network access must be explicitly false.');
