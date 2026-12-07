@@ -23,8 +23,10 @@ node architecture/v50/control-plane/server.js
 The API binds only to `127.0.0.1:8787`.
 
 ```bash
+curl http://127.0.0.1:8787/dashboard
 curl http://127.0.0.1:8787/health
 curl http://127.0.0.1:8787/v1/architecture
+curl http://127.0.0.1:8787/v1/roles
 curl http://127.0.0.1:8787/v1/kpis
 curl http://127.0.0.1:8787/v1/dashboards
 curl http://127.0.0.1:8787/openapi.json
@@ -39,6 +41,7 @@ curl -X POST http://127.0.0.1:8787/v1/control/evaluate \
     "action":"recommend",
     "capability":"analysis",
     "actor":"local-reviewer",
+    "role_id":"analysis",
     "requested_autonomy":"A1",
     "environment":"local_offline",
     "network":false,
@@ -57,6 +60,7 @@ curl -X POST http://127.0.0.1:8787/v1/agent-jobs \
     "capability":"analysis",
     "purpose":"Review supplied evidence and draft options",
     "actor":"local-reviewer",
+    "role_id":"analysis",
     "tenant_id":"123e4567-e89b-12d3-a456-426614174000",
     "correlation_id":"123e4567-e89b-12d3-a456-426614174001",
     "requested_autonomy":"A1",
@@ -69,7 +73,7 @@ curl -X POST http://127.0.0.1:8787/v1/agent-jobs \
 
 ## Explicit limits
 
-- The local API has no authentication provider. Loopback binding limits exposure but is not a substitute for identity, authorization or hardened deployment.
+- The local API has no authentication provider. The role ID is checked against the logical agent constitution, but the caller's identity and role claim are not cryptographically authenticated. Loopback binding limits exposure but is not a substitute for identity, authorization or hardened deployment.
 - Job proposals are process-memory-only and disappear when the server restarts. No queue, scheduler, worker, tool adapter or external action runner exists.
 - The control plane always returns `execution_authorized: false`. It can permit local analysis/recommendation or a bounded isolated-simulation proposal; it cannot authorize A4/A5, production, writes, merges, synchronization, purchases, communications, policy changes or permission changes.
 - No database connection exists in this API server. The SQL model is not applied to the connected QQQ staging project.
