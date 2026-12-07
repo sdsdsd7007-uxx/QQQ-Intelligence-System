@@ -126,15 +126,21 @@ function createApiServer({ jobs = new Map(), plans = new Map() } = {}) {
       if (req.method === 'GET' && url.pathname === '/v1/autopilot-maturity') {
         return send(res, 200, {
           roadmap: ROADMAP,
-          assessments: STRATEGIC_LAYER.autopilots.map((item) => ({
-            autopilot_id: item.autopilot_id,
-            current_level: 'UNASSESSED',
-            target_level: 'M1',
-            evidence_status: 'UNKNOWN',
-            owner: 'UNASSIGNED',
-            independent_reviewer: 'REQUIRED',
-            decision: 'HOLD'
-          }))
+          assessments: STRATEGIC_LAYER.autopilots.map((item) => {
+            const path = ROADMAP.individual_sequences.find((entry) => entry.autopilot_id === item.autopilot_id);
+            return {
+              autopilot_id: item.autopilot_id,
+              current_level: 'UNASSESSED',
+              target_level: 'M1',
+              evidence_status: 'UNKNOWN',
+              owner: 'UNASSIGNED',
+              independent_reviewer: 'REQUIRED',
+              last_assessed_at: null,
+              blockers: ['Assessment evidence, accountable owner and independent reviewer have not been registered.'],
+              next_acceptance_criteria: path?.sequence?.length ? [path.sequence[0]] : [],
+              decision: 'HOLD'
+            };
+          })
         });
       }
       if (req.method === 'GET' && url.pathname === '/v1/autopilot-plans') {
