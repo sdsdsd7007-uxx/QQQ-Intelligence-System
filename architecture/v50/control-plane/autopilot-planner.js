@@ -123,15 +123,6 @@ function buildAutopilotPlan(input, plans = new Map(), now = new Date()) {
 
   const strategic = STRATEGIC_LOOKUP.get(input.strategic_autopilot_id);
   if (!strategic) return { decision: 'HOLD', reason: 'Strategic autopilot is not registered.' };
-  const contextIds = Object.keys(input.context_by_autopilot);
-  const allowedContextIds = new Set(strategic.maps_to);
-  const unexpectedContexts = contextIds.filter((id) => !allowedContextIds.has(id));
-  if (unexpectedContexts.length) {
-    return { decision: 'HOLD', reason: 'Context supplied for a unit outside this strategic autopilot composition.', unexpected_contexts: unexpectedContexts };
-  }
-
-  const existing = plans.get(input.idempotency_key);
-  if (existing) return { decision: 'IDEMPOTENT_REPLAY', plan: existing };
 
   let ordered;
   try {
@@ -139,6 +130,15 @@ function buildAutopilotPlan(input, plans = new Map(), now = new Date()) {
   } catch (error) {
     return { decision: 'HOLD', reason: error.message };
   }
+  const contextIds = Object.keys(input.context_by_autopilot);
+  const allowedContextIds = new Set(ordered.map((unit) => unit.autopilot_id));
+  const unexpectedContexts = contextIds.filter((id) => !allowedContextIds.has(id));
+  if (unexpectedContexts.length) {
+    return { decision: 'HOLD', reason: 'Context supplied for a unit outside the resolved dependency composition.', unexpected_contexts: unexpectedContexts };
+  }
+
+  const existing = plans.get(input.idempotency_key);
+  if (existing) return { decision: 'IDEMPOTENT_REPLAY', plan: existing };
 
   const taskStates = new Map();
   const tasks = [];
