@@ -290,6 +290,192 @@
           }
         }
       }
+    },
+    "/autopilots": {
+      "get": {
+        "tags": [
+          "Reference"
+        ],
+        "summary": "Executive strategic autopilot dashboard",
+        "responses": {
+          "200": {
+            "description": "Ten strategic copilot profiles",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/autopilots": {
+      "get": {
+        "tags": [
+          "Autopilots"
+        ],
+        "summary": "List strategic autopilot profiles",
+        "responses": {
+          "200": {
+            "description": "Ten executive-facing profiles with proposed metrics and stop conditions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/autopilot-maturity": {
+      "get": {
+        "tags": [
+          "Autopilots"
+        ],
+        "summary": "Read maturity levels and current assessments",
+        "responses": {
+          "200": {
+            "description": "M0 to M5 roadmap and UNASSESSED status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/autopilot-speaker-notes": {
+      "get": {
+        "tags": [
+          "Autopilots"
+        ],
+        "summary": "Retrieve presenter notes for each strategic autopilot",
+        "responses": {
+          "200": {
+            "description": "Speaker notes document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/autopilot-plans": {
+      "get": {
+        "tags": [
+          "Autopilots"
+        ],
+        "summary": "List in-memory plan proposals",
+        "responses": {
+          "200": {
+            "description": "Proposal-only records; no workers",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/autopilots/plan": {
+      "post": {
+        "tags": [
+          "Autopilots"
+        ],
+        "summary": "Prepare a dependency-aware autopilot plan",
+        "description": "Creates a proposal only. Requires scoped contexts for all root and transitive dependency units. No scheduler or worker is started.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "strategic_autopilot_id",
+                  "actor",
+                  "tenant_id",
+                  "correlation_id",
+                  "network",
+                  "context_by_autopilot",
+                  "idempotency_key"
+                ],
+                "properties": {
+                  "strategic_autopilot_id": {
+                    "type": "string"
+                  },
+                  "actor": {
+                    "type": "string"
+                  },
+                  "tenant_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "correlation_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "network": {
+                    "const": false
+                  },
+                  "context_by_autopilot": {
+                    "type": "object"
+                  },
+                  "idempotency_key": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Idempotent replay",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Proposal recorded, not executed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Held for missing context, dependency or policy gate",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
