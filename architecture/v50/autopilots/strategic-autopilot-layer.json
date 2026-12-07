@@ -544,5 +544,27 @@
       "speaker_notes": "Present Continuous Improvement Autopilot as a disciplined intake and prioritisation assistant. It consolidates verified KPI gaps, risks, contradictions, audit findings and lessons into candidate initiatives, checks dependencies and prepares a business case. It must not turn every alert into a project or rank proposals using arbitrary weights. Essential security, resilience, statutory and maintenance work should not be crowded out by visible short-term benefits. Each proposal needs a baseline, outcome target, cost range, owner, capacity assumptions, acceptance criteria, stop conditions and a benefits review date. The autopilot creates the backlog proposal; portfolio owners approve priorities and resources.",
       "dashboard_state": "UNASSESSED"
     }
-  ]
+  ],
+  "metric_registration_rule": "All strategic-autopilot proposed_metrics are measurement proposals only. The metric owner must validate units, scope, denominator, aggregation, freshness and uncertainty, then register and approve any adopted KPI in the existing canonical QQQ KPI dictionary. These proposals do not create an alternative KPI master.",
+  "autopilot_fitness_model": {
+    "method": "HARD_GATES_THEN_DIMENSION_VECTOR",
+    "mandatory_gates": "Reuse architecture/v50/catalogues/operating-fitness-scorecard.json; failed gate = REJECT, unknown/stale gate = HOLD.",
+    "dimensions": [
+      "truth",
+      "knowledge",
+      "principles",
+      "wisdom",
+      "governance",
+      "future_readiness",
+      "risk_management",
+      "learning"
+    ],
+    "debt_registers": [
+      "contradiction_debt",
+      "governance_debt",
+      "knowledge_debt"
+    ],
+    "rule": "Do not multiply the dimension scores or divide by a multiplied debt/risk term. Display each dimension and debt register separately. Optional weighted analysis is permitted only after gate passage, approved normalization, approved weights and sensitivity review.",
+    "missing_value_policy": "UNKNOWN_NOT_ZERO"
+  }
 }
