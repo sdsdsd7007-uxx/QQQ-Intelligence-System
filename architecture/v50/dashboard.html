@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>QQQ V50 Enterprise Intelligence Workbench</title>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172033;background:#f4f6fa;font-synthesis:none}
+*{box-sizing:border-box}
+body{margin:0}
+header{background:#101b32;color:#fff;padding:26px clamp(18px,4vw,52px)}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:750;color:#9fb5d4}
+h1{font-size:clamp(24px,3vw,36px);margin:8px 0}
+header p{max-width:850px;color:#cfdaea;margin:6px 0 0;line-height:1.55}
+main{max-width:1440px;margin:0 auto;padding:24px clamp(14px,3vw,42px) 56px}
+.statuses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.status{background:white;border:1px solid #dce3ed;border-radius:12px;padding:14px 16px}
+.status strong{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#5a6880}
+.status span{display:block;margin-top:6px;font-weight:750;font-size:15px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:end;background:white;border:1px solid #dce3ed;border-radius:14px;padding:16px;margin-bottom:20px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:180px;flex:1}
+label{font-size:12px;font-weight:700;color:#59677e}
+select,input{font:inherit;border:1px solid #cbd5e1;border-radius:8px;padding:10px 12px;background:#fff;color:#172033;min-height:42px}
+button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:11px 16px;background:#223a60;color:#fff;cursor:pointer;min-height:42px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #93b9f7;outline-offset:2px}
+.section-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;margin:24px 0 12px}
+h2{margin:0;font-size:20px}
+.muted{color:#64748b;font-size:13px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.panel{background:#fff;border:1px solid #dce3ed;border-radius:14px;padding:17px;min-width:0}
+.panel h3{margin:0 0 5px;font-size:16px}
+.panel-type{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#64748b;font-weight:750}
+.metric-list{display:grid;gap:9px;margin-top:14px}
+.metric{border:1px solid #e3e8f0;border-radius:10px;padding:12px}
+.metric-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.metric-name{font-size:14px;font-weight:750}
+.metric-id{font-size:10px;color:#64748b;margin-top:4px;word-break:break-word}
+.state{font-size:10px;font-weight:800;border-radius:999px;padding:5px 8px;background:#f1f3f6;color:#59677e;white-space:nowrap}
+.formula{font-size:12px;color:#34425a;line-height:1.5;margin:10px 0}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.meta div{background:#f6f8fb;border-radius:7px;padding:8px;min-width:0}
+.meta b{display:block;text-transform:uppercase;font-size:9px;color:#69768b;letter-spacing:.06em}
+.meta span{display:block;font-size:11px;font-weight:700;overflow-wrap:anywhere;margin-top:3px}
+.register{background:#fff;border:1px solid #dce3ed;border-radius:14px;overflow:hidden}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid #e8edf3;vertical-align:top}
+th{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:#5f6f86;background:#f8fafc;position:sticky;top:0}
+td code{font-size:11px;white-space:normal;word-break:break-word}
+.empty{padding:24px;text-align:center;color:#64748b}
+.note{background:#edf3fb;border-left:4px solid #56769e;padding:14px 16px;border-radius:8px;margin:20px 0;color:#33435b;font-size:13px;line-height:1.6}
+.error{background:#fff1f0;border:1px solid #ffccc7;color:#8b1d16;padding:12px;border-radius:10px;margin:12px 0;display:none}
+footer{margin-top:24px;color:#64748b;font-size:12px}
+@media(max-width:850px){.statuses{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}}
+@media(max-width:540px){.statuses{grid-template-columns:1fr 1fr}.meta{grid-template-columns:1fr 1fr}table{min-width:680px}.register{overflow:auto}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">QQQ · V50 Reference Architecture</div>
+ <h1>Enterprise Intelligence Workbench</h1>
+ <p>Strategic self-management, governed agent proposals, organizational memory, capability intelligence and stewardship. This local prototype displays definitions only; no live enterprise measurements are connected.</p>
+</header>
+<main>
+ <div class="statuses" aria-label="System status">
+  <div class="status"><strong>Architecture</strong><span>V50 · DESIGN ONLY</span></div>
+  <div class="status"><strong>Data connection</strong><span>NOT CONNECTED</span></div>
+  <div class="status"><strong>Autonomy ceiling</strong><span>A3 · ISOLATED SANDBOX</span></div>
+  <div class="status"><strong>Execution / release</strong><span>DISABLED · HOLD</span></div>
+ </div>
+ <div id="error" class="error" role="alert"></div>
+ <div class="toolbar">
+  <div class="field"><label for="dashboardSelect">Dashboard view</label><select id="dashboardSelect"></select></div>
+  <div class="field"><label for="search">Search KPI definitions</label><input id="search" type="search" placeholder="Search name, ID or theory version"></div>
+  <button id="reload" type="button">Reload reference data</button>
+ </div>
+ <section>
+  <div class="section-head"><div><h2 id="dashboardTitle">Executive operating overview</h2><div id="dashboardPurpose" class="muted"></div></div><div id="dashboardCount" class="muted"></div></div>
+  <div id="dashboardGrid" class="grid"></div>
+ </section>
+ <div class="note"><strong>V50 decision rule:</strong> evaluate legal, safety, rights, privacy, security, budget-authority and evidence gates first. A failed mandatory gate means REJECT; an unknown gate means HOLD. Display independent KPI dimensions and uncertainty. Do not combine uncalibrated scores into a multiplicative executive formula or allow a composite score to override a failed gate.</div>
+ <section>
+  <div class="section-head"><div><h2>KPI catalogue</h2><div class="muted">20 proposed metrics for V31–V50. Baselines and targets are intentionally unset.</div></div><div id="kpiCount" class="muted"></div></div>
+  <div class="register"><table><thead><tr><th>KPI</th><th>Theory</th><th>Measure</th><th>Unit</th><th>Baseline</th><th>Target</th><th>Owner / state</th></tr></thead><tbody id="kpiRows"></tbody></table></div>
+ </section>
+ <footer>QQQ V50 local reference UI · Definitions from the versioned KPI and dashboard contracts · No credentials, external network calls, database writes or production execution.</footer>
+</main>
+<script>
+'use strict';
+const state={kpis:[],dashboards:[],selected:'V50_EXECUTIVE_OVERVIEW',query:''};
+const byId=(id)=>document.getElementById(id);
+function el(tag,className,text){const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node;}
+function metricCard(metric){
+ const card=el('article','metric');
+ const top=el('div','metric-top');
+ const title=el('div');
+ title.append(el('div','metric-name',metric.name));
+ title.append(el('div','metric-id',metric.kpi_id+' · '+metric.theory_version));
+ top.append(title,el('span','state',metric.status+' · '+metric.data_connection));
+ card.append(top);
+ card.append(el('div','formula','Formula: '+metric.formula));
+ const meta=el('div','meta');
+ for(const [label,value] of [
+  ['Unit',metric.unit],['Direction',metric.direction],['Baseline',metric.baseline.state],
+  ['Target',metric.target.state],['Owner',metric.owner],['Measure',metric.formula_status]
+ ]){
+  const item=el('div');item.append(el('b','',label),el('span','',value));meta.append(item);
+ }
+ card.append(meta);
+ return card;
+}
+function filteredMetrics(){
+ const q=state.query.toLowerCase();
+ return state.kpis.filter(m=>!q||[m.kpi_id,m.name,m.theory_version,m.formula,m.unit].join(' ').toLowerCase().includes(q));
+}
+function render(){
+ const dashboard=state.dashboards.find(d=>d.dashboard_id===state.selected)||state.dashboards[0];
+ const grid=byId('dashboardGrid');grid.replaceChildren();
+ if(!dashboard){grid.append(el('div','empty','Dashboard specifications are unavailable.'));return;}
+ byId('dashboardTitle').textContent=dashboard.title;
+ byId('dashboardPurpose').textContent=dashboard.purpose;
+ const shown=filteredMetrics(), metricMap=new Map(shown.map(m=>[m.kpi_id,m]));
+ let panelCount=0;
+ for(const panelSpec of dashboard.panels){
+  const matched=panelSpec.kpi_ids.map(id=>metricMap.get(id)).filter(Boolean);
+  if(state.query && matched.length===0)continue;
+  const panel=el('article','panel');
+  panel.append(el('div','panel-type',panelSpec.type.replaceAll('_',' ')));
+  panel.append(el('h3','',panelSpec.panel_id.replaceAll('_',' ')));
+  panel.append(el('div','muted','Data state: NOT CONNECTED · No observations or trend points supplied.'));
+  const list=el('div','metric-list');
+  for(const metric of matched)list.append(metricCard(metric));
+  if(matched.length===0)list.append(el('div','empty','No KPI definitions match this search.'));
+  panel.append(list);grid.append(panel);panelCount++;
+ }
+ if(panelCount===0)grid.append(el('div','empty','No KPI panels match this search.'));
+ byId('dashboardCount').textContent=panelCount+' panels';
+ const rows=byId('kpiRows');rows.replaceChildren();
+ for(const m of shown){
+  const tr=document.createElement('tr');
+  const cells=[m.kpi_id,m.theory_version,m.name,m.unit,m.baseline.state,m.target.state,m.owner+' · '+m.status];
+  for(const value of cells){const td=document.createElement('td');td.textContent=value;tr.append(td);}
+  rows.append(tr);
+ }
+ byId('kpiCount').textContent=shown.length+' of '+state.kpis.length+' definitions';
+}
+async function load(){
+ byId('error').style.display='none';
+ byId('reload').disabled=true;
+ try{
+  const [kpiResponse,dashboardResponse]=await Promise.all([fetch('/v1/kpis',{cache:'no-store'}),fetch('/v1/dashboards',{cache:'no-store'})]);
+  if(!kpiResponse.ok||!dashboardResponse.ok)throw new Error('Reference API returned an unavailable status.');
+  const kpiData=await kpiResponse.json(),dashboardData=await dashboardResponse.json();
+  state.kpis=kpiData.definitions||[];state.dashboards=dashboardData.dashboards||[];
+  const select=byId('dashboardSelect');select.replaceChildren();
+  for(const d of state.dashboards){const option=document.createElement('option');option.value=d.dashboard_id;option.textContent=d.title;select.append(option);}
+  if(!state.dashboards.some(d=>d.dashboard_id===state.selected))state.selected=state.dashboards[0]?.dashboard_id;
+  select.value=state.selected;
+  render();
+ }catch(error){
+  byId('error').textContent='Unable to load local V50 contracts: '+error.message;
+  byId('error').style.display='block';
+ }finally{byId('reload').disabled=false;}
+}
+byId('dashboardSelect').addEventListener('change',event=>{state.selected=event.target.value;render();});
+byId('search').addEventListener('input',event=>{state.query=event.target.value;render();});
+byId('reload').addEventListener('click',load);
+load();
+</script>
+</body>
+</html>
