@@ -32,3 +32,19 @@ test('custom catalogues bypass the static cache and preserve cycle detection', (
     /cycle detected/i
   );
 });
+
+test('canonical catalogues are immutable and dependency roots are bounded', () => {
+  const { OPERATIONAL_CATALOGUE } = require('../architecture/v50/control-plane/autopilot-planner');
+  assert.equal(Object.isFrozen(OPERATIONAL_CATALOGUE), true);
+  assert.equal(Object.isFrozen(OPERATIONAL_CATALOGUE.autopilots), true);
+  assert.equal(Object.isFrozen(OPERATIONAL_CATALOGUE.autopilots[0].dependencies), true);
+  assert.throws(() => resolveDependencyOrder('not-an-array'), /array/i);
+  assert.throws(() => resolveDependencyOrder(Array(33).fill('AP01_EVIDENCE_SENTINEL')), /32/i);
+});
+
+test('cached dependency results cannot mutate the canonical dependency graph', () => {
+  const first = resolveDependencyOrder(['AP01_EVIDENCE_SENTINEL']);
+  assert.throws(() => { first[0].name = 'tampered'; }, TypeError);
+  const second = resolveDependencyOrder(['AP01_EVIDENCE_SENTINEL']);
+  assert.notEqual(second[0].name, 'tampered');
+});
