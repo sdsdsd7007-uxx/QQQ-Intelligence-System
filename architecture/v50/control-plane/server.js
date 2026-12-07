@@ -11,8 +11,18 @@ const KPI_PATH = path.join(ROOT, 'catalogues', 'v50-kpi-catalogue.json');
 const DASHBOARD_PATH = path.join(ROOT, 'dashboards', 'v50-dashboard-spec.json');
 const OPENAPI_PATH = path.join(ROOT, 'openapi', 'v50-control-plane.openapi.json');
 const ROLES_PATH = path.join(__dirname, 'agent-constitution.json');
+const DASHBOARD_HTML_PATH = path.join(ROOT, 'dashboard.html');
 const MAX_BODY_BYTES = 16 * 1024;
 
+function sendHtml(res, status, html) {
+  res.writeHead(status, {
+    'content-type': 'text/html; charset=utf-8',
+    'cache-control': 'no-store',
+    'x-content-type-options': 'nosniff',
+    'content-security-policy': "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'none'; base-uri 'none'; form-action 'none'"
+  });
+  res.end(html);
+}
 function readJson(file) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
@@ -49,6 +59,9 @@ function createApiServer({ jobs = new Map() } = {}) {
   return http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://127.0.0.1');
     try {
+      if (req.method === 'GET' && url.pathname === '/dashboard') {
+        return sendHtml(res, 200, fs.readFileSync(DASHBOARD_HTML_PATH, 'utf8'));
+      }
       if (req.method === 'GET' && url.pathname === '/health') {
         return send(res, 200, {
           service: 'qqq-v50-control-plane-reference',
