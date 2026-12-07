@@ -9,6 +9,20 @@ const AUTOPILOT_DIR = path.join(__dirname, '..', 'autopilots');
 const OPERATIONAL_CATALOGUE = JSON.parse(fs.readFileSync(path.join(AUTOPILOT_DIR, 'autopilot-catalogue.json'), 'utf8'));
 const STRATEGIC_LAYER = JSON.parse(fs.readFileSync(path.join(AUTOPILOT_DIR, 'strategic-autopilot-layer.json'), 'utf8'));
 const ROADMAP = JSON.parse(fs.readFileSync(path.join(AUTOPILOT_DIR, 'autopilot-maturity-roadmap.json'), 'utf8'));
+
+function deepFreeze(value) {
+  if (value && typeof value === 'object' && !Object.isFrozen(value)) {
+    Object.freeze(value);
+    for (const child of Object.values(value)) deepFreeze(child);
+  }
+  return value;
+}
+
+// Module-loaded catalogue graphs are immutable, keeping cached closures stable.
+deepFreeze(OPERATIONAL_CATALOGUE);
+deepFreeze(STRATEGIC_LAYER);
+deepFreeze(ROADMAP);
+
 const OPERATIONAL_LOOKUP = new Map(OPERATIONAL_CATALOGUE.autopilots.map((item) => [item.autopilot_id, item]));
 const STRATEGIC_LOOKUP = new Map(STRATEGIC_LAYER.autopilots.map((item) => [item.autopilot_id, item]));
 const REQUEST_KEYS = new Set([
@@ -39,15 +53,24 @@ function fingerprint(value) {
 
 const DEFAULT_DEPENDENCY_ORDER_CACHE = new Map();
 const MAX_DEPENDENCY_CACHE_ENTRIES = 128;
+const MAX_DEPENDENCY_ROOTS = 32;
 let dependencyCacheHits = 0;
 let dependencyCacheMisses = 0;
 
 function resolveDependencyOrder(rootIds, catalogue = OPERATIONAL_CATALOGUE) {
+  if (!Array.isArray(rootIds) || rootIds.length > MAX_DEPENDENCY_ROOTS ||
+      rootIds.some((id) => typeof id !== 'string' || id.trim() === '')) {
+    throw new Error('Dependency roots must be an array of up to 32 non-empty string IDs.');
+  }
+
   const useDefaultCache = catalogue === OPERATIONAL_CATALOGUE;
   const cacheKey = useDefaultCache ? JSON.stringify(rootIds) : null;
   if (useDefaultCache && DEFAULT_DEPENDENCY_ORDER_CACHE.has(cacheKey)) {
     dependencyCacheHits += 1;
-    return DEFAULT_DEPENDENCY_ORDER_CACHE.get(cacheKey).slice();
+    const cached = DEFAULT_DEPENDENCY_ORDER_CACHE.get(cacheKey);
+    DEFAULT_DEPENDENCY_ORDER_CACHE.delete(cacheKey);
+    DEFAULT_DEPENDENCY_ORDER_CACHE.set(cacheKey, cached);
+    return cached.slice();
   }
 
   const lookup = useDefaultCache
