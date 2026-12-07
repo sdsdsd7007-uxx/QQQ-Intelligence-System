@@ -1,0 +1,1237 @@
+{
+  "registry_id": "QQQ-ALGORITHM-INTELLIGENCE",
+  "version": "0.1.0",
+  "status": "DESIGN_ONLY",
+  "canonical_domain": "QQQ",
+  "integration_contracts": [
+    "Q:evidence-and-provenance",
+    "Z:strategic-objectives",
+    "QZ:reconciliation-and-assurance"
+  ],
+  "principles": [
+    "single-governed-registry",
+    "logical-capability-not-separate-service",
+    "no-self-approval",
+    "no-external-side-effects",
+    "unknown-state-means-HOLD"
+  ],
+  "algorithm_count": 38,
+  "algorithms": [
+    {
+      "algorithm_id": "search.binary-search",
+      "name": "Linear search",
+      "category": "search",
+      "purpose": "Proposed linear search capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "search.interpolation-search",
+      "name": "Binary search",
+      "category": "search",
+      "purpose": "Proposed binary search capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "search.exponential-search",
+      "name": "Interpolation search",
+      "category": "search",
+      "purpose": "Proposed interpolation search capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "search.jump-search",
+      "name": "Exponential search",
+      "category": "search",
+      "purpose": "Proposed exponential search capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "search.hash-index-lookup",
+      "name": "Jump search",
+      "category": "search",
+      "purpose": "Proposed jump search capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "search.undefined",
+      "name": "Hash/index lookup",
+      "category": "search",
+      "purpose": "Proposed hash/index lookup capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "sorting.merge-sort",
+      "name": "Merge sort",
+      "category": "sorting",
+      "purpose": "Proposed merge sort capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "sorting.quick-sort",
+      "name": "Quick sort",
+      "category": "sorting",
+      "purpose": "Proposed quick sort capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "sorting.heap-sort",
+      "name": "Heap sort",
+      "category": "sorting",
+      "purpose": "Proposed heap sort capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "sorting.insertion-sort",
+      "name": "Insertion sort",
+      "category": "sorting",
+      "purpose": "Proposed insertion sort capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "sorting.counting-sort",
+      "name": "Counting sort",
+      "category": "sorting",
+      "purpose": "Proposed counting sort capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "sorting.radix-sort",
+      "name": "Radix sort",
+      "category": "sorting",
+      "purpose": "Proposed radix sort capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "graph.bfs",
+      "name": "Breadth-first search",
+      "category": "graph",
+      "purpose": "Proposed breadth-first search capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "graph.dfs",
+      "name": "Depth-first search",
+      "category": "graph",
+      "purpose": "Proposed depth-first search capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "graph.dijkstra",
+      "name": "Dijkstra shortest path",
+      "category": "graph",
+      "purpose": "Proposed dijkstra shortest path capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "graph.astar",
+      "name": "A* search",
+      "category": "graph",
+      "purpose": "Proposed a* search capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "graph.topological-sort",
+      "name": "Topological sort",
+      "category": "graph",
+      "purpose": "Proposed topological sort capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "optimization.linear-programming",
+      "name": "Linear programming",
+      "category": "optimization",
+      "purpose": "Proposed linear programming capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "optimization.constraint-solving",
+      "name": "Constraint solving",
+      "category": "optimization",
+      "purpose": "Proposed constraint solving capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "optimization.genetic-algorithms",
+      "name": "Genetic algorithms",
+      "category": "optimization",
+      "purpose": "Proposed genetic algorithms capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "optimization.dynamic-programming",
+      "name": "Dynamic programming",
+      "category": "optimization",
+      "purpose": "Proposed dynamic programming capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "forecasting.moving-average",
+      "name": "Moving average",
+      "category": "forecasting",
+      "purpose": "Proposed moving average capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "forecasting.exponential-smoothing",
+      "name": "Exponential smoothing",
+      "category": "forecasting",
+      "purpose": "Proposed exponential smoothing capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "forecasting.regression-forecasting",
+      "name": "Regression forecasting",
+      "category": "forecasting",
+      "purpose": "Proposed regression forecasting capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "forecasting.seasonal-decomposition",
+      "name": "Seasonal decomposition",
+      "category": "forecasting",
+      "purpose": "Proposed seasonal decomposition capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "relationships.entity-resolution",
+      "name": "Entity resolution",
+      "category": "relationships",
+      "purpose": "Proposed entity resolution capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "relationships.graph-matching",
+      "name": "Graph matching",
+      "category": "relationships",
+      "purpose": "Proposed graph matching capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "relationships.link-prediction",
+      "name": "Link prediction",
+      "category": "relationships",
+      "purpose": "Proposed link prediction capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "relationships.community-detection",
+      "name": "Community detection",
+      "category": "relationships",
+      "purpose": "Proposed community detection capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "anomaly.statistical-thresholding",
+      "name": "Statistical thresholding",
+      "category": "anomaly",
+      "purpose": "Proposed statistical thresholding capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "anomaly.isolation-forest",
+      "name": "Isolation forest",
+      "category": "anomaly",
+      "purpose": "Proposed isolation forest capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "anomaly.change-point-detection",
+      "name": "Change-point detection",
+      "category": "anomaly",
+      "purpose": "Proposed change-point detection capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "anomaly.robust-outlier-scoring",
+      "name": "Robust outlier scoring",
+      "category": "anomaly",
+      "purpose": "Proposed robust outlier scoring capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "reconciliation.exact-record-matching",
+      "name": "Exact record matching",
+      "category": "reconciliation",
+      "purpose": "Proposed exact record matching capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "reconciliation.fuzzy-record-matching",
+      "name": "Fuzzy record matching",
+      "category": "reconciliation",
+      "purpose": "Proposed fuzzy record matching capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "reconciliation.duplicate-detection",
+      "name": "Duplicate detection",
+      "category": "reconciliation",
+      "purpose": "Proposed duplicate detection capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "reconciliation.conflict-variance-analysis",
+      "name": "Conflict and variance analysis",
+      "category": "reconciliation",
+      "purpose": "Proposed conflict and variance analysis capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    },
+    {
+      "algorithm_id": "reconciliation.many-to-one-reconciliation",
+      "name": "Many-to-one reconciliation",
+      "category": "reconciliation",
+      "purpose": "Proposed many-to-one reconciliation capability for governed QQQ analysis.",
+      "inputs": [
+        "typed_dataset",
+        "declared_schema",
+        "scope",
+        "as_of_time"
+      ],
+      "outputs": [
+        "result",
+        "quality_flags",
+        "provenance",
+        "uncertainty"
+      ],
+      "complexity": "TO_BE_BENCHMARKED",
+      "constraints": [
+        "validate_inputs",
+        "bounded_resources",
+        "no_external_side_effects",
+        "unknown_means_HOLD"
+      ],
+      "test_status": "NOT_RUN",
+      "evidence_status": "NOT_VERIFIED",
+      "version": "0.1.0",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "lifecycle_state": "DESIGN_ONLY",
+      "production_enabled": false
+    }
+  ]
+}
