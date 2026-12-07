@@ -8,6 +8,7 @@ on:
       - docs/q-qz-qqq-subproject-portfolio-20261207
       - feat/qqq-ops-toolkit-readonly-v1-20261207
       - feat/qqq-algorithm-registry-stack-pr22-20261207
+      - feat/v50-enterprise-control-plane-20261207
   push:
     branches:
       - main
