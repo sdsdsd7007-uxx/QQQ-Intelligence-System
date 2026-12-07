@@ -250,6 +250,26 @@
           }
         }
       }
+    },
+    "/dashboard": {
+      "get": {
+        "tags": [
+          "Reference"
+        ],
+        "summary": "Local read-only V50 dashboard UI",
+        "responses": {
+          "200": {
+            "description": "Static local dashboard shell",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
