@@ -50,7 +50,7 @@ function evaluate(input={}){
  const context=isRecord(input)?input:{};
  const suppliedNow=context.now;
  const parsedNow=typeof suppliedNow==='number'?suppliedNow:(typeof suppliedNow==='string'?Date.parse(suppliedNow):Date.now());
- const now=Number.isFinite(parsedNow)?parsedNow:Date.now();
+ const candidate=new Date(parsedNow);\n const now=Number.isFinite(parsedNow)&&Number.isFinite(candidate.getTime())?parsedNow:Date.now();
  const findings=RULES.map(rule=>{
   let passed=false;
   try{passed=rule.check(context)===true;}catch{passed=false;}
