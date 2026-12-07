@@ -1,0 +1,166 @@
+{
+  "catalogue_id": "QQQ-V50-EVENT-TYPES",
+  "version": "1.0.0",
+  "status": "PROPOSED",
+  "event_types": [
+    {
+      "type": "portfolio.node.proposed",
+      "subject": "enterprise_node",
+      "required_payload": [
+        "node_type",
+        "stable_code",
+        "canonical_domain"
+      ]
+    },
+    {
+      "type": "portfolio.relationship.proposed",
+      "subject": "enterprise_edge",
+      "required_payload": [
+        "from_node_id",
+        "to_node_id",
+        "edge_type"
+      ]
+    },
+    {
+      "type": "evidence.reference.registered",
+      "subject": "evidence_reference",
+      "required_payload": [
+        "source_system",
+        "source_ref",
+        "evidence_status",
+        "observed_at"
+      ]
+    },
+    {
+      "type": "decision.proposed",
+      "subject": "decision_record",
+      "required_payload": [
+        "decision_type",
+        "requester_ref",
+        "author_ref",
+        "state"
+      ]
+    },
+    {
+      "type": "decision.reviewed",
+      "subject": "decision_record",
+      "required_payload": [
+        "reviewer_ref",
+        "review_outcome",
+        "reviewed_at"
+      ]
+    },
+    {
+      "type": "approval.recorded",
+      "subject": "approval_record",
+      "required_payload": [
+        "approval_role",
+        "approver_ref",
+        "decision",
+        "scope",
+        "evidence_ref"
+      ]
+    },
+    {
+      "type": "policy.version.proposed",
+      "subject": "policy_version",
+      "required_payload": [
+        "policy_key",
+        "version",
+        "content_sha256"
+      ]
+    },
+    {
+      "type": "policy.version.approved",
+      "subject": "policy_version",
+      "required_payload": [
+        "policy_key",
+        "version",
+        "approval_ref",
+        "effective_from"
+      ]
+    },
+    {
+      "type": "agent.job.proposed",
+      "subject": "agent_job_proposal",
+      "required_payload": [
+        "capability",
+        "purpose",
+        "requester_ref",
+        "execution_authorized"
+      ]
+    },
+    {
+      "type": "policy.request.evaluated",
+      "subject": "control_request",
+      "required_payload": [
+        "decision",
+        "policy_version_ref",
+        "network"
+      ]
+    },
+    {
+      "type": "kpi.definition.versioned",
+      "subject": "kpi_definition_version",
+      "required_payload": [
+        "kpi_id",
+        "version",
+        "formula",
+        "unit"
+      ]
+    },
+    {
+      "type": "kpi.observation.recorded",
+      "subject": "kpi_observation",
+      "required_payload": [
+        "kpi_id",
+        "value_state",
+        "period_start",
+        "period_end",
+        "source_refs"
+      ]
+    },
+    {
+      "type": "scenario.run.recorded",
+      "subject": "scenario_run",
+      "required_payload": [
+        "model_ref",
+        "model_version",
+        "input_snapshot_ref",
+        "uncertainty"
+      ]
+    },
+    {
+      "type": "resilience.exercise.recorded",
+      "subject": "resilience_exercise",
+      "required_payload": [
+        "scope",
+        "recovery_objective",
+        "observed_result",
+        "evidence_refs"
+      ]
+    },
+    {
+      "type": "learning.loop.closed",
+      "subject": "learning_loop",
+      "required_payload": [
+        "baseline_ref",
+        "outcome_ref",
+        "lesson_ref",
+        "review_ref"
+      ]
+    }
+  ],
+  "controls": {
+    "tenant_scope_required": true,
+    "correlation_id_required": true,
+    "policy_version_required": true,
+    "evidence_refs_required": true,
+    "idempotency_for_commands": true,
+    "commands_not_executable_by_event_consumer": true,
+    "unknown_event_type": "QUARANTINE",
+    "schema_drift": "HOLD",
+    "no_secrets_or_raw_personal_data": true
+  },
+  "production_enabled": false
+}
