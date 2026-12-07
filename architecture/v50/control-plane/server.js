@@ -10,6 +10,7 @@ const ROOT = path.resolve(__dirname, '..');
 const KPI_PATH = path.join(ROOT, 'catalogues', 'v50-kpi-catalogue.json');
 const DASHBOARD_PATH = path.join(ROOT, 'dashboards', 'v50-dashboard-spec.json');
 const OPENAPI_PATH = path.join(ROOT, 'openapi', 'v50-control-plane.openapi.json');
+const ROLES_PATH = path.join(__dirname, 'agent-constitution.json');
 const MAX_BODY_BYTES = 16 * 1024;
 
 function readJson(file) {
@@ -67,6 +68,9 @@ function createApiServer({ jobs = new Map() } = {}) {
           autonomy_ceiling: 'A3_ISOLATED_SANDBOX',
           production_enabled: false
         });
+      }
+      if (req.method === 'GET' && url.pathname === '/v1/roles') {
+        return send(res, 200, readJson(ROLES_PATH));
       }
       if (req.method === 'GET' && url.pathname === '/v1/kpis') {
         return send(res, 200, readJson(KPI_PATH));
