@@ -1,39 +1,36 @@
 'use strict';
 
-const ALLOWED_OPERATIONS = new Set(['read', 'inspect', 'analyze', 'report', 'simulate', 'validate', 'plan']);
+const ALLOWED_OPERATIONS = new Set(['read', 'inspect', 'analyze', 'report', 'simulate', 'validate', 'plan', 'reconcile']);
 const RESTRICTED_OPERATIONS = new Set([
   'write', 'create_external', 'update_external', 'delete', 'deploy', 'publish',
   'grant_permission', 'revoke_permission', 'send_message', 'purchase', 'transfer',
-  'merge', 'execute_external', 'change_configuration'
+  'merge', 'sync', 'synchronize', 'execute_external', 'change_configuration'
 ]);
+const ALLOWED_FIELDS = new Set(['operation', 'mode', 'network', 'environment']);
 
-function evaluateAction(request = {}) {
-  const operation = String(request.operation || '').toLowerCase();
-  const mode = String(request.mode || '').toLowerCase();
-  const network = request.network === true;
-  const environment = String(request.environment || 'local').toLowerCase();
-
-  if (RESTRICTED_OPERATIONS.has(operation)) {
-    return { decision: 'HOLD', allowed: false, reason: 'Restricted action requires a separately authorized workflow and human approval.' };
-  }
-  if (!ALLOWED_OPERATIONS.has(operation)) {
-    return { decision: 'HOLD', allowed: false, reason: 'Unknown operation; default-deny policy applies.' };
-  }
-  if (network) {
-    return { decision: 'HOLD', allowed: false, reason: 'This prototype is offline-only; network access is not permitted.' };
-  }
-  if (!['read_only', 'simulation'].includes(mode)) {
-    return { decision: 'HOLD', allowed: false, reason: 'Only read_only and simulation modes are permitted.' };
-  }
-  if (environment !== 'local') {
-    return { decision: 'HOLD', allowed: false, reason: 'This prototype may operate only on local, non-production inputs.' };
-  }
-
+function hold(reason) { return { decision: 'HOLD', allowed: false, reason }; }
+function isPlainObject(value) {
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) return false;
+  const prototype = Object.getPrototypeOf(value);
+  return prototype === Object.prototype || prototype === null;
+}
+function evaluateAction(request) {
+  if (!isPlainObject(request)) return hold('Invalid request structure; default-deny policy applies.');
+  if (Object.keys(request).some((key) => !ALLOWED_FIELDS.has(key))) return hold('Unknown request field; strict boundary validation applies.');
+  if (typeof request.operation !== 'string' || typeof request.mode !== 'string') return hold('Operation and mode must be explicit strings.');
+  if (request.network !== false) return hold('Network must be explicitly disabled with boolean false.');
+  if (request.environment !== undefined && typeof request.environment !== 'string') return hold('Environment must be a string.');
+  const operation = request.operation.trim().toLowerCase();
+  const mode = request.mode.trim().toLowerCase();
+  const environment = (request.environment === undefined ? 'local' : request.environment.trim()).toLowerCase();
+  if (RESTRICTED_OPERATIONS.has(operation)) return hold('Restricted action requires a separately authorized workflow and human approval.');
+  if (!ALLOWED_OPERATIONS.has(operation)) return hold('Unknown operation; default-deny policy applies.');
+  if (!['read_only', 'simulation'].includes(mode)) return hold('Only read_only and simulation modes are permitted.');
+  if (environment !== 'local') return hold('This prototype may operate only on local, non-production inputs.');
   return {
     decision: 'PASS',
     allowed: true,
     reason: 'Request fits the local offline read-only/simulation boundary; this is not external authorization.'
   };
 }
-
-module.exports = { evaluateAction, ALLOWED_OPERATIONS, RESTRICTED_OPERATIONS };
+module.exports = { evaluateAction, ALLOWED_OPERATIONS, RESTRICTED_OPERATIONS, ALLOWED_FIELDS };
