@@ -102,3 +102,6 @@ Do not apply `model/enterprise-v50.sql` to a shared or production database direc
 Local API routes include `/autopilots`, `/v1/autopilots`, `/v1/autopilot-maturity`, `/v1/autopilot-speaker-notes`, `/v1/autopilots/plan`, and `/v1/autopilot-plans`.
 
 A plan request must include scoped context for each operational unit in the resolved dependency graph, with evidence references and a unique idempotency key. Missing inputs, blocked dependencies or policy failures produce HOLD. A complete plan is still a proposal; this API has no scheduler or worker.
+
+
+Example Truth Autopilot request: `autopilots/examples/truth-autopilot-plan.request.json`. The request illustrates the transitive operational dependency closure and uses placeholder IDs only. The planner checks context shape and registered role policy; it does not fetch or verify evidence content. A completed plan is always `PROPOSED_NOT_EXECUTED`, not an executed workflow.
