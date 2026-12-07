@@ -1,11 +1,27 @@
 'use strict';
 
-const { randomUUID } = require('node:crypto');
+const { createHash, randomUUID } = require('node:crypto');
 const { evaluateControlRequest } = require('./policy');
 
 const ALLOWED_JOB_CAPABILITIES = new Set([
   'research', 'analysis', 'planning', 'evidence_audit', 'risk_review', 'scenario_simulation'
 ]);
+
+function canonicalize(value) {
+  if (Array.isArray(value)) return value.map(canonicalize);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(
+      Object.keys(value).sort().map((key) => [key, canonicalize(value[key])])
+    );
+  }
+  return value;
+}
+
+function fingerprint(value) {
+  return createHash('sha256')
+    .update(JSON.stringify(canonicalize(value)))
+    .digest('hex');
+}
 
 function createJobProposal(input, jobs = new Map(), now = new Date()) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) {
@@ -36,8 +52,19 @@ function createJobProposal(input, jobs = new Map(), now = new Date()) {
   if (typeof input.idempotency_key !== 'string' || input.idempotency_key.trim() === '') {
     return { decision: 'HOLD', error: 'A non-empty idempotency key is required.' };
   }
-  const existing = jobs.get(input.idempotency_key);
-  if (existing) return { decision: 'IDEMPOTENT_REPLAY', job: existing };
+  const idempotencyKey = input.idempotency_key.trim();
+  if (idempotencyKey.length > 256) {
+    return { decision: 'HOLD', error: 'Idempotency key must not exceed 256 characters.' };
+  }
+  const { idempotency_key: _ignoredKey, ...requestPayload } = input;
+  const requestFingerprint = fingerprint(requestPayload);
+  const existing = jobs.get(idempotencyKey);
+  if (existing) {
+    if (existing.request_fingerprint !== requestFingerprint) {
+      return { decision: 'HOLD', error: 'Idempotency key is already bound to a different request payload.' };
+    }
+    return { decision: 'IDEMPOTENT_REPLAY', job: existing };
+  }
 
   const action = input.capability === 'scenario_simulation' ? 'simulate' : 'recommend';
   const control = evaluateControlRequest({
@@ -55,9 +82,9 @@ function createJobProposal(input, jobs = new Map(), now = new Date()) {
   if (!control.allowed) return { decision: 'HOLD', policy: control };
 
   const createdAt = now.toISOString();
-  const job = Object.freeze({
+  const job = {
     job_id: randomUUID(),
-    idempotency_key: input.idempotency_key,
+    idempotency_key: idempotencyKey,
     capability: input.capability,
     purpose: input.purpose,
     requester_ref: input.actor,
@@ -72,8 +99,10 @@ function createJobProposal(input, jobs = new Map(), now = new Date()) {
     policy_decision: control.decision,
     created_at: createdAt,
     expires_at: new Date(now.getTime() + 24 * 60 * 60 * 1000).toISOString()
-  });
-  jobs.set(input.idempotency_key, job);
+  };
+  Object.defineProperty(job, 'request_fingerprint', { value: requestFingerprint, enumerable: false });
+  Object.freeze(job);
+  jobs.set(idempotencyKey, job);
   return { decision: 'PROPOSAL_CREATED', job };
 }
 
