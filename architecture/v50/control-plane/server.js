@@ -5,6 +5,7 @@ const path = require('node:path');
 const fs = require('node:fs');
 const { evaluateControlRequest } = require('./policy');
 const { createJobProposal } = require('./engine');
+const { buildAutopilotPlan, STRATEGIC_LAYER, ROADMAP } = require('./autopilot-planner');
 
 const ROOT = path.resolve(__dirname, '..');
 const KPI_PATH = path.join(ROOT, 'catalogues', 'v50-kpi-catalogue.json');
@@ -13,7 +14,9 @@ const DASHBOARD_PATH = path.join(ROOT, 'dashboards', 'v50-dashboard-spec.json');
 const OPENAPI_PATH = path.join(ROOT, 'openapi', 'v50-control-plane.openapi.json');
 const ROLES_PATH = path.join(__dirname, 'agent-constitution.json');
 const DASHBOARD_HTML_PATH = path.join(ROOT, 'dashboard.html');
-const MAX_BODY_BYTES = 16 * 1024;
+const AUTOPILOT_DASHBOARD_PATH = path.join(ROOT, 'autopilots', 'autopilot-dashboard.html');
+const NOTES_PATH = path.join(ROOT, 'autopilots', 'strategic-autopilot-speaker-notes.md');
+const MAX_BODY_BYTES = 32 * 1024;
 
 function sendHtml(res, status, html) {
   res.writeHead(status, {
@@ -42,7 +45,7 @@ function readBody(req) {
     req.on('data', (chunk) => {
       size += chunk.length;
       if (size > MAX_BODY_BYTES) {
-        reject(Object.assign(new Error('Request body exceeds 16 KiB.'), { statusCode: 413 }));
+        reject(Object.assign(new Error('Request body exceeds 32 KiB.'), { statusCode: 413 }));
         req.destroy();
         return;
       }
@@ -56,12 +59,18 @@ function readBody(req) {
   });
 }
 
-function createApiServer({ jobs = new Map() } = {}) {
+function createApiServer({ jobs = new Map(), plans = new Map() } = {}) {
   return http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://127.0.0.1');
     try {
       if (req.method === 'GET' && url.pathname === '/dashboard') {
         return sendHtml(res, 200, fs.readFileSync(DASHBOARD_HTML_PATH, 'utf8'));
+      }
+      if (req.method === 'GET' && url.pathname === '/autopilots') {
+        return sendHtml(res, 200, fs.readFileSync(AUTOPILOT_DASHBOARD_PATH, 'utf8'));
+      }
+      if (req.method === 'GET' && url.pathname === '/v1/autopilot-speaker-notes') {
+        return send(res, 200, { notes_markdown: fs.readFileSync(NOTES_PATH, 'utf8'), strategic_autopilot_count: STRATEGIC_LAYER.autopilots.length });
       }
       if (req.method === 'GET' && url.pathname === '/health') {
         return send(res, 200, {
@@ -95,8 +104,54 @@ function createApiServer({ jobs = new Map() } = {}) {
       if (req.method === 'GET' && url.pathname === '/v1/dashboards') {
         return send(res, 200, readJson(DASHBOARD_PATH));
       }
+      if (req.method === 'GET' && url.pathname === '/v1/autopilots') {
+        return send(res, 200, {
+          version: '1.0.0',
+          status: 'PROPOSED',
+          strategic_autopilots: STRATEGIC_LAYER.autopilots.map((item) => ({
+            autopilot_id: item.autopilot_id,
+            name: item.name,
+            mission: item.mission,
+            maps_to: item.maps_to,
+            dashboard_state: item.dashboard_state,
+            outputs: item.outputs,
+            proposed_metrics: item.proposed_metrics
+          })),
+          execution_enabled: false,
+          network_enabled: false
+        });
+      }
+      if (req.method === 'GET' && url.pathname === '/v1/autopilot-maturity') {
+        return send(res, 200, {
+          roadmap: ROADMAP,
+          assessments: STRATEGIC_LAYER.autopilots.map((item) => ({
+            autopilot_id: item.autopilot_id,
+            current_level: 'UNASSESSED',
+            target_level: 'M1',
+            evidence_status: 'UNKNOWN',
+            owner: 'UNASSIGNED',
+            independent_reviewer: 'REQUIRED',
+            decision: 'HOLD'
+          }))
+        });
+      }
+      if (req.method === 'GET' && url.pathname === '/v1/autopilot-plans') {
+        return send(res, 200, {
+          items: Array.from(plans.values()),
+          storage: 'process_memory_only',
+          worker_started: false,
+          execution_enabled: false
+        });
+      }
       if (req.method === 'GET' && url.pathname === '/openapi.json') {
         return send(res, 200, readJson(OPENAPI_PATH));
+      }
+      if (req.method === 'POST' && url.pathname === '/v1/autopilots/plan') {
+        const body = await readBody(req);
+        const result = buildAutopilotPlan(body, plans);
+        const status = result.decision === 'PROPOSED_NOT_EXECUTED' ? 202 :
+          result.decision === 'IDEMPOTENT_REPLAY' ? 200 : 409;
+        return send(res, status, result);
       }
       if (req.method === 'POST' && url.pathname === '/v1/control/evaluate') {
         const body = await readBody(req);
