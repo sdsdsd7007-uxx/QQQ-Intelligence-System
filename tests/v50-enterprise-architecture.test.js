@@ -97,6 +97,11 @@ test('autopilot planner expands dependencies, checks role policy and creates pro
   assert.equal(first.plan.held_task_count, 0);
   assert.ok(first.plan.tasks.every((item) => item.execution_authorized === false && item.worker_started === false && item.network_enabled === false));
   assert.equal(replay.decision, 'IDEMPOTENT_REPLAY');
+  assert.equal(first.plan.evidence_status, 'NOT_VERIFIED');
+  assert.ok(first.plan.tasks.every((task) => task.preflight_status === 'SCHEMA_AND_ROLE_POLICY_ONLY'));
+  const changed = buildAutopilotPlan({...input, context_by_autopilot: {...contexts, AP01_EVIDENCE_SENTINEL: {...contexts.AP01_EVIDENCE_SENTINEL, scope_ref: 'changed-scope'}}}, plans, new Date('2026-12-07T01:02:00Z'));
+  assert.equal(changed.decision, 'HOLD');
+  assert.ok(changed.reason.includes('different plan payload'));
   assert.equal(plans.size, 1);
 });
 
