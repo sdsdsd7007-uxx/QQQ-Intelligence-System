@@ -8,6 +8,7 @@ const { createJobProposal } = require('./engine');
 
 const ROOT = path.resolve(__dirname, '..');
 const KPI_PATH = path.join(ROOT, 'catalogues', 'v50-kpi-catalogue.json');
+const SCORECARD_PATH = path.join(ROOT, 'catalogues', 'operating-fitness-scorecard.json');
 const DASHBOARD_PATH = path.join(ROOT, 'dashboards', 'v50-dashboard-spec.json');
 const OPENAPI_PATH = path.join(ROOT, 'openapi', 'v50-control-plane.openapi.json');
 const ROLES_PATH = path.join(__dirname, 'agent-constitution.json');
@@ -84,6 +85,9 @@ function createApiServer({ jobs = new Map() } = {}) {
       }
       if (req.method === 'GET' && url.pathname === '/v1/roles') {
         return send(res, 200, readJson(ROLES_PATH));
+      }
+      if (req.method === 'GET' && url.pathname === '/v1/scorecard') {
+        return send(res, 200, readJson(SCORECARD_PATH));
       }
       if (req.method === 'GET' && url.pathname === '/v1/kpis') {
         return send(res, 200, readJson(KPI_PATH));
