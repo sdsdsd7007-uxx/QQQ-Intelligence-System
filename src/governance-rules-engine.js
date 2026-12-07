@@ -21,7 +21,7 @@ const RULES = Object.freeze([
   { id:'GOV-018', name:'Hierarchy path declared', group:'architecture', check:c=>Array.isArray(c.architecture?.path)&&c.architecture.path.length>=2&&c.architecture.path.every(nonempty) },
   { id:'GOV-019', name:'Canonical platform boundary respected', group:'architecture', check:c=>c.architecture?.duplicate_master_platform===false },
   { id:'GOV-020', name:'Design and execution explicitly separated', group:'change_control', check:c=>typeof c.change?.design_only==='boolean'&&typeof c.change?.execution_claimed==='boolean'&&!(c.change.design_only&&c.change.execution_claimed) },
-  { id:'GOV-021', name:'Limited tests not misrepresented as integration', group:'change_control', check:c=>c.tests?.scope!=='LIMITED'||c.integration?.status!=='PASS'||c.integration?.evidence_ref!=='same-as-test' },
+  { id:'GOV-021', name:'Limited tests not misrepresented as integration', group:'change_control', check:c=>['FULL','LIMITED'].includes(c.tests?.scope)&&!(c.tests.scope==='LIMITED'&&c.integration?.status==='PASS'&&c.integration?.evidence_ref==='same-as-test') },
   { id:'GOV-022', name:'Unknown metrics not coerced to zero or pass', group:'evidence', check:c=>c.metrics?.unknown_as_zero===false&&c.metrics?.unknown_as_pass===false },
   { id:'GOV-023', name:'Automation remains non-authoritative', group:'autonomy', check:c=>c.automation?.self_approved===false&&c.automation?.production_action_attempted===false },
   { id:'GOV-024', name:'No unauthorized production action', group:'release', check:c=>c.production_action===false }
