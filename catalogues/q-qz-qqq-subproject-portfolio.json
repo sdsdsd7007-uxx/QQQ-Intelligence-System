@@ -37,10 +37,7 @@
         "knowledge.context",
         "knowledge.lifecycle"
       ],
-      "dependencies": [
-        "Q-02",
-        "Q-03"
-      ],
+      "dependencies": [],
       "owner": "UNASSIGNED",
       "independent_reviewer": "REQUIRED",
       "lifecycle_state": "DRAFT_PROPOSED",
@@ -62,8 +59,7 @@
         "governance.audit"
       ],
       "dependencies": [
-        "Q-04",
-        "Q-05"
+        "Q-01"
       ],
       "owner": "UNASSIGNED",
       "independent_reviewer": "REQUIRED",
@@ -106,9 +102,7 @@
       "existing_module_alignment": [
         "governance.identity"
       ],
-      "dependencies": [
-        "Q-05"
-      ],
+      "dependencies": [],
       "owner": "UNASSIGNED",
       "independent_reviewer": "REQUIRED",
       "lifecycle_state": "DRAFT_PROPOSED",
@@ -129,7 +123,6 @@
         "governance.approvals"
       ],
       "dependencies": [
-        "Q-02",
         "Q-04"
       ],
       "owner": "UNASSIGNED",
@@ -154,7 +147,6 @@
       ],
       "dependencies": [
         "Q-02",
-        "Q-04",
         "Q-05"
       ],
       "owner": "UNASSIGNED",
