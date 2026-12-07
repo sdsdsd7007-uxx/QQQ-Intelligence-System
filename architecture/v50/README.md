@@ -24,6 +24,9 @@ node architecture/v50/control-plane/server.js
 The API binds only to `127.0.0.1:8787`.
 
 ```bash
+curl http://127.0.0.1:8787/autopilots
+curl http://127.0.0.1:8787/v1/autopilots
+curl http://127.0.0.1:8787/v1/autopilot-maturity
 curl http://127.0.0.1:8787/dashboard
 curl http://127.0.0.1:8787/health
 curl http://127.0.0.1:8787/v1/architecture
