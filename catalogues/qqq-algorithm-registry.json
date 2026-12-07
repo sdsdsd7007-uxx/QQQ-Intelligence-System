@@ -18,7 +18,7 @@
   "algorithm_count": 38,
   "algorithms": [
     {
-      "algorithm_id": "search.binary-search",
+      "algorithm_id": "search.linear-search",
       "name": "Linear search",
       "category": "search",
       "purpose": "Proposed linear search capability for governed QQQ analysis.",
@@ -50,7 +50,7 @@
       "production_enabled": false
     },
     {
-      "algorithm_id": "search.interpolation-search",
+      "algorithm_id": "search.binary-search",
       "name": "Binary search",
       "category": "search",
       "purpose": "Proposed binary search capability for governed QQQ analysis.",
@@ -82,7 +82,7 @@
       "production_enabled": false
     },
     {
-      "algorithm_id": "search.exponential-search",
+      "algorithm_id": "search.interpolation-search",
       "name": "Interpolation search",
       "category": "search",
       "purpose": "Proposed interpolation search capability for governed QQQ analysis.",
@@ -114,7 +114,7 @@
       "production_enabled": false
     },
     {
-      "algorithm_id": "search.jump-search",
+      "algorithm_id": "search.exponential-search",
       "name": "Exponential search",
       "category": "search",
       "purpose": "Proposed exponential search capability for governed QQQ analysis.",
@@ -146,7 +146,7 @@
       "production_enabled": false
     },
     {
-      "algorithm_id": "search.hash-index-lookup",
+      "algorithm_id": "search.jump-search",
       "name": "Jump search",
       "category": "search",
       "purpose": "Proposed jump search capability for governed QQQ analysis.",
@@ -178,7 +178,7 @@
       "production_enabled": false
     },
     {
-      "algorithm_id": "search.undefined",
+      "algorithm_id": "search.hash-index-lookup",
       "name": "Hash/index lookup",
       "category": "search",
       "purpose": "Proposed hash/index lookup capability for governed QQQ analysis.",
@@ -402,7 +402,7 @@
       "production_enabled": false
     },
     {
-      "algorithm_id": "graph.bfs",
+      "algorithm_id": "graph.breadth-first-search",
       "name": "Breadth-first search",
       "category": "graph",
       "purpose": "Proposed breadth-first search capability for governed QQQ analysis.",
@@ -434,7 +434,7 @@
       "production_enabled": false
     },
     {
-      "algorithm_id": "graph.dfs",
+      "algorithm_id": "graph.depth-first-search",
       "name": "Depth-first search",
       "category": "graph",
       "purpose": "Proposed depth-first search capability for governed QQQ analysis.",
@@ -466,7 +466,7 @@
       "production_enabled": false
     },
     {
-      "algorithm_id": "graph.dijkstra",
+      "algorithm_id": "graph.dijkstra-shortest-path",
       "name": "Dijkstra shortest path",
       "category": "graph",
       "purpose": "Proposed dijkstra shortest path capability for governed QQQ analysis.",
@@ -498,7 +498,7 @@
       "production_enabled": false
     },
     {
-      "algorithm_id": "graph.astar",
+      "algorithm_id": "graph.a-star-search",
       "name": "A* search",
       "category": "graph",
       "purpose": "Proposed a* search capability for governed QQQ analysis.",
