@@ -62,7 +62,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          npm run benchmark -- 20000 | tee /tmp/qqq-planner-benchmark.json
+          node scripts/benchmark-v50-planner.js 20000 > /tmp/qqq-planner-benchmark.json
+          cat /tmp/qqq-planner-benchmark.json
 
       - name: Verify exact head and repository integrity
         id: verify
