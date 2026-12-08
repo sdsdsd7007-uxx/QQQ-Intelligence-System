@@ -233,6 +233,7 @@ CREATE TABLE mobile_replay_attempts (
   ended_at timestamptz,
   error_code text,
   resource_usage jsonb NOT NULL DEFAULT '{}'::jsonb,
+  UNIQUE (tenant_id, attempt_id),
   UNIQUE (tenant_id, replay_id, attempt_number),
   UNIQUE (tenant_id, idempotency_key),
   FOREIGN KEY (tenant_id, replay_id) REFERENCES mobile_replay_jobs(tenant_id, replay_id) ON DELETE RESTRICT,
