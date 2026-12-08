@@ -1,0 +1,233 @@
+{
+  "radar_id": "QQQ-TECHNOLOGY-STANDARDS-RADAR",
+  "version": "1.0.0",
+  "as_of": "2026-12-08",
+  "status": "RESEARCH_ONLY",
+  "entries": [
+    {
+      "id": "STD-001",
+      "name": "Model Context Protocol (MCP)",
+      "category": "TOOL_INTEROPERABILITY",
+      "source": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+      "source_checked": "2026-12-08",
+      "status": "SPECIFICATION",
+      "qqq_disposition": "READ_ONLY_ADAPTER_PROTOTYPE",
+      "fit": "Model-to-tool and resource access boundary.",
+      "risks": [
+        "tool_consent",
+        "authorization",
+        "token_audience_validation",
+        "prompt_injection",
+        "untrusted_tool_metadata"
+      ],
+      "linked_opportunity": "OPP-001"
+    },
+    {
+      "id": "STD-002",
+      "name": "Agent2Agent (A2A)",
+      "category": "AGENT_INTEROPERABILITY",
+      "source": "https://a2a-protocol.org/dev/specification/",
+      "source_checked": "2026-12-08",
+      "status": "RELEASED_SPECIFICATION_1_0_0",
+      "qqq_disposition": "MOCK_HANDOFF_PROTOTYPE",
+      "fit": "Agent discovery and task delegation across independent systems.",
+      "risks": [
+        "agent_identity",
+        "task_authorization",
+        "delegation_scope",
+        "callback_security",
+        "replay_and_cancellation"
+      ],
+      "linked_opportunity": "OPP-002"
+    },
+    {
+      "id": "STD-003",
+      "name": "Agent Skills",
+      "category": "PORTABLE_AGENT_CAPABILITIES",
+      "source": "https://www.linuxfoundation.org/press/agentic-ai-foundation-announces-four-new-projects-agent-skills-open-responses-openenv-and-opensandbox",
+      "source_checked": "2026-12-08",
+      "status": "AAIF_PROJECT_ANNOUNCED_2026_10_22",
+      "qqq_disposition": "EVALUATE_PORTABILITY_AND_VERSIONING",
+      "fit": "Reusable specialist capability packages.",
+      "risks": [
+        "instruction_provenance",
+        "version_drift",
+        "capability_scope",
+        "untrusted_content"
+      ],
+      "linked_opportunity": "OPP-003"
+    },
+    {
+      "id": "STD-004",
+      "name": "Open Responses",
+      "category": "MODEL_API_INTEROPERABILITY",
+      "source": "https://www.linuxfoundation.org/press/agentic-ai-foundation-announces-four-new-projects-agent-skills-open-responses-openenv-and-opensandbox",
+      "source_checked": "2026-12-08",
+      "status": "AAIF_PROJECT_ANNOUNCED_2026_10_22",
+      "qqq_disposition": "MONITOR_PROVIDER_ADAPTER_CONFORMANCE",
+      "fit": "Portable model response and tool lifecycle interface.",
+      "risks": [
+        "semantic_mismatch",
+        "streaming_variance",
+        "provider_extensions",
+        "error_mapping"
+      ],
+      "linked_opportunity": "OPP-004"
+    },
+    {
+      "id": "STD-005",
+      "name": "OpenSandbox",
+      "category": "EXECUTION_ISOLATION",
+      "source": "https://www.linuxfoundation.org/press/agentic-ai-foundation-announces-four-new-projects-agent-skills-open-responses-openenv-and-opensandbox",
+      "source_checked": "2026-12-08",
+      "status": "AAIF_PROJECT_ANNOUNCED_2026_10_22",
+      "qqq_disposition": "THREAT_MODEL_AND_ISOLATION_EVALUATION",
+      "fit": "Potential isolated execution environments for untrusted agent/code workloads.",
+      "risks": [
+        "escape_resistance",
+        "egress_control",
+        "host_secret_exposure",
+        "resource_exhaustion",
+        "forensic_visibility"
+      ],
+      "linked_opportunity": "OPP-005"
+    },
+    {
+      "id": "STD-006",
+      "name": "OpenEnv",
+      "category": "AGENT_ENVIRONMENTS_AND_EVALUATION",
+      "source": "https://www.linuxfoundation.org/press/agentic-ai-foundation-announces-four-new-projects-agent-skills-open-responses-openenv-and-opensandbox",
+      "source_checked": "2026-12-08",
+      "status": "AAIF_PROJECT_ANNOUNCED_2026_10_22",
+      "qqq_disposition": "MONITOR_REPRODUCIBLE_TEST_ENVIRONMENTS",
+      "fit": "Potential standardized environments for agent training/evaluation.",
+      "risks": [
+        "environment_reproducibility",
+        "dataset_licensing",
+        "resource_isolation",
+        "benchmark_validity"
+      ],
+      "linked_opportunity": "OPP-021"
+    },
+    {
+      "id": "STD-007",
+      "name": "Open Policy Agent (OPA)",
+      "category": "POLICY_AS_CODE",
+      "source": "https://www.openpolicyagent.org/docs/cicd",
+      "source_checked": "2026-12-08",
+      "status": "ESTABLISHED_PROJECT",
+      "qqq_disposition": "POLICY_EVALUATION_PROTOTYPE",
+      "fit": "Policy decisions across CI, services and infrastructure.",
+      "risks": [
+        "policy_test_coverage",
+        "policy_versioning",
+        "decision_audit",
+        "fail_open_paths"
+      ],
+      "linked_opportunity": "OPP-006"
+    },
+    {
+      "id": "STD-008",
+      "name": "Conftest",
+      "category": "CONFIGURATION_POLICY_TESTING",
+      "source": "https://www.conftest.dev/",
+      "source_checked": "2026-12-08",
+      "status": "ESTABLISHED_PROJECT",
+      "qqq_disposition": "REPO_CONFIGURATION_TEST_PROTOTYPE",
+      "fit": "Test structured configuration and IaC with Rego policies.",
+      "risks": [
+        "toolchain_pinning",
+        "policy_test_fixtures",
+        "format_coverage"
+      ],
+      "linked_opportunity": "OPP-006"
+    },
+    {
+      "id": "STD-009",
+      "name": "GitHub Actions security guidance",
+      "category": "SOFTWARE_SUPPLY_CHAIN",
+      "source": "https://docs.github.com/en/actions/reference/security/secure-use",
+      "source_checked": "2026-12-08",
+      "status": "OFFICIAL_PLATFORM_GUIDANCE",
+      "qqq_disposition": "CONTINUOUS_STATIC_AUDIT",
+      "fit": "Pin actions, reduce token permissions, protect deployment environments.",
+      "risks": [
+        "mutable_action_tags",
+        "excessive_token_permissions",
+        "untrusted_pull_request_code",
+        "secret_exposure"
+      ],
+      "linked_opportunity": "OPP-007"
+    },
+    {
+      "id": "STD-010",
+      "name": "OpenTelemetry GenAI semantic conventions",
+      "category": "OBSERVABILITY",
+      "source": "https://github.com/open-telemetry/semantic-conventions-genai",
+      "source_checked": "2026-12-08",
+      "status": "EVOLVING_SEMANTIC_CONVENTIONS",
+      "qqq_disposition": "EVALUATE_TRACE_AND_METRIC_CONVENTIONS",
+      "fit": "Consistent telemetry for GenAI, agents, tools, retrieval and MCP.",
+      "risks": [
+        "sensitive_prompt_capture",
+        "high_cardinality",
+        "sampling_bias",
+        "schema_evolution"
+      ],
+      "linked_opportunity": "OPP-022"
+    },
+    {
+      "id": "STD-011",
+      "name": "Google Cloud Eventarc",
+      "category": "EVENT_ROUTING",
+      "source": "https://docs.cloud.google.com/eventarc/docs/overview",
+      "source_checked": "2026-12-08",
+      "status": "MANAGED_CLOUD_SERVICE",
+      "qqq_disposition": "SIMULATE_ONLY_UNTIL_COST_AND_REGION_APPROVED",
+      "fit": "Asynchronous event routing between services.",
+      "risks": [
+        "delivery_retries",
+        "ordering_not_guaranteed",
+        "regionality",
+        "IAM",
+        "vendor_lock_in"
+      ],
+      "linked_opportunity": "OPP-008"
+    },
+    {
+      "id": "STD-012",
+      "name": "Google Cloud Pub/Sub and Cloud Run",
+      "category": "EVENT_DRIVEN_RUNTIME",
+      "source": "https://docs.cloud.google.com/run/docs/triggering/pubsub-triggers",
+      "source_checked": "2026-12-08",
+      "status": "MANAGED_CLOUD_SERVICES",
+      "qqq_disposition": "ARCHITECTURE_EVALUATION_ONLY",
+      "fit": "Asynchronous workloads and event-triggered compute.",
+      "risks": [
+        "duplicate_delivery",
+        "idempotency",
+        "dead_letter",
+        "cost",
+        "data_residency"
+      ],
+      "linked_opportunity": "OPP-008"
+    }
+  ],
+  "governance": {
+    "adoption_requires": [
+      "primary_source_review",
+      "licence_and_terms_review",
+      "threat_model",
+      "data_classification",
+      "cost_and_region_approval",
+      "owner_assignment",
+      "sandbox_acceptance",
+      "rollback_plan"
+    ],
+    "default_action": "MONITOR_OR_SANDBOX_EVALUATE",
+    "production_release": "HOLD",
+    "external_spend_usd": 0,
+    "background_jobs_enabled": false,
+    "self_approval": false
+  }
+}
