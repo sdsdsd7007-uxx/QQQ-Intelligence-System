@@ -1,0 +1,411 @@
+openapi: 3.1.0
+info:
+  title: QQQ Omega Core API
+  version: 1.1.0
+  description: >
+    Governed objective, KPI, evidence, intelligence and decision API.
+    Analysis endpoints are advisory. No endpoint grants execution authority.
+servers:
+  - url: http://localhost:8000
+    description: Local prototype
+tags:
+  - name: Objectives
+  - name: KPIs
+  - name: Evidence
+  - name: Intelligence
+  - name: Governance
+  - name: Wisdom
+  - name: Decisions
+security:
+  - bearerAuth: []
+paths:
+  /health:
+    get:
+      operationId: health
+      security: []
+      tags: [Governance]
+      responses:
+        '200':
+          description: Service health
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Health'}
+  /objectives:
+    get:
+      operationId: listObjectives
+      tags: [Objectives]
+      responses:
+        '200':
+          description: Tenant-scoped objectives
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ObjectiveList'}
+    post:
+      operationId: createObjective
+      tags: [Objectives]
+      security: [{bearerAuth: [], requiredRole: [analyst, admin]}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ObjectiveCreate'}
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Objective'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+  /kpis:
+    get:
+      operationId: listKpis
+      tags: [KPIs]
+      responses:
+        '200':
+          description: Tenant-scoped KPIs
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/KPIList'}
+    post:
+      operationId: createKpi
+      tags: [KPIs]
+      security: [{bearerAuth: [], requiredRole: [analyst, admin]}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/KPICreate'}
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/KPI'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+  /evidence:
+    post:
+      operationId: registerEvidence
+      tags: [Evidence]
+      security: [{bearerAuth: [], requiredRole: [analyst, reviewer, admin]}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/EvidenceCreate'}
+      responses:
+        '201':
+          description: Registered evidence
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Evidence'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+  /systems/analyze:
+    post:
+      operationId: analyzeSystems
+      tags: [Intelligence]
+      description: AUTO-11 advisory analysis; no execution.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/AnalysisRequest'}
+      responses:
+        '200':
+          description: Analysis result
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/SystemsAnalysis'}
+  /contradictions/detect:
+    post:
+      operationId: detectContradictions
+      tags: [Intelligence]
+      description: AUTO-12 advisory contradiction detection.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/AnalysisRequest'}
+      responses:
+        '200':
+          description: Contradiction result
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ContradictionResult'}
+  /value/evaluate:
+    post:
+      operationId: evaluateValue
+      tags: [Intelligence]
+      description: AUTO-13 advisory value evaluation.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/AnalysisRequest'}
+      responses:
+        '200':
+          description: Value result
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ValueResult'}
+  /foresight/scenarios:
+    post:
+      operationId: createScenarios
+      tags: [Intelligence]
+      description: AUTO-14 scenario exploration; scenarios are not forecasts of certainty.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/AnalysisRequest'}
+      responses:
+        '200':
+          description: Scenario set
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ScenarioResult'}
+  /civilization/evaluate:
+    post:
+      operationId: evaluateCivilization
+      tags: [Intelligence]
+      description: AUTO-15 research/advisory only.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/AnalysisRequest'}
+      responses:
+        '200':
+          description: Assessment
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CivilizationResult'}
+  /wisdom/evaluate:
+    post:
+      operationId: evaluateWisdom
+      tags: [Wisdom]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/WisdomRequest'}
+      responses:
+        '200':
+          description: Bounded assessment with independent safety gate
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/WisdomResult'}
+  /governance/review:
+    post:
+      operationId: governanceReview
+      tags: [Governance]
+      description: Creates a review outcome; APPROVE here is not execution authorization.
+      security: [{bearerAuth: [], requiredRole: [reviewer, admin]}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/GovernanceReviewRequest'}
+      responses:
+        '200':
+          description: Governance assessment
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/GovernanceReview'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+  /decisions:
+    post:
+      operationId: createDecision
+      tags: [Decisions]
+      description: Records a proposed decision in HOLD; execution requires a separate release process.
+      security: [{bearerAuth: [], requiredRole: [analyst, reviewer, admin]}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/DecisionCreate'}
+      responses:
+        '201':
+          description: Proposed decision
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Decision'}
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  responses:
+    Unauthorized:
+      description: Missing or invalid authentication
+    Forbidden:
+      description: Authenticated principal lacks required role or tenant scope
+  schemas:
+    Health:
+      type: object
+      required: [system, status, execution_enabled]
+      properties:
+        system: {type: string, const: QQQ Omega}
+        status: {type: string, const: prototype}
+        execution_enabled: {type: boolean, const: false}
+    ObjectiveCreate:
+      type: object
+      additionalProperties: false
+      required: [name, owner]
+      properties:
+        name: {type: string, minLength: 1, maxLength: 240}
+        owner: {type: string, minLength: 1, maxLength: 160}
+        status: {type: string, enum: [PROPOSED, ACTIVE, PAUSED, CLOSED], default: PROPOSED}
+    Objective:
+      allOf:
+        - {$ref: '#/components/schemas/ObjectiveCreate'}
+        - type: object
+          required: [objective_id, created_at]
+          properties:
+            objective_id: {type: string, format: uuid}
+            created_at: {type: string, format: date-time}
+    ObjectiveList:
+      type: array
+      items: {$ref: '#/components/schemas/Objective'}
+    KPICreate:
+      type: object
+      additionalProperties: false
+      required: [objective_id, name, formula, target, unit]
+      properties:
+        objective_id: {type: string, format: uuid}
+        name: {type: string, minLength: 1, maxLength: 160}
+        formula: {type: string, minLength: 1, maxLength: 1000}
+        target: {type: number}
+        baseline: {type: [number, 'null']}
+        unit: {type: string, minLength: 1, maxLength: 40}
+    KPI:
+      allOf:
+        - {$ref: '#/components/schemas/KPICreate'}
+        - type: object
+          required: [kpi_id]
+          properties:
+            kpi_id: {type: string, format: uuid}
+    KPIList:
+      type: array
+      items: {$ref: '#/components/schemas/KPI'}
+    EvidenceCreate:
+      type: object
+      additionalProperties: false
+      required: [source, evidence_type, confidence, observed_at]
+      properties:
+        objective_id: {type: [string, 'null'], format: uuid}
+        source: {type: string, minLength: 1, maxLength: 500}
+        evidence_type: {type: string, enum: [FACT, OBSERVATION, INFERENCE, HYPOTHESIS, SCENARIO, FORECAST]}
+        confidence: {type: number, minimum: 0, maximum: 100}
+        observed_at: {type: string, format: date-time}
+        content_hash: {type: [string, 'null'], pattern: '^[a-fA-F0-9]{64}$'}
+    Evidence:
+      allOf:
+        - {$ref: '#/components/schemas/EvidenceCreate'}
+        - type: object
+          required: [evidence_id, recorded_at]
+          properties:
+            evidence_id: {type: string, format: uuid}
+            recorded_at: {type: string, format: date-time}
+    AnalysisRequest:
+      type: object
+      additionalProperties: false
+      required: [subject, evidence_ids]
+      properties:
+        subject: {type: string, minLength: 1, maxLength: 500}
+        evidence_ids: {type: array, items: {type: string, format: uuid}, maxItems: 500}
+    SystemsAnalysis:
+      type: object
+      required: [system_health, critical_dependencies, bottlenecks, leverage_points, advisory_only]
+      properties:
+        system_health: {type: [number, 'null'], minimum: 0, maximum: 100}
+        critical_dependencies: {type: array, items: {type: string}}
+        bottlenecks: {type: array, items: {type: string}}
+        leverage_points: {type: array, items: {type: string}}
+        advisory_only: {type: boolean, const: true}
+    ContradictionResult:
+      type: object
+      required: [severity, contradictions, advisory_only]
+      properties:
+        severity: {type: string, enum: [NONE, LOW, MEDIUM, HIGH, CRITICAL, UNKNOWN]}
+        contradictions: {type: array, items: {type: object}}
+        advisory_only: {type: boolean, const: true}
+    ValueResult:
+      type: object
+      required: [value_score, confidence, advisory_only]
+      properties:
+        value_score: {type: [number, 'null'], minimum: 0, maximum: 100}
+        confidence: {type: number, minimum: 0, maximum: 100}
+        advisory_only: {type: boolean, const: true}
+    ScenarioResult:
+      type: object
+      required: [possible, probable, preferred, advisory_only]
+      properties:
+        possible: {type: array, items: {type: string}}
+        probable: {type: array, items: {type: string}}
+        preferred: {type: array, items: {type: string}}
+        advisory_only: {type: boolean, const: true}
+    CivilizationResult:
+      type: object
+      required: [resilience, knowledge, advisory_only]
+      properties:
+        resilience: {type: [number, 'null'], minimum: 0, maximum: 100}
+        knowledge: {type: [number, 'null'], minimum: 0, maximum: 100}
+        advisory_only: {type: boolean, const: true}
+    WisdomRequest:
+      type: object
+      additionalProperties: false
+      required: [evidence, confidence, value, safety, governance, risk, bias]
+      properties:
+        evidence: {$ref: '#/components/schemas/Score'}
+        confidence: {$ref: '#/components/schemas/Score'}
+        value: {$ref: '#/components/schemas/Score'}
+        safety: {$ref: '#/components/schemas/Score'}
+        governance: {$ref: '#/components/schemas/Score'}
+        risk: {$ref: '#/components/schemas/Score'}
+        bias: {$ref: '#/components/schemas/Score'}
+    Score:
+      type: number
+      minimum: 0
+      maximum: 100
+    WisdomResult:
+      type: object
+      required: [score, safety_gate, recommendation, execution_authorized]
+      properties:
+        score: {type: number, minimum: 0, maximum: 100}
+        safety_gate: {type: string, enum: [PASS, HOLD, ESCALATE]}
+        recommendation: {type: string, enum: [CONSIDER, WAIT, ASK, DO_NOTHING, REJECT]}
+        execution_authorized: {type: boolean, const: false}
+    GovernanceReviewRequest:
+      type: object
+      additionalProperties: false
+      required: [risk_score, evidence_score]
+      properties:
+        risk_score: {$ref: '#/components/schemas/Score'}
+        evidence_score: {$ref: '#/components/schemas/Score'}
+        critical_hazard: {type: boolean, default: false}
+    GovernanceReview:
+      type: object
+      required: [outcome, execution_authorized]
+      properties:
+        outcome: {type: string, enum: [REJECT, ESCALATE, HOLD, REVIEW_PASS]}
+        execution_authorized: {type: boolean, const: false}
+        reasons: {type: array, items: {type: string}}
+    DecisionCreate:
+      type: object
+      additionalProperties: false
+      required: [objective_id, rationale]
+      properties:
+        objective_id: {type: string, format: uuid}
+        rationale: {type: string, minLength: 1, maxLength: 4000}
+    Decision:
+      type: object
+      required: [decision_id, status, execution_authorized]
+      properties:
+        decision_id: {type: string, format: uuid}
+        status: {type: string, const: HOLD}
+        execution_authorized: {type: boolean, const: false}
