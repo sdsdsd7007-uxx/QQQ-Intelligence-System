@@ -10,7 +10,7 @@ on:
       - 'requirements-omega.txt'
       - '.github/workflows/qqq-omega-python.yml'
   push:
-    branches: [main]
+    branches: ['**']
     paths:
       - 'omega_api/**'
       - 'openapi/**'
