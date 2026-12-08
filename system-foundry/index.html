@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>i0.0 System Foundry · v0.1</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#172033;background:#f4f6fb;line-height:1.45}
+*{box-sizing:border-box}body{margin:0}header{background:#14213d;color:white;padding:1.4rem max(1rem,calc((100% - 1100px)/2))}
+header p{margin:.35rem 0;color:#dbe5ff}.wrap{max-width:1100px;margin:1.2rem auto;padding:0 1rem}
+.notice{border:1px solid #e3c66b;background:#fff8df;padding:.8rem 1rem;border-radius:10px;margin-bottom:1rem}
+nav{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}button,.button{border:0;border-radius:8px;padding:.65rem .9rem;background:#2456a6;color:white;font-weight:650;cursor:pointer}
+button.secondary{background:#e7edf8;color:#18345f}button.danger{background:#9f2d35}button:focus,input:focus,textarea:focus,select:focus{outline:3px solid #f0b429;outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}.card{background:white;border:1px solid #dfe5ef;border-radius:12px;padding:1rem;box-shadow:0 2px 8px #15213a0a}
+h1{margin:0;font-size:1.55rem}h2{font-size:1.1rem;margin:.1rem 0 1rem}label{display:block;font-weight:650;margin:.7rem 0 .25rem}
+input,textarea,select{width:100%;padding:.65rem;border:1px solid #b9c4d5;border-radius:7px;background:#fff;color:#172033}textarea{min-height:76px;resize:vertical}
+small,.muted{color:#5c6880}.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+.list{padding-left:1.2rem}.item{border-top:1px solid #e6eaf1;padding:.7rem 0}.badge{display:inline-block;background:#e8eef8;color:#254574;border-radius:20px;padding:.15rem .55rem;font-size:.78rem}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6fa;padding:.6rem;border-radius:7px}footer{color:#657089;font-size:.85rem;padding:1.5rem 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>i0.0 System Foundry</h1><p>Local-first engineering workbench · prototype v0.1.0</p></header>
+<main class="wrap">
+<div class="notice"><strong>Sandbox only.</strong> This prototype stores synthetic records in this browser. It has no cloud sync, external tools, live integrations or production permissions. Do not enter personal data, secrets or confidential information.</div>
+<nav aria-label="Main sections">
+<button data-view="projects">Projects</button><button class="secondary" data-view="evidence">Evidence</button><button class="secondary" data-view="proposals">Proposals & approvals</button><button class="secondary" data-view="capabilities">Capabilities</button><button class="secondary" data-view="audit">Audit & data</button>
+</nav>
+<section id="projects" class="view">
+<div class="grid">
+<article class="card"><h2>Create a bounded project</h2>
+<form id="projectForm">
+<label for="title">Project title</label><input id="title" maxlength="80" required placeholder="e.g. Sample inventory insight">
+<label for="goal">Problem / goal</label><textarea id="goal" maxlength="600" required placeholder="Describe one user need and why it matters"></textarea>
+<div class="row"><div><label for="owner">Accountable owner</label><input id="owner" maxlength="80" required placeholder="Role or team"></div><div><label for="domain">Domain</label><select id="domain"><option>Operations</option><option>Learning</option><option>Data</option><option>Research</option><option>Other</option></select></div></div>
+<label for="classification">Data classification</label><select id="classification"><option value="PUBLIC_SYNTHETIC">Public / synthetic</option><option value="INTERNAL">Internal (not for this prototype)</option><option value="CONFIDENTIAL">Confidential (blocked)</option><option value="SENSITIVE">Sensitive (blocked)</option></select>
+<label for="success">Measurable success condition</label><input id="success" maxlength="240" required placeholder="Metric, baseline and target">
+<label for="priority">Priority</label><select id="priority"><option>Normal</option><option>High</option><option>Low</option></select>
+<label for="autonomy">Autonomy boundary</label><select id="autonomy"><option value="DRAFT_ONLY">Draft / analysis only</option><option value="SANDBOX_ONLY">Sandbox proposal only</option><option value="EXTERNAL_ACTION">External action (blocked)</option></select>
+<label for="assumptions">Assumptions / unknowns</label><textarea id="assumptions" maxlength="400" placeholder="Mark uncertain items UNKNOWN"></textarea>
+<p><button type="submit">Create project</button></p></form></article>
+<article class="card"><h2>Portfolio snapshot</h2><div id="stats" aria-live="polite"></div><h2 style="margin-top:1.2rem">Architecture ownership</h2>
+<ul class="list"><li><strong>Q</strong> — evidence and provenance</li><li><strong>Z</strong> — outcomes and priorities</li><li><strong>QZ</strong> — contracts and assurance</li><li><strong>QQQ</strong> — capability orchestration and learning</li><li><strong>SIN</strong> — preserve documented relationship; runtime not asserted</li></ul>
+<p class="muted">One governed ecosystem. Reuse specialist modules; avoid duplicate master platforms.</p></article>
+</div><article class="card" style="margin-top:1rem"><h2>Project register</h2><div id="projectList"></div></article>
+</section>
+<section id="evidence" class="view" hidden><div class="grid">
+<article class="card"><h2>Register evidence metadata</h2><form id="evidenceForm">
+<label for="evProject">Project</label><select id="evProject" required></select>
+<label for="evTitle">Evidence title</label><input id="evTitle" required maxlength="100">
+<label for="evSource">Source / reference</label><input id="evSource" required maxlength="240" placeholder="Public source title or local sample identifier">
+<div class="row"><div><label for="evDate">Source date</label><input id="evDate" type="date" required></div><div><label for="evOwner">Evidence owner</label><input id="evOwner" required maxlength="80"></div></div>
+<label for="evTrust">Trust label</label><select id="evTrust"><option>UNASSESSED</option><option>PRIMARY_SOURCE</option><option>SECONDARY_SOURCE</option><option>USER_SUPPLIED</option></select>
+<label for="evStatus">Evidence status</label><select id="evStatus"><option>UNKNOWN</option><option>PROPOSED</option><option>REVIEWED</option><option>REJECTED</option></select>
+<label for="evNotes">Notes / limitations</label><textarea id="evNotes" maxlength="400"></textarea><small>Status is a local user-entered label, not independent verification or proof of reviewer identity.</small>
+<button type="submit">Add evidence record</button></form></article>
+<article class="card"><h2>Evidence register</h2><div id="evidenceList"></div></article></div></section>
+<section id="proposals" class="view" hidden><div class="grid">
+<article class="card"><h2>Create proposal</h2><form id="proposalForm">
+<label for="prProject">Project</label><select id="prProject" required></select>
+<label for="prSummary">Proposed change / next step</label><textarea id="prSummary" required maxlength="500"></textarea>
+<label for="prOutcome">Expected outcome</label><input id="prOutcome" required maxlength="240">
+<label for="prRisk">Risk and reversibility</label><textarea id="prRisk" required maxlength="400"></textarea>
+<button type="submit">Submit to approval queue</button></form></article>
+<article class="card"><h2>Approval queue</h2><div id="proposalList"></div><p class="muted">Queue status is a record for human review, not an authorization. Release states are blocked in this prototype.</p></article></div></section>
+<section id="capabilities" class="view" hidden><article class="card"><h2>Specialist capability registry</h2><p class="muted">Reusable contracts, not autonomous agents. Each capability is descriptive and not executable here.</p><div id="capabilityList"></div></article></section>
+<section id="audit" class="view" hidden><div class="grid"><article class="card"><h2>Audit history</h2><div id="auditList"></div></article><article class="card"><h2>Portable data</h2><p>Export a JSON snapshot for backup or review. Imported data is untrusted and revalidated.</p><div class="row"><button id="exportBtn">Export JSON</button><label class="button" for="importFile" style="text-align:center">Import JSON</label><input id="importFile" type="file" accept="application/json,.json" hidden></div><p><button class="danger" id="clearBtn">Clear local data</button></p><p class="muted">Clearing is permanent for this browser profile unless you exported a backup.</p></article></div></section>
+<footer>i0.0 System Foundry · local prototype · schema 1.0 · production status: HOLD</footer>
+</main>
+<script>
+(function(){
+"use strict";
+const KEY="i0.system-foundry.v0.1";
+const RELEASE_BLOCKED=["RELEASE_APPROVED","RELEASED"];
+const states=["IDEA","SCOPED","DESIGN_REVIEW","SANDBOX_BUILD","TESTED","INDEPENDENT_REVIEW","STAGING_ACCEPTED","ROLLBACK_VERIFIED","RELEASE_APPROVED","RELEASED"];
+const caps=[
+{id:"cap-intake",name:"Intake & classification",purpose:"Turn a bounded need into a validated project brief.",input:"ProjectBrief",output:"ValidatedProject",scope:"Local synthetic data only",autonomy:"DRAFT_ONLY"},
+{id:"cap-evidence",name:"Evidence provenance",purpose:"Track source, owner, date, trust and verification state.",input:"EvidenceMetadata",output:"EvidenceRecord",scope:"Metadata only; no source fetching",autonomy:"DRAFT_ONLY"},
+{id:"cap-assurance",name:"Assurance evaluator",purpose:"Check required fields, gates and known blockers.",input:"Project + Evidence + Proposal",output:"GateReport",scope:"Deterministic local checks",autonomy:"SANDBOX_ONLY"},
+{id:"cap-learning",name:"Learning evaluator",purpose:"Record rubric scores, gaps and next learning action.",input:"EvaluationRecord",output:"LearningNote",scope:"No silent policy changes",autonomy:"DRAFT_ONLY"}
+];
+let db=load();
+function fresh(){return {schemaVersion:1,projects:[],evidence:[],proposals:[],audit:[]};}
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY)||"null");return validDB(v)?v:fresh();}catch(_){return fresh();}}
+function validDB(v){return !!v&&v.schemaVersion===1&&["projects","evidence","proposals","audit"].every(k=>Array.isArray(v[k]));}
+function validImport(v){
+ if(!validDB(v)||v.projects.length>500||v.evidence.length>2000||v.proposals.length>1000||v.audit.length>5000)return false;
+ const projectIds=new Set(v.projects.map(p=>p&&p.id));
+ if(v.projects.some(p=>!p||typeof p.id!=="string"||typeof p.title!=="string"||!p.title.trim()||typeof p.goal!=="string"||!p.goal.trim()||typeof p.owner!=="string"||!p.owner.trim()||p.classification!=="PUBLIC_SYNTHETIC"||!["DRAFT_ONLY","SANDBOX_ONLY"].includes(p.autonomy)))return false;
+ if(v.evidence.some(x=>!x||!projectIds.has(x.projectId)||typeof x.title!=="string"||typeof x.source!=="string"||typeof x.sourceDate!=="string"||typeof x.owner!=="string"||!["UNKNOWN","PROPOSED","REVIEWED","REJECTED"].includes(x.status)||!["UNASSESSED","PRIMARY_SOURCE","SECONDARY_SOURCE","USER_SUPPLIED"].includes(x.trust)))return false;
+ if(v.proposals.some(p=>!p||!projectIds.has(p.projectId)||typeof p.summary!=="string"||!p.summary.trim()||p.state!=="IDEA"||!["PENDING_REVIEW","REVIEW_NOTE_RECORDED"].includes(p.status)))return false;
+ if(v.audit.some(a=>!a||typeof a.action!=="string"||typeof a.timestamp!=="string"))return false;
+ return true;
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render();}
+function id(){return "sf-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8);}
+function esc(s){return String(s??"");}
+function el(tag,txt,cls){const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n;}
+function audit(action,type,entity,details){db.audit.unshift({id:id(),timestamp:new Date().toISOString(),actorLabel:"LOCAL_USER",action,entityType:type,entityId:entity,details:String(details||"").slice(0,240)});db.audit=db.audit.slice(0,500);}
+function safeClass(v){return ["PUBLIC_SYNTHETIC"].includes(v);}
+function projectOptions(selectId){const s=document.getElementById(selectId);s.replaceChildren();db.projects.forEach(p=>{const o=el("option",p.title);o.value=p.id;s.append(o);});}
+function render(){
+document.getElementById("stats").replaceChildren();
+[["Projects",db.projects.length],["Evidence records",db.evidence.length],["Pending reviews",db.proposals.filter(p=>p.status==="PENDING_REVIEW").length],["Audit events",db.audit.length]].forEach(([k,v])=>{const p=el("p");p.append(el("strong",k+": "),el("span",String(v)));document.getElementById("stats").append(p);});
+const pl=document.getElementById("projectList");pl.replaceChildren();
+if(!db.projects.length)pl.append(el("p","No projects yet. Create a bounded synthetic-data project above.","muted"));
+db.projects.forEach(p=>{const d=el("div",undefined,"item");d.append(el("strong",p.title),el("span"," "+p.status,"badge"),el("p",p.goal),el("small","Owner: "+p.owner+" · "+p.domain+" · "+p.classification+" · v"+p.version));pl.append(d);});
+projectOptions("evProject");projectOptions("prProject");
+const ev=document.getElementById("evidenceList");ev.replaceChildren();if(!db.evidence.length)ev.append(el("p","No evidence registered.","muted"));
+db.evidence.forEach(x=>{const d=el("div",undefined,"item");d.append(el("strong",x.title),el("span"," "+x.status,"badge"),el("p",x.source),el("small",x.sourceDate+" · "+x.owner+" · "+x.trust));ev.append(d);});
+const q=document.getElementById("proposalList");q.replaceChildren();if(!db.proposals.length)q.append(el("p","No proposals waiting.","muted"));
+db.proposals.forEach(p=>{const d=el("div",undefined,"item");d.append(el("strong",p.summary),el("span"," "+p.status,"badge"),el("p","Expected: "+p.expectedOutcome),el("small","Risk: "+p.risk));const b=el("button","Record review note","secondary");b.type="button";b.addEventListener("click",()=>{const note=prompt("Record reviewer note (this is not release approval):");if(note&&note.trim()){p.reviewerNote=note.trim().slice(0,400);p.status="REVIEW_NOTE_RECORDED";p.updatedAt=new Date().toISOString();audit("REVIEW_NOTE_RECORDED","proposal",p.id,"Human note captured; release remains blocked.");save();}});d.append(b);q.append(d);});
+const c=document.getElementById("capabilityList");c.replaceChildren();caps.forEach(x=>{const d=el("div",undefined,"item");d.append(el("strong",x.name),el("span"," "+x.autonomy,"badge"),el("p",x.purpose),el("small","Input: "+x.input+" → Output: "+x.output+" · Scope: "+x.scope));c.append(d);});
+const a=document.getElementById("auditList");a.replaceChildren();if(!db.audit.length)a.append(el("p","No audit events yet.","muted"));
+db.audit.slice(0,100).forEach(x=>{const d=el("div",undefined,"item");d.append(el("strong",x.action),el("p",x.entityType+" "+x.entityId+" · "+x.timestamp),el("small",x.details));a.append(d);});
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!==b.dataset.view);document.querySelectorAll("nav button").forEach(x=>x.className=x===b?"":"secondary");}));
+document.getElementById("projectForm").addEventListener("submit",e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();if(!v("title")||!v("goal")||!v("owner")||!v("success"))return alert("Complete all required fields.");if(!safeClass(v("classification"))||v("autonomy")==="EXTERNAL_ACTION")return alert("Blocked: this prototype accepts public/synthetic data and draft/sandbox scope only.");const p={id:id(),title:v("title"),goal:v("goal"),owner:v("owner"),domain:v("domain"),classification:v("classification"),successMeasure:v("success"),priority:v("priority"),autonomy:v("autonomy"),assumptions:v("assumptions"),status:"SCOPED",createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),version:1};db.projects.unshift(p);audit("PROJECT_CREATED","project",p.id,"Created bounded local project.");e.target.reset();save();});
+document.getElementById("evidenceForm").addEventListener("submit",e=>{e.preventDefault();if(!db.projects.length)return alert("Create a project first.");const v=id=>document.getElementById(id).value.trim();const x={id:id(),projectId:v("evProject"),title:v("evTitle"),source:v("evSource"),sourceDate:v("evDate"),owner:v("evOwner"),trust:v("evTrust"),status:v("evStatus"),notes:v("evNotes"),createdAt:new Date().toISOString()};db.evidence.unshift(x);audit("EVIDENCE_REGISTERED","evidence",x.id,"Metadata only; source not independently verified.");e.target.reset();save();});
+document.getElementById("proposalForm").addEventListener("submit",e=>{e.preventDefault();if(!db.projects.length)return alert("Create a project first.");const v=id=>document.getElementById(id).value.trim();const p={id:id(),projectId:v("prProject"),summary:v("prSummary"),expectedOutcome:v("prOutcome"),risk:v("prRisk"),status:"PENDING_REVIEW",state:"IDEA",reviewerNote:"",version:1,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};db.proposals.unshift(p);audit("PROPOSAL_QUEUED","proposal",p.id,"Requires qualified human review; no action executed.");e.target.reset();save();});
+document.getElementById("exportBtn").addEventListener("click",()=>{audit("DATA_EXPORTED","database","local", "User initiated JSON export.");const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="system-foundry-local-backup.json";a.click();URL.revokeObjectURL(a.href);save();});
+document.getElementById("importFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;if(f.size>1000000){alert("Import blocked: maximum file size is 1 MB.");e.target.value="";return;}try{const v=JSON.parse(await f.text());if(!validImport(v))throw Error("Invalid schema, record limits, project references or restricted values.");if(!confirm("Replace all current local records with this imported snapshot?"))return;db=v;audit("DATA_IMPORTED","database","local","User imported validated JSON snapshot.");save();alert("Import completed. Records remain local and unverified.");}catch(err){alert("Import rejected: "+err.message);}finally{e.target.value="";}});
+document.getElementById("clearBtn").addEventListener("click",()=>{if(!confirm("Permanently clear all System Foundry data in this browser profile? Export a backup first if needed."))return;db=fresh();save();});
+render();
+})();
+</script>
+</body></html>
