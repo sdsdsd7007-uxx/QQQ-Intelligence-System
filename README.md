@@ -61,6 +61,15 @@ npm test
 - [Capability reuse and gap analysis](docs/capability-reuse-and-gap-analysis.md) — maps proposed opportunities to the 26-module catalogue and prevents unnecessary new engines.
 - [Capability reuse map](catalogues/qqq-capability-reuse-map.json) — machine-readable opportunity-to-module mapping.
 
+## Distributed resource wisdom and S03-S04 intelligence
+
+- [Distributed resource wisdom and S03-S04 architecture](docs/distributed-resource-and-s03-s04-intelligence.md) — federated node allocation, S03 global intelligence language, S04 sleep-by-default, evidence transfer and strategic wisdom.
+- [S03 signal language schema](schemas/s03-signal-language.schema.json) — typed signals, semantic kinds, relations, evidence and confidence.
+- [Distributed resource wisdom policy](policies/qqq-distributed-resource-wisdom.json) — event-driven allocation, all-to-all contract semantics, connectivity and measurement.
+- [AUTO-1 to AUTO-15 catalogue](catalogues/qqq-auto-1-to-15.json) — governed logical responsibilities, not always-on agents.
+- [S03-S04 bridge](src/s03_s04_bridge.py) and [SQLite schema](db/s03_s04_bridge_v1.sql) — local, offline, idempotent evidence transfer queue; it does not run S04.
+- [S03-S04 bridge tests](tests/test_s03_s04_bridge.py) — threshold, idempotency, conflict and semantic-preservation tests.
+
 ## Evidence and release discipline
 
 - Design is not implementation; implementation is not execution.
@@ -72,3 +81,42 @@ npm test
 ## Current limitations
 
 This is a foundation baseline, not an application implementation. External connectors, SIN↔QQQ live linkage, data stores, identity enforcement, policy enforcement, staging, production deployment and rollback have not been verified by this repository. The isolated external connectivity files describe a deny-by-default target and testable policy contract only; no VM/microVM, firewall, route, DNS control or egress gateway is deployed or claimed active.
+
+
+## QQQ Omega API prototype
+
+- [OpenAPI 3.1 contract](openapi/qqq-omega.openapi.yaml) — objectives, KPIs, evidence, AUTO-11–15 advisory routes, wisdom, governance and proposed decisions.
+- [FastAPI prototype](omega_api/main.py) — short-lived JWT bearer authentication, role checks and tenant-scoped in-memory resource routes.
+- [PostgreSQL schema](db/migrations/0001_qqq_omega_core.sql) — relational constraints, tenant row-level security and audit events.
+- [Alembic migration](alembic/versions/0001_qqq_omega_core.py) and [migration configuration](alembic.ini).
+- [pytest coverage](tests/test_omega_api.py) and [Python assurance workflow](.github/workflows/qqq-omega-python.yml).
+
+The API currently uses ephemeral in-memory storage and demonstration identities; it is not connected to PostgreSQL or a production identity provider. The SQL migration is a separate database foundation. Execution remains disabled and Production HOLD.
+
+
+## QQQ Omega Algorithm Mesh and REC
+
+- [Algorithm Mesh and REC architecture](docs/qqq-omega-algorithm-mesh-rec.md) — shared algorithm capability layer for AUTO-1 through AUTO-15, event-driven activation, REC scoring and governance boundaries.
+- [AUTO-1 to AUTO-15 algorithm bindings](catalogues/qqq-auto-1-to-15.json) — engine-by-engine algorithm capabilities and shared REC.
+- [Algorithm Mesh registry](catalogues/qqq-omega-algorithm-mesh.json) — event types, lifecycle and selector catalogue.
+- [Trust and risk indicators](catalogues/qqq-trust-risk-indicators.json) — ten proposed indicators with formulas, targets and thresholds; unmeasured values remain UNKNOWN.
+- [Algorithm selector prototype](qqq_omega/algorithm_mesh.py) — deterministic event classification, lazy capability selection and advisory REC scoring; no algorithm workers or execution are started.
+- [Algorithm Mesh SQL migration](db/migrations/0002_qqq_algorithm_mesh.sql) — tenant-scoped dispatch, recommendation and trust/risk observation tables with RLS.
+
+API routes: `POST /algorithm-mesh/dispatch`, `GET /algorithm-mesh/engines`, `POST /recommendations/evaluate`, and `GET /trust-risk/indicators`.
+
+The selector is a prototype, not a production algorithm runtime. Listed algorithms are capabilities to be implemented behind separately tested adapters. API persistence remains in-memory until PostgreSQL integration is completed. Execution authorization remains false and Production HOLD.
+
+
+## QQQ OMEGA-X — Federated Governance, Wisdom and Stewardship
+
+- [OMEGA-X execution architecture](docs/qqq-omega-x-execution-architecture.md) — unified Q/Z/QZ/QQQ/HPIT/MASIA/S03/S04/AUTO/OMEGA boundaries, federated hierarchy, reasoning and pre-execution assurance.
+- [OMEGA-X comprehensive roadmap](docs/qqq-omega-x-roadmap.md) — P0-P5 gated delivery sequence, dependencies, workstream ownership and acceptance evidence.
+- [OMEGA-X technical specification](docs/qqq-omega-x-technical-spec.md) — identity and authorization protocol, relational model, RLS caveats, event envelope, runtime, APIs, test strategy and release controls.
+- [OMEGA-X capability registry](catalogues/qqq-omega-x-capability-registry.json) — OMEGA-Δ/Σ/Ω/Λ/Ψ/Φ/Ξ/∞, AUTO-1..AUTO-40, shared cognitive services and deduplicated algorithm definitions. AUTO-21..25 and AUTO-40 are reserved, not defined or routable.
+- [OMEGA-X KPI registry](catalogues/qqq-omega-x-kpi-registry.json) — intelligence calibration, causal validity, unknown detection, independence, reality verification, outcomes, long-horizon benefit and cost metrics. Numeric targets are not set before baselines.
+- [OMEGA-X OpenAPI 3.1 contract](openapi/qqq-omega-x.openapi.yaml) — federation, identity context, hierarchy, capability registry, evidence, intelligence, trust, reality, memory, governance, decision assurance and event envelope.
+- [OMEGA-X PostgreSQL migration 0003](db/migrations/0003_qqq_omega_x_federated_fabrics.sql) and [Alembic revision](alembic/versions/0003_qqq_omega_x_fabrics.py) — federated identity, membership, hierarchy, capability, evidence, trust, reality, memory and cross-border review tables.
+- [OMEGA-X pytest governance tests](tests/test_omega_x_architecture.py) — catalogue, OpenAPI, hierarchy, policy, RLS and migration-contract checks.
+
+The OMEGA-X documents and database/API contracts are an architectural and engineering baseline, not proof of production deployment. PostgreSQL migration 0003 still requires live database execution, RLS validation with non-owner roles, country/jurisdiction backfill and independent review. Production remains HOLD.
