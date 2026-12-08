@@ -11,6 +11,7 @@ QQQ is the governed orchestration, intelligence, learning and recommendation lay
 - [Isolated external connectivity](docs/isolated-external-connectivity.md): deny-by-default VM/microVM connector cells, gateway-only egress, read-only external operations and acceptance evidence.
 - [External egress policy contract](policies/external-egress-baseline.json): proposed machine-readable isolation baseline; not enforced infrastructure.
 - [Governance and release policy](docs/governance.md): evidence states, separation of duties and release gates.
+- [Authorization alternatives review](docs/authorization-alternatives-review-2026-12-03.md): current GitHub/Supabase findings, least-privilege alternatives and release controls.
 - [Evidence record schema](schemas/evidence-record.schema.json): initial versioned evidence metadata contract.
 - [Governance tests](tests/governance.test.js) and [isolation-boundary tests](tests/isolation-boundary.test.js): dependency-free repository contract checks.
 
