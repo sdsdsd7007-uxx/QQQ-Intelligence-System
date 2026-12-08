@@ -18,6 +18,11 @@ on:
     branches: ['**']
     paths:
       - 'omega_api/**'
+      - 'qqq_omega/**'
+      - 'catalogues/qqq-auto-1-to-15.json'
+      - 'catalogues/qqq-omega-algorithm-mesh.json'
+      - 'catalogues/qqq-trust-risk-indicators.json'
+      - 'docs/qqq-omega-algorithm-mesh-rec.md'
       - 'openapi/**'
       - 'db/migrations/**'
       - 'alembic/**'
