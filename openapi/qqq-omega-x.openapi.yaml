@@ -1,0 +1,658 @@
+openapi: 3.1.0
+info:
+  title: QQQ OMEGA-X Federated Governance and Intelligence API
+  version: 1.0.0
+  summary: Contract for identity, hierarchy, capability, evidence, trust, reality, memory and decision assurance fabrics.
+  description: |
+    Complete target contract for OMEGA-X. This specification is not evidence that
+    an identity provider, database, worker, integration or production endpoint is deployed.
+    All writes are tenant- and hierarchy-scoped. Recommendations are advisory.
+    No API in this contract grants execution authority. Execution requires a separate
+    Q-controlled, short-lived, single-use authorization grant and independent pre-execution gate.
+servers:
+  - url: /
+    description: Relative server; bind to an approved environment at deployment time.
+tags:
+  - name: Health
+  - name: Identity
+  - name: Federation
+  - name: Hierarchy
+  - name: Capabilities
+  - name: Evidence
+  - name: Intelligence
+  - name: Trust
+  - name: Reality
+  - name: Memory
+  - name: Governance
+  - name: Decisions
+  - name: Events
+security:
+  - bearerAuth: []
+paths:
+  /v1/health:
+    get:
+      operationId: getHealth
+      tags: [Health]
+      security: []
+      responses:
+        '200':
+          description: Contract service health; does not prove downstream dependencies operational.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Health'}
+  /v1/identity/context:
+    get:
+      operationId: getIdentityContext
+      tags: [Identity]
+      description: Resolves verified principal and current memberships; client-supplied scope is never authoritative.
+      responses:
+        '200':
+          description: Authenticated identity and eligible membership references.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/IdentityContext'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+  /v1/federations/{federation_id}/memberships:
+    get:
+      operationId: listFederationMemberships
+      tags: [Federation]
+      parameters:
+        - $ref: '#/components/parameters/FederationId'
+      responses:
+        '200':
+          description: Memberships visible to the caller's authorized scope.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/MembershipList'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /v1/countries/{country_code}/memberships:
+    get:
+      operationId: listCountryMemberships
+      tags: [Federation]
+      parameters:
+        - $ref: '#/components/parameters/CountryCode'
+      responses:
+        '200':
+          description: Country memberships visible to the caller's authorized scope.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/MembershipList'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+  /v1/tenants/{tenant_id}/memberships:
+    get:
+      operationId: listTenantMemberships
+      tags: [Federation]
+      parameters:
+        - $ref: '#/components/parameters/TenantId'
+      responses:
+        '200':
+          description: Tenant memberships visible to the caller's authorized scope.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/MembershipList'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+  /v1/hierarchy/nodes:
+    get:
+      operationId: listHierarchyNodes
+      tags: [Hierarchy]
+      parameters:
+        - name: parent_node_id
+          in: query
+          schema: {type: string, format: uuid}
+        - name: node_type
+          in: query
+          schema: {$ref: '#/components/schemas/HierarchyNodeType'}
+      responses:
+        '200':
+          description: Nodes in the caller's permitted scope only.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/HierarchyNodeList'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+    post:
+      operationId: proposeHierarchyNode
+      tags: [Hierarchy]
+      description: Proposes a node; does not grant inherited permissions or activate country policy.
+      x-required-permissions: [hierarchy.node.propose]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/HierarchyNodeCreate'}
+      responses:
+        '201':
+          description: Node proposal created.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/HierarchyNode'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '422': {$ref: '#/components/responses/ValidationError'}
+  /v1/capabilities:
+    get:
+      operationId: listCapabilities
+      tags: [Capabilities]
+      parameters:
+        - name: lifecycle_state
+          in: query
+          schema:
+            type: string
+            enum: [PROPOSED, REGISTERED, VALIDATED, APPROVED, AVAILABLE, DEPRECATED, RESERVED_NOT_DEFINED]
+        - name: consumer_id
+          in: query
+          schema: {type: string}
+      responses:
+        '200':
+          description: Versioned capability definitions; registry presence is not deployment evidence.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CapabilityList'}
+  /v1/capabilities/{capability_id}:
+    get:
+      operationId: getCapability
+      tags: [Capabilities]
+      parameters:
+        - name: capability_id
+          in: path
+          required: true
+          schema: {type: string, minLength: 3, maxLength: 120}
+      responses:
+        '200':
+          description: Capability manifest and lifecycle evidence.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Capability'}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /v1/evidence/links:
+    post:
+      operationId: createEvidenceLink
+      tags: [Evidence]
+      description: Appends an evidence-to-object relationship. Corrections use superseding links; no in-place rewrite.
+      x-required-permissions: [evidence.link.create]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/EvidenceLinkCreate'}
+      responses:
+        '201':
+          description: Evidence link appended.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/EvidenceLink'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /v1/intelligence/assessments:
+    post:
+      operationId: createIntelligenceAssessment
+      tags: [Intelligence]
+      description: Records an engine assessment under the universal intelligence output contract. Does not authorize execution.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/IntelligenceAssessmentCreate'}
+      responses:
+        '201':
+          description: Assessment recorded with independent verification initially pending.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/IntelligenceAssessment'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '422': {$ref: '#/components/responses/ValidationError'}
+  /v1/trust/assessments:
+    post:
+      operationId: createTrustAssessment
+      tags: [Trust]
+      description: Creates a trust assessment. Self-assessment cannot satisfy independent verification.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/TrustAssessmentCreate'}
+      responses:
+        '201':
+          description: Trust assessment recorded; score is not execution authority.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/TrustAssessment'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '422': {$ref: '#/components/responses/ValidationError'}
+  /v1/reality/assessments:
+    post:
+      operationId: createRealityAssessment
+      tags: [Reality]
+      description: Records declared, observed and independently verified state separately.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RealityAssessmentCreate'}
+      responses:
+        '201':
+          description: Reality assessment recorded.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/RealityAssessment'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+  /v1/memory/entries:
+    post:
+      operationId: proposeMemoryEntry
+      tags: [Memory]
+      description: Proposes a scoped memory reference subject to classification, retention and evidence review.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/MemoryEntryCreate'}
+      responses:
+        '201':
+          description: Memory proposal recorded; not automatically promoted to trusted knowledge.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/MemoryEntry'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '422': {$ref: '#/components/responses/ValidationError'}
+  /v1/governance/reviews:
+    post:
+      operationId: createGovernanceReview
+      tags: [Governance]
+      description: Records an independent review outcome. REVIEW_PASS is not an execution grant.
+      x-required-permissions: [governance.review.create]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/GovernanceReviewCreate'}
+      responses:
+        '201':
+          description: Governance review recorded.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/GovernanceReview'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+  /v1/decisions/{decision_id}/assurance:
+    post:
+      operationId: evaluateDecisionAssurance
+      tags: [Decisions]
+      description: Runs the pre-execution assurance checks and returns HOLD, DENY or REQUEST_MORE_EVIDENCE unless all gates pass. It does not itself issue an execution credential.
+      parameters:
+        - name: decision_id
+          in: path
+          required: true
+          schema: {type: string, format: uuid}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/DecisionAssuranceRequest'}
+      responses:
+        '200':
+          description: Assurance disposition; execution remains separately authorized.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/DecisionAssuranceResult'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /v1/events:
+    post:
+      operationId: submitIntelligenceEvent
+      tags: [Events]
+      description: Adds an idempotent, signed, expiring event envelope to a bounded inbox. It does not guarantee worker activation.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/IntelligenceEventCreate'}
+      responses:
+        '202':
+          description: Event accepted for eligibility checking or quarantine.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/IntelligenceEventReceipt'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '422': {$ref: '#/components/responses/ValidationError'}
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: |
+        Tokens must be verified against the configured trusted issuer and audience.
+        Validate signature, issuer, audience, expiry, not-before, key id and authorization version.
+        Claims are not sufficient by themselves: current membership, scope, purpose and policy are rechecked.
+  parameters:
+    FederationId:
+      name: federation_id
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+    CountryCode:
+      name: country_code
+      in: path
+      required: true
+      schema: {type: string, pattern: '^[A-Z]{2}$'}
+    TenantId:
+      name: tenant_id
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+  responses:
+    Unauthorized:
+      description: Missing, invalid, expired or untrusted authentication.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    Forbidden:
+      description: Principal, membership, permission, purpose, classification or hierarchy scope is not authorized.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    NotFound:
+      description: Resource does not exist or is not visible within the caller's scope.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    Conflict:
+      description: Idempotency, version, state or scope conflict; review required.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    ValidationError:
+      description: Input or contract validation failed.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+  schemas:
+    Error:
+      type: object
+      required: [code, message, trace_id]
+      properties:
+        code: {type: string}
+        message: {type: string}
+        trace_id: {type: string}
+        details: {type: object, additionalProperties: true}
+    Health:
+      type: object
+      required: [service, contract_status, dependencies]
+      properties:
+        service: {type: string, const: QQQ OMEGA-X}
+        contract_status: {type: string, enum: [AVAILABLE, DEGRADED, UNAVAILABLE]}
+        dependencies:
+          type: array
+          items:
+            type: object
+            required: [name, state, verification]
+            properties:
+              name: {type: string}
+              state: {type: string}
+              verification: {type: string, enum: [VERIFIED, UNVERIFIED, UNKNOWN]}
+    IdentityContext:
+      type: object
+      required: [principal_id, issuer, audience, identity_status, authorization_version, memberships]
+      properties:
+        principal_id: {type: string, format: uuid}
+        issuer: {type: string}
+        audience: {type: string}
+        identity_status: {type: string, enum: [VERIFIED, PENDING, SUSPENDED, REVOKED]}
+        authorization_version: {type: integer, minimum: 1}
+        memberships:
+          type: array
+          items:
+            type: object
+            required: [scope_type, scope_id, status, valid_from]
+            properties:
+              scope_type: {type: string, enum: [FEDERATION, COUNTRY, TENANT]}
+              scope_id: {type: string}
+              status: {type: string, enum: [ACTIVE, PENDING, SUSPENDED, REVOKED, EXPIRED]}
+              valid_from: {type: string, format: date-time}
+              valid_to: {type: [string, 'null'], format: date-time}
+        purpose: {type: array, items: {type: string}}
+        classification_ceiling: {type: string, enum: [PUBLIC, INTERNAL, CONFIDENTIAL, RESTRICTED]}
+    MembershipList:
+      type: array
+      items:
+        type: object
+        required: [membership_id, principal_id, status, valid_from]
+        properties:
+          membership_id: {type: string, format: uuid}
+          principal_id: {type: string, format: uuid}
+          status: {type: string, enum: [PENDING, ACTIVE, SUSPENDED, REVOKED, EXPIRED]}
+          valid_from: {type: string, format: date-time}
+          valid_to: {type: [string, 'null'], format: date-time}
+    HierarchyNodeType:
+      type: string
+      enum: [PLANET, FEDERATION, REGION, COUNTRY, JURISDICTION, TENANT, PORTFOLIO, PROJECT, DOMAIN, WORKSTREAM, SUBPROJECT, COMPONENT, WORK_ITEM]
+    HierarchyNodeCreate:
+      type: object
+      additionalProperties: false
+      required: [node_type, node_key, node_name]
+      properties:
+        parent_node_id: {type: [string, 'null'], format: uuid}
+        node_type: {$ref: '#/components/schemas/HierarchyNodeType'}
+        node_key: {type: string, minLength: 1, maxLength: 160}
+        node_name: {type: string, minLength: 1, maxLength: 240}
+        country_code: {type: [string, 'null'], pattern: '^[A-Z]{2}$'}
+        jurisdiction_id: {type: [string, 'null'], format: uuid}
+        tenant_id: {type: [string, 'null'], format: uuid}
+    HierarchyNode:
+      allOf:
+        - {$ref: '#/components/schemas/HierarchyNodeCreate'}
+        - type: object
+          required: [node_id, lifecycle_status, version]
+          properties:
+            node_id: {type: string, format: uuid}
+            lifecycle_status: {type: string, enum: [PROPOSED, ACTIVE, PAUSED, RETIRED]}
+            version: {type: integer, minimum: 1}
+    HierarchyNodeList:
+      type: array
+      items: {$ref: '#/components/schemas/HierarchyNode'}
+    Capability:
+      type: object
+      required: [capability_id, capability_name, capability_type, family, version, owner_role, lifecycle_state, risk_classification, autonomy_ceiling, resource_budget, network_requirement, evidence_requirements, trust_requirements, test_refs, kpi_refs, execution_authority]
+      properties:
+        capability_id: {type: string}
+        capability_name: {type: string}
+        capability_type: {type: string, enum: [ENGINE, SHARED_SERVICE, ALGORITHM, MODEL, ADAPTER, FABRIC]}
+        family: {type: string}
+        version: {type: string}
+        owner_role: {type: string}
+        lifecycle_state: {type: string, enum: [PROPOSED, REGISTERED, VALIDATED, APPROVED, AVAILABLE, DEPRECATED, RESERVED_NOT_DEFINED]}
+        risk_classification: {type: string, enum: [LOW, MEDIUM, HIGH, CRITICAL, UNKNOWN]}
+        autonomy_ceiling: {type: string}
+        resource_budget: {type: object, additionalProperties: true}
+        network_requirement: {type: string, enum: [NONE, OPTIONAL, REQUIRED, UNKNOWN]}
+        evidence_requirements: {type: array, items: {type: string}}
+        trust_requirements: {type: array, items: {type: string}}
+        test_refs: {type: array, items: {type: string}}
+        kpi_refs: {type: array, items: {type: string}}
+        execution_authority: {type: boolean, const: false}
+    CapabilityList:
+      type: array
+      items: {$ref: '#/components/schemas/Capability'}
+    EvidenceLinkCreate:
+      type: object
+      additionalProperties: false
+      required: [evidence_id, object_type, object_id, relation_type, link_reason]
+      properties:
+        evidence_id: {type: string, format: uuid}
+        object_type: {type: string, enum: [OBJECTIVE, KPI, DECISION, RISK, SCENARIO, VALUE, APPROVAL, OUTCOME, PRINCIPAL, CAPABILITY, ASSESSMENT, MEMORY]}
+        object_id: {type: string, format: uuid}
+        relation_type: {type: string, enum: [SUPPORTS, CONTRADICTS, DEPENDS_ON, INFLUENCES, VERIFIES, AUTHORIZES, CREATES, LEARNS_FROM]}
+        link_reason: {type: string, minLength: 1, maxLength: 1000}
+        supersedes_link_id: {type: [string, 'null'], format: uuid}
+    EvidenceLink:
+      allOf:
+        - {$ref: '#/components/schemas/EvidenceLinkCreate'}
+        - type: object
+          required: [link_id, link_hash, created_at]
+          properties:
+            link_id: {type: string, format: uuid}
+            link_hash: {type: string, pattern: '^[a-fA-F0-9]{64}$'}
+            created_at: {type: string, format: date-time}
+    IntelligenceAssessmentCreate:
+      type: object
+      additionalProperties: false
+      required: [engine_id, capability_version, analysis, evidence_refs, assumptions, confidence, uncertainty, known_limitations, alternative_explanations, contradictions, data_freshness]
+      properties:
+        engine_id: {type: string, pattern: '^AUTO-[0-9]{1,2}$'}
+        capability_version: {type: string}
+        model_version: {type: [string, 'null']}
+        analysis: {type: object, additionalProperties: true}
+        evidence_refs: {type: array, items: {type: string, format: uuid}}
+        assumptions: {type: array, items: {type: string}}
+        confidence: {type: number, minimum: 0, maximum: 1}
+        uncertainty: {type: number, minimum: 0, maximum: 1}
+        known_limitations: {type: array, items: {type: string}}
+        alternative_explanations: {type: array, items: {type: string}}
+        contradictions: {type: array, items: {type: string}}
+        data_freshness: {type: object, additionalProperties: true}
+    IntelligenceAssessment:
+      allOf:
+        - {$ref: '#/components/schemas/IntelligenceAssessmentCreate'}
+        - type: object
+          required: [assessment_id, independent_verification, recommendation_status, execution_authorized]
+          properties:
+            assessment_id: {type: string, format: uuid}
+            independent_verification: {type: string, const: PENDING}
+            recommendation_status: {type: string, const: REVIEW_REQUIRED}
+            execution_authorized: {type: boolean, const: false}
+    TrustAssessmentCreate:
+      type: object
+      additionalProperties: false
+      required: [subject_type, subject_id, evidence_score, verification_score, auditability_score, repeatability_score, uncertainty_score, formula_version, evidence_refs]
+      properties:
+        subject_type: {type: string}
+        subject_id: {type: string, format: uuid}
+        evidence_score: {type: number, minimum: 0, maximum: 100}
+        verification_score: {type: number, minimum: 0, maximum: 100}
+        auditability_score: {type: number, minimum: 0, maximum: 100}
+        repeatability_score: {type: number, minimum: 0, maximum: 100}
+        uncertainty_score: {type: number, minimum: 0, maximum: 100}
+        trust_score: {type: [number, 'null'], minimum: 0, maximum: 100}
+        formula_version: {type: string}
+        evidence_refs: {type: array, items: {type: string, format: uuid}}
+    TrustAssessment:
+      allOf:
+        - {$ref: '#/components/schemas/TrustAssessmentCreate'}
+        - type: object
+          required: [trust_assessment_id, status]
+          properties:
+            trust_assessment_id: {type: string, format: uuid}
+            status: {type: string, enum: [PENDING, ASSESSED, VERIFIED, REJECTED, UNKNOWN]}
+    RealityAssessmentCreate:
+      type: object
+      additionalProperties: false
+      required: [subject_type, subject_id, declared_state, verification_status]
+      properties:
+        subject_type: {type: string}
+        subject_id: {type: string, format: uuid}
+        declared_state: {type: string}
+        observed_state: {type: [string, 'null']}
+        verified_state: {type: [string, 'null']}
+        verification_status: {type: string, enum: [PENDING, OBSERVED, VERIFIED, DISPUTED, UNKNOWN, EXPIRED]}
+        verification_method: {type: [string, 'null']}
+        verification_evidence_refs: {type: array, items: {type: string, format: uuid}}
+        observed_at: {type: [string, 'null'], format: date-time}
+        freshness_expires_at: {type: [string, 'null'], format: date-time}
+    RealityAssessment:
+      allOf:
+        - {$ref: '#/components/schemas/RealityAssessmentCreate'}
+        - type: object
+          required: [reality_assessment_id]
+          properties:
+            reality_assessment_id: {type: string, format: uuid}
+            verified_by: {type: [string, 'null'], format: uuid}
+            verified_at: {type: [string, 'null'], format: date-time}
+    MemoryEntryCreate:
+      type: object
+      additionalProperties: false
+      required: [memory_type, title, storage_ref, content_hash, purpose, data_classification, provenance, retention_policy_ref]
+      properties:
+        memory_type: {type: string, enum: [OPERATIONAL, DECISION, FAILURE, SUCCESS, GOVERNANCE, INSTITUTIONAL, WISDOM]}
+        title: {type: string, minLength: 1, maxLength: 240}
+        storage_ref: {type: string}
+        content_hash: {type: string, pattern: '^[a-fA-F0-9]{64}$'}
+        purpose: {type: string}
+        data_classification: {type: string, enum: [PUBLIC, INTERNAL, CONFIDENTIAL, RESTRICTED]}
+        provenance: {type: object, additionalProperties: true}
+        retention_policy_ref: {type: string}
+        expires_at: {type: [string, 'null'], format: date-time}
+        evidence_refs: {type: array, items: {type: string, format: uuid}}
+    MemoryEntry:
+      allOf:
+        - {$ref: '#/components/schemas/MemoryEntryCreate'}
+        - type: object
+          required: [memory_entry_id, status]
+          properties:
+            memory_entry_id: {type: string, format: uuid}
+            status: {type: string, enum: [PROPOSED, VALIDATED, ACTIVE, SUPERSEDED, EXPIRED, QUARANTINED, DELETION_PENDING]}
+    GovernanceReviewCreate:
+      type: object
+      additionalProperties: false
+      required: [subject_type, subject_id, review_type, outcome, policy_version, evidence_refs, reasons]
+      properties:
+        subject_type: {type: string}
+        subject_id: {type: string, format: uuid}
+        review_type: {type: string}
+        outcome: {type: string, enum: [HOLD, DENY, REQUEST_MORE_EVIDENCE, REVIEW_PASS, REJECT, ESCALATE]}
+        policy_version: {type: string}
+        evidence_refs: {type: array, items: {type: string, format: uuid}}
+        reasons: {type: array, items: {type: string}}
+    GovernanceReview:
+      allOf:
+        - {$ref: '#/components/schemas/GovernanceReviewCreate'}
+        - type: object
+          required: [governance_assessment_id, reviewed_at]
+          properties:
+            governance_assessment_id: {type: string, format: uuid}
+            reviewed_at: {type: string, format: date-time}
+    DecisionAssuranceRequest:
+      type: object
+      additionalProperties: false
+      required: [objective_id, evidence_refs, purpose, requested_action, requested_scope_node_id]
+      properties:
+        objective_id: {type: string, format: uuid}
+        evidence_refs: {type: array, minItems: 1, items: {type: string, format: uuid}}
+        purpose: {type: string}
+        requested_action: {type: string}
+        requested_scope_node_id: {type: string, format: uuid}
+        required_human_approval: {type: boolean, default: true}
+    DecisionAssuranceResult:
+      type: object
+      required: [decision_id, disposition, checks, execution_authorized, execution_grant_issued]
+      properties:
+        decision_id: {type: string, format: uuid}
+        disposition: {type: string, enum: [HOLD, DENY, REQUEST_MORE_EVIDENCE, REVIEW_PASS]}
+        checks:
+          type: array
+          items:
+            type: object
+            required: [check_id, status, evidence_refs]
+            properties:
+              check_id: {type: string}
+              status: {type: string, enum: [PASS, FAIL, UNKNOWN, NOT_APPLICABLE]}
+              evidence_refs: {type: array, items: {type: string, format: uuid}}
+              reason: {type: string}
+        execution_authorized: {type: boolean, const: false}
+        execution_grant_issued: {type: boolean, const: false}
+    IntelligenceEventCreate:
+      type: object
+      additionalProperties: false
+      required: [idempotency_key, event_type, payload_ref, source_signature_ref, expires_at]
+      properties:
+        idempotency_key: {type: string, minLength: 1, maxLength: 160}
+        event_type: {type: string, minLength: 1, maxLength: 120}
+        payload_ref: {type: string}
+        source_signature_ref: {type: string}
+        not_before: {type: string, format: date-time}
+        expires_at: {type: string, format: date-time}
+    IntelligenceEventReceipt:
+      type: object
+      required: [event_id, status, execution_started]
+      properties:
+        event_id: {type: string, format: uuid}
+        status: {type: string, enum: [QUEUED, QUARANTINED, REJECTED]}
+        execution_started: {type: boolean, const: false}
