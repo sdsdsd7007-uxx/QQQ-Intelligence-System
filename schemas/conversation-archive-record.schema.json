@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qqq.local/schemas/conversation-archive-record.schema.json",
+  "title": "QQQ Conversation Archive Record",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/message"
+    },
+    {
+      "$ref": "#/$defs/sentence"
+    }
+  ],
+  "$defs": {
+    "base": {
+      "type": "object",
+      "required": [
+        "record_type",
+        "conversation_id",
+        "message_id",
+        "source",
+        "role",
+        "created_at",
+        "timestamp_status",
+        "sequence"
+      ],
+      "properties": {
+        "record_type": {
+          "type": "string",
+          "enum": [
+            "message",
+            "sentence"
+          ]
+        },
+        "conversation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "user",
+            "assistant",
+            "system",
+            "tool",
+            "unknown"
+          ]
+        },
+        "created_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "timestamp_status": {
+          "type": "string",
+          "enum": [
+            "SOURCE_TIMESTAMP",
+            "UNKNOWN"
+          ]
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "message": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "required": [
+            "exported_at",
+            "source_text",
+            "source_text_sha256"
+          ],
+          "properties": {
+            "record_type": {
+              "const": "message"
+            },
+            "exported_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "source_text": {
+              "type": "string"
+            },
+            "source_text_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        }
+      ]
+    },
+    "sentence": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "required": [
+            "sentence_id",
+            "sentence_index",
+            "start_offset",
+            "end_offset",
+            "text",
+            "text_sha256",
+            "source_text_sha256"
+          ],
+          "properties": {
+            "record_type": {
+              "const": "sentence"
+            },
+            "sentence_id": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "sentence_index": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "start_offset": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "end_offset": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "text_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "source_text_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        }
+      ]
+    }
+  }
+}\n
