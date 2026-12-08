@@ -69,3 +69,12 @@ test('module alignment audit reports unknown module references', () => {
   assert.equal(result.valid, false);
   assert.deepEqual(result.missing, [{ subproject_id: 'X-01', module_id: 'unknown.module' }]);
 });
+
+test('backlog validator enforces exact schema keys and calendar-valid dates', () => {
+  const extra = structuredClone(backlog);
+  extra.unreviewed = true;
+  assert.ok(engine.validateBacklog(extra).errors.some(message => message.includes('unsupported root properties')));
+  const invalidDate = structuredClone(backlog);
+  invalidDate.as_of = '2026-02-30';
+  assert.ok(engine.validateBacklog(invalidDate).errors.some(message => message.includes('ISO date')));
+});
