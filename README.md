@@ -53,6 +53,8 @@ npm test
 - [Continuous exploration and innovation plan](docs/continuous-exploration-and-innovation-plan.md) — evidence-led discovery, technology and social-impact research, standards evaluation, partnership due diligence, triage and gated roadmap.
 - [QQQ innovation backlog](catalogues/qqq-innovation-backlog.json) — prioritized opportunity register with dependencies, acceptance criteria and governance constraints.
 - [Innovation backlog schema](schemas/innovation-backlog.schema.json) — machine-readable validation contract for scoring, ownership, opportunity records and fail-closed governance.
+- [Capability reuse and gap analysis](docs/capability-reuse-and-gap-analysis.md) — maps proposed opportunities to the 26-module catalogue and prevents unnecessary new engines.
+- [Capability reuse map](catalogues/qqq-capability-reuse-map.json) — machine-readable opportunity-to-module mapping.
 
 ## Evidence and release discipline
 
