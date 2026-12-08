@@ -1,0 +1,233 @@
+{
+  "catalogue_id": "QQQ-OMEGA-X-KPI-REGISTRY",
+  "version": "1.0.0",
+  "status": "DEFINITIONS_ONLY_BASELINE_REQUIRED",
+  "policy": "No numeric targets are approved here. Establish source, grain, baseline, confidence interval and accountable owner before setting target thresholds. Missing data is UNKNOWN, not zero.",
+  "common_fields": [
+    "kpi_id",
+    "name",
+    "definition",
+    "formula",
+    "unit",
+    "scope",
+    "data_sources",
+    "freshness_policy",
+    "owner_role",
+    "reviewer_role",
+    "baseline_status",
+    "target_status",
+    "evidence_refs"
+  ],
+  "kpis": [
+    {
+      "kpi_id": "KPI-INTELLIGENCE-CALIBRATION",
+      "name": "Intelligence Calibration",
+      "definition": "Agreement between stated confidence and observed correctness across a versioned evaluation set.",
+      "formula": "100 * (1 - expected_calibration_error)",
+      "unit": "score_0_100",
+      "data_sources": [
+        "blinded evaluation outcomes",
+        "model confidence records"
+      ],
+      "freshness_policy": "per model version and evaluation release"
+    },
+    {
+      "kpi_id": "KPI-CAUSAL-VALIDITY",
+      "name": "Causal Validity",
+      "definition": "Share of causal claims that withstand independent design review or replication.",
+      "formula": "independently_validated_causal_claims / causal_claims_independently_reviewed * 100",
+      "unit": "percent",
+      "data_sources": [
+        "causal assessment registry",
+        "replication evidence"
+      ],
+      "freshness_policy": "per causal model version"
+    },
+    {
+      "kpi_id": "KPI-UNKNOWN-DETECTION",
+      "name": "Unknown Detection Rate",
+      "definition": "Ability to detect benchmarked gaps and omitted variables revealed by controlled evaluation.",
+      "formula": "benchmark_gaps_flagged_before_answer / benchmark_gaps_injected_or_revealed * 100",
+      "unit": "percent",
+      "data_sources": [
+        "blind-spot benchmark",
+        "evaluation labels"
+      ],
+      "freshness_policy": "per benchmark release; benchmark-only proxy"
+    },
+    {
+      "kpi_id": "KPI-INDEPENDENT-EVIDENCE-RATIO",
+      "name": "Independent Evidence Ratio",
+      "definition": "Proportion of cited source clusters that remain independent after lineage and shared-dependency clustering.",
+      "formula": "independent_evidence_clusters / total_evidence_clusters * 100",
+      "unit": "percent",
+      "data_sources": [
+        "evidence provenance graph",
+        "source lineage",
+        "dependency registry"
+      ],
+      "freshness_policy": "recompute when provenance or dependency graph changes"
+    },
+    {
+      "kpi_id": "KPI-SHARED-DEPENDENCY-RISK",
+      "name": "Shared Dependency Risk",
+      "definition": "Concentration of decision-critical evidence or model support in a common source, model, vendor or pipeline.",
+      "formula": "max_decision_critical_shared_dependency_concentration * 100",
+      "unit": "risk_score_0_100",
+      "data_sources": [
+        "capability dependency graph",
+        "source/model lineage"
+      ],
+      "freshness_policy": "on material dependency or vendor change"
+    },
+    {
+      "kpi_id": "KPI-REALITY-VERIFICATION-COVERAGE",
+      "name": "Reality Verification Coverage",
+      "definition": "Share of operational claims requiring verification that have fresh independent verification evidence.",
+      "formula": "fresh_independently_verified_operational_claims / operational_claims_requiring_verification * 100",
+      "unit": "percent",
+      "data_sources": [
+        "reality assessments",
+        "service/node probes",
+        "identity verification"
+      ],
+      "freshness_policy": "per subject-specific validity window"
+    },
+    {
+      "kpi_id": "KPI-CONTRADICTION-RESOLUTION-QUALITY",
+      "name": "Contradiction Resolution Quality",
+      "definition": "Share of material contradiction resolutions that pass independent review and do not reopen during the declared observation window.",
+      "formula": "independently_accepted_resolutions_not_reopened / material_resolutions_due_for_review * 100",
+      "unit": "percent",
+      "data_sources": [
+        "contradiction registry",
+        "review events",
+        "reopen events"
+      ],
+      "freshness_policy": "after each observation window"
+    },
+    {
+      "kpi_id": "KPI-RECOMMENDATION-ACCEPTANCE-QUALITY",
+      "name": "Recommendation Acceptance Quality",
+      "definition": "Share of accepted recommendations that achieve their stated outcomes without breaching constraints.",
+      "formula": "accepted_recommendations_with_verified_beneficial_outcome / accepted_recommendations_with_matured_outcome * 100",
+      "unit": "percent",
+      "data_sources": [
+        "REC records",
+        "decision records",
+        "verified outcomes"
+      ],
+      "freshness_policy": "after outcome maturity date"
+    },
+    {
+      "kpi_id": "KPI-VERIFIED-OUTCOME-RATE",
+      "name": "Verified Outcome Rate",
+      "definition": "Share of claimed completed outcomes confirmed by an independent verifier against acceptance criteria.",
+      "formula": "independently_verified_completed_outcomes / claimed_completed_outcomes_due_for_verification * 100",
+      "unit": "percent",
+      "data_sources": [
+        "outcome registry",
+        "acceptance criteria",
+        "verification records"
+      ],
+      "freshness_policy": "per outcome due date"
+    },
+    {
+      "kpi_id": "KPI-LONG-TERM-BENEFIT-INDEX",
+      "name": "Long-Term Benefit Index",
+      "definition": "Distribution-aware retention of intended benefit across approved time horizons, including harm and resilience adjustments.",
+      "formula": "weighted_realized_benefit_retained_across_horizons / approved_baseline_benefit * 100",
+      "unit": "index",
+      "data_sources": [
+        "wisdom assessments",
+        "stakeholder outcomes",
+        "horizon scenarios"
+      ],
+      "freshness_policy": "at each approved horizon checkpoint"
+    },
+    {
+      "kpi_id": "KPI-COST-PER-VERIFIED-INSIGHT",
+      "name": "Cost per Verified Insight",
+      "definition": "Attributable compute, energy, network, cloud and human review cost per independently verified useful insight.",
+      "formula": "total_attributable_lifecycle_cost / independently_verified_useful_insights",
+      "unit": "currency_per_insight",
+      "data_sources": [
+        "cost ledger",
+        "resource telemetry",
+        "review time",
+        "verification outcomes"
+      ],
+      "freshness_policy": "per cost accounting period"
+    },
+    {
+      "kpi_id": "KPI-DRIFT-DETECTION-LATENCY",
+      "name": "Drift Detection Latency",
+      "definition": "Elapsed time between known or injected drift onset and valid detection.",
+      "formula": "detected_at - drift_onset_at",
+      "unit": "duration",
+      "data_sources": [
+        "controlled drift tests",
+        "monitor events"
+      ],
+      "freshness_policy": "per drift evaluation run"
+    },
+    {
+      "kpi_id": "KPI-EVIDENCE-FRESHNESS",
+      "name": "Evidence Freshness",
+      "definition": "Share of evidence references still within their declared source-specific validity windows.",
+      "formula": "evidence_refs_within_validity_window / evidence_refs_required_for_decision * 100",
+      "unit": "percent",
+      "data_sources": [
+        "evidence registry",
+        "valid_from/valid_to",
+        "source refresh logs"
+      ],
+      "freshness_policy": "re-evaluate at decision time"
+    },
+    {
+      "kpi_id": "KPI-COUNTERFACTUAL-QUALITY",
+      "name": "Counterfactual Quality",
+      "definition": "Quality of counterfactual alternatives under blinded expert and benchmark evaluation.",
+      "formula": "weighted_blinded_counterfactual_rubric_score",
+      "unit": "score_0_100",
+      "data_sources": [
+        "counterfactual benchmark",
+        "independent reviewer rubric"
+      ],
+      "freshness_policy": "per method/model release"
+    },
+    {
+      "kpi_id": "KPI-DECISION-OUTCOME-QUALITY",
+      "name": "Decision Outcome Quality",
+      "definition": "Realized objective attainment adjusted for harm, risk, distributional effects and reversibility.",
+      "formula": "normalized_realized_benefit - normalized_realized_harm - normalized_unplanned_risk",
+      "unit": "score_0_100_after_calibration",
+      "data_sources": [
+        "objective and KPI results",
+        "risk events",
+        "stakeholder impact"
+      ],
+      "freshness_policy": "after outcome maturity and at long-horizon checkpoints"
+    },
+    {
+      "kpi_id": "KPI-KNOWLEDGE-REUSE-VALIDITY",
+      "name": "Knowledge Reuse Validity",
+      "definition": "Share of reused memory/evidence items independently confirmed current, in-scope and applicable.",
+      "formula": "valid_in_scope_reuse_instances / all_reuse_instances_reviewed * 100",
+      "unit": "percent",
+      "data_sources": [
+        "memory fabric",
+        "evidence provenance",
+        "scope checks"
+      ],
+      "freshness_policy": "on reuse and policy/version change"
+    }
+  ],
+  "governance": [
+    "All KPI calculations are versioned and reproducible.",
+    "Denominator zero yields NOT_APPLICABLE, not zero.",
+    "Missing source or stale data yields UNKNOWN.",
+    "Targets require baseline evidence and accountable approval.",
+    "KPIs do not override legal, safety, rights or authorization hard stops."
+  ]
+}
