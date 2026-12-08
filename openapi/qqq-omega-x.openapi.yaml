@@ -497,7 +497,7 @@ components:
       additionalProperties: false
       required: [engine_id, capability_version, analysis, evidence_refs, assumptions, confidence, uncertainty, known_limitations, alternative_explanations, contradictions, data_freshness]
       properties:
-        engine_id: {type: string, pattern: '^AUTO-[0-9]{1,2}$'}
+        engine_id: {type: string, enum: [AUTO-1, AUTO-2, AUTO-3, AUTO-4, AUTO-5, AUTO-6, AUTO-7, AUTO-8, AUTO-9, AUTO-10, AUTO-11, AUTO-12, AUTO-13, AUTO-14, AUTO-15, AUTO-16, AUTO-17, AUTO-18, AUTO-19, AUTO-20, AUTO-26, AUTO-27, AUTO-28, AUTO-29, AUTO-30, AUTO-31, AUTO-32, AUTO-33, AUTO-34, AUTO-35, AUTO-36, AUTO-37, AUTO-38, AUTO-39]}
         capability_version: {type: string}
         model_version: {type: [string, 'null']}
         analysis: {type: object, additionalProperties: true}
