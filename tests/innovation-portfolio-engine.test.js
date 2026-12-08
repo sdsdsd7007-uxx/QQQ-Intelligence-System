@@ -45,16 +45,17 @@ test('scoring rejects missing or out-of-range ratings and invalid weight totals'
 });
 
 test('hard gates override high numerical scores and unknown evidence holds', () => {
-  assert.equal(engine.triageOpportunity(99, { legal: 'PASS', privacy: 'UNKNOWN' }).decision, 'HOLD');
-  assert.equal(engine.triageOpportunity(99, { legal: 'PASS', privacy: 'FAIL' }).decision, 'HOLD');
-  assert.equal(engine.triageOpportunity(85, { legal: 'PASS', privacy: 'PASS' }).decision, 'PROTOTYPE_CANDIDATE');
+  assert.equal(engine.triageOpportunity(99, { legal: 'PASS', privacy: 'UNKNOWN' }, ['legal', 'privacy']).decision, 'HOLD');
+  assert.equal(engine.triageOpportunity(99, { legal: 'PASS', privacy: 'FAIL' }, ['legal', 'privacy']).decision, 'HOLD');
+  assert.equal(engine.triageOpportunity(85, { legal: 'PASS', privacy: 'PASS' }, ['legal', 'privacy']).decision, 'PROTOTYPE_CANDIDATE');
 });
 
 test('score bands return research, monitor and defer states', () => {
   const allPass = { legal: 'PASS', privacy: 'PASS' };
-  assert.equal(engine.triageOpportunity(70, allPass).decision, 'TIME_BOXED_RESEARCH');
-  assert.equal(engine.triageOpportunity(50, allPass).decision, 'MONITOR');
-  assert.equal(engine.triageOpportunity(20, allPass).decision, 'DEFER');
+  const required = ['legal', 'privacy'];
+  assert.equal(engine.triageOpportunity(70, allPass, required).decision, 'TIME_BOXED_RESEARCH');
+  assert.equal(engine.triageOpportunity(50, allPass, required).decision, 'MONITOR');
+  assert.equal(engine.triageOpportunity(20, allPass, required).decision, 'DEFER');
 });
 
 test('all subproject module alignments resolve against the canonical module catalogue', () => {
@@ -77,4 +78,15 @@ test('backlog validator enforces exact schema keys and calendar-valid dates', ()
   const invalidDate = structuredClone(backlog);
   invalidDate.as_of = '2026-02-30';
   assert.ok(engine.validateBacklog(invalidDate).errors.some(message => message.includes('ISO date')));
+});
+test('hard-gate triage holds when required gates are missing or unexpected gates are supplied', () => {
+  assert.equal(engine.triageOpportunity(100, { legal: 'PASS' }, ['legal', 'privacy']).decision, 'HOLD');
+  assert.equal(engine.triageOpportunity(100, { legal: 'PASS', privacy: 'PASS', bonus: 'PASS' }, ['legal', 'privacy']).decision, 'HOLD');
+  assert.equal(engine.triageOpportunity(100, { legal: 'PASS', privacy: 'PASS' }).decision, 'HOLD');
+});
+
+test('scoring rejects additional unregistered rating and weight dimensions', () => {
+  const ratings = Object.fromEntries(engine.REQUIRED_WEIGHTS.map(key => [key, 3]));
+  assert.throws(() => engine.scoreOpportunity({ ...ratings, hidden_bonus: 5 }, backlog.scoring_weights), TypeError);
+  assert.throws(() => engine.scoreOpportunity(ratings, { ...backlog.scoring_weights, hidden_bonus: 1 }), TypeError);
 });
