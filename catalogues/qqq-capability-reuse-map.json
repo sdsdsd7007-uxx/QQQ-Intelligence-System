@@ -157,6 +157,47 @@
       ],
       "disposition": "EXTEND_EXISTING",
       "extension": "Add cross-project inventory, duplicate review and dependency visualization to existing registries."
+    },
+    {
+      "opportunity_id": "OPP-017",
+      "reuse_modules": [
+        "knowledge.context",
+        "intelligence.specialists",
+        "evidence.sources"
+      ],
+      "disposition": "EXTEND_EXISTING",
+      "extension": "Entity resolution, relationship provenance and graph confidence; do not create a second knowledge graph."
+    },
+    {
+      "opportunity_id": "OPP-018",
+      "reuse_modules": [
+        "operations.capacity",
+        "intelligence.decision",
+        "governance.audit"
+      ],
+      "disposition": "EXTEND_EXISTING",
+      "extension": "Resource allocation, scenario comparison and auditability; personal financial data must remain separately scoped."
+    },
+    {
+      "opportunity_id": "OPP-019",
+      "reuse_modules": [
+        "operations.telemetry",
+        "quality.integrity",
+        "intelligence.forecast",
+        "learning.evaluation"
+      ],
+      "disposition": "EXTEND_EXISTING",
+      "extension": "Impact and sustainability indicators with units, baselines, uncertainty and lifecycle boundaries."
+    },
+    {
+      "opportunity_id": "OPP-020",
+      "reuse_modules": [
+        "evidence.sources",
+        "intelligence.coordinator",
+        "governance.audit"
+      ],
+      "disposition": "EXTEND_EXISTING",
+      "extension": "Evidence-linked brief/report generation, review workflow, correction history and publication controls."
     }
   ]
 }
