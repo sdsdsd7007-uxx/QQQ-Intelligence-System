@@ -7,7 +7,7 @@
 
 The current QQQ module catalogue already defines 26 logical modules across governance, evidence, intelligence, learning, runtime and operations. The enterprise registry already defines Q, Z, QZ, QQQ, SIN and SAADA as system boundaries, with SIN linkage and SAADA integration explicitly requiring verification.
 
-Therefore the 16 innovation opportunities should not be interpreted as 16 new engines. Most are capability extensions to existing modules. Education, health-access and university work are programmes/partnerships, not engines.
+Therefore the 22 innovation opportunities should not be interpreted as 16 new engines. Most are capability extensions to existing modules. Education, health-access and university work are programmes/partnerships, not engines.
 
 ## Reuse-first decisions
 
@@ -37,6 +37,13 @@ Therefore the 16 innovation opportunities should not be interpreted as 16 new en
 | GenAI/MCP observability | operations.telemetry, governance.audit, runtime.gateway, learning.evaluation | Extend with privacy filtering and low-cardinality telemetry |
 
 The machine-readable mapping is in [qqq-capability-reuse-map.json](../catalogues/qqq-capability-reuse-map.json). OpenEnv is an AAIF project for interoperable agent training/evaluation environments; OpenTelemetry's GenAI semantic conventions include dedicated MCP spans and metrics. Evaluate both as extensions to existing sandbox, evaluation and telemetry modules rather than standalone engines.
+
+## Additional primary sources
+
+- [AAIF: OpenEnv project](https://aaif.io/projects/openenv)
+- [Linux Foundation: AAIF adds Agent Skills, Open Responses, OpenEnv and OpenSandbox (22 October 2026)](https://www.linuxfoundation.org/press/agentic-ai-foundation-announces-four-new-projects-agent-skills-open-responses-openenv-and-opensandbox)
+- [OpenTelemetry GenAI semantic conventions for MCP](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/mcp.md)
+- [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai)
 
 ## Required inventory process
 
