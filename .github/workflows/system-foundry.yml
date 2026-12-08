@@ -1,0 +1,40 @@
+name: System Foundry prototype checks
+
+on:
+  pull_request:
+    paths:
+      - "system-foundry/**"
+      - "tests/system-foundry/**"
+      - ".github/workflows/system-foundry.yml"
+  push:
+    branches: [main]
+    paths:
+      - "system-foundry/**"
+      - "tests/system-foundry/**"
+      - ".github/workflows/system-foundry.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: system-foundry-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  prototype-checks:
+    name: Static and safety contract tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact event commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - name: Run System Foundry and QQQ-SIN assurance tests
+        run: node --test tests/system-foundry/*.test.js
