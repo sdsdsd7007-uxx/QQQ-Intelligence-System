@@ -157,7 +157,12 @@
       "default_state": "SLEEP",
       "execution_authority": false,
       "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": [
+        "source_validation",
+        "descriptive_statistics",
+        "anomaly_detection"
+      ]
     },
     {
       "engine_id": "AUTO-2",
@@ -169,7 +174,12 @@
       "default_state": "SLEEP",
       "execution_authority": false,
       "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": [
+        "multi_criteria_decision_analysis",
+        "evidence_weighting",
+        "recommendation_ranking"
+      ]
     },
     {
       "engine_id": "AUTO-3",
@@ -181,7 +191,12 @@
       "default_state": "SLEEP",
       "execution_authority": false,
       "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": [
+        "constraint_reasoning",
+        "rule_evaluation",
+        "sensitivity_analysis"
+      ]
     },
     {
       "engine_id": "AUTO-4",
@@ -193,7 +208,12 @@
       "default_state": "SLEEP",
       "execution_authority": false,
       "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": [
+        "bayesian_updating",
+        "time_series_forecasting",
+        "scenario_sampling"
+      ]
     },
     {
       "engine_id": "AUTO-5",
@@ -205,7 +225,12 @@
       "default_state": "SLEEP",
       "execution_authority": false,
       "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": [
+        "policy_rule_evaluation",
+        "authorization_check",
+        "idempotency_check"
+      ]
     },
     {
       "engine_id": "AUTO-6",
@@ -217,7 +242,12 @@
       "default_state": "SLEEP",
       "execution_authority": false,
       "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": [
+        "causal_graphs",
+        "counterfactual_analysis",
+        "confounding_checks"
+      ]
     },
     {
       "engine_id": "AUTO-7",
@@ -229,7 +259,12 @@
       "default_state": "SLEEP",
       "execution_authority": false,
       "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": [
+        "portfolio_optimization",
+        "critical_path_analysis",
+        "strategic_alignment_scoring"
+      ]
     },
     {
       "engine_id": "AUTO-8",
@@ -241,7 +276,12 @@
       "default_state": "SLEEP",
       "execution_authority": false,
       "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": [
+        "precautionary_principle",
+        "reversibility_analysis",
+        "risk_adjusted_value"
+      ]
     },
     {
       "engine_id": "AUTO-9",
@@ -253,7 +293,12 @@
       "default_state": "SLEEP",
       "execution_authority": false,
       "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": [
+        "algorithm_selection",
+        "calibration_review",
+        "meta_evaluation"
+      ]
     },
     {
       "engine_id": "AUTO-10",
@@ -265,7 +310,12 @@
       "default_state": "SLEEP",
       "execution_authority": false,
       "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": [
+        "capability_matching",
+        "trust_graph_routing",
+        "load_aware_scheduling"
+      ]
     },
     {
       "engine_id": "AUTO-11",
@@ -277,7 +327,16 @@
       "default_state": "SLEEP",
       "execution_authority": false,
       "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": [
+        "dependency_graphs",
+        "dijkstra",
+        "a_star",
+        "topological_sort",
+        "pagerank",
+        "community_detection",
+        "critical_path_analysis"
+      ]
     },
     {
       "engine_id": "AUTO-12",
@@ -289,7 +348,14 @@
       "default_state": "SLEEP",
       "execution_authority": false,
       "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": [
+        "constraint_satisfaction",
+        "rule_conflict_detection",
+        "sat_solving",
+        "consistency_checking",
+        "trade_off_analysis"
+      ]
     },
     {
       "engine_id": "AUTO-13",
@@ -301,7 +367,14 @@
       "default_state": "SLEEP",
       "execution_authority": false,
       "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": [
+        "cost_benefit_analysis",
+        "mcda",
+        "expected_value",
+        "opportunity_cost",
+        "portfolio_optimization"
+      ]
     },
     {
       "engine_id": "AUTO-14",
@@ -313,7 +386,16 @@
       "default_state": "SLEEP",
       "execution_authority": false,
       "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": [
+        "monte_carlo",
+        "scenario_trees",
+        "bayesian_networks",
+        "markov_models",
+        "time_series_forecasting",
+        "trend_detection",
+        "signal_analysis"
+      ]
     },
     {
       "engine_id": "AUTO-15",
@@ -325,7 +407,14 @@
       "default_state": "SLEEP",
       "execution_authority": false,
       "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": [
+        "system_dynamics",
+        "network_effects",
+        "resilience_models",
+        "sustainability_indicators",
+        "long_horizon_scenarios"
+      ]
     },
     {
       "engine_id": "AUTO-16",
@@ -337,7 +426,13 @@
       "default_state": "SLEEP",
       "execution_authority": false,
       "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": [
+        "independent_engine_agreement",
+        "contradiction_propagation",
+        "uncertainty_aggregation",
+        "diversity_weighted_consensus"
+      ]
     },
     {
       "engine_id": "AUTO-17",
@@ -349,7 +444,15 @@
       "default_state": "SLEEP",
       "execution_authority": false,
       "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": [
+        "evidence_source_reliability",
+        "independent_evidence_ratio",
+        "verification_chain_validation",
+        "confidence_calibration",
+        "auditability_scoring",
+        "repeatability_scoring"
+      ]
     },
     {
       "engine_id": "AUTO-18",
@@ -361,7 +464,14 @@
       "default_state": "SLEEP",
       "execution_authority": false,
       "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": [
+        "runtime_health_probe",
+        "declared_observed_state_diff",
+        "service_handshake_verification",
+        "node_identity_attestation",
+        "operational_state_reconciliation"
+      ]
     },
     {
       "engine_id": "AUTO-19",
@@ -373,7 +483,14 @@
       "default_state": "SLEEP",
       "execution_authority": false,
       "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": [
+        "policy_conflict_detection",
+        "pareto_tradeoff_analysis",
+        "constraint_optimization",
+        "stakeholder_impact_mapping",
+        "jurisdictional_conflict_mapping"
+      ]
     },
     {
       "engine_id": "AUTO-20",
@@ -385,7 +502,14 @@
       "default_state": "SLEEP",
       "execution_authority": false,
       "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": [
+        "long_horizon_scenario_evaluation",
+        "risk_adjusted_stewardship_value",
+        "reversibility_analysis",
+        "intergenerational_equity_analysis",
+        "benefit_persistence_assessment"
+      ]
     },
     {
       "engine_id": "AUTO-21",
@@ -396,8 +520,9 @@
       "activation": "EVENT_DRIVEN",
       "default_state": "SLEEP",
       "execution_authority": false,
-      "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "shared_rec": false,
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": []
     },
     {
       "engine_id": "AUTO-22",
@@ -408,8 +533,9 @@
       "activation": "EVENT_DRIVEN",
       "default_state": "SLEEP",
       "execution_authority": false,
-      "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "shared_rec": false,
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": []
     },
     {
       "engine_id": "AUTO-23",
@@ -420,8 +546,9 @@
       "activation": "EVENT_DRIVEN",
       "default_state": "SLEEP",
       "execution_authority": false,
-      "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "shared_rec": false,
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": []
     },
     {
       "engine_id": "AUTO-24",
@@ -432,8 +559,9 @@
       "activation": "EVENT_DRIVEN",
       "default_state": "SLEEP",
       "execution_authority": false,
-      "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "shared_rec": false,
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": []
     },
     {
       "engine_id": "AUTO-25",
@@ -444,8 +572,9 @@
       "activation": "EVENT_DRIVEN",
       "default_state": "SLEEP",
       "execution_authority": false,
-      "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "shared_rec": false,
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": []
     },
     {
       "engine_id": "AUTO-26",
@@ -457,7 +586,13 @@
       "default_state": "SLEEP",
       "execution_authority": false,
       "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": [
+        "epistemic_state_classification",
+        "uncertainty_decomposition",
+        "assumption_discovery",
+        "unknown_detection"
+      ]
     },
     {
       "engine_id": "AUTO-27",
@@ -469,7 +604,13 @@
       "default_state": "SLEEP",
       "execution_authority": false,
       "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": [
+        "causal_impact_graphs",
+        "second_order_effect_analysis",
+        "third_order_effect_analysis",
+        "systemic_consequence_propagation"
+      ]
     },
     {
       "engine_id": "AUTO-28",
@@ -481,7 +622,14 @@
       "default_state": "SLEEP",
       "execution_authority": false,
       "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": [
+        "fault_tree_analysis",
+        "fault_injection_assessment",
+        "resilience_scoring",
+        "recovery_time_analysis",
+        "graceful_degradation_assessment"
+      ]
     },
     {
       "engine_id": "AUTO-29",
@@ -493,7 +641,13 @@
       "default_state": "SLEEP",
       "execution_authority": false,
       "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": [
+        "policy_rule_evaluation",
+        "rights_impact_screening",
+        "prohibited_harm_detection",
+        "ethical_constraint_satisfaction"
+      ]
     },
     {
       "engine_id": "AUTO-30",
@@ -505,7 +659,13 @@
       "default_state": "SLEEP",
       "execution_authority": false,
       "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": [
+        "stakeholder_outcome_analysis",
+        "distributional_impact_analysis",
+        "benefit_retention_assessment",
+        "impact_attribution"
+      ]
     },
     {
       "engine_id": "AUTO-31",
@@ -517,7 +677,13 @@
       "default_state": "SLEEP",
       "execution_authority": false,
       "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": [
+        "ecosystem_dependency_graphs",
+        "knowledge_flow_centrality",
+        "authority_flow_graphs",
+        "dependency_cascade_analysis"
+      ]
     },
     {
       "engine_id": "AUTO-32",
@@ -529,7 +695,13 @@
       "default_state": "SLEEP",
       "execution_authority": false,
       "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": [
+        "source_independence_analysis",
+        "model_diversity_scoring",
+        "reasoning_diversity_analysis",
+        "diversity_entropy"
+      ]
     },
     {
       "engine_id": "AUTO-33",
@@ -541,7 +713,13 @@
       "default_state": "SLEEP",
       "execution_authority": false,
       "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": [
+        "coverage_gap_analysis",
+        "blind_spot_prompting",
+        "omitted_variable_screening",
+        "hidden_dependency_discovery"
+      ]
     },
     {
       "engine_id": "AUTO-34",
@@ -553,7 +731,13 @@
       "default_state": "SLEEP",
       "execution_authority": false,
       "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": [
+        "semantic_entailment",
+        "intent_classification",
+        "context_completeness_scoring",
+        "entity_relation_alignment"
+      ]
     },
     {
       "engine_id": "AUTO-35",
@@ -565,7 +749,12 @@
       "default_state": "SLEEP",
       "execution_authority": false,
       "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": [
+        "objective_meaning_alignment",
+        "value_proposition_consistency",
+        "impact_pathway_validation"
+      ]
     },
     {
       "engine_id": "AUTO-36",
@@ -577,7 +766,12 @@
       "default_state": "SLEEP",
       "execution_authority": false,
       "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": [
+        "multi_horizon_impact_analysis",
+        "intergenerational_distributional_analysis",
+        "future_scenario_comparison"
+      ]
     },
     {
       "engine_id": "AUTO-37",
@@ -589,7 +783,14 @@
       "default_state": "SLEEP",
       "execution_authority": false,
       "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": [
+        "lifecycle_impact_assessment",
+        "economic_sustainability_scoring",
+        "knowledge_sustainability_assessment",
+        "governance_continuity_assessment",
+        "operational_sustainability_assessment"
+      ]
     },
     {
       "engine_id": "AUTO-38",
@@ -601,7 +802,13 @@
       "default_state": "SLEEP",
       "execution_authority": false,
       "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": [
+        "falsifiable_hypothesis_generation",
+        "experiment_design",
+        "measurement_plan_generation",
+        "expected_information_gain"
+      ]
     },
     {
       "engine_id": "AUTO-39",
@@ -613,7 +820,13 @@
       "default_state": "SLEEP",
       "execution_authority": false,
       "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": [
+        "counterevidence_retrieval",
+        "claim_falsification_scoring",
+        "alternative_hypothesis_testing",
+        "replication_challenge"
+      ]
     },
     {
       "engine_id": "AUTO-40",
@@ -624,8 +837,9 @@
       "activation": "EVENT_DRIVEN",
       "default_state": "SLEEP",
       "execution_authority": false,
-      "shared_rec": true,
-      "implementation_status": "NOT_VERIFIED"
+      "shared_rec": false,
+      "implementation_status": "NOT_VERIFIED",
+      "algorithm_capabilities": []
     }
   ],
   "omega_fabrics": [
@@ -1182,7 +1396,8 @@
         "anomaly_detection"
       ],
       "execution_authority": false,
-      "lifecycle_state": "PROPOSED"
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED"
     },
     {
       "consumer_engine_id": "AUTO-2",
@@ -1197,7 +1412,8 @@
         "recommendation_ranking"
       ],
       "execution_authority": false,
-      "lifecycle_state": "PROPOSED"
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED"
     },
     {
       "consumer_engine_id": "AUTO-3",
@@ -1212,7 +1428,8 @@
         "sensitivity_analysis"
       ],
       "execution_authority": false,
-      "lifecycle_state": "PROPOSED"
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED"
     },
     {
       "consumer_engine_id": "AUTO-4",
@@ -1227,7 +1444,8 @@
         "scenario_sampling"
       ],
       "execution_authority": false,
-      "lifecycle_state": "PROPOSED"
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED"
     },
     {
       "consumer_engine_id": "AUTO-5",
@@ -1242,7 +1460,8 @@
         "idempotency_check"
       ],
       "execution_authority": false,
-      "lifecycle_state": "PROPOSED"
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED"
     },
     {
       "consumer_engine_id": "AUTO-6",
@@ -1257,7 +1476,8 @@
         "confounding_checks"
       ],
       "execution_authority": false,
-      "lifecycle_state": "PROPOSED"
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED"
     },
     {
       "consumer_engine_id": "AUTO-7",
@@ -1272,7 +1492,8 @@
         "strategic_alignment_scoring"
       ],
       "execution_authority": false,
-      "lifecycle_state": "PROPOSED"
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED"
     },
     {
       "consumer_engine_id": "AUTO-8",
@@ -1287,7 +1508,8 @@
         "risk_adjusted_value"
       ],
       "execution_authority": false,
-      "lifecycle_state": "PROPOSED"
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED"
     },
     {
       "consumer_engine_id": "AUTO-9",
@@ -1302,7 +1524,8 @@
         "meta_evaluation"
       ],
       "execution_authority": false,
-      "lifecycle_state": "PROPOSED"
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED"
     },
     {
       "consumer_engine_id": "AUTO-10",
@@ -1317,7 +1540,8 @@
         "load_aware_scheduling"
       ],
       "execution_authority": false,
-      "lifecycle_state": "PROPOSED"
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED"
     },
     {
       "consumer_engine_id": "AUTO-11",
@@ -1340,7 +1564,8 @@
         "critical_path_analysis"
       ],
       "execution_authority": false,
-      "lifecycle_state": "PROPOSED"
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED"
     },
     {
       "consumer_engine_id": "AUTO-12",
@@ -1359,7 +1584,8 @@
         "trade_off_analysis"
       ],
       "execution_authority": false,
-      "lifecycle_state": "PROPOSED"
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED"
     },
     {
       "consumer_engine_id": "AUTO-13",
@@ -1378,7 +1604,8 @@
         "portfolio_optimization"
       ],
       "execution_authority": false,
-      "lifecycle_state": "PROPOSED"
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED"
     },
     {
       "consumer_engine_id": "AUTO-14",
@@ -1401,7 +1628,8 @@
         "signal_analysis"
       ],
       "execution_authority": false,
-      "lifecycle_state": "PROPOSED"
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED"
     },
     {
       "consumer_engine_id": "AUTO-15",
@@ -1420,7 +1648,360 @@
         "long_horizon_scenarios"
       ],
       "execution_authority": false,
-      "lifecycle_state": "PROPOSED"
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "consumer_engine_id": "AUTO-16",
+      "capability_ids": [
+        "ALG-INDEPENDENT-ENGINE-AGREEMENT",
+        "ALG-CONTRADICTION-PROPAGATION",
+        "ALG-UNCERTAINTY-AGGREGATION",
+        "ALG-DIVERSITY-WEIGHTED-CONSENSUS"
+      ],
+      "algorithms": [
+        "independent_engine_agreement",
+        "contradiction_propagation",
+        "uncertainty_aggregation",
+        "diversity_weighted_consensus"
+      ],
+      "execution_authority": false,
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "consumer_engine_id": "AUTO-17",
+      "capability_ids": [
+        "ALG-EVIDENCE-SOURCE-RELIABILITY",
+        "ALG-INDEPENDENT-EVIDENCE-RATIO",
+        "ALG-VERIFICATION-CHAIN-VALIDATION",
+        "ALG-CONFIDENCE-CALIBRATION",
+        "ALG-AUDITABILITY-SCORING",
+        "ALG-REPEATABILITY-SCORING"
+      ],
+      "algorithms": [
+        "evidence_source_reliability",
+        "independent_evidence_ratio",
+        "verification_chain_validation",
+        "confidence_calibration",
+        "auditability_scoring",
+        "repeatability_scoring"
+      ],
+      "execution_authority": false,
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "consumer_engine_id": "AUTO-18",
+      "capability_ids": [
+        "ALG-RUNTIME-HEALTH-PROBE",
+        "ALG-DECLARED-OBSERVED-STATE-DIFF",
+        "ALG-SERVICE-HANDSHAKE-VERIFICATION",
+        "ALG-NODE-IDENTITY-ATTESTATION",
+        "ALG-OPERATIONAL-STATE-RECONCILIATION"
+      ],
+      "algorithms": [
+        "runtime_health_probe",
+        "declared_observed_state_diff",
+        "service_handshake_verification",
+        "node_identity_attestation",
+        "operational_state_reconciliation"
+      ],
+      "execution_authority": false,
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "consumer_engine_id": "AUTO-19",
+      "capability_ids": [
+        "ALG-POLICY-CONFLICT-DETECTION",
+        "ALG-PARETO-TRADEOFF-ANALYSIS",
+        "ALG-CONSTRAINT-OPTIMIZATION",
+        "ALG-STAKEHOLDER-IMPACT-MAPPING",
+        "ALG-JURISDICTIONAL-CONFLICT-MAPPING"
+      ],
+      "algorithms": [
+        "policy_conflict_detection",
+        "pareto_tradeoff_analysis",
+        "constraint_optimization",
+        "stakeholder_impact_mapping",
+        "jurisdictional_conflict_mapping"
+      ],
+      "execution_authority": false,
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "consumer_engine_id": "AUTO-20",
+      "capability_ids": [
+        "ALG-LONG-HORIZON-SCENARIO-EVALUATION",
+        "ALG-RISK-ADJUSTED-STEWARDSHIP-VALUE",
+        "ALG-REVERSIBILITY-ANALYSIS",
+        "ALG-INTERGENERATIONAL-EQUITY-ANALYSIS",
+        "ALG-BENEFIT-PERSISTENCE-ASSESSMENT"
+      ],
+      "algorithms": [
+        "long_horizon_scenario_evaluation",
+        "risk_adjusted_stewardship_value",
+        "reversibility_analysis",
+        "intergenerational_equity_analysis",
+        "benefit_persistence_assessment"
+      ],
+      "execution_authority": false,
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "consumer_engine_id": "AUTO-26",
+      "capability_ids": [
+        "ALG-EPISTEMIC-STATE-CLASSIFICATION",
+        "ALG-UNCERTAINTY-DECOMPOSITION",
+        "ALG-ASSUMPTION-DISCOVERY",
+        "ALG-UNKNOWN-DETECTION"
+      ],
+      "algorithms": [
+        "epistemic_state_classification",
+        "uncertainty_decomposition",
+        "assumption_discovery",
+        "unknown_detection"
+      ],
+      "execution_authority": false,
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "consumer_engine_id": "AUTO-27",
+      "capability_ids": [
+        "ALG-CAUSAL-IMPACT-GRAPHS",
+        "ALG-SECOND-ORDER-EFFECT-ANALYSIS",
+        "ALG-THIRD-ORDER-EFFECT-ANALYSIS",
+        "ALG-SYSTEMIC-CONSEQUENCE-PROPAGATION"
+      ],
+      "algorithms": [
+        "causal_impact_graphs",
+        "second_order_effect_analysis",
+        "third_order_effect_analysis",
+        "systemic_consequence_propagation"
+      ],
+      "execution_authority": false,
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "consumer_engine_id": "AUTO-28",
+      "capability_ids": [
+        "ALG-FAULT-TREE-ANALYSIS",
+        "ALG-FAULT-INJECTION-ASSESSMENT",
+        "ALG-RESILIENCE-SCORING",
+        "ALG-RECOVERY-TIME-ANALYSIS",
+        "ALG-GRACEFUL-DEGRADATION-ASSESSMENT"
+      ],
+      "algorithms": [
+        "fault_tree_analysis",
+        "fault_injection_assessment",
+        "resilience_scoring",
+        "recovery_time_analysis",
+        "graceful_degradation_assessment"
+      ],
+      "execution_authority": false,
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "consumer_engine_id": "AUTO-29",
+      "capability_ids": [
+        "ALG-POLICY-RULE-EVALUATION",
+        "ALG-RIGHTS-IMPACT-SCREENING",
+        "ALG-PROHIBITED-HARM-DETECTION",
+        "ALG-ETHICAL-CONSTRAINT-SATISFACTION"
+      ],
+      "algorithms": [
+        "policy_rule_evaluation",
+        "rights_impact_screening",
+        "prohibited_harm_detection",
+        "ethical_constraint_satisfaction"
+      ],
+      "execution_authority": false,
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "consumer_engine_id": "AUTO-30",
+      "capability_ids": [
+        "ALG-STAKEHOLDER-OUTCOME-ANALYSIS",
+        "ALG-DISTRIBUTIONAL-IMPACT-ANALYSIS",
+        "ALG-BENEFIT-RETENTION-ASSESSMENT",
+        "ALG-IMPACT-ATTRIBUTION"
+      ],
+      "algorithms": [
+        "stakeholder_outcome_analysis",
+        "distributional_impact_analysis",
+        "benefit_retention_assessment",
+        "impact_attribution"
+      ],
+      "execution_authority": false,
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "consumer_engine_id": "AUTO-31",
+      "capability_ids": [
+        "ALG-ECOSYSTEM-DEPENDENCY-GRAPHS",
+        "ALG-KNOWLEDGE-FLOW-CENTRALITY",
+        "ALG-AUTHORITY-FLOW-GRAPHS",
+        "ALG-DEPENDENCY-CASCADE-ANALYSIS"
+      ],
+      "algorithms": [
+        "ecosystem_dependency_graphs",
+        "knowledge_flow_centrality",
+        "authority_flow_graphs",
+        "dependency_cascade_analysis"
+      ],
+      "execution_authority": false,
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "consumer_engine_id": "AUTO-32",
+      "capability_ids": [
+        "ALG-SOURCE-INDEPENDENCE-ANALYSIS",
+        "ALG-MODEL-DIVERSITY-SCORING",
+        "ALG-REASONING-DIVERSITY-ANALYSIS",
+        "ALG-DIVERSITY-ENTROPY"
+      ],
+      "algorithms": [
+        "source_independence_analysis",
+        "model_diversity_scoring",
+        "reasoning_diversity_analysis",
+        "diversity_entropy"
+      ],
+      "execution_authority": false,
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "consumer_engine_id": "AUTO-33",
+      "capability_ids": [
+        "ALG-COVERAGE-GAP-ANALYSIS",
+        "ALG-BLIND-SPOT-PROMPTING",
+        "ALG-OMITTED-VARIABLE-SCREENING",
+        "ALG-HIDDEN-DEPENDENCY-DISCOVERY"
+      ],
+      "algorithms": [
+        "coverage_gap_analysis",
+        "blind_spot_prompting",
+        "omitted_variable_screening",
+        "hidden_dependency_discovery"
+      ],
+      "execution_authority": false,
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "consumer_engine_id": "AUTO-34",
+      "capability_ids": [
+        "ALG-SEMANTIC-ENTAILMENT",
+        "ALG-INTENT-CLASSIFICATION",
+        "ALG-CONTEXT-COMPLETENESS-SCORING",
+        "ALG-ENTITY-RELATION-ALIGNMENT"
+      ],
+      "algorithms": [
+        "semantic_entailment",
+        "intent_classification",
+        "context_completeness_scoring",
+        "entity_relation_alignment"
+      ],
+      "execution_authority": false,
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "consumer_engine_id": "AUTO-35",
+      "capability_ids": [
+        "ALG-OBJECTIVE-MEANING-ALIGNMENT",
+        "ALG-VALUE-PROPOSITION-CONSISTENCY",
+        "ALG-IMPACT-PATHWAY-VALIDATION"
+      ],
+      "algorithms": [
+        "objective_meaning_alignment",
+        "value_proposition_consistency",
+        "impact_pathway_validation"
+      ],
+      "execution_authority": false,
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "consumer_engine_id": "AUTO-36",
+      "capability_ids": [
+        "ALG-MULTI-HORIZON-IMPACT-ANALYSIS",
+        "ALG-INTERGENERATIONAL-DISTRIBUTIONAL-ANALYSIS",
+        "ALG-FUTURE-SCENARIO-COMPARISON"
+      ],
+      "algorithms": [
+        "multi_horizon_impact_analysis",
+        "intergenerational_distributional_analysis",
+        "future_scenario_comparison"
+      ],
+      "execution_authority": false,
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "consumer_engine_id": "AUTO-37",
+      "capability_ids": [
+        "ALG-LIFECYCLE-IMPACT-ASSESSMENT",
+        "ALG-ECONOMIC-SUSTAINABILITY-SCORING",
+        "ALG-KNOWLEDGE-SUSTAINABILITY-ASSESSMENT",
+        "ALG-GOVERNANCE-CONTINUITY-ASSESSMENT",
+        "ALG-OPERATIONAL-SUSTAINABILITY-ASSESSMENT"
+      ],
+      "algorithms": [
+        "lifecycle_impact_assessment",
+        "economic_sustainability_scoring",
+        "knowledge_sustainability_assessment",
+        "governance_continuity_assessment",
+        "operational_sustainability_assessment"
+      ],
+      "execution_authority": false,
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "consumer_engine_id": "AUTO-38",
+      "capability_ids": [
+        "ALG-FALSIFIABLE-HYPOTHESIS-GENERATION",
+        "ALG-EXPERIMENT-DESIGN",
+        "ALG-MEASUREMENT-PLAN-GENERATION",
+        "ALG-EXPECTED-INFORMATION-GAIN"
+      ],
+      "algorithms": [
+        "falsifiable_hypothesis_generation",
+        "experiment_design",
+        "measurement_plan_generation",
+        "expected_information_gain"
+      ],
+      "execution_authority": false,
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "consumer_engine_id": "AUTO-39",
+      "capability_ids": [
+        "ALG-COUNTEREVIDENCE-RETRIEVAL",
+        "ALG-CLAIM-FALSIFICATION-SCORING",
+        "ALG-ALTERNATIVE-HYPOTHESIS-TESTING",
+        "ALG-REPLICATION-CHALLENGE"
+      ],
+      "algorithms": [
+        "counterevidence_retrieval",
+        "claim_falsification_scoring",
+        "alternative_hypothesis_testing",
+        "replication_challenge"
+      ],
+      "execution_authority": false,
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED"
     }
   ],
   "supreme_axioms": [
@@ -1431,5 +2012,1902 @@
     "WISDOM",
     "STEWARDSHIP",
     "BENEFICIAL_VALUE"
+  ],
+  "algorithm_definitions": [
+    {
+      "capability_id": "ALG-A-STAR",
+      "name": "a_star",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-11"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-ALGORITHM-SELECTION",
+      "name": "algorithm_selection",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-9"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-ALTERNATIVE-HYPOTHESIS-TESTING",
+      "name": "alternative_hypothesis_testing",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-39"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-ANOMALY-DETECTION",
+      "name": "anomaly_detection",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-1"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-ASSUMPTION-DISCOVERY",
+      "name": "assumption_discovery",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-26"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-AUDITABILITY-SCORING",
+      "name": "auditability_scoring",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-17"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-AUTHORITY-FLOW-GRAPHS",
+      "name": "authority_flow_graphs",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-31"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-AUTHORIZATION-CHECK",
+      "name": "authorization_check",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-5"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-BAYESIAN-NETWORKS",
+      "name": "bayesian_networks",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-14"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-BAYESIAN-UPDATING",
+      "name": "bayesian_updating",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-4"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-BENEFIT-PERSISTENCE-ASSESSMENT",
+      "name": "benefit_persistence_assessment",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-20"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-BENEFIT-RETENTION-ASSESSMENT",
+      "name": "benefit_retention_assessment",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-30"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-BLIND-SPOT-PROMPTING",
+      "name": "blind_spot_prompting",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-33"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-CALIBRATION-REVIEW",
+      "name": "calibration_review",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-9"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-CAPABILITY-MATCHING",
+      "name": "capability_matching",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-10"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-CAUSAL-GRAPHS",
+      "name": "causal_graphs",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-6"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-CAUSAL-IMPACT-GRAPHS",
+      "name": "causal_impact_graphs",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-27"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-CLAIM-FALSIFICATION-SCORING",
+      "name": "claim_falsification_scoring",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-39"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-COMMUNITY-DETECTION",
+      "name": "community_detection",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-11"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-CONFIDENCE-CALIBRATION",
+      "name": "confidence_calibration",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-17"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-CONFOUNDING-CHECKS",
+      "name": "confounding_checks",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-6"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-CONSISTENCY-CHECKING",
+      "name": "consistency_checking",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-12"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-CONSTRAINT-OPTIMIZATION",
+      "name": "constraint_optimization",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-19"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-CONSTRAINT-REASONING",
+      "name": "constraint_reasoning",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-3"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-CONSTRAINT-SATISFACTION",
+      "name": "constraint_satisfaction",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-12"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-CONTEXT-COMPLETENESS-SCORING",
+      "name": "context_completeness_scoring",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-34"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-CONTRADICTION-PROPAGATION",
+      "name": "contradiction_propagation",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-16"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-COST-BENEFIT-ANALYSIS",
+      "name": "cost_benefit_analysis",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-13"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-COUNTEREVIDENCE-RETRIEVAL",
+      "name": "counterevidence_retrieval",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-39"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-COUNTERFACTUAL-ANALYSIS",
+      "name": "counterfactual_analysis",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-6"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-COVERAGE-GAP-ANALYSIS",
+      "name": "coverage_gap_analysis",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-33"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-CRITICAL-PATH-ANALYSIS",
+      "name": "critical_path_analysis",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-7",
+        "AUTO-11"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-DECLARED-OBSERVED-STATE-DIFF",
+      "name": "declared_observed_state_diff",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-18"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-DEPENDENCY-CASCADE-ANALYSIS",
+      "name": "dependency_cascade_analysis",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-31"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-DEPENDENCY-GRAPHS",
+      "name": "dependency_graphs",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-11"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-DESCRIPTIVE-STATISTICS",
+      "name": "descriptive_statistics",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-1"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-DIJKSTRA",
+      "name": "dijkstra",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-11"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-DISTRIBUTIONAL-IMPACT-ANALYSIS",
+      "name": "distributional_impact_analysis",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-30"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-DIVERSITY-ENTROPY",
+      "name": "diversity_entropy",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-32"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-DIVERSITY-WEIGHTED-CONSENSUS",
+      "name": "diversity_weighted_consensus",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-16"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-ECONOMIC-SUSTAINABILITY-SCORING",
+      "name": "economic_sustainability_scoring",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-37"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-ECOSYSTEM-DEPENDENCY-GRAPHS",
+      "name": "ecosystem_dependency_graphs",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-31"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-ENTITY-RELATION-ALIGNMENT",
+      "name": "entity_relation_alignment",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-34"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-EPISTEMIC-STATE-CLASSIFICATION",
+      "name": "epistemic_state_classification",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-26"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-ETHICAL-CONSTRAINT-SATISFACTION",
+      "name": "ethical_constraint_satisfaction",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-29"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-EVIDENCE-SOURCE-RELIABILITY",
+      "name": "evidence_source_reliability",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-17"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-EVIDENCE-WEIGHTING",
+      "name": "evidence_weighting",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-2"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-EXPECTED-INFORMATION-GAIN",
+      "name": "expected_information_gain",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-38"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-EXPECTED-VALUE",
+      "name": "expected_value",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-13"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-EXPERIMENT-DESIGN",
+      "name": "experiment_design",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-38"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-FALSIFIABLE-HYPOTHESIS-GENERATION",
+      "name": "falsifiable_hypothesis_generation",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-38"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-FAULT-INJECTION-ASSESSMENT",
+      "name": "fault_injection_assessment",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-28"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-FAULT-TREE-ANALYSIS",
+      "name": "fault_tree_analysis",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-28"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-FUTURE-SCENARIO-COMPARISON",
+      "name": "future_scenario_comparison",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-36"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-GOVERNANCE-CONTINUITY-ASSESSMENT",
+      "name": "governance_continuity_assessment",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-37"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-GRACEFUL-DEGRADATION-ASSESSMENT",
+      "name": "graceful_degradation_assessment",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-28"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-HIDDEN-DEPENDENCY-DISCOVERY",
+      "name": "hidden_dependency_discovery",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-33"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-IDEMPOTENCY-CHECK",
+      "name": "idempotency_check",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-5"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-IMPACT-ATTRIBUTION",
+      "name": "impact_attribution",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-30"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-IMPACT-PATHWAY-VALIDATION",
+      "name": "impact_pathway_validation",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-35"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-INDEPENDENT-ENGINE-AGREEMENT",
+      "name": "independent_engine_agreement",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-16"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-INDEPENDENT-EVIDENCE-RATIO",
+      "name": "independent_evidence_ratio",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-17"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-INTENT-CLASSIFICATION",
+      "name": "intent_classification",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-34"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-INTERGENERATIONAL-DISTRIBUTIONAL-ANALYSIS",
+      "name": "intergenerational_distributional_analysis",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-36"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-INTERGENERATIONAL-EQUITY-ANALYSIS",
+      "name": "intergenerational_equity_analysis",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-20"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-JURISDICTIONAL-CONFLICT-MAPPING",
+      "name": "jurisdictional_conflict_mapping",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-19"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-KNOWLEDGE-FLOW-CENTRALITY",
+      "name": "knowledge_flow_centrality",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-31"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-KNOWLEDGE-SUSTAINABILITY-ASSESSMENT",
+      "name": "knowledge_sustainability_assessment",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-37"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-LIFECYCLE-IMPACT-ASSESSMENT",
+      "name": "lifecycle_impact_assessment",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-37"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-LOAD-AWARE-SCHEDULING",
+      "name": "load_aware_scheduling",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-10"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-LONG-HORIZON-SCENARIO-EVALUATION",
+      "name": "long_horizon_scenario_evaluation",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-20"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-LONG-HORIZON-SCENARIOS",
+      "name": "long_horizon_scenarios",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-15"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-MARKOV-MODELS",
+      "name": "markov_models",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-14"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-MCDA",
+      "name": "mcda",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-13"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-MEASUREMENT-PLAN-GENERATION",
+      "name": "measurement_plan_generation",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-38"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-META-EVALUATION",
+      "name": "meta_evaluation",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-9"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-MODEL-DIVERSITY-SCORING",
+      "name": "model_diversity_scoring",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-32"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-MONTE-CARLO",
+      "name": "monte_carlo",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-14"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-MULTI-CRITERIA-DECISION-ANALYSIS",
+      "name": "multi_criteria_decision_analysis",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-2"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-MULTI-HORIZON-IMPACT-ANALYSIS",
+      "name": "multi_horizon_impact_analysis",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-36"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-NETWORK-EFFECTS",
+      "name": "network_effects",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-15"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-NODE-IDENTITY-ATTESTATION",
+      "name": "node_identity_attestation",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-18"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-OBJECTIVE-MEANING-ALIGNMENT",
+      "name": "objective_meaning_alignment",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-35"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-OMITTED-VARIABLE-SCREENING",
+      "name": "omitted_variable_screening",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-33"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-OPERATIONAL-STATE-RECONCILIATION",
+      "name": "operational_state_reconciliation",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-18"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-OPERATIONAL-SUSTAINABILITY-ASSESSMENT",
+      "name": "operational_sustainability_assessment",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-37"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-OPPORTUNITY-COST",
+      "name": "opportunity_cost",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-13"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-PAGERANK",
+      "name": "pagerank",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-11"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-PARETO-TRADEOFF-ANALYSIS",
+      "name": "pareto_tradeoff_analysis",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-19"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-POLICY-CONFLICT-DETECTION",
+      "name": "policy_conflict_detection",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-19"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-POLICY-RULE-EVALUATION",
+      "name": "policy_rule_evaluation",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-5",
+        "AUTO-29"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-PORTFOLIO-OPTIMIZATION",
+      "name": "portfolio_optimization",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-7",
+        "AUTO-13"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-PRECAUTIONARY-PRINCIPLE",
+      "name": "precautionary_principle",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-8"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-PROHIBITED-HARM-DETECTION",
+      "name": "prohibited_harm_detection",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-29"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-REASONING-DIVERSITY-ANALYSIS",
+      "name": "reasoning_diversity_analysis",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-32"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-RECOMMENDATION-RANKING",
+      "name": "recommendation_ranking",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-2"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-RECOVERY-TIME-ANALYSIS",
+      "name": "recovery_time_analysis",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-28"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-REPEATABILITY-SCORING",
+      "name": "repeatability_scoring",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-17"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-REPLICATION-CHALLENGE",
+      "name": "replication_challenge",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-39"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-RESILIENCE-MODELS",
+      "name": "resilience_models",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-15"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-RESILIENCE-SCORING",
+      "name": "resilience_scoring",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-28"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-REVERSIBILITY-ANALYSIS",
+      "name": "reversibility_analysis",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-8",
+        "AUTO-20"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-RIGHTS-IMPACT-SCREENING",
+      "name": "rights_impact_screening",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-29"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-RISK-ADJUSTED-STEWARDSHIP-VALUE",
+      "name": "risk_adjusted_stewardship_value",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-20"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-RISK-ADJUSTED-VALUE",
+      "name": "risk_adjusted_value",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-8"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-RULE-CONFLICT-DETECTION",
+      "name": "rule_conflict_detection",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-12"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-RULE-EVALUATION",
+      "name": "rule_evaluation",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-3"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-RUNTIME-HEALTH-PROBE",
+      "name": "runtime_health_probe",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-18"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-SAT-SOLVING",
+      "name": "sat_solving",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-12"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-SCENARIO-SAMPLING",
+      "name": "scenario_sampling",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-4"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-SCENARIO-TREES",
+      "name": "scenario_trees",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-14"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-SECOND-ORDER-EFFECT-ANALYSIS",
+      "name": "second_order_effect_analysis",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-27"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-SEMANTIC-ENTAILMENT",
+      "name": "semantic_entailment",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-34"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-SENSITIVITY-ANALYSIS",
+      "name": "sensitivity_analysis",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-3"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-SERVICE-HANDSHAKE-VERIFICATION",
+      "name": "service_handshake_verification",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-18"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-SIGNAL-ANALYSIS",
+      "name": "signal_analysis",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-14"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-SOURCE-INDEPENDENCE-ANALYSIS",
+      "name": "source_independence_analysis",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-32"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-SOURCE-VALIDATION",
+      "name": "source_validation",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-1"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-STAKEHOLDER-IMPACT-MAPPING",
+      "name": "stakeholder_impact_mapping",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-19"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-STAKEHOLDER-OUTCOME-ANALYSIS",
+      "name": "stakeholder_outcome_analysis",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-30"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-STRATEGIC-ALIGNMENT-SCORING",
+      "name": "strategic_alignment_scoring",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-7"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-SUSTAINABILITY-INDICATORS",
+      "name": "sustainability_indicators",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-15"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-SYSTEM-DYNAMICS",
+      "name": "system_dynamics",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-15"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-SYSTEMIC-CONSEQUENCE-PROPAGATION",
+      "name": "systemic_consequence_propagation",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-27"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-THIRD-ORDER-EFFECT-ANALYSIS",
+      "name": "third_order_effect_analysis",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-27"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-TIME-SERIES-FORECASTING",
+      "name": "time_series_forecasting",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-4",
+        "AUTO-14"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-TOPOLOGICAL-SORT",
+      "name": "topological_sort",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-11"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-TRADE-OFF-ANALYSIS",
+      "name": "trade_off_analysis",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-12"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-TREND-DETECTION",
+      "name": "trend_detection",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-14"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-TRUST-GRAPH-ROUTING",
+      "name": "trust_graph_routing",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-10"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-UNCERTAINTY-AGGREGATION",
+      "name": "uncertainty_aggregation",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-16"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-UNCERTAINTY-DECOMPOSITION",
+      "name": "uncertainty_decomposition",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-26"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-UNKNOWN-DETECTION",
+      "name": "unknown_detection",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-26"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-VALUE-PROPOSITION-CONSISTENCY",
+      "name": "value_proposition_consistency",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-35"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "capability_id": "ALG-VERIFICATION-CHAIN-VALIDATION",
+      "name": "verification_chain_validation",
+      "capability_type": "ALGORITHM",
+      "version": "1.0.0",
+      "lifecycle_state": "PROPOSED",
+      "implementation_status": "NOT_VERIFIED",
+      "consumers": [
+        "AUTO-17"
+      ],
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    }
   ]
 }
