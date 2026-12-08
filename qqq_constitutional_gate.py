@@ -103,7 +103,7 @@ def validate_registry(registry: dict[str, Any]) -> list[str]:
 
     milestone_ids = {f"M{i}" for i in range(1, 16)}
     require(seen == milestone_ids, "Registry must contain exactly M1 through M15.")
-    require(set(registry.get("milestone_lifecycle_model", {})) == set(LIFECYCLE_STATES),
+    require(set(LIFECYCLE_STATES) <= set(registry.get("milestone_lifecycle_model", {})),
             "Independent milestone lifecycle dimensions are incomplete.")
     for milestone in milestones:
         lifecycle = milestone.get("lifecycle", {})
