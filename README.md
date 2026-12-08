@@ -61,6 +61,15 @@ npm test
 - [Capability reuse and gap analysis](docs/capability-reuse-and-gap-analysis.md) — maps proposed opportunities to the 26-module catalogue and prevents unnecessary new engines.
 - [Capability reuse map](catalogues/qqq-capability-reuse-map.json) — machine-readable opportunity-to-module mapping.
 
+## Distributed resource wisdom and S03-S04 intelligence
+
+- [Distributed resource wisdom and S03-S04 architecture](docs/distributed-resource-and-s03-s04-intelligence.md) — federated node allocation, S03 global intelligence language, S04 sleep-by-default, evidence transfer and strategic wisdom.
+- [S03 signal language schema](schemas/s03-signal-language.schema.json) — typed signals, semantic kinds, relations, evidence and confidence.
+- [Distributed resource wisdom policy](policies/qqq-distributed-resource-wisdom.json) — event-driven allocation, all-to-all contract semantics, connectivity and measurement.
+- [AUTO-1 to AUTO-15 catalogue](catalogues/qqq-auto-1-to-15.json) — governed logical responsibilities, not always-on agents.
+- [S03-S04 bridge](src/s03_s04_bridge.py) and [SQLite schema](db/s03_s04_bridge_v1.sql) — local, offline, idempotent evidence transfer queue; it does not run S04.
+- [S03-S04 bridge tests](tests/test_s03_s04_bridge.py) — threshold, idempotency, conflict and semantic-preservation tests.
+
 ## Evidence and release discipline
 
 - Design is not implementation; implementation is not execution.
