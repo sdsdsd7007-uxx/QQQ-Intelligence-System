@@ -4,6 +4,12 @@ on:
     paths:
       - 'omega_api/**'
       - 'qqq_omega/**'
+      - 'catalogues/qqq-omega-x-capability-registry.json'
+      - 'docs/qqq-omega-x-*.md'
+      - 'openapi/qqq-omega-x.openapi.yaml'
+      - 'db/migrations/0003_qqq_omega_x_federated_fabrics.sql'
+      - 'alembic/versions/0003_qqq_omega_x_fabrics.py'
+      - 'tests/test_omega_x_architecture.py'
       - 'catalogues/qqq-auto-1-to-15.json'
       - 'catalogues/qqq-omega-algorithm-mesh.json'
       - 'catalogues/qqq-trust-risk-indicators.json'
@@ -19,6 +25,12 @@ on:
     paths:
       - 'omega_api/**'
       - 'qqq_omega/**'
+      - 'catalogues/qqq-omega-x-capability-registry.json'
+      - 'docs/qqq-omega-x-*.md'
+      - 'openapi/qqq-omega-x.openapi.yaml'
+      - 'db/migrations/0003_qqq_omega_x_federated_fabrics.sql'
+      - 'alembic/versions/0003_qqq_omega_x_fabrics.py'
+      - 'tests/test_omega_x_architecture.py'
       - 'catalogues/qqq-auto-1-to-15.json'
       - 'catalogues/qqq-omega-algorithm-mesh.json'
       - 'catalogues/qqq-trust-risk-indicators.json'
@@ -46,4 +58,6 @@ jobs:
       - run: python -m compileall -q omega_api qqq_omega alembic
       - run: alembic upgrade head --sql > /tmp/qqq-omega-migration.sql
       - run: grep -q 'CREATE TABLE objectives' /tmp/qqq-omega-migration.sql
-      - run: python -m pytest -q tests/test_omega_api.py
+      - run: grep -q 'CREATE TABLE capability_registry' /tmp/qqq-omega-migration.sql
+      - run: grep -q 'CREATE TABLE trust_assessments' /tmp/qqq-omega-migration.sql
+      - run: python -m pytest -q tests/test_omega_api.py tests/test_omega_x_architecture.py
