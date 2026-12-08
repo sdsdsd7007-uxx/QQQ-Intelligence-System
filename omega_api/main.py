@@ -1,13 +1,12 @@
-"""QQQ Omega bounded API prototype; analysis never authorizes execution."""
+"""QQQ Omega bounded API prototype; advisory outputs never authorize execution."""
 from datetime import datetime, timedelta, timezone
-from hashlib import pbkdf2_hmac
-import base64
 import hmac
 import os
 import uuid
+from typing import Literal
 
 import jwt
-from fastapi import Depends, FastAPI, HTTPException, status
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -18,20 +17,24 @@ if not SECRET:
     SECRET = "development-only-change-me-not-for-production"
 ALGORITHM = "HS256"
 oauth2 = OAuth2PasswordBearer(tokenUrl="/token")
-app = FastAPI(title="QQQ Omega Core", version="1.1.0", description="Governed advisory prototype; execution disabled.")
+app = FastAPI(title="QQQ Omega Core", version="1.1.0",
+              description="Governed advisory prototype; execution disabled.")
 
-# Demo identities only. Replace with a trusted identity provider before deployment.
+# DEMO ONLY: replace with OIDC/OAuth2 identity provider and managed secrets.
 DEMO_USERS = {
     "analyst": {"password": "change-me-analyst", "roles": ["analyst"]},
     "reviewer": {"password": "change-me-reviewer", "roles": ["reviewer"]},
     "admin": {"password": "change-me-admin", "roles": ["admin", "analyst", "reviewer"]},
 }
+# Ephemeral prototype storage; PostgreSQL migration is supplied separately.
+STORE = {"objectives": [], "kpis": [], "evidence": [], "decisions": []}
+EVIDENCE_TYPES = {"FACT", "OBSERVATION", "INFERENCE", "HYPOTHESIS", "SCENARIO", "FORECAST"}
 
 class ObjectiveIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     name: str = Field(min_length=1, max_length=240)
     owner: str = Field(min_length=1, max_length=160)
-    status: str = "PROPOSED"
+    status: Literal["PROPOSED", "ACTIVE", "PAUSED", "CLOSED"] = "PROPOSED"
 
 class KPIIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -46,28 +49,15 @@ class EvidenceIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     objective_id: uuid.UUID | None = None
     source: str = Field(min_length=1, max_length=500)
-    evidence_type: str
+    evidence_type: Literal["FACT", "OBSERVATION", "INFERENCE", "HYPOTHESIS", "SCENARIO", "FORECAST"]
     confidence: float = Field(ge=0, le=100)
     observed_at: datetime
     content_hash: str | None = Field(default=None, pattern=r"^[a-fA-F0-9]{64}$")
 
-class KPIIn(BaseModel):
+class AnalysisIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    objective_id: uuid.UUID
-    name: str = Field(min_length=1, max_length=160)
-    formula: str = Field(min_length=1, max_length=1000)
-    target: float
-    baseline: float | None = None
-    unit: str = Field(min_length=1, max_length=40)
-
-class EvidenceIn(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    objective_id: uuid.UUID | None = None
-    source: str = Field(min_length=1, max_length=500)
-    evidence_type: str
-    confidence: float = Field(ge=0, le=100)
-    observed_at: datetime
-    content_hash: str | None = Field(default=None, pattern=r"^[a-fA-F0-9]{64}$")
+    subject: str = Field(min_length=1, max_length=500)
+    evidence_ids: list[uuid.UUID] = Field(max_length=500)
 
 class WisdomIn(BaseModel):
     evidence: float = Field(ge=0, le=100)
@@ -83,16 +73,26 @@ class ReviewIn(BaseModel):
     evidence_score: float = Field(ge=0, le=100)
     critical_hazard: bool = False
 
-def issue_token(username: str, roles: list[str]) -> str:
+class DecisionIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    objective_id: uuid.UUID
+    rationale: str = Field(min_length=1, max_length=4000)
+
+def issue_token(username: str, roles: list[str], tenant_id: str = "demo-tenant") -> str:
     now = datetime.now(timezone.utc)
-    return jwt.encode({"sub": username, "roles": roles, "iat": now, "exp": now + timedelta(minutes=20)}, SECRET, algorithm=ALGORITHM)
+    claims = {"sub": username, "roles": roles, "tenant_id": tenant_id,
+              "iat": now, "exp": now + timedelta(minutes=20)}
+    return jwt.encode(claims, SECRET, algorithm=ALGORITHM)
 
 def current_principal(token: str = Depends(oauth2)) -> dict:
     try:
-        payload = jwt.decode(token, SECRET, algorithms=[ALGORITHM], options={"require": ["sub", "exp", "iat"]})
-        return {"sub": payload["sub"], "roles": payload.get("roles", []), "tenant_id": payload.get("tenant_id")}
+        payload = jwt.decode(token, SECRET, algorithms=[ALGORITHM],
+                             options={"require": ["sub", "exp", "iat", "tenant_id"]})
+        return {"sub": payload["sub"], "roles": payload.get("roles", []),
+                "tenant_id": payload["tenant_id"]}
     except jwt.PyJWTError:
-        raise HTTPException(status_code=401, detail="Invalid or expired bearer token", headers={"WWW-Authenticate": "Bearer"})
+        raise HTTPException(status_code=401, detail="Invalid or expired bearer token",
+                            headers={"WWW-Authenticate": "Bearer"})
 
 def require_roles(*roles: str):
     def guard(principal: dict = Depends(current_principal)):
@@ -101,45 +101,83 @@ def require_roles(*roles: str):
         return principal
     return guard
 
+def objective_in_tenant(objective_id: str, tenant_id: str) -> bool:
+    return any(row["objective_id"] == objective_id and row["tenant_id"] == tenant_id
+               for row in STORE["objectives"])
+
 @app.post("/token")
 def token(form_data: OAuth2PasswordRequestForm = Depends()):
-    username, password = form_data.username, form_data.password
-    user = DEMO_USERS.get(username)
-    if not user or not hmac.compare_digest(user["password"], password):
+    user = DEMO_USERS.get(form_data.username)
+    if not user or not hmac.compare_digest(user["password"], form_data.password):
         raise HTTPException(status_code=401, detail="Invalid credentials")
-    return {"access_token": issue_token(username, user["roles"]), "token_type": "bearer", "expires_in": 1200}
+    return {"access_token": issue_token(form_data.username, user["roles"]),
+            "token_type": "bearer", "expires_in": 1200}
 
 @app.get("/health")
 def health():
     return {"system": "QQQ Omega", "status": "prototype", "execution_enabled": False}
 
+@app.get("/objectives")
+def list_objectives(principal: dict = Depends(current_principal)):
+    return [row for row in STORE["objectives"] if row["tenant_id"] == principal["tenant_id"]]
+
 @app.post("/objectives", status_code=201)
 def create_objective(data: ObjectiveIn, principal: dict = Depends(require_roles("analyst", "admin"))):
-    return {"objective_id": str(uuid.uuid4()), **data.model_dump(), "owner_principal": principal["sub"], "created_at": datetime.now(timezone.utc).isoformat()}
+    row = {"objective_id": str(uuid.uuid4()), **data.model_dump(),
+           "owner_principal": principal["sub"], "tenant_id": principal["tenant_id"],
+           "created_at": datetime.now(timezone.utc).isoformat()}
+    STORE["objectives"].append(row)
+    return row
+
+@app.get("/kpis")
+def list_kpis(principal: dict = Depends(current_principal)):
+    return [row for row in STORE["kpis"] if row["tenant_id"] == principal["tenant_id"]]
+
+@app.post("/kpis", status_code=201)
+def create_kpi(data: KPIIn, principal: dict = Depends(require_roles("analyst", "admin"))):
+    objective_id = str(data.objective_id)
+    if not objective_in_tenant(objective_id, principal["tenant_id"]):
+        raise HTTPException(status_code=404, detail="Objective not found in tenant scope")
+    row = {"kpi_id": str(uuid.uuid4()), **data.model_dump(mode="json"),
+           "tenant_id": principal["tenant_id"], "created_at": datetime.now(timezone.utc).isoformat()}
+    STORE["kpis"].append(row)
+    return row
+
+@app.post("/evidence", status_code=201)
+def register_evidence(data: EvidenceIn, principal: dict = Depends(require_roles("analyst", "reviewer", "admin"))):
+    objective_id = str(data.objective_id) if data.objective_id else None
+    if objective_id and not objective_in_tenant(objective_id, principal["tenant_id"]):
+        raise HTTPException(status_code=404, detail="Objective not found in tenant scope")
+    row = {"evidence_id": str(uuid.uuid4()), **data.model_dump(mode="json"),
+           "tenant_id": principal["tenant_id"], "recorded_at": datetime.now(timezone.utc).isoformat()}
+    STORE["evidence"].append(row)
+    return row
 
 @app.post("/systems/analyze")
-def systems_analyze(payload: dict, principal: dict = Depends(current_principal)):
-    return {"system_health": None, "critical_dependencies": [], "bottlenecks": [], "leverage_points": [], "advisory_only": True, "evidence_ids_received": len(payload.get("evidence_ids", []))}
+def systems_analyze(payload: AnalysisIn, principal: dict = Depends(current_principal)):
+    return {"system_health": None, "critical_dependencies": [], "bottlenecks": [],
+            "leverage_points": [], "advisory_only": True,
+            "evidence_ids_received": len(payload.evidence_ids)}
 
 @app.post("/contradictions/detect")
-def contradictions(payload: dict, principal: dict = Depends(current_principal)):
+def contradictions(payload: AnalysisIn, principal: dict = Depends(current_principal)):
     return {"severity": "UNKNOWN", "contradictions": [], "advisory_only": True}
 
 @app.post("/value/evaluate")
-def value(payload: dict, principal: dict = Depends(current_principal)):
+def value(payload: AnalysisIn, principal: dict = Depends(current_principal)):
     return {"value_score": None, "confidence": 0, "advisory_only": True}
 
 @app.post("/foresight/scenarios")
-def scenarios(payload: dict, principal: dict = Depends(current_principal)):
+def scenarios(payload: AnalysisIn, principal: dict = Depends(current_principal)):
     return {"possible": [], "probable": [], "preferred": [], "advisory_only": True}
 
 @app.post("/civilization/evaluate")
-def civilization(payload: dict, principal: dict = Depends(current_principal)):
+def civilization(payload: AnalysisIn, principal: dict = Depends(current_principal)):
     return {"resilience": None, "knowledge": None, "advisory_only": True}
 
 @app.post("/wisdom/evaluate")
 def wisdom(data: WisdomIn, principal: dict = Depends(current_principal)):
-    # Weighted score is advisory only. Critical hazards and hard safety thresholds are separate gates.
+    # A weighted score is advisory. Hard safety gates are non-compensable.
     weighted = (data.evidence * .20 + data.confidence * .15 + data.value * .15 +
                 data.safety * .20 + data.governance * .15 + (100-data.risk) * .10 +
                 (100-data.bias) * .05)
@@ -151,7 +189,8 @@ def wisdom(data: WisdomIn, principal: dict = Depends(current_principal)):
         gate, recommendation = "HOLD", "ASK"
     else:
         gate, recommendation = "PASS", "CONSIDER"
-    return {"score": round(weighted, 2), "safety_gate": gate, "recommendation": recommendation, "execution_authorized": False}
+    return {"score": round(weighted, 2), "safety_gate": gate,
+            "recommendation": recommendation, "execution_authorized": False}
 
 @app.post("/governance/review")
 def governance_review(data: ReviewIn, principal: dict = Depends(require_roles("reviewer", "admin"))):
@@ -167,5 +206,11 @@ def governance_review(data: ReviewIn, principal: dict = Depends(require_roles("r
     return {"outcome": outcome, "execution_authorized": False, "reasons": reasons}
 
 @app.post("/decisions", status_code=201)
-def propose_decision(data: dict, principal: dict = Depends(require_roles("analyst", "reviewer", "admin"))):
-    return {"decision_id": str(uuid.uuid4()), "status": "HOLD", "execution_authorized": False, "rationale": data.get("rationale", "")}
+def propose_decision(data: DecisionIn, principal: dict = Depends(require_roles("analyst", "reviewer", "admin"))):
+    objective_id = str(data.objective_id)
+    if not objective_in_tenant(objective_id, principal["tenant_id"]):
+        raise HTTPException(status_code=404, detail="Objective not found in tenant scope")
+    row = {"decision_id": str(uuid.uuid4()), "objective_id": objective_id,
+           "rationale": data.rationale, "status": "HOLD", "execution_authorized": False}
+    STORE["decisions"].append(row)
+    return row
