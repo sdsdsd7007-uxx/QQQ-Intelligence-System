@@ -20,7 +20,8 @@ def test_canonical_capability_registry_covers_1_to_40_without_inventing_reserved
     assert all(item["execution_authority"] is False for item in engines)
     assert all(item["default_state"] == "SLEEP" for item in engines)
     assert all(item["activation"] == "EVENT_DRIVEN" for item in engines)
-    assert all(item["shared_rec"] is True for item in engines)
+    assert all(item["shared_rec"] is True for item in engines if item["status"] != "RESERVED_NOT_DEFINED")
+    assert all(item["shared_rec"] is False for item in engines if item["status"] == "RESERVED_NOT_DEFINED")
 
 
 def test_omega_fabrics_are_shared_capabilities_not_duplicate_platforms():
@@ -138,3 +139,16 @@ def test_execution_architecture_preserves_separation_of_authority_and_wisdom():
         "No Intelligence Approves Its Own Authority"
     ]:
         assert phrase in doc
+
+
+def test_algorithm_definitions_are_deduplicated_and_have_explicit_consumers():
+    registry = read_json("catalogues/qqq-omega-x-capability-registry.json")
+    definitions = registry["algorithm_definitions"]
+    ids = [item["capability_id"] for item in definitions]
+    assert len(ids) == len(set(ids))
+    assert len(registry["algorithm_capabilities"]) == 34
+    assert all(item["execution_authority"] is False for item in definitions)
+    assert all(item["lifecycle_state"] == "PROPOSED" for item in definitions)
+    assert all(item["consumers"] for item in definitions)
+    reserved_ids = {"AUTO-21", "AUTO-22", "AUTO-23", "AUTO-24", "AUTO-25", "AUTO-40"}
+    assert not reserved_ids.intersection({x["consumer_engine_id"] for x in registry["algorithm_capabilities"]})
