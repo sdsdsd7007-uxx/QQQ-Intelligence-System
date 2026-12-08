@@ -120,6 +120,7 @@ CREATE TABLE audit_events (
 CREATE INDEX audit_events_tenant_time_idx ON audit_events(tenant_id, occurred_at DESC);
 
 -- Tenant isolation is a second line of defense; applications must set this per transaction.
+-- wisdom_rules is a global, centrally governed policy catalogue with no tenant_id; its write access is restricted by database grants, not tenant RLS.
 ALTER TABLE objectives ENABLE ROW LEVEL SECURITY;
 ALTER TABLE kpis ENABLE ROW LEVEL SECURITY;
 ALTER TABLE evidence ENABLE ROW LEVEL SECURITY;
@@ -127,7 +128,6 @@ ALTER TABLE decisions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE contradictions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE scenarios ENABLE ROW LEVEL SECURITY;
 ALTER TABLE governance_reviews ENABLE ROW LEVEL SECURITY;
-ALTER TABLE wisdom_rules ENABLE ROW LEVEL SECURITY;
 ALTER TABLE audit_events ENABLE ROW LEVEL SECURITY;
 
 CREATE POLICY objectives_tenant_isolation ON objectives USING (tenant_id = nullif(current_setting('app.tenant_id', true), '')::uuid) WITH CHECK (tenant_id = nullif(current_setting('app.tenant_id', true), '')::uuid);
@@ -137,5 +137,4 @@ CREATE POLICY decisions_tenant_isolation ON decisions USING (tenant_id = nullif(
 CREATE POLICY contradictions_tenant_isolation ON contradictions USING (tenant_id = nullif(current_setting('app.tenant_id', true), '')::uuid) WITH CHECK (tenant_id = nullif(current_setting('app.tenant_id', true), '')::uuid);
 CREATE POLICY scenarios_tenant_isolation ON scenarios USING (tenant_id = nullif(current_setting('app.tenant_id', true), '')::uuid) WITH CHECK (tenant_id = nullif(current_setting('app.tenant_id', true), '')::uuid);
 CREATE POLICY governance_reviews_tenant_isolation ON governance_reviews USING (tenant_id = nullif(current_setting('app.tenant_id', true), '')::uuid) WITH CHECK (tenant_id = nullif(current_setting('app.tenant_id', true), '')::uuid);
-CREATE POLICY wisdom_rules_tenant_isolation ON wisdom_rules USING (tenant_id = nullif(current_setting('app.tenant_id', true), '')::uuid) WITH CHECK (tenant_id = nullif(current_setting('app.tenant_id', true), '')::uuid);
 CREATE POLICY audit_events_tenant_isolation ON audit_events USING (tenant_id = nullif(current_setting('app.tenant_id', true), '')::uuid) WITH CHECK (tenant_id = nullif(current_setting('app.tenant_id', true), '')::uuid);
