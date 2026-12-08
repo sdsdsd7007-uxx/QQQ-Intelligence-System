@@ -11,7 +11,7 @@ branch_labels = None
 depends_on = None
 
 def upgrade():
-    sql = Path("db/migrations/0001_qqq_omega_core.sql").read_text(encoding="utf-8")
+    sql = Path(__file__).resolve().parents[2] / "db" / "migrations" / "0001_qqq_omega_core.sql".read_text(encoding="utf-8")
     op.execute(sql)
 
 def downgrade():
