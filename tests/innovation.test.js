@@ -47,3 +47,30 @@ test('research plan distinguishes recommendations from active integrations and d
   assert.match(research, /does not prove live Gemini, Google Cloud, MCP, A2A/i);
   assert.match(research, /No service has been deployed/i);
 });
+const schema = JSON.parse(fs.readFileSync(path.join(root, 'schemas/innovation-backlog.schema.json'), 'utf8'));
+
+test('innovation scoring weights total exactly 100 and stay within bounds', () => {
+  const values = Object.values(backlog.scoring_weights);
+  assert.equal(values.reduce((sum, value) => sum + value, 0), 100);
+  assert.ok(values.every(value => Number.isInteger(value) && value >= 0 && value <= 100));
+});
+
+test('innovation schema closes unknown fields and preserves non-production hard stops', () => {
+  assert.equal(schema.$schema, 'https://json-schema.org/draft/2020-12/schema');
+  assert.equal(schema.properties.registry_id.const, 'QQQ-INNOVATION-BACKLOG');
+  assert.equal(schema.properties.governance.properties.external_spend_usd.const, 0);
+  assert.equal(schema.properties.governance.properties.background_jobs_enabled.const, false);
+  assert.equal(schema.properties.governance.properties.production_release.const, 'HOLD');
+  assert.equal(schema.properties.governance.properties.self_approval.const, false);
+  assert.equal(schema.additionalProperties, false);
+  assert.equal(schema.properties.opportunities.items.additionalProperties, false);
+});
+
+test('opportunity priorities and owner domains use the controlled vocabulary', () => {
+  const priorities = new Set(['P0', 'P1', 'P2', 'P3']);
+  const domains = new Set(['Q', 'Z', 'QZ', 'QQQ', 'SIN', 'SAADA']);
+  for (const item of backlog.opportunities) {
+    assert.ok(priorities.has(item.priority), item.id + ' priority');
+    assert.ok(domains.has(item.owner_domain), item.id + ' owner domain');
+  }
+});
