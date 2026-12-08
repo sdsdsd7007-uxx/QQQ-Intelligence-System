@@ -5,6 +5,7 @@ on:
       - 'omega_api/**'
       - 'qqq_omega/**'
       - 'catalogues/qqq-omega-x-capability-registry.json'
+      - 'catalogues/qqq-omega-x-kpi-registry.json'
       - 'docs/qqq-omega-x-*.md'
       - 'openapi/qqq-omega-x.openapi.yaml'
       - 'db/migrations/0003_qqq_omega_x_federated_fabrics.sql'
