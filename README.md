@@ -53,6 +53,8 @@ npm test
 - [Continuous exploration and innovation plan](docs/continuous-exploration-and-innovation-plan.md) — evidence-led discovery, technology and social-impact research, standards evaluation, partnership due diligence, triage and gated roadmap.
 - [QQQ innovation backlog](catalogues/qqq-innovation-backlog.json) — 20 prioritized opportunities with dependencies, acceptance criteria and governance constraints.
 - [Innovation portfolio engine](src/innovation-portfolio-engine.js) and [engine tests](tests/innovation-portfolio-engine.test.js) — deterministic weighted scoring, fail-closed hard gates, catalogue validation and module-alignment checks.
+- [Technology and standards radar](catalogues/qqq-technology-standards-radar.json) — 12 tracked protocols, projects and engineering practices with source links, fit, risks and adoption dispositions.
+- [Technology radar tests](tests/technology-radar.test.js) and [workflow security tests](tests/workflow-security.test.js) — validate source linkage, governance invariants, pinned actions and minimal workflow permissions.
 - [Capability coverage map](catalogues/qqq-capability-coverage.json) and [coverage review](docs/qqq-capability-coverage-review.md) — static crosswalk identifying mapped, partial and missing capabilities.
 - [Innovation backlog schema](schemas/innovation-backlog.schema.json) — machine-readable validation contract for scoring, ownership, opportunity records and fail-closed governance.
 - [Innovation portfolio engine specification](docs/innovation-portfolio-engine.md) — function contracts, decision bands and sandbox-only safety boundaries.
