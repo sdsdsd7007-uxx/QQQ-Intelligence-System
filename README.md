@@ -106,3 +106,17 @@ The API currently uses ephemeral in-memory storage and demonstration identities;
 API routes: `POST /algorithm-mesh/dispatch`, `GET /algorithm-mesh/engines`, `POST /recommendations/evaluate`, and `GET /trust-risk/indicators`.
 
 The selector is a prototype, not a production algorithm runtime. Listed algorithms are capabilities to be implemented behind separately tested adapters. API persistence remains in-memory until PostgreSQL integration is completed. Execution authorization remains false and Production HOLD.
+
+
+## QQQ OMEGA-X — Federated Governance, Wisdom and Stewardship
+
+- [OMEGA-X execution architecture](docs/qqq-omega-x-execution-architecture.md) — unified Q/Z/QZ/QQQ/HPIT/MASIA/S03/S04/AUTO/OMEGA boundaries, federated hierarchy, reasoning and pre-execution assurance.
+- [OMEGA-X comprehensive roadmap](docs/qqq-omega-x-roadmap.md) — P0-P5 gated delivery sequence, dependencies, workstream ownership and acceptance evidence.
+- [OMEGA-X technical specification](docs/qqq-omega-x-technical-spec.md) — identity and authorization protocol, relational model, RLS caveats, event envelope, runtime, APIs, test strategy and release controls.
+- [OMEGA-X capability registry](catalogues/qqq-omega-x-capability-registry.json) — OMEGA-Δ/Σ/Ω/Λ/Ψ/Φ/Ξ/∞, AUTO-1..AUTO-40, shared cognitive services and deduplicated algorithm definitions. AUTO-21..25 and AUTO-40 are reserved, not defined or routable.
+- [OMEGA-X KPI registry](catalogues/qqq-omega-x-kpi-registry.json) — intelligence calibration, causal validity, unknown detection, independence, reality verification, outcomes, long-horizon benefit and cost metrics. Numeric targets are not set before baselines.
+- [OMEGA-X OpenAPI 3.1 contract](openapi/qqq-omega-x.openapi.yaml) — federation, identity context, hierarchy, capability registry, evidence, intelligence, trust, reality, memory, governance, decision assurance and event envelope.
+- [OMEGA-X PostgreSQL migration 0003](db/migrations/0003_qqq_omega_x_federated_fabrics.sql) and [Alembic revision](alembic/versions/0003_qqq_omega_x_fabrics.py) — federated identity, membership, hierarchy, capability, evidence, trust, reality, memory and cross-border review tables.
+- [OMEGA-X pytest governance tests](tests/test_omega_x_architecture.py) — catalogue, OpenAPI, hierarchy, policy, RLS and migration-contract checks.
+
+The OMEGA-X documents and database/API contracts are an architectural and engineering baseline, not proof of production deployment. PostgreSQL migration 0003 still requires live database execution, RLS validation with non-owner roles, country/jurisdiction backfill and independent review. Production remains HOLD.
