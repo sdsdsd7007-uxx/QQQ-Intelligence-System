@@ -54,7 +54,9 @@ def test_expired_or_invalid_token_rejected():
 def test_openapi_contract_is_valid_yaml_and_declares_auth():
     import yaml
     from pathlib import Path
+    from openapi_spec_validator import validate_spec
     spec = yaml.safe_load(Path("openapi/qqq-omega.openapi.yaml").read_text(encoding="utf-8"))
+    validate_spec(spec)
     assert spec["openapi"] == "3.1.0"
     assert "/token" in spec["paths"]
     assert "bearerAuth" in spec["components"]["securitySchemes"]
