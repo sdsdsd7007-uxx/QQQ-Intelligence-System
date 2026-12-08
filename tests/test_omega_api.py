@@ -120,7 +120,7 @@ def test_alembic_migration_is_registered():
 def test_algorithm_mesh_registers_all_fifteen_auto_engines():
     from qqq_omega.algorithm_mesh import ENGINE_ALGORITHMS, REC_CAPABILITIES
     assert set(ENGINE_ALGORITHMS) == {f"AUTO-{i}" for i in range(1, 16)}
-    assert "recommendation_ranking" in REC_CAPABILITIES
+    assert "improvement_recommendation" in REC_CAPABILITIES
 
 def test_event_dispatch_selects_only_relevant_algorithms_and_returns_to_sleep():
     from qqq_omega.algorithm_mesh import dispatch_event
