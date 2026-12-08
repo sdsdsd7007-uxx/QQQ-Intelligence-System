@@ -42,6 +42,7 @@ CREATE TABLE jurisdictions (
   policy_status text NOT NULL DEFAULT 'UNCONFIGURED'
     CHECK (policy_status IN ('UNCONFIGURED','DRAFT','REVIEW_REQUIRED','APPROVED','ACTIVE','SUSPENDED')),
   policy_version integer NOT NULL DEFAULT 1 CHECK (policy_version > 0),
+  legal_review_evidence_ref text,
   UNIQUE (country_code, jurisdiction_key),
   UNIQUE (jurisdiction_id, country_code)
 );
@@ -64,6 +65,27 @@ CREATE TABLE principals (
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now()
 );
+
+ALTER TABLE countries ADD COLUMN legal_reviewed_by uuid REFERENCES principals(principal_id) ON DELETE RESTRICT;
+ALTER TABLE jurisdictions ADD COLUMN legal_reviewed_by uuid REFERENCES principals(principal_id) ON DELETE RESTRICT;
+ALTER TABLE countries ADD CONSTRAINT countries_legal_activation_requires_review
+  CHECK (legal_profile_status NOT IN ('APPROVED','ACTIVE') OR (legal_review_evidence_ref IS NOT NULL AND legal_reviewed_by IS NOT NULL));
+ALTER TABLE jurisdictions ADD CONSTRAINT jurisdictions_legal_activation_requires_review
+  CHECK (policy_status NOT IN ('APPROVED','ACTIVE') OR (legal_review_evidence_ref IS NOT NULL AND legal_reviewed_by IS NOT NULL));
+
+CREATE OR REPLACE FUNCTION qqq_require_country_scope_for_new_tenants() RETURNS trigger LANGUAGE plpgsql AS $
+BEGIN
+  IF TG_OP = 'INSERT' AND (NEW.country_code IS NULL OR NEW.jurisdiction_id IS NULL) THEN
+    RAISE EXCEPTION 'New tenants require an explicit country and jurisdiction';
+  END IF;
+  IF TG_OP = 'UPDATE' AND OLD.country_code IS NOT NULL AND (NEW.country_code IS NULL OR NEW.jurisdiction_id IS NULL) THEN
+    RAISE EXCEPTION 'Tenant country/jurisdiction scope cannot be cleared';
+  END IF;
+  RETURN NEW;
+END $;
+CREATE TRIGGER tenants_require_geographic_scope
+  BEFORE INSERT OR UPDATE OF country_code, jurisdiction_id ON tenants
+  FOR EACH ROW EXECUTE FUNCTION qqq_require_country_scope_for_new_tenants();
 
 CREATE TABLE external_identity_links (
   identity_link_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -166,10 +188,14 @@ CREATE TABLE hierarchy_nodes (
   version integer NOT NULL DEFAULT 1 CHECK (version > 0),
   created_at timestamptz NOT NULL DEFAULT now(),
   UNIQUE (node_type, node_key, tenant_id),
+  UNIQUE (tenant_id, node_id),
   CHECK (parent_node_id IS NULL OR parent_node_id <> node_id),
+  CHECK (node_type <> 'FEDERATION' OR federation_id IS NOT NULL),
+  CHECK (node_type <> 'REGION' OR region_id IS NOT NULL),
   CHECK (node_type <> 'COUNTRY' OR country_code IS NOT NULL),
   CHECK (node_type <> 'JURISDICTION' OR jurisdiction_id IS NOT NULL),
-  CHECK (node_type <> 'TENANT' OR tenant_id IS NOT NULL)
+  CHECK (node_type <> 'TENANT' OR (tenant_id IS NOT NULL AND country_code IS NOT NULL AND jurisdiction_id IS NOT NULL)),
+  CHECK (node_type NOT IN ('PORTFOLIO','PROJECT','DOMAIN','WORKSTREAM','SUBPROJECT','COMPONENT','WORK_ITEM') OR tenant_id IS NOT NULL)
 );
 CREATE INDEX hierarchy_nodes_parent_idx ON hierarchy_nodes(parent_node_id);
 CREATE INDEX hierarchy_nodes_tenant_type_idx ON hierarchy_nodes(tenant_id, node_type);
@@ -191,6 +217,54 @@ END $$;
 CREATE TRIGGER hierarchy_nodes_no_cycle
   BEFORE INSERT OR UPDATE OF parent_node_id ON hierarchy_nodes
   FOR EACH ROW EXECUTE FUNCTION qqq_prevent_hierarchy_cycle();
+
+CREATE OR REPLACE FUNCTION qqq_validate_hierarchy_parent() RETURNS trigger LANGUAGE plpgsql AS $
+DECLARE p hierarchy_nodes%ROWTYPE;
+DECLARE expected_parent text;
+BEGIN
+  IF NEW.node_type = 'PLANET' THEN
+    IF NEW.parent_node_id IS NOT NULL THEN RAISE EXCEPTION 'PLANET is the hierarchy root'; END IF;
+    RETURN NEW;
+  END IF;
+  IF NEW.parent_node_id IS NULL THEN RAISE EXCEPTION 'Non-root hierarchy nodes require a parent'; END IF;
+  SELECT * INTO p FROM hierarchy_nodes WHERE node_id = NEW.parent_node_id;
+  IF NOT FOUND THEN RAISE EXCEPTION 'Hierarchy parent not found'; END IF;
+  expected_parent := CASE NEW.node_type
+    WHEN 'FEDERATION' THEN 'PLANET'
+    WHEN 'REGION' THEN 'FEDERATION'
+    WHEN 'COUNTRY' THEN 'REGION'
+    WHEN 'JURISDICTION' THEN 'COUNTRY'
+    WHEN 'TENANT' THEN 'JURISDICTION'
+    WHEN 'PORTFOLIO' THEN 'TENANT'
+    WHEN 'PROJECT' THEN 'PORTFOLIO'
+    WHEN 'DOMAIN' THEN 'PROJECT'
+    WHEN 'WORKSTREAM' THEN 'DOMAIN'
+    WHEN 'SUBPROJECT' THEN 'WORKSTREAM'
+    WHEN 'COMPONENT' THEN 'SUBPROJECT'
+    WHEN 'WORK_ITEM' THEN 'COMPONENT'
+    ELSE NULL
+  END;
+  IF p.node_type IS DISTINCT FROM expected_parent THEN
+    RAISE EXCEPTION 'Invalid hierarchy parent type for %: expected %', NEW.node_type, expected_parent;
+  END IF;
+  IF p.tenant_id IS NOT NULL AND NEW.tenant_id IS DISTINCT FROM p.tenant_id THEN
+    RAISE EXCEPTION 'Tenant scope cannot escape its hierarchy parent';
+  END IF;
+  IF p.country_code IS NOT NULL AND NEW.country_code IS DISTINCT FROM p.country_code THEN
+    RAISE EXCEPTION 'Country scope cannot escape its hierarchy parent';
+  END IF;
+  IF p.jurisdiction_id IS NOT NULL AND NEW.jurisdiction_id IS DISTINCT FROM p.jurisdiction_id THEN
+    RAISE EXCEPTION 'Jurisdiction scope cannot escape its hierarchy parent';
+  END IF;
+  IF p.federation_id IS NOT NULL AND NEW.federation_id IS DISTINCT FROM p.federation_id THEN
+    RAISE EXCEPTION 'Federation scope cannot escape its hierarchy parent';
+  END IF;
+  RETURN NEW;
+END $;
+CREATE TRIGGER hierarchy_nodes_parent_scope
+  BEFORE INSERT OR UPDATE OF parent_node_id, node_type, federation_id, country_code, jurisdiction_id, tenant_id
+  ON hierarchy_nodes
+  FOR EACH ROW EXECUTE FUNCTION qqq_validate_hierarchy_parent();
 
 CREATE TABLE authorization_grants (
   grant_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -224,7 +298,7 @@ CREATE TABLE approval_grants (
   resource_type text NOT NULL,
   resource_id uuid NOT NULL,
   purpose text NOT NULL,
-  scope_node_id uuid NOT NULL REFERENCES hierarchy_nodes(node_id) ON DELETE RESTRICT,
+  scope_node_id uuid NOT NULL,
   valid_from timestamptz NOT NULL,
   valid_to timestamptz NOT NULL,
   single_use boolean NOT NULL DEFAULT true,
@@ -233,7 +307,8 @@ CREATE TABLE approval_grants (
   created_at timestamptz NOT NULL DEFAULT now(),
   CHECK (subject_principal_id <> approver_principal_id),
   CHECK (valid_to > valid_from),
-  CHECK (used_at IS NULL OR single_use)
+  CHECK (used_at IS NULL OR single_use),
+  FOREIGN KEY (tenant_id, scope_node_id) REFERENCES hierarchy_nodes(tenant_id, node_id) ON DELETE RESTRICT
 );
 
 CREATE TABLE capability_registry (
@@ -467,6 +542,7 @@ CREATE TABLE cross_border_transfer_reviews (
   evidence_refs uuid[] NOT NULL DEFAULT '{}',
   created_at timestamptz NOT NULL DEFAULT now(),
   CHECK (source_country <> destination_country),
+  FOREIGN KEY (tenant_id, source_country) REFERENCES tenants(tenant_id, country_code) ON DELETE RESTRICT,
   CHECK (approved_by IS NULL OR approved_by <> requested_by),
   CHECK (status <> 'APPROVED' OR (approved_by IS NOT NULL AND legal_basis_ref IS NOT NULL AND valid_to IS NOT NULL))
 );
@@ -491,6 +567,8 @@ CREATE TABLE intelligence_event_inbox (
 CREATE INDEX intelligence_event_queue_idx ON intelligence_event_inbox(tenant_id, status, not_before);
 
 -- Tenant-scoped tables use transaction-local context set only by the trusted application service.
+-- Custom PostgreSQL GUCs are not cryptographic claims: the app role must not expose direct SQL to untrusted clients.
+-- High-assurance deployments should use a signed, short-lived context assertion verified by a restricted DB function.
 CREATE OR REPLACE FUNCTION qqq_current_tenant_id() RETURNS uuid
 LANGUAGE sql STABLE AS $$
   SELECT nullif(current_setting('app.tenant_id', true), '')::uuid
