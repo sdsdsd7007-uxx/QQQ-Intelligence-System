@@ -17,9 +17,21 @@ function isRecord(value) {
   return !!value && typeof value === 'object' && !Array.isArray(value);
 }
 
+function hasOnlyKeys(value, allowed) {
+  return Object.keys(value).every(key => allowed.includes(key));
+}
+
+function isIsoDate(value) {
+  if (typeof value !== 'string' || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return false;
+  const parsed = new Date(value + 'T00:00:00.000Z');
+  return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+}
+
 function validateBacklog(backlog) {
   const errors = [];
   if (!isRecord(backlog)) return { valid: false, errors: ['Backlog must be an object.'] };
+  const rootKeys = ['registry_id', 'version', 'status', 'as_of', 'scoring_model', 'scoring_weights', 'decision_states', 'hard_gates', 'opportunities', 'governance'];
+  if (!hasOnlyKeys(backlog, rootKeys)) errors.push('Backlog contains unsupported root properties.');
   if (backlog.registry_id !== 'QQQ-INNOVATION-BACKLOG') errors.push('registry_id is not canonical.');
   if (!/^\d+\.\d+\.\d+$/.test(backlog.version || '')) errors.push('version must be semantic versioning.');
   if (!['PROPOSED_RESEARCH_PORTFOLIO', 'ACTIVE_RESEARCH_PORTFOLIO'].includes(backlog.status)) errors.push('status is invalid.');
@@ -36,13 +48,14 @@ function validateBacklog(backlog) {
     const total = REQUIRED_WEIGHTS.reduce((sum, key) => sum + (Number.isInteger(backlog.scoring_weights[key]) ? backlog.scoring_weights[key] : 0), 0);
     if (total !== 100) errors.push('Scoring weights must total 100; found ' + total + '.');
   }
-  if (!Array.isArray(backlog.decision_states) || !backlog.decision_states.length || new Set(backlog.decision_states).size !== backlog.decision_states.length) errors.push('decision_states must be a non-empty unique array.');
-  if (!Array.isArray(backlog.hard_gates) || !backlog.hard_gates.length || new Set(backlog.hard_gates).size !== backlog.hard_gates.length) errors.push('hard_gates must be a non-empty unique array.');
+  if (!Array.isArray(backlog.decision_states) || !backlog.decision_states.length || backlog.decision_states.some(x => typeof x !== 'string' || !x.trim()) || new Set(backlog.decision_states).size !== backlog.decision_states.length) errors.push('decision_states must be a non-empty unique array.');
+  if (!Array.isArray(backlog.hard_gates) || !backlog.hard_gates.length || backlog.hard_gates.some(x => typeof x !== 'string' || !x.trim()) || new Set(backlog.hard_gates).size !== backlog.hard_gates.length) errors.push('hard_gates must be a non-empty unique array.');
   if (!Array.isArray(backlog.opportunities) || !backlog.opportunities.length) errors.push('opportunities must be a non-empty array.');
   else {
     const ids = new Set();
     for (const item of backlog.opportunities) {
       if (!isRecord(item)) { errors.push('Every opportunity must be an object.'); continue; }
+      if (!hasOnlyKeys(item, ['id', 'name', 'category', 'priority', 'owner_domain', 'status', 'rationale', 'dependencies', 'acceptance'])) errors.push('Unsupported properties for ' + String(item.id));
       if (!/^OPP-\d{3,}$/.test(item.id || '')) errors.push('Invalid opportunity ID: ' + String(item.id));
       if (ids.has(item.id)) errors.push('Duplicate opportunity ID: ' + item.id);
       ids.add(item.id);
