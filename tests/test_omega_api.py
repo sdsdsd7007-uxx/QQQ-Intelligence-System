@@ -50,3 +50,20 @@ def test_wisdom_never_authorizes_execution_and_holds_low_safety():
 def test_expired_or_invalid_token_rejected():
     response = client.get("/systems/analyze", headers={"Authorization":"Bearer invalid"})
     assert response.status_code == 401
+
+def test_openapi_contract_is_valid_yaml_and_declares_auth():
+    import yaml
+    from pathlib import Path
+    spec = yaml.safe_load(Path("openapi/qqq-omega.openapi.yaml").read_text(encoding="utf-8"))
+    assert spec["openapi"] == "3.1.0"
+    assert "/token" in spec["paths"]
+    assert "bearerAuth" in spec["components"]["securitySchemes"]
+    assert "/wisdom/evaluate" in spec["paths"]
+    assert spec["paths"]["/governance/review"]["post"]["x-required-roles"] == ["reviewer", "admin"]
+
+def test_database_contract_has_tenant_rls_and_non_execution_constraint():
+    from pathlib import Path
+    sql = Path("db/migrations/0001_qqq_omega_core.sql").read_text(encoding="utf-8")
+    assert "ENABLE ROW LEVEL SECURITY" in sql
+    assert "CHECK (execution_authorized = false)" in sql
+    assert "FOREIGN KEY (tenant_id, objective_id)" in sql
