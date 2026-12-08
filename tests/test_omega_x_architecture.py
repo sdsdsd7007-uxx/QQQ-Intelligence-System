@@ -169,3 +169,12 @@ def test_technical_spec_contains_live_database_and_signed_context_caveats():
     assert "Custom GUC values are not cryptographic assertions" in spec
     assert "live PostgreSQL tests" in spec
     assert "does not prove a live identity provider" in spec
+
+
+def test_database_requires_independent_review_for_verified_and_approved_states():
+    sql = (ROOT / "db/migrations/0003_qqq_omega_x_federated_fabrics.sql").read_text(encoding="utf-8")
+    assert "verified_by IS NOT NULL AND verified_by <> principal_id" in sql
+    assert "verifier_principal_id IS NOT NULL AND verified_at IS NOT NULL" in sql
+    assert "reviewed_by IS NOT NULL AND reviewed_at IS NOT NULL AND reviewed_by <> owner_principal_id" in sql
+    assert "lifecycle_state NOT IN ('APPROVED','AVAILABLE') OR (approved_by IS NOT NULL AND approved_at IS NOT NULL)" in sql
+    assert "status text NOT NULL DEFAULT 'PENDING' CHECK (status IN ('PENDING','APPROVED','USED','REVOKED','EXPIRED'))" in sql
