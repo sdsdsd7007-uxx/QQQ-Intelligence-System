@@ -117,6 +117,7 @@ CREATE TABLE federation_memberships (
   created_at timestamptz NOT NULL DEFAULT now(),
   UNIQUE (federation_id, principal_id, membership_id),
   CHECK (valid_to IS NULL OR valid_to > valid_from),
+  CHECK (membership_status <> 'ACTIVE' OR approved_by IS NOT NULL),
   CHECK (approved_by IS NULL OR approved_by <> principal_id)
 );
 
@@ -339,6 +340,7 @@ CREATE TABLE capability_registry (
   approved_at timestamptz,
   registered_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now(),
+  CHECK (lifecycle_state NOT IN ('REGISTERED','VALIDATED','APPROVED','AVAILABLE','DEPRECATED') OR registered_by IS NOT NULL),
   CHECK (lifecycle_state NOT IN ('APPROVED','AVAILABLE') OR (approved_by IS NOT NULL AND approved_at IS NOT NULL))
 );
 
