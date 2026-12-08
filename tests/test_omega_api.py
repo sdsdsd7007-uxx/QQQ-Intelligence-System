@@ -115,3 +115,91 @@ def test_alembic_migration_is_registered():
     migration = Path("alembic/versions/0001_qqq_omega_core.py").read_text(encoding="utf-8")
     assert 'revision = "0001_qqq_omega_core"' in migration
     assert 'def upgrade()' in migration
+
+
+def test_algorithm_mesh_registers_all_fifteen_auto_engines():
+    from qqq_omega.algorithm_mesh import ENGINE_ALGORITHMS, REC_CAPABILITIES
+    assert set(ENGINE_ALGORITHMS) == {f"AUTO-{i}" for i in range(1, 16)}
+    assert "recommendation_ranking" in REC_CAPABILITIES
+
+def test_event_dispatch_selects_only_relevant_algorithms_and_returns_to_sleep():
+    from qqq_omega.algorithm_mesh import dispatch_event
+    result = dispatch_event("event-1", "dependency_change", ["AUTO-11"])
+    assert "dependency_graphs" in result["selected_algorithms"]
+    assert "topological_sort" in result["selected_algorithms"]
+    assert result["lifecycle"] == ["OBSERVE", "CLASSIFY_REQUEST", "SELECT_ALGORITHMS",
+                                   "EXECUTE_RELEVANT_ONLY", "STORE_EVIDENCE", "SLEEP"]
+    assert result["execution_started"] is False
+    assert result["execution_authorized"] is False
+    assert result["final_state"] == "SLEEP"
+
+def test_event_dispatch_rejects_unknown_event_or_engine():
+    import pytest
+    from qqq_omega.algorithm_mesh import dispatch_event
+    with pytest.raises(ValueError):
+        dispatch_event("event-2", "unregistered_event", ["AUTO-11"])
+    with pytest.raises(ValueError):
+        dispatch_event("event-3", "dependency_change", ["AUTO-99"])
+
+def test_rec_returns_advisory_recommendation_and_hard_stops_critical_hazard():
+    from qqq_omega.algorithm_mesh import evaluate_rec
+    good = evaluate_rec(evidence=90, confidence=90, value=90, strategic_alignment=90,
+                        risk=10, contradictions=0, uncertainty=5, governance=90)
+    assert good["outcome"] == "RECOMMEND"
+    assert good["execution_authorized"] is False
+    stopped = evaluate_rec(evidence=100, confidence=100, value=100, strategic_alignment=100,
+                           risk=1, contradictions=0, uncertainty=0, governance=100,
+                           critical_hazard=True)
+    assert stopped["outcome"] == "HOLD"
+    assert stopped["gate"] == "HARD_STOP"
+    assert stopped["execution_authorized"] is False
+
+def test_rec_rejects_out_of_range_metrics():
+    import pytest
+    from qqq_omega.algorithm_mesh import evaluate_rec
+    with pytest.raises(ValueError):
+        evaluate_rec(evidence=101, confidence=90, value=90, strategic_alignment=90,
+                     risk=1, contradictions=0, uncertainty=0)
+
+def test_algorithm_mesh_api_and_metrics_catalogue():
+    headers = auth()
+    dispatch = client.post("/algorithm-mesh/dispatch", json={
+        "event_id":"api-event-1", "event_type":"contradiction",
+        "engine_ids":["AUTO-12"], "evidence_ids":[]
+    }, headers=headers)
+    assert dispatch.status_code == 200
+    assert "sat_solving" in dispatch.json()["selected_algorithms"]
+    assert dispatch.json()["execution_authorized"] is False
+    engines = client.get("/algorithm-mesh/engines", headers=headers)
+    assert engines.status_code == 200 and len(engines.json()["engines"]) == 15
+    metrics = client.get("/trust-risk/indicators", headers=headers)
+    assert metrics.status_code == 200
+    assert len(metrics.json()["indicators"]) == 10
+
+def test_rec_api_holds_critical_hazard_even_with_high_score():
+    response = client.post("/recommendations/evaluate", json={
+        "evidence":100,"confidence":100,"value":100,"strategic_alignment":100,
+        "risk":1,"contradictions":0,"uncertainty":0,"governance":100,"critical_hazard":True
+    }, headers=auth())
+    assert response.status_code == 200
+    assert response.json()["outcome"] == "HOLD"
+    assert response.json()["execution_authorized"] is False
+
+def test_algorithm_mesh_migration_has_rls_and_execution_denial():
+    from pathlib import Path
+    sql = Path("db/migrations/0002_qqq_algorithm_mesh.sql").read_text(encoding="utf-8")
+    assert "algorithm_dispatch_events" in sql
+    assert "rec_recommendations" in sql
+    assert "trust_risk_metric_observations" in sql
+    assert "ENABLE ROW LEVEL SECURITY" in sql
+    assert "CHECK (execution_authorized = false)" in sql
+
+def test_openapi_declares_algorithm_mesh_rec_and_trust_risk_paths():
+    import yaml
+    from pathlib import Path
+    from openapi_spec_validator import validate_spec
+    spec = yaml.safe_load(Path("openapi/qqq-omega.openapi.yaml").read_text(encoding="utf-8"))
+    validate_spec(spec)
+    assert "/algorithm-mesh/dispatch" in spec["paths"]
+    assert "/recommendations/evaluate" in spec["paths"]
+    assert "/trust-risk/indicators" in spec["paths"]
