@@ -46,10 +46,33 @@ def test_live_schema_and_tenant_rls_use_non_owner_non_bypass_role(pg_engine):
             conn.execute(text("GRANT USAGE ON SCHEMA public TO qqq_omega_ci_app"))
             conn.execute(text("GRANT SELECT, INSERT ON trust_assessments TO qqq_omega_ci_app"))
 
-            conn.execute(text("INSERT INTO tenants (tenant_id, tenant_key) VALUES (:id, :key)"),
-                         {"id": tenant_a, "key": f"ci-a-{tenant_a}"})
-            conn.execute(text("INSERT INTO tenants (tenant_id, tenant_key) VALUES (:id, :key)"),
-                         {"id": tenant_b, "key": f"ci-b-{tenant_b}"})
+            federation_id, region_id, jurisdiction_id = uuid.uuid4(), uuid.uuid4(), uuid.uuid4()
+            country_code = "ZZ"
+            conn.execute(text("""
+                INSERT INTO federations (federation_id, federation_key, display_name)
+                VALUES (:id, :key, 'CI federation')
+            """), {"id": federation_id, "key": f"ci-fed-{federation_id}"})
+            conn.execute(text("""
+                INSERT INTO regions (region_id, federation_id, region_key, display_name)
+                VALUES (:id, :federation, :key, 'CI region')
+            """), {"id": region_id, "federation": federation_id, "key": f"ci-region-{region_id}"})
+            conn.execute(text("""
+                INSERT INTO countries (country_code, country_name, region_id)
+                VALUES (:code, 'CI synthetic country', :region)
+            """), {"code": country_code, "region": region_id})
+            conn.execute(text("""
+                INSERT INTO jurisdictions
+                  (jurisdiction_id, country_code, jurisdiction_key, jurisdiction_name, jurisdiction_type)
+                VALUES (:id, :country, 'ci-jurisdiction', 'CI jurisdiction', 'NATIONAL')
+            """), {"id": jurisdiction_id, "country": country_code})
+            conn.execute(text("""
+                INSERT INTO tenants (tenant_id, tenant_key, country_code, jurisdiction_id)
+                VALUES (:id, :key, :country, :jurisdiction)
+            """), {"id": tenant_a, "key": f"ci-a-{tenant_a}", "country": country_code, "jurisdiction": jurisdiction_id})
+            conn.execute(text("""
+                INSERT INTO tenants (tenant_id, tenant_key, country_code, jurisdiction_id)
+                VALUES (:id, :key, :country, :jurisdiction)
+            """), {"id": tenant_b, "key": f"ci-b-{tenant_b}", "country": country_code, "jurisdiction": jurisdiction_id})
             conn.execute(text("""
                 INSERT INTO principals (principal_id, principal_type, display_label, status)
                 VALUES (:id, 'HUMAN', 'CI reviewer', 'ACTIVE')
