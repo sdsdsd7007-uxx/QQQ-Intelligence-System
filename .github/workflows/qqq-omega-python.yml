@@ -18,6 +18,7 @@ on:
       - 'alembic/**'
       - 'tests/test_omega_api.py'
       - 'requirements-omega.txt'
+      - '.github/workflows/qqq-omega-python.yml'
 permissions:
   contents: read
 jobs:
