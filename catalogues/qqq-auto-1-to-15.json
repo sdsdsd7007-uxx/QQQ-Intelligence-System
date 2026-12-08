@@ -1,0 +1,129 @@
+{
+  "catalogue_id": "QQQ-AUTO-1-TO-15-RESPONSIBILITY-CATALOGUE",
+  "version": "1.0.0",
+  "status": "DESIGN_ONLY_NOT_IMPLEMENTED",
+  "principle": "Logical responsibilities coordinated by QQQ Core; not necessarily 15 separate services or always-running agents.",
+  "responsibilities": [
+    {
+      "id": "AUTO-1",
+      "name": "Observe",
+      "mission": "Collect authorized observations and source metadata.",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "id": "AUTO-2",
+      "name": "Recommend",
+      "mission": "Generate evidence-linked recommendations; no execution authority.",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "id": "AUTO-3",
+      "name": "Reason",
+      "mission": "Structure context, assumptions, constraints and logical inference.",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "id": "AUTO-4",
+      "name": "Predict & Possibility",
+      "mission": "Generate calibrated forecasts, alternatives and possibility spaces.",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "id": "AUTO-5",
+      "name": "Governed Execution",
+      "mission": "Enforce scoped authorization, reversible action boundaries and verification.",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "id": "AUTO-6",
+      "name": "Causal Intelligence",
+      "mission": "Separate causation hypotheses from correlation and test causal claims.",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "id": "AUTO-7",
+      "name": "Strategic Intelligence",
+      "mission": "Connect objectives, portfolios, stakeholders, constraints and outcomes.",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "id": "AUTO-8",
+      "name": "Wisdom Intelligence",
+      "mission": "Evaluate benefit, harm, reversibility, uncertainty and long-term stewardship.",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "id": "AUTO-9",
+      "name": "Meta Intelligence",
+      "mission": "Select capabilities, detect reasoning gaps and assess process quality.",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "id": "AUTO-10",
+      "name": "Intelligence Mesh",
+      "mission": "Discover and coordinate authorized specialist nodes through contracts.",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "id": "AUTO-11",
+      "name": "Systems Intelligence",
+      "mission": "Model dependencies, feedback loops, leverage points and emergent effects.",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "id": "AUTO-12",
+      "name": "Contradiction Intelligence",
+      "mission": "Detect conflicting objectives, KPIs, policies, evidence and trade-offs.",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "id": "AUTO-13",
+      "name": "Value Intelligence",
+      "mission": "Assess value created, preserved, destroyed and opportunity cost.",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "id": "AUTO-14",
+      "name": "Strategic Foresight Mesh",
+      "mission": "Compare possible, plausible, probable, preferred and risk futures.",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    },
+    {
+      "id": "AUTO-15",
+      "name": "Civilization-Scale Intelligence",
+      "mission": "Research resilience, sustainability and human development at strategic scale; advisory only.",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false
+    }
+  ],
+  "governance": "AUTO modules cannot self-approve, change policy, alter permissions, promote models or authorize production."
+}

@@ -1,0 +1,264 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:qqq:s03-signal-language:1.0.0",
+  "title": "QQQ S03 Global Intelligence Signal Language",
+  "description": "Versioned semantic envelope for global signal observation, evidence, relationships, risk, scenarios and forecasts; a domain language contract, not a programming language.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "language_version",
+    "signal_id",
+    "source",
+    "observed_at",
+    "semantic_kind",
+    "terms",
+    "evidence",
+    "confidence",
+    "review_status"
+  ],
+  "properties": {
+    "language_version": {
+      "const": "1.0.0"
+    },
+    "signal_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "source_type",
+        "reference"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string"
+        },
+        "source_type": {
+          "enum": [
+            "PRIMARY",
+            "SECONDARY",
+            "SENSOR",
+            "SYSTEM",
+            "HUMAN_REPORT",
+            "MODEL_DERIVED"
+          ]
+        },
+        "reference": {
+          "type": "string"
+        },
+        "publisher": {
+          "type": "string"
+        },
+        "content_sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        }
+      }
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "semantic_kind": {
+      "enum": [
+        "FACT",
+        "OBSERVATION",
+        "INFERENCE",
+        "HYPOTHESIS",
+        "SCENARIO",
+        "FORECAST"
+      ]
+    },
+    "terms": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "term",
+          "value"
+        ],
+        "properties": {
+          "term": {
+            "enum": [
+              "SIGNAL",
+              "SOURCE",
+              "RELATION",
+              "RISK",
+              "ACTOR",
+              "EVENT",
+              "TREND",
+              "SCENARIO",
+              "PROBABILITY",
+              "CONFIDENCE",
+              "EVIDENCE",
+              "LOCATION",
+              "TIME_HORIZON",
+              "IMPACT",
+              "OPPORTUNITY"
+            ]
+          },
+          "value": {
+            "type": [
+              "string",
+              "number",
+              "boolean"
+            ]
+          },
+          "unit": {
+            "type": "string"
+          },
+          "qualifier": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "subject",
+          "predicate",
+          "object"
+        ],
+        "properties": {
+          "subject": {
+            "type": "string"
+          },
+          "predicate": {
+            "enum": [
+              "CAUSES",
+              "CORRELATES_WITH",
+              "PRECEDES",
+              "FOLLOWS",
+              "AMPLIFIES",
+              "REDUCES",
+              "CONTRADICTS",
+              "DEPENDS_ON",
+              "LOCATED_IN",
+              "AFFECTS"
+            ]
+          },
+          "object": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "evidence_id",
+          "source_id",
+          "status"
+        ],
+        "properties": {
+          "evidence_id": {
+            "type": "string"
+          },
+          "source_id": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "VERIFIED",
+              "REPORTED",
+              "ESTIMATED",
+              "STALE",
+              "UNKNOWN",
+              "NOT_CONNECTED"
+            ]
+          },
+          "reference": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$"
+          }
+        }
+      }
+    },
+    "probability": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "risk": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "impact": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "likelihood": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "irreversibility": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "critical_override": {
+          "type": "boolean"
+        }
+      }
+    },
+    "time_horizon": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "review_status": {
+      "enum": [
+        "NOT_REVIEWED",
+        "PENDING",
+        "ACCEPTED",
+        "REJECTED"
+      ]
+    }
+  }
+}

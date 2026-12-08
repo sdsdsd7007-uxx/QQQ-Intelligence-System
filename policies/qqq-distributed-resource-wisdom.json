@@ -1,0 +1,123 @@
+{
+  "policy_id": "QQQ-DISTRIBUTED-RESOURCE-WISDOM",
+  "version": "1.0.0",
+  "status": "DESIGN_ONLY_NOT_IMPLEMENTED",
+  "principle": "ZERO_CENTRALIZED_ADDITIONAL_CONSUMPTION",
+  "definition": "Prefer already available, authorized resources and distribute suitable workloads across capable nodes; this does not imply zero compute, energy, network, memory, or cloud cost.",
+  "nodes": [
+    "LOCAL_DEVICE",
+    "BROWSER",
+    "OPERATING_SYSTEM",
+    "CLOUD_SERVICE",
+    "EXISTING_APPLICATION",
+    "AI_MODEL",
+    "IDLE_RESOURCE"
+  ],
+  "node_contract": {
+    "required": [
+      "node_id",
+      "capabilities",
+      "availability",
+      "trust_level",
+      "permission_scope",
+      "resource_budget",
+      "power_state",
+      "network_state",
+      "owner",
+      "last_verified_at"
+    ],
+    "states": [
+      "SLEEP",
+      "AVAILABLE",
+      "BUSY",
+      "DEGRADED",
+      "OFFLINE",
+      "UNAVAILABLE",
+      "QUARANTINED"
+    ]
+  },
+  "lifecycle": [
+    "SLEEP",
+    "EVENT_RECEIVED",
+    "ELIGIBILITY_CHECK",
+    "ALLOCATE_MINIMUM_CAPABLE_NODE",
+    "PROCESS_BOUNDED_TASK",
+    "STORE_CHECKPOINT",
+    "VERIFY_RESULT",
+    "RELEASE_RESOURCES",
+    "SLEEP"
+  ],
+  "allocation": {
+    "hard_gates": [
+      "identity_verified",
+      "permission_scope_matches",
+      "data_classification_allowed",
+      "destination_authorized",
+      "production_hold_respected"
+    ],
+    "ranking_factors": [
+      "capability_match",
+      "availability",
+      "reliability",
+      "latency",
+      "resource_cost",
+      "power_headroom",
+      "network_cost"
+    ],
+    "strategy": "Select one best-fit node by default; parallelize only when decomposition, independence and net benefit are demonstrated.",
+    "percentages": "Illustrative 1% shares are not enforceable targets or measured savings; allocate by measured demand and node capability."
+  },
+  "connectivity_modes": {
+    "ONLINE": "Use authorized cloud/local capabilities after privacy, cost and capability gates.",
+    "DEGRADED": "Reduce transfer size and defer nonessential media work while preserving source evidence.",
+    "OFFLINE": "Use available local deterministic functions and queue eligible work.",
+    "LOW_POWER": "Defer optional inference and synchronization.",
+    "DORMANT": "No computation on an unpowered node; independently powered authorized nodes may continue."
+  },
+  "model_routing": {
+    "default": "ONE_BEST_FIT_MODEL",
+    "steps": [
+      "ROUTE",
+      "EVALUATE",
+      "VERIFY",
+      "ESCALATE_IF_NEEDED"
+    ],
+    "parallel_models": "Only when an explicit evaluation plan justifies extra cost and exposure."
+  },
+  "s04_sleep_policy": {
+    "default": "SLEEP",
+    "wake_condition": "Eligible S03 transfer with configured relevance/confidence thresholds, provenance and permission checks.",
+    "wake_effect": "Queue a bounded analysis request only; no unattended production worker starts.",
+    "thresholds": "Configurable and empirically calibrated; example defaults are not universal truth."
+  },
+  "measurement": {
+    "metrics": [
+      "cpu_time_ms",
+      "memory_peak_bytes",
+      "network_bytes_in",
+      "network_bytes_out",
+      "energy_wh",
+      "cloud_cost",
+      "latency_ms",
+      "quality_score"
+    ],
+    "unknown_policy": "Record UNKNOWN rather than asserting zero consumption or a percentage saving."
+  },
+  "all_to_all_semantics": "Any-to-any capability discovery and routing through authenticated, policy-enforced contracts; never unrestricted peer access or shared credentials.",
+  "resource_wisdom_laws": [
+    "DO_NOT_BUILD_IF_CAPABILITY_EXISTS",
+    "DO_NOT_RUN_WITHOUT_EVENT",
+    "DO_NOT_PREDICT_WITHOUT_DECISION_PURPOSE",
+    "DO_NOT_LEARN_WITHOUT_VERIFIED_EVIDENCE",
+    "DO_NOT_SCALE_WITHOUT_VALUE",
+    "DO_NOT_CENTRALIZE_WHAT_CAN_BE_SAFELY_DISTRIBUTED"
+  ],
+  "guardrails": {
+    "additional_drivers": "NONE",
+    "kernel_access": "NONE",
+    "always_on_polling": "PROHIBITED_BY_DEFAULT",
+    "auto_merge": false,
+    "auto_deploy": false,
+    "production_release": "HOLD"
+  }
+}
