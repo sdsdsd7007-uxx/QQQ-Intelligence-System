@@ -152,3 +152,20 @@ def test_algorithm_definitions_are_deduplicated_and_have_explicit_consumers():
     assert all(item["consumers"] for item in definitions)
     reserved_ids = {"AUTO-21", "AUTO-22", "AUTO-23", "AUTO-24", "AUTO-25", "AUTO-40"}
     assert not reserved_ids.intersection({x["consumer_engine_id"] for x in registry["algorithm_capabilities"]})
+
+
+def test_kpi_registry_defines_formulas_without_premature_targets():
+    registry = read_json("catalogues/qqq-omega-x-kpi-registry.json")
+    ids = [item["kpi_id"] for item in registry["kpis"]]
+    assert len(ids) >= 12
+    assert len(ids) == len(set(ids))
+    assert all("formula" in item and "data_sources" in item for item in registry["kpis"])
+    assert registry["status"] == "DEFINITIONS_ONLY_BASELINE_REQUIRED"
+    assert "Missing data is UNKNOWN, not zero." in registry["policy"]
+
+
+def test_technical_spec_contains_live_database_and_signed_context_caveats():
+    spec = (ROOT / "docs/qqq-omega-x-technical-spec.md").read_text(encoding="utf-8")
+    assert "Custom PostgreSQL GUCs are not cryptographic claims" in spec
+    assert "live PostgreSQL tests" in spec
+    assert "does not prove a live identity provider" in spec
