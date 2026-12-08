@@ -33,6 +33,24 @@ class ObjectiveIn(BaseModel):
     owner: str = Field(min_length=1, max_length=160)
     status: str = "PROPOSED"
 
+class KPIIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    objective_id: uuid.UUID
+    name: str = Field(min_length=1, max_length=160)
+    formula: str = Field(min_length=1, max_length=1000)
+    target: float
+    baseline: float | None = None
+    unit: str = Field(min_length=1, max_length=40)
+
+class EvidenceIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    objective_id: uuid.UUID | None = None
+    source: str = Field(min_length=1, max_length=500)
+    evidence_type: str
+    confidence: float = Field(ge=0, le=100)
+    observed_at: datetime
+    content_hash: str | None = Field(default=None, pattern=r"^[a-fA-F0-9]{64}$")
+
 class WisdomIn(BaseModel):
     evidence: float = Field(ge=0, le=100)
     confidence: float = Field(ge=0, le=100)
@@ -54,7 +72,7 @@ def issue_token(username: str, roles: list[str]) -> str:
 def current_principal(token: str = Depends(oauth2)) -> dict:
     try:
         payload = jwt.decode(token, SECRET, algorithms=[ALGORITHM], options={"require": ["sub", "exp", "iat"]})
-        return {"sub": payload["sub"], "roles": payload.get("roles", [])}
+        return {"sub": payload["sub"], "roles": payload.get("roles", []), "tenant_id": payload.get("tenant_id")}
     except jwt.PyJWTError:
         raise HTTPException(status_code=401, detail="Invalid or expired bearer token", headers={"WWW-Authenticate": "Bearer"})
 
