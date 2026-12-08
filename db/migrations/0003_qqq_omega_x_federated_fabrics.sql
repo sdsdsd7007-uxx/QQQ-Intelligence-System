@@ -217,6 +217,7 @@ CREATE INDEX authorization_grants_subject_scope_idx ON authorization_grants(prin
 
 CREATE TABLE approval_grants (
   approval_grant_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  tenant_id uuid NOT NULL REFERENCES tenants(tenant_id) ON DELETE RESTRICT,
   subject_principal_id uuid NOT NULL REFERENCES principals(principal_id) ON DELETE RESTRICT,
   approver_principal_id uuid NOT NULL REFERENCES principals(principal_id) ON DELETE RESTRICT,
   action text NOT NULL,
@@ -419,15 +420,17 @@ CREATE TABLE memory_entries (
   retention_policy_ref text NOT NULL,
   expires_at timestamptz,
   status text NOT NULL DEFAULT 'PROPOSED' CHECK (status IN ('PROPOSED','VALIDATED','ACTIVE','SUPERSEDED','EXPIRED','QUARANTINED','DELETION_PENDING')),
-  created_at timestamptz NOT NULL DEFAULT now()
+  created_at timestamptz NOT NULL DEFAULT now(),
+  UNIQUE (tenant_id, memory_entry_id)
 );
 CREATE INDEX memory_entries_tenant_type_idx ON memory_entries(tenant_id, memory_type, created_at DESC);
 
 CREATE TABLE memory_evidence_links (
-  memory_entry_id uuid NOT NULL REFERENCES memory_entries(memory_entry_id) ON DELETE RESTRICT,
+  memory_entry_id uuid NOT NULL,
   tenant_id uuid NOT NULL REFERENCES tenants(tenant_id) ON DELETE RESTRICT,
   evidence_id uuid NOT NULL,
   PRIMARY KEY (memory_entry_id, evidence_id),
+  FOREIGN KEY (tenant_id, memory_entry_id) REFERENCES memory_entries(tenant_id, memory_entry_id) ON DELETE RESTRICT,
   FOREIGN KEY (tenant_id, evidence_id) REFERENCES evidence(tenant_id, evidence_id) ON DELETE RESTRICT
 );
 
@@ -524,7 +527,12 @@ CREATE POLICY tenant_membership_scope_read ON tenant_memberships
 CREATE POLICY authorization_grants_scope_read ON authorization_grants
   FOR SELECT USING (principal_id = qqq_current_principal_id());
 CREATE POLICY approval_grants_scope_read ON approval_grants
-  FOR SELECT USING (subject_principal_id = qqq_current_principal_id() OR approver_principal_id = qqq_current_principal_id());
+  FOR SELECT USING (tenant_id = qqq_current_tenant_id() AND (subject_principal_id = qqq_current_principal_id() OR approver_principal_id = qqq_current_principal_id()));
+CREATE POLICY approval_grants_tenant_manage ON approval_grants
+  FOR ALL USING (tenant_id = qqq_current_tenant_id()) WITH CHECK (tenant_id = qqq_current_tenant_id());
+CREATE POLICY hierarchy_nodes_tenant_manage ON hierarchy_nodes
+  FOR ALL USING (tenant_id = qqq_current_tenant_id() AND node_type NOT IN ('PLANET','FEDERATION','REGION','COUNTRY'))
+  WITH CHECK (tenant_id = qqq_current_tenant_id() AND node_type NOT IN ('PLANET','FEDERATION','REGION','COUNTRY'));
 CREATE POLICY hierarchy_nodes_scoped_read ON hierarchy_nodes
   FOR SELECT USING (
     (tenant_id IS NULL AND node_type IN ('PLANET','FEDERATION','REGION','COUNTRY')) OR
