@@ -47,7 +47,7 @@ def test_live_schema_and_tenant_rls_use_non_owner_non_bypass_role(pg_engine):
             conn.execute(text("GRANT SELECT, INSERT ON trust_assessments TO qqq_omega_ci_app"))
 
             federation_id, region_id, jurisdiction_id = uuid.uuid4(), uuid.uuid4(), uuid.uuid4()
-            country_code = "ZZ"
+            country_code = "UG"
             conn.execute(text("""
                 INSERT INTO federations (federation_id, federation_key, display_name)
                 VALUES (:id, :key, 'CI federation')
