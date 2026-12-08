@@ -120,3 +120,18 @@ The selector is a prototype, not a production algorithm runtime. Listed algorith
 - [OMEGA-X pytest governance tests](tests/test_omega_x_architecture.py) — catalogue, OpenAPI, hierarchy, policy, RLS and migration-contract checks.
 
 The OMEGA-X documents and database/API contracts are an architectural and engineering baseline, not proof of production deployment. PostgreSQL migration 0003 still requires live database execution, RLS validation with non-owner roles, country/jurisdiction backfill and independent review. Production remains HOLD.
+
+
+## OMEGA META-KERNEL V6 Mobile Intelligence Fabric
+
+- [Mobile Intelligence Fabric specification](docs/omega-mobile-intelligence-fabric.md) — Android/iOS/iPadOS boundaries, mobile identity, universal events, offline queue, Digital Twin, Replay-XN, privacy, risk and acceptance gates.
+- [Universal mobile event schema](schemas/omega-mobile-event.schema.json) — CloudEvents-compatible, tenant-scoped mobile event envelope.
+- [Mobile Digital Twin schema](schemas/omega-mobile-device-twin.schema.json) — observed, desired, inferred and verified state with freshness and provenance.
+- [Mobile capability registry](catalogues/omega-mobile-capability-registry.json) — platform-specific support and OS constraints.
+- [Mobile privacy/execution policy](policies/omega-mobile-privacy-execution.json) — default-deny permissions, consent, offline and Replay-XN boundaries.
+- [Mobile risk register](catalogues/omega-mobile-risk-register.json) — initial likelihood/impact estimates, owners, mitigations and evidence requirements.
+- [Mobile OpenAPI 3.1 contract](openapi/qqq-omega-mobile.openapi.yaml) — tenant-scoped device/event/twin endpoints and proposal-only Replay-XN API.
+- [Mobile PostgreSQL migration 0004](db/migrations/0004_omega_mobile_fabric.sql) and [Alembic revision](alembic/versions/0004_omega_mobile_fabric.py) — device, permission, event, observation, twin, sync, recording, replay, checkpoint and verification records.
+- [Deterministic mobile contract validators](qqq_omega/mobile_contracts.py) and [mobile fabric tests](tests/test_mobile_fabric.py) — structural and governance checks; no device access or execution.
+
+Mobile deliverables remain reference architecture and test contracts. The migration is not applied, OpenAPI is not served, native Android/iOS apps and device enrollment are not implemented, and production remains HOLD.
