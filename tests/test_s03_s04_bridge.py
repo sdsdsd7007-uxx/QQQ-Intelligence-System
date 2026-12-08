@@ -1,5 +1,6 @@
-import sqlite3, tempfile, unittest
+import sqlite3, tempfile, unittest, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from s03_s04_bridge import BridgeError, initialize_database, queue_transfer
 
 EVENT = {
