@@ -37,6 +37,14 @@ jobs:
         with:
           node-version: 24
 
+      - name: Run S03-S04 bridge unit tests
+        id: bridge_tests
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_*.py' -v
+
       - name: Run QQQ constitutional contract gate
         id: constitutional
         continue-on-error: true
@@ -101,6 +109,7 @@ jobs:
         env:
           TEST_OUTCOME: ${{ steps.tests.outcome }}
           CONSTITUTIONAL_OUTCOME: ${{ steps.constitutional.outcome }}
+          BRIDGE_TESTS_OUTCOME: ${{ steps.bridge_tests.outcome }}
           BENCHMARK_OUTCOME: ${{ steps.benchmark.outcome }}
           BENCHMARK_STATUS: ${{ steps.benchmark.outputs.benchmark_status }}
           EXACT_OUTCOME: ${{ steps.exact.outcome }}
@@ -116,10 +125,11 @@ jobs:
           try { benchmark = JSON.parse(fs.readFileSync(benchmarkPath, 'utf8')); } catch {}
           const testPass = process.env.TEST_OUTCOME === 'success';
           const constitutionalPass = process.env.CONSTITUTIONAL_OUTCOME === 'success';
+          const bridgeTestsPass = process.env.BRIDGE_TESTS_OUTCOME === 'success';
           const exactPass = process.env.EXACT_OUTCOME === 'success';
           const benchmarkRequired = process.env.BENCHMARK_STATUS !== 'NOT_AVAILABLE';
           const benchmarkPass = !benchmarkRequired || process.env.BENCHMARK_OUTCOME === 'success';
-          const technicalPass = testPass && constitutionalPass && exactPass && benchmarkPass;
+          const technicalPass = testPass && constitutionalPass && bridgeTestsPass && exactPass && benchmarkPass;
           const evidence = {
             schema_version: '1.0',
             engine: 'QQQ_CONTINUOUS_ASSURANCE',
@@ -130,6 +140,7 @@ jobs:
             checks: {
               repository_tests: testPass ? 'PASS' : 'FAIL',
               constitutional_contract_gate: constitutionalPass ? 'PASS' : 'FAIL',
+              s03_s04_bridge_tests: bridgeTestsPass ? 'PASS' : 'FAIL',
               exact_event_head: exactPass ? 'PASS' : 'FAIL',
               planner_benchmark: process.env.BENCHMARK_STATUS || 'NOT_AVAILABLE',
               benchmark_step: process.env.BENCHMARK_OUTCOME || 'UNKNOWN'
@@ -182,6 +193,7 @@ jobs:
           set -euo pipefail
           test "$TEST_OUTCOME" = "success"
           test "$CONSTITUTIONAL_OUTCOME" = "success"
+          test "$BRIDGE_TESTS_OUTCOME" = "success"
           test "$EXACT_OUTCOME" = "success"
           if [[ "$BENCHMARK_STATUS" != "NOT_AVAILABLE" ]]; then
             test "$BENCHMARK_OUTCOME" = "success"
