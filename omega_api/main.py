@@ -214,3 +214,67 @@ def propose_decision(data: DecisionIn, principal: dict = Depends(require_roles("
            "rationale": data.rationale, "status": "HOLD", "execution_authorized": False}
     STORE["decisions"].append(row)
     return row
+
+
+# Shared event-driven Algorithm Intelligence Mesh and REC selector.
+from pathlib import Path as _Path
+from qqq_omega.algorithm_mesh import dispatch_event, evaluate_rec, ENGINE_ALGORITHMS, REC_CAPABILITIES
+
+class AlgorithmDispatchIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    event_id: str = Field(min_length=1, max_length=160)
+    event_type: Literal["observation", "dependency_change", "contradiction", "value_review",
+                        "forecast_request", "strategic_horizon", "governance_review", "learning_review"]
+    engine_ids: list[str] = Field(min_length=1, max_length=15)
+    evidence_ids: list[uuid.UUID] = Field(default_factory=list, max_length=500)
+
+class RECIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    evidence: float = Field(ge=0, le=100)
+    confidence: float = Field(ge=0, le=100)
+    value: float = Field(ge=0, le=100)
+    strategic_alignment: float = Field(ge=0, le=100)
+    risk: float = Field(ge=0, le=100)
+    contradictions: float = Field(ge=0, le=100)
+    uncertainty: float = Field(ge=0, le=100)
+    governance: float = Field(default=100, ge=0, le=100)
+    critical_hazard: bool = False
+
+@app.post("/algorithm-mesh/dispatch")
+def algorithm_mesh_dispatch(data: AlgorithmDispatchIn, principal: dict = Depends(current_principal)):
+    try:
+        result = dispatch_event(data.event_id, data.event_type, data.engine_ids)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    # Evidence references are metadata only; no algorithm worker is started.
+    result["tenant_id"] = principal["tenant_id"]
+    result["evidence_ids"] = [str(x) for x in data.evidence_ids]
+    result["catalogue_version"] = "1.0.0"
+    result["selection_only"] = True
+    return result
+
+@app.post("/recommendations/evaluate")
+def recommendations_evaluate(data: RECIn, principal: dict = Depends(current_principal)):
+    result = evaluate_rec(**data.model_dump())
+    result["tenant_id"] = principal["tenant_id"]
+    result["engine_scope"] = "AUTO-1..AUTO-15"
+    result["rec_capabilities"] = REC_CAPABILITIES
+    return result
+
+@app.get("/algorithm-mesh/engines")
+def algorithm_mesh_engines(principal: dict = Depends(current_principal)):
+    return {
+        "engines": [{"engine_id": engine, "algorithms": algorithms,
+                     "rec_enabled": True, "default_state": "SLEEP",
+                     "execution_authority": False}
+                    for engine, algorithms in ENGINE_ALGORITHMS.items()],
+        "tenant_id": principal["tenant_id"],
+        "activation": "EVENT_DRIVEN",
+        "continuous_polling": False,
+    }
+
+@app.get("/trust-risk/indicators")
+def trust_risk_indicators(principal: dict = Depends(current_principal)):
+    path = _Path(__file__).resolve().parents[1] / "catalogues" / "qqq-trust-risk-indicators.json"
+    import json as _json
+    return _json.loads(path.read_text(encoding="utf-8"))
