@@ -1,0 +1,230 @@
+{
+  "catalogue_id": "QQQ-OMEGA-ALGORITHM-MESH",
+  "version": "1.0.0",
+  "status": "DESIGN_AND_SELECTOR_PROTOTYPE",
+  "principle": "Shared algorithm intelligence layer; engine-specific capability registry; event-driven selection; no always-on execution.",
+  "activation": {
+    "mode": "EVENT_DRIVEN",
+    "default_state": "SLEEP",
+    "continuous_polling": false,
+    "lazy_loading": true,
+    "execute_relevant_only": true
+  },
+  "rec_capabilities": [
+    "goal_recommendation",
+    "kpi_recommendation",
+    "risk_recommendation",
+    "value_recommendation",
+    "governance_recommendation",
+    "scenario_recommendation",
+    "learning_recommendation",
+    "improvement_recommendation"
+  ],
+  "engines": [
+    {
+      "engine_id": "AUTO-1",
+      "algorithms": [
+        "source_validation",
+        "descriptive_statistics",
+        "anomaly_detection"
+      ],
+      "rec_enabled": true,
+      "execution_authority": false,
+      "default_state": "SLEEP"
+    },
+    {
+      "engine_id": "AUTO-2",
+      "algorithms": [
+        "multi_criteria_decision_analysis",
+        "evidence_weighting",
+        "recommendation_ranking"
+      ],
+      "rec_enabled": true,
+      "execution_authority": false,
+      "default_state": "SLEEP"
+    },
+    {
+      "engine_id": "AUTO-3",
+      "algorithms": [
+        "constraint_reasoning",
+        "rule_evaluation",
+        "sensitivity_analysis"
+      ],
+      "rec_enabled": true,
+      "execution_authority": false,
+      "default_state": "SLEEP"
+    },
+    {
+      "engine_id": "AUTO-4",
+      "algorithms": [
+        "bayesian_updating",
+        "time_series_forecasting",
+        "scenario_sampling"
+      ],
+      "rec_enabled": true,
+      "execution_authority": false,
+      "default_state": "SLEEP"
+    },
+    {
+      "engine_id": "AUTO-5",
+      "algorithms": [
+        "policy_rule_evaluation",
+        "authorization_check",
+        "idempotency_check"
+      ],
+      "rec_enabled": true,
+      "execution_authority": false,
+      "default_state": "SLEEP"
+    },
+    {
+      "engine_id": "AUTO-6",
+      "algorithms": [
+        "causal_graphs",
+        "counterfactual_analysis",
+        "confounding_checks"
+      ],
+      "rec_enabled": true,
+      "execution_authority": false,
+      "default_state": "SLEEP"
+    },
+    {
+      "engine_id": "AUTO-7",
+      "algorithms": [
+        "portfolio_optimization",
+        "critical_path_analysis",
+        "strategic_alignment_scoring"
+      ],
+      "rec_enabled": true,
+      "execution_authority": false,
+      "default_state": "SLEEP"
+    },
+    {
+      "engine_id": "AUTO-8",
+      "algorithms": [
+        "precautionary_principle",
+        "reversibility_analysis",
+        "risk_adjusted_value"
+      ],
+      "rec_enabled": true,
+      "execution_authority": false,
+      "default_state": "SLEEP"
+    },
+    {
+      "engine_id": "AUTO-9",
+      "algorithms": [
+        "algorithm_selection",
+        "calibration_review",
+        "meta_evaluation"
+      ],
+      "rec_enabled": true,
+      "execution_authority": false,
+      "default_state": "SLEEP"
+    },
+    {
+      "engine_id": "AUTO-10",
+      "algorithms": [
+        "capability_matching",
+        "trust_graph_routing",
+        "load_aware_scheduling"
+      ],
+      "rec_enabled": true,
+      "execution_authority": false,
+      "default_state": "SLEEP"
+    },
+    {
+      "engine_id": "AUTO-11",
+      "algorithms": [
+        "dependency_graphs",
+        "dijkstra",
+        "a_star",
+        "topological_sort",
+        "pagerank",
+        "community_detection",
+        "critical_path_analysis"
+      ],
+      "rec_enabled": true,
+      "execution_authority": false,
+      "default_state": "SLEEP"
+    },
+    {
+      "engine_id": "AUTO-12",
+      "algorithms": [
+        "constraint_satisfaction",
+        "rule_conflict_detection",
+        "sat_solving",
+        "consistency_checking",
+        "trade_off_analysis"
+      ],
+      "rec_enabled": true,
+      "execution_authority": false,
+      "default_state": "SLEEP"
+    },
+    {
+      "engine_id": "AUTO-13",
+      "algorithms": [
+        "cost_benefit_analysis",
+        "mcda",
+        "expected_value",
+        "opportunity_cost",
+        "portfolio_optimization"
+      ],
+      "rec_enabled": true,
+      "execution_authority": false,
+      "default_state": "SLEEP"
+    },
+    {
+      "engine_id": "AUTO-14",
+      "algorithms": [
+        "monte_carlo",
+        "scenario_trees",
+        "bayesian_networks",
+        "markov_models",
+        "time_series_forecasting",
+        "trend_detection",
+        "signal_analysis"
+      ],
+      "rec_enabled": true,
+      "execution_authority": false,
+      "default_state": "SLEEP"
+    },
+    {
+      "engine_id": "AUTO-15",
+      "algorithms": [
+        "system_dynamics",
+        "network_effects",
+        "resilience_models",
+        "sustainability_indicators",
+        "long_horizon_scenarios"
+      ],
+      "rec_enabled": true,
+      "execution_authority": false,
+      "default_state": "SLEEP"
+    }
+  ],
+  "event_types": [
+    "observation",
+    "dependency_change",
+    "contradiction",
+    "value_review",
+    "forecast_request",
+    "strategic_horizon",
+    "governance_review",
+    "learning_review"
+  ],
+  "lifecycle": [
+    "OBSERVE",
+    "CLASSIFY_REQUEST",
+    "SELECT_ALGORITHMS",
+    "EXECUTE_RELEVANT_ONLY",
+    "STORE_EVIDENCE",
+    "SLEEP"
+  ],
+  "constraints": [
+    "No continuous polling",
+    "No implicit execution authorization",
+    "Only registered event types and engines",
+    "Persist provenance and metrics before learning",
+    "Critical hazards and missing governance are non-compensable hard stops",
+    "AUTO modules cannot self-approve or modify policy"
+  ]
+}
