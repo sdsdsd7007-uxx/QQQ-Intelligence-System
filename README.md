@@ -48,6 +48,11 @@ Requires Node.js 24.
 npm test
 ```
 
+## Continuous exploration and innovation
+
+- [Continuous exploration and innovation plan](docs/continuous-exploration-and-innovation-plan.md) — evidence-led discovery, technology and social-impact research, standards evaluation, partnership due diligence, triage and gated roadmap.
+- [QQQ innovation backlog](catalogues/qqq-innovation-backlog.json) — prioritized opportunity register with dependencies, acceptance criteria and governance constraints.
+
 ## Evidence and release discipline
 
 - Design is not implementation; implementation is not execution.
