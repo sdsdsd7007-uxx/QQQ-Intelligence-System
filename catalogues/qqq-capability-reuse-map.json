@@ -1,0 +1,224 @@
+{
+  "registry_id": "QQQ-CAPABILITY-REUSE-MAP",
+  "version": "1.0.0",
+  "status": "DESIGN_ONLY",
+  "as_of": "2026-12-08",
+  "source_catalogue": "catalogues/qqq-module-catalogue.json",
+  "rule": "Extend existing capability modules before creating a new engine. Mappings are architectural hypotheses requiring owner review; they do not prove implementation or runtime availability.",
+  "entries": [
+    {
+      "opportunity_id": "OPP-001",
+      "reuse_modules": [
+        "runtime.gateway",
+        "governance.identity",
+        "quality.integrity"
+      ],
+      "disposition": "EXTEND_EXISTING",
+      "extension": "Read-only MCP adapter, typed tool/resource contracts, scope and audit enforcement."
+    },
+    {
+      "opportunity_id": "OPP-002",
+      "reuse_modules": [
+        "intelligence.router",
+        "intelligence.coordinator",
+        "governance.audit"
+      ],
+      "disposition": "EXTEND_EXISTING",
+      "extension": "A2A handoff protocol, task lifecycle, agent identity and untrusted-result validation."
+    },
+    {
+      "opportunity_id": "OPP-003",
+      "reuse_modules": [
+        "intelligence.specialists",
+        "learning.registry"
+      ],
+      "disposition": "EXTEND_EXISTING",
+      "extension": "Versioned capability manifests and evaluation metadata; do not create one engine per skill."
+    },
+    {
+      "opportunity_id": "OPP-004",
+      "reuse_modules": [
+        "runtime.gateway",
+        "intelligence.coordinator",
+        "learning.evaluation"
+      ],
+      "disposition": "EXTEND_EXISTING",
+      "extension": "Provider-neutral response adapter and conformance tests."
+    },
+    {
+      "opportunity_id": "OPP-005",
+      "reuse_modules": [
+        "runtime.sandbox",
+        "runtime.gateway",
+        "operations.capacity"
+      ],
+      "disposition": "EXTEND_EXISTING",
+      "extension": "Harden isolated execution, resource ceilings and egress policy."
+    },
+    {
+      "opportunity_id": "OPP-006",
+      "reuse_modules": [
+        "governance.policy",
+        "governance.audit",
+        "runtime.release"
+      ],
+      "disposition": "EXTEND_EXISTING",
+      "extension": "Policy decision bundles, tests and release-gate integration."
+    },
+    {
+      "opportunity_id": "OPP-007",
+      "reuse_modules": [
+        "governance.identity",
+        "governance.audit",
+        "runtime.release"
+      ],
+      "disposition": "EXTEND_EXISTING",
+      "extension": "Workflow identity, permissions, artifact provenance and protected release gates."
+    },
+    {
+      "opportunity_id": "OPP-008",
+      "reuse_modules": [
+        "operations.telemetry",
+        "quality.integrity",
+        "runtime.gateway"
+      ],
+      "disposition": "EXTEND_EXISTING",
+      "extension": "Event envelope, idempotency, replay, dead-letter and delivery SLOs."
+    },
+    {
+      "opportunity_id": "OPP-009",
+      "reuse_modules": [
+        "quality.integrity",
+        "operations.telemetry",
+        "evidence.ingestion"
+      ],
+      "disposition": "EXTEND_EXISTING",
+      "extension": "Units, calibration, uncertainty, event-time and source-clock metadata."
+    },
+    {
+      "opportunity_id": "OPP-010",
+      "reuse_modules": [
+        "runtime.gateway",
+        "learning.evaluation",
+        "governance.identity"
+      ],
+      "disposition": "EXTEND_EXISTING",
+      "extension": "Gemini adapter and evaluation only after credentials, data scope and owner are approved."
+    },
+    {
+      "opportunity_id": "OPP-011",
+      "reuse_modules": [],
+      "disposition": "PROGRAM_NOT_ENGINE",
+      "extension": "Education pilot should be a governed programme using approved content, educator partners and impact measurement."
+    },
+    {
+      "opportunity_id": "OPP-012",
+      "reuse_modules": [
+        "operations.telemetry",
+        "quality.integrity",
+        "operations.recovery"
+      ],
+      "disposition": "EXTEND_EXISTING",
+      "extension": "Partner-led logistics traceability and quality exception workflows; no clinical decision automation."
+    },
+    {
+      "opportunity_id": "OPP-013",
+      "reuse_modules": [
+        "operations.telemetry",
+        "learning.drift",
+        "quality.integrity"
+      ],
+      "disposition": "EXTEND_EXISTING",
+      "extension": "Metering quality, uncertainty and anomaly detection using domain-approved data."
+    },
+    {
+      "opportunity_id": "OPP-014",
+      "reuse_modules": [
+        "evidence.sources",
+        "evidence.ingestion",
+        "intelligence.forecast",
+        "intelligence.hypothesis"
+      ],
+      "disposition": "EXTEND_EXISTING",
+      "extension": "Evidence-backed signal and scenario analysis; SIN integration remains verification-required."
+    },
+    {
+      "opportunity_id": "OPP-015",
+      "reuse_modules": [],
+      "disposition": "PARTNERSHIP_PROGRAMME",
+      "extension": "Research partnership is a governed relationship and programme, not a new technical engine."
+    },
+    {
+      "opportunity_id": "OPP-016",
+      "reuse_modules": [
+        "governance.audit",
+        "knowledge.context",
+        "learning.registry"
+      ],
+      "disposition": "EXTEND_EXISTING",
+      "extension": "Add cross-project inventory, duplicate review and dependency visualization to existing registries."
+    },
+    {
+      "opportunity_id": "OPP-017",
+      "reuse_modules": [
+        "knowledge.context",
+        "intelligence.specialists",
+        "evidence.sources"
+      ],
+      "disposition": "EXTEND_EXISTING",
+      "extension": "Entity resolution, relationship provenance and graph confidence; do not create a second knowledge graph."
+    },
+    {
+      "opportunity_id": "OPP-018",
+      "reuse_modules": [
+        "operations.capacity",
+        "intelligence.decision",
+        "governance.audit"
+      ],
+      "disposition": "EXTEND_EXISTING",
+      "extension": "Resource allocation, scenario comparison and auditability; personal financial data must remain separately scoped."
+    },
+    {
+      "opportunity_id": "OPP-019",
+      "reuse_modules": [
+        "operations.telemetry",
+        "quality.integrity",
+        "intelligence.forecast",
+        "learning.evaluation"
+      ],
+      "disposition": "EXTEND_EXISTING",
+      "extension": "Impact and sustainability indicators with units, baselines, uncertainty and lifecycle boundaries."
+    },
+    {
+      "opportunity_id": "OPP-020",
+      "reuse_modules": [
+        "evidence.sources",
+        "intelligence.coordinator",
+        "governance.audit"
+      ],
+      "disposition": "EXTEND_EXISTING",
+      "extension": "Evidence-linked brief/report generation, review workflow, correction history and publication controls."
+    },
+    {
+      "opportunity_id": "OPP-021",
+      "reuse_modules": [
+        "runtime.sandbox",
+        "learning.evaluation",
+        "operations.capacity"
+      ],
+      "disposition": "EXTEND_EXISTING",
+      "extension": "Evaluate reproducible agent task environments for training/evaluation; keep environment execution isolated and data synthetic."
+    },
+    {
+      "opportunity_id": "OPP-022",
+      "reuse_modules": [
+        "operations.telemetry",
+        "governance.audit",
+        "runtime.gateway",
+        "learning.evaluation"
+      ],
+      "disposition": "EXTEND_EXISTING",
+      "extension": "Adopt OpenTelemetry GenAI/MCP spans and metrics with privacy filtering, low-cardinality attributes and opt-in capture of sensitive payloads."
+    }
+  ]
+}

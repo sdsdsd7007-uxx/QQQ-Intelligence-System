@@ -1,0 +1,162 @@
+{
+  "catalogue_id": "QQQ-CAPABILITY-COVERAGE-MAP",
+  "version": "1.0.0",
+  "status": "DESIGN_ONLY_STATIC_CROSSWALK",
+  "as_of": "2026-12-08",
+  "inventory": {
+    "modules": 26,
+    "modules_by_owner_domain": {
+      "Q": 10,
+      "QZ": 5,
+      "QQQ": 10,
+      "Z": 1
+    },
+    "subprojects": 20,
+    "module_alignment_references": 57,
+    "unresolved_module_references": 0,
+    "logical_domains": 14
+  },
+  "coverage": [
+    {
+      "domain": "TRUTH_EVIDENCE",
+      "status": "MAPPED",
+      "modules": [
+        "evidence.sources",
+        "evidence.ingestion",
+        "quality.integrity",
+        "governance.audit"
+      ]
+    },
+    {
+      "domain": "KNOWLEDGE_MEMORY",
+      "status": "MAPPED",
+      "modules": [
+        "knowledge.context",
+        "knowledge.lifecycle",
+        "learning.registry"
+      ]
+    },
+    {
+      "domain": "RELATIONSHIP_INTELLIGENCE",
+      "status": "PARTIAL",
+      "modules": [
+        "intelligence.hypothesis",
+        "knowledge.context"
+      ],
+      "gap": "No dedicated entity-resolution or temporal relationship graph module; evaluate OPP-017."
+    },
+    {
+      "domain": "STRATEGY_FORESIGHT",
+      "status": "PARTIAL",
+      "modules": [
+        "intelligence.forecast",
+        "intelligence.hypothesis"
+      ],
+      "gap": "Validate strategic objective and signal provenance crosswalk."
+    },
+    {
+      "domain": "DECISION_INTELLIGENCE",
+      "status": "MAPPED",
+      "modules": [
+        "intelligence.decision",
+        "intelligence.coordinator"
+      ]
+    },
+    {
+      "domain": "RISK_RESILIENCE",
+      "status": "PARTIAL",
+      "modules": [
+        "governance.policy",
+        "operations.recovery",
+        "runtime.sandbox",
+        "quality.integrity"
+      ],
+      "gap": "Domain-specific threat and resilience acceptance tests remain required."
+    },
+    {
+      "domain": "OPERATIONS_SUPPLY_CHAIN",
+      "status": "MAPPED",
+      "modules": [
+        "operations.telemetry",
+        "operations.recovery",
+        "operations.capacity"
+      ]
+    },
+    {
+      "domain": "FINANCE_RESOURCE_ALLOCATION",
+      "status": "GAP",
+      "modules": [],
+      "gap": "No dedicated module is catalogued; evaluate OPP-018 with personal/project data isolation."
+    },
+    {
+      "domain": "RESEARCH_INNOVATION",
+      "status": "PARTIAL",
+      "modules": [
+        "learning.meta",
+        "learning.evaluation",
+        "intelligence.specialists"
+      ],
+      "gap": "Verify experiment registry and reproducibility workflow."
+    },
+    {
+      "domain": "SUSTAINABILITY_IMPACT",
+      "status": "PARTIAL",
+      "modules": [
+        "intelligence.decision",
+        "operations.telemetry"
+      ],
+      "gap": "Existing pilot framework exists; canonical impact measurement module remains a candidate under OPP-019."
+    },
+    {
+      "domain": "COMPLIANCE_ASSURANCE",
+      "status": "MAPPED",
+      "modules": [
+        "governance.policy",
+        "governance.approvals",
+        "governance.audit",
+        "runtime.release"
+      ],
+      "gap": "Enforcement and external assurance remain unverified."
+    },
+    {
+      "domain": "COMMUNICATION_REPORTING",
+      "status": "GAP",
+      "modules": [],
+      "gap": "No dedicated governed reporting/publishing module is catalogued; evaluate OPP-020 and reuse the control center."
+    },
+    {
+      "domain": "LEARNING_IMPROVEMENT",
+      "status": "MAPPED",
+      "modules": [
+        "learning.meta",
+        "learning.evaluation",
+        "learning.drift"
+      ]
+    },
+    {
+      "domain": "DIGITAL_ENGINEERING",
+      "status": "MAPPED",
+      "modules": [
+        "runtime.scheduler",
+        "runtime.gateway",
+        "runtime.sandbox",
+        "runtime.release"
+      ],
+      "gap": "All listed modules remain design-only."
+    }
+  ],
+  "interpretation_rules": [
+    "MAPPED is catalogue coverage, not proof of implementation or operational coverage.",
+    "PARTIAL means related modules exist but a capability or evidence gap remains.",
+    "GAP means no direct module mapping is catalogued; assess reuse before creating a module.",
+    "SIN and SAADA are systems/integration contexts, not owner domains in the current module catalogue; live links remain unverified.",
+    "Do not create new root platforms or duplicate knowledge stores."
+  ],
+  "governance": {
+    "production_release": "HOLD",
+    "background_jobs_enabled": false,
+    "external_spend_usd": 0,
+    "self_approval": false,
+    "mutation_authorization": "MANUAL_REQUIRED"
+  }
+}
