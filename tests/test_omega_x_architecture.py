@@ -178,3 +178,11 @@ def test_database_requires_independent_review_for_verified_and_approved_states()
     assert "reviewed_by IS NOT NULL AND reviewed_at IS NOT NULL AND reviewed_by <> owner_principal_id" in sql
     assert "lifecycle_state NOT IN ('APPROVED','AVAILABLE') OR (approved_by IS NOT NULL AND approved_at IS NOT NULL)" in sql
     assert "status text NOT NULL DEFAULT 'PENDING' CHECK (status IN ('PENDING','APPROVED','USED','REVOKED','EXPIRED'))" in sql
+
+
+def test_active_membership_and_capability_promotion_require_independent_approval():
+    sql = (ROOT / "db/migrations/0003_qqq_omega_x_federated_fabrics.sql").read_text(encoding="utf-8")
+    assert sql.count("membership_status <> 'ACTIVE' OR approved_by IS NOT NULL") >= 3
+    assert "lifecycle_state NOT IN ('REGISTERED','VALIDATED','APPROVED','AVAILABLE','DEPRECATED') OR registered_by IS NOT NULL" in sql
+    assert "lifecycle_state NOT IN ('APPROVED','AVAILABLE') OR (approved_by IS NOT NULL AND approved_at IS NOT NULL)" in sql
+    assert "grant_status <> 'ACTIVE' OR approved_by IS NOT NULL" in sql
