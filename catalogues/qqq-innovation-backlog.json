@@ -362,6 +362,90 @@
         "dependency_cycles",
         "stale_entries"
       ]
+    },
+    {
+      "id": "OPP-017",
+      "name": "Relationship intelligence and entity graph",
+      "category": "KNOWLEDGE_INTELLIGENCE",
+      "priority": "P1",
+      "owner_domain": "QQQ",
+      "status": "DISCOVERY_REQUIRED",
+      "rationale": "Assess whether cross-entity relationships, provenance and temporal graph queries are a genuine gap beyond the existing knowledge and hypothesis modules.",
+      "dependencies": [
+        "canonical_entity_registry",
+        "provenance_contract",
+        "graph_use_cases"
+      ],
+      "acceptance": [
+        "entity_resolution_precision",
+        "edge_provenance",
+        "temporal_validity",
+        "privacy_scoping",
+        "no_duplicate_knowledge_store"
+      ]
+    },
+    {
+      "id": "OPP-018",
+      "name": "Finance and resource allocation capability",
+      "category": "RESOURCE_INTELLIGENCE",
+      "priority": "P2",
+      "owner_domain": "Z",
+      "status": "DISCOVERY_REQUIRED",
+      "rationale": "Evaluate budget, capacity, cashflow and resource allocation needs before proposing a dedicated module or connecting personal financial data.",
+      "dependencies": [
+        "data_classification",
+        "authorized_data_owner",
+        "baseline_financial_model"
+      ],
+      "acceptance": [
+        "separate_personal_and_project_data",
+        "assumption_transparency",
+        "uncertainty_and_sensitivity",
+        "no_trading_or_payment_execution",
+        "human_review"
+      ]
+    },
+    {
+      "id": "OPP-019",
+      "name": "Sustainability and impact measurement capability",
+      "category": "SUSTAINABILITY",
+      "priority": "P2",
+      "owner_domain": "Z",
+      "status": "DISCOVERY_REQUIRED",
+      "rationale": "Assess measurable energy, water, materials and social-impact requirements and reuse the existing proactive pilot framework where possible.",
+      "dependencies": [
+        "impact_kpi_dictionary",
+        "measurement_baseline",
+        "local_domain_partner"
+      ],
+      "acceptance": [
+        "si_unit_consistency",
+        "lifecycle_boundary",
+        "uncertainty_reporting",
+        "beneficiary_safeguards",
+        "measurable_outcomes"
+      ]
+    },
+    {
+      "id": "OPP-020",
+      "name": "Communication and reporting capability",
+      "category": "KNOWLEDGE_DELIVERY",
+      "priority": "P2",
+      "owner_domain": "QZ",
+      "status": "DISCOVERY_REQUIRED",
+      "rationale": "Assess governed briefings, multilingual reports, correction workflows and audience-specific delivery without duplicating the existing control-center interface.",
+      "dependencies": [
+        "evidence_registry",
+        "audience_taxonomy",
+        "correction_policy"
+      ],
+      "acceptance": [
+        "claim_to_source_traceability",
+        "versioned_corrections",
+        "accessibility",
+        "data_classification",
+        "no_unapproved_external_publication"
+      ]
     }
   ],
   "governance": {
