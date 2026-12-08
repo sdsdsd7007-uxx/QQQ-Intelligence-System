@@ -96,12 +96,14 @@ CREATE TABLE external_identity_links (
   key_id text,
   auth_method text NOT NULL CHECK (auth_method IN ('OIDC','OAUTH2_CLIENT_CREDENTIALS','MTLS','HARDWARE_ATTESTATION','OTHER_REVIEWED')),
   status text NOT NULL DEFAULT 'PENDING' CHECK (status IN ('PENDING','VERIFIED','SUSPENDED','REVOKED')),
+  verified_by uuid REFERENCES principals(principal_id) ON DELETE RESTRICT,
   verified_at timestamptz,
   valid_from timestamptz,
   valid_to timestamptz,
   UNIQUE (issuer, subject, audience),
   CHECK (valid_to IS NULL OR valid_from IS NULL OR valid_to > valid_from),
-  CHECK (status <> 'VERIFIED' OR verified_at IS NOT NULL)
+  CHECK (status <> 'VERIFIED' OR (verified_at IS NOT NULL AND verified_by IS NOT NULL AND verified_by <> principal_id)),
+  CHECK (verified_by IS NULL OR verified_by <> principal_id)
 );
 
 CREATE TABLE federation_memberships (
@@ -283,6 +285,7 @@ CREATE TABLE authorization_grants (
   approved_by uuid REFERENCES principals(principal_id) ON DELETE RESTRICT,
   created_at timestamptz NOT NULL DEFAULT now(),
   CHECK (valid_to > valid_from),
+  CHECK (grant_status <> 'ACTIVE' OR approved_by IS NOT NULL),
   CHECK (granted_by <> principal_id),
   CHECK (approved_by IS NULL OR approved_by <> principal_id),
   CHECK (approved_by IS NULL OR approved_by <> granted_by)
@@ -303,11 +306,12 @@ CREATE TABLE approval_grants (
   valid_to timestamptz NOT NULL,
   single_use boolean NOT NULL DEFAULT true,
   used_at timestamptz,
-  status text NOT NULL DEFAULT 'APPROVED' CHECK (status IN ('APPROVED','USED','REVOKED','EXPIRED')),
+  status text NOT NULL DEFAULT 'PENDING' CHECK (status IN ('PENDING','APPROVED','USED','REVOKED','EXPIRED')),
   created_at timestamptz NOT NULL DEFAULT now(),
   CHECK (subject_principal_id <> approver_principal_id),
   CHECK (valid_to > valid_from),
   CHECK (used_at IS NULL OR single_use),
+  CHECK (status NOT IN ('APPROVED','USED') OR (approver_principal_id IS NOT NULL AND valid_to > now())),
   FOREIGN KEY (tenant_id, scope_node_id) REFERENCES hierarchy_nodes(tenant_id, node_id) ON DELETE RESTRICT
 );
 
@@ -330,8 +334,12 @@ CREATE TABLE capability_registry (
   kpi_refs jsonb NOT NULL DEFAULT '[]'::jsonb,
   provenance jsonb NOT NULL DEFAULT '{}'::jsonb,
   execution_authority boolean NOT NULL DEFAULT false CHECK (execution_authority = false),
+  registered_by uuid REFERENCES principals(principal_id) ON DELETE RESTRICT,
+  approved_by uuid REFERENCES principals(principal_id) ON DELETE RESTRICT,
+  approved_at timestamptz,
   registered_at timestamptz NOT NULL DEFAULT now(),
-  updated_at timestamptz NOT NULL DEFAULT now()
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  CHECK (lifecycle_state NOT IN ('APPROVED','AVAILABLE') OR (approved_by IS NOT NULL AND approved_at IS NOT NULL))
 );
 
 CREATE TABLE capability_dependencies (
@@ -396,6 +404,8 @@ CREATE TABLE trust_assessments (
   subject_id uuid NOT NULL,
   subject_principal_id uuid REFERENCES principals(principal_id) ON DELETE RESTRICT,
   assessor_principal_id uuid NOT NULL REFERENCES principals(principal_id) ON DELETE RESTRICT,
+  verifier_principal_id uuid REFERENCES principals(principal_id) ON DELETE RESTRICT,
+  verified_at timestamptz,
   evidence_score numeric CHECK (evidence_score BETWEEN 0 AND 100),
   verification_score numeric CHECK (verification_score BETWEEN 0 AND 100),
   auditability_score numeric CHECK (auditability_score BETWEEN 0 AND 100),
@@ -407,7 +417,9 @@ CREATE TABLE trust_assessments (
   evidence_refs uuid[] NOT NULL DEFAULT '{}',
   assessed_at timestamptz NOT NULL DEFAULT now(),
   CHECK (subject_principal_id IS NULL OR assessor_principal_id <> subject_principal_id),
-  CHECK (status <> 'VERIFIED' OR (trust_score IS NOT NULL AND verification_score IS NOT NULL))
+  CHECK (status <> 'VERIFIED' OR (trust_score IS NOT NULL AND verification_score IS NOT NULL AND verifier_principal_id IS NOT NULL AND verified_at IS NOT NULL)),
+  CHECK (verifier_principal_id IS NULL OR verifier_principal_id <> assessor_principal_id),
+  CHECK (subject_principal_id IS NULL OR verifier_principal_id IS NULL OR verifier_principal_id <> subject_principal_id)
 );
 CREATE INDEX trust_assessments_subject_idx ON trust_assessments(tenant_id, subject_type, subject_id, assessed_at DESC);
 
@@ -475,10 +487,15 @@ CREATE TABLE wisdom_assessments (
   distributional_impact jsonb NOT NULL DEFAULT '{}'::jsonb,
   assumptions jsonb NOT NULL DEFAULT '[]'::jsonb,
   evidence_refs uuid[] NOT NULL DEFAULT '{}',
+  created_by uuid NOT NULL REFERENCES principals(principal_id) ON DELETE RESTRICT,
+  reviewed_by uuid REFERENCES principals(principal_id) ON DELETE RESTRICT,
+  reviewed_at timestamptz,
   hard_gate text NOT NULL DEFAULT 'HOLD' CHECK (hard_gate IN ('HOLD','PASS','ESCALATE')),
   recommendation text NOT NULL DEFAULT 'WAIT' CHECK (recommendation IN ('WAIT','ASK','CONSIDER','REJECT')),
   execution_authorized boolean NOT NULL DEFAULT false CHECK (execution_authorized = false),
-  created_at timestamptz NOT NULL DEFAULT now()
+  created_at timestamptz NOT NULL DEFAULT now(),
+  CHECK (reviewed_by IS NULL OR reviewed_by <> created_by),
+  CHECK (hard_gate <> 'PASS' OR (reviewed_by IS NOT NULL AND reviewed_at IS NOT NULL))
 );
 
 CREATE TABLE memory_entries (
@@ -494,9 +511,12 @@ CREATE TABLE memory_entries (
   provenance jsonb NOT NULL,
   retention_policy_ref text NOT NULL,
   expires_at timestamptz,
+  reviewed_by uuid REFERENCES principals(principal_id) ON DELETE RESTRICT,
+  reviewed_at timestamptz,
   status text NOT NULL DEFAULT 'PROPOSED' CHECK (status IN ('PROPOSED','VALIDATED','ACTIVE','SUPERSEDED','EXPIRED','QUARANTINED','DELETION_PENDING')),
   created_at timestamptz NOT NULL DEFAULT now(),
-  UNIQUE (tenant_id, memory_entry_id)
+  UNIQUE (tenant_id, memory_entry_id),
+  CHECK (status <> 'ACTIVE' OR (reviewed_by IS NOT NULL AND reviewed_at IS NOT NULL AND reviewed_by <> owner_principal_id))
 );
 CREATE INDEX memory_entries_tenant_type_idx ON memory_entries(tenant_id, memory_type, created_at DESC);
 
