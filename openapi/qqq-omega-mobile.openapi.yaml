@@ -1,0 +1,259 @@
+openapi: 3.1.0
+info:
+  title: QQQ OMEGA Mobile Fabric API
+  version: 0.1.0
+  description: >-
+    Design-only contract for tenant-scoped mobile device registry, mobile event
+    ingestion, Digital Twin read access and proposal-only Replay-XN requests.
+    This specification is not a deployed service and grants no execution authority.
+servers:
+  - url: https://api.example.invalid
+    description: Placeholder only; no live endpoint is configured.
+security:
+  - bearerAuth: []
+paths:
+  /v1/mobile/devices:
+    get:
+      operationId: listMobileDevices
+      summary: List devices visible to the authenticated tenant principal
+      responses:
+        '200':
+          description: Tenant-scoped device list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MobileDeviceList'
+        '401':
+          description: Missing or invalid authentication
+        '403':
+          description: Tenant or scope policy denied access
+  /v1/mobile/events:
+    post:
+      operationId: ingestMobileEvent
+      summary: Submit a validated mobile event envelope
+      description: >-
+        Evidence ingestion only. The event is not a command and cannot authorize
+        a Replay-XN execution. Duplicate source/event identifiers are idempotent.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MobileEventEnvelope'
+      responses:
+        '202':
+          description: Event accepted for validation/processing
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventReceipt'
+        '400':
+          description: Invalid event contract
+        '401':
+          description: Missing or invalid authentication
+        '403':
+          description: Tenant, consent or data-egress policy denied
+        '409':
+          description: Conflicting duplicate event identifier
+  /v1/mobile/devices/{device_id}/twin:
+    get:
+      operationId: getMobileDigitalTwin
+      summary: Read the latest authorized Digital Twin snapshot
+      parameters:
+        - name: device_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Latest tenant-scoped twin snapshot
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MobileTwinSnapshot'
+        '404':
+          description: Device or twin not visible
+        '401':
+          description: Missing or invalid authentication
+        '403':
+          description: Tenant or scope policy denied access
+  /v1/mobile/replay-jobs:
+    post:
+      operationId: createMobileReplayProposal
+      summary: Create a non-executing Replay-XN proposal
+      description: >-
+        Proposal only. The API contract fixes execution_authorized=false and
+        supports only simulation, sandbox or staging proposals. No production
+        execution or arbitrary third-party app automation is exposed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReplayJobProposal'
+      responses:
+        '202':
+          description: Proposal recorded; no device action has been executed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReplayProposalReceipt'
+        '400':
+          description: Invalid proposal
+        '401':
+          description: Missing or invalid authentication
+        '403':
+          description: Tenant, permission or policy denied
+        '409':
+          description: Idempotency conflict
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    MobileDeviceSummary:
+      type: object
+      additionalProperties: false
+      required: [device_id, platform, enrollment_status, identity_status]
+      properties:
+        device_id:
+          type: string
+          format: uuid
+        platform:
+          enum: [ANDROID, IOS, IPADOS, ANDROID_TABLET, IOS_TABLET, WEAR_OS, WATCHOS, EMULATOR, SIMULATOR]
+        enrollment_status:
+          enum: [PENDING, ENROLLED, SUSPENDED, REVOKED, RETIRED]
+        identity_status:
+          enum: [PENDING, ATTESTED, VERIFIED, REJECTED, UNKNOWN]
+        last_seen_at:
+          type: [string, 'null']
+          format: date-time
+    MobileDeviceList:
+      type: object
+      additionalProperties: false
+      required: [items, next_cursor]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/MobileDeviceSummary'
+        next_cursor:
+          type: [string, 'null']
+    MobileEventEnvelope:
+      type: object
+      description: Must conform to schemas/omega-mobile-event.schema.json.
+      required: [specversion, id, source, type, time, tenantid, environment, data]
+      properties:
+        specversion:
+          const: '1.0'
+        id:
+          type: string
+        source:
+          type: string
+        type:
+          type: string
+        time:
+          type: string
+          format: date-time
+        tenantid:
+          type: string
+          format: uuid
+        deviceid:
+          type: string
+          format: uuid
+        environment:
+          enum: [development, test, simulation, staging, production]
+        data:
+          type: object
+      additionalProperties: true
+    EventReceipt:
+      type: object
+      additionalProperties: false
+      required: [event_id, status, execution_authorized]
+      properties:
+        event_id:
+          type: string
+        status:
+          enum: [ACCEPTED, QUARANTINED, REJECTED, DUPLICATE]
+        execution_authorized:
+          const: false
+    ReplayJobProposal:
+      type: object
+      additionalProperties: false
+      required: [replay_id, device_id, recording_id, requested_count, mode, environment, execution_authorized]
+      properties:
+        replay_id:
+          type: string
+          format: uuid
+        device_id:
+          type: string
+          format: uuid
+        recording_id:
+          type: string
+          format: uuid
+        requested_count:
+          type: integer
+          minimum: 1
+          maximum: 10000
+        mode:
+          enum: [MEDIA_XN, FILE_XN, APP_XN, TEST_XN, SYNC_XN, SIMULATION_XN]
+        environment:
+          enum: [SIMULATION, SANDBOX, STAGING]
+        idempotency_key:
+          type: string
+          minLength: 1
+          maxLength: 200
+        execution_authorized:
+          const: false
+        purpose:
+          type: string
+          minLength: 1
+          maxLength: 512
+    ReplayProposalReceipt:
+      type: object
+      additionalProperties: false
+      required: [replay_id, status, requested_count, execution_authorized]
+      properties:
+        replay_id:
+          type: string
+          format: uuid
+        status:
+          const: PROPOSED
+        requested_count:
+          type: integer
+          minimum: 1
+          maximum: 10000
+        execution_authorized:
+          const: false
+    MobileTwinSnapshot:
+      type: object
+      additionalProperties: false
+      required: [twin_id, device_id, twin_version, freshness_status, observed_state, provenance_refs]
+      properties:
+        twin_id:
+          type: string
+          format: uuid
+        device_id:
+          type: string
+          format: uuid
+        twin_version:
+          type: integer
+          minimum: 1
+        freshness_status:
+          enum: [FRESH, AGING, STALE, UNKNOWN]
+        observed_state:
+          type: object
+        desired_state:
+          type: object
+        inferred_state:
+          type: [object, 'null']
+        verified_state:
+          type: [object, 'null']
+        provenance_refs:
+          type: array
+          items:
+            type: string

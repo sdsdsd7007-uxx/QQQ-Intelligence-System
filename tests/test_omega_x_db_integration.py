@@ -21,7 +21,7 @@ def pg_engine():
     try:
         with engine.connect() as conn:
             revision = conn.execute(text("SELECT version_num FROM alembic_version")).scalar_one()
-            assert revision == "0003_qqq_omega_x_fabrics"
+            assert revision == "0004_omega_mobile_fabric"
         yield engine
     finally:
         engine.dispose()
