@@ -446,6 +446,49 @@
         "data_classification",
         "no_unapproved_external_publication"
       ]
+    },
+    {
+      "id": "OPP-021",
+      "name": "OpenEnv agent environment evaluation",
+      "category": "AGENT_EVALUATION",
+      "priority": "P2",
+      "owner_domain": "QQQ",
+      "status": "MONITOR_AND_EVALUATE",
+      "rationale": "Assess standardized agent environments for reproducible training, evaluation and interaction tests without exposing production systems.",
+      "dependencies": [
+        "evaluation_dataset",
+        "sandbox_isolation",
+        "environment_contract"
+      ],
+      "acceptance": [
+        "reproducible_environment",
+        "versioned_scenarios",
+        "synthetic_data_only",
+        "resource_limits",
+        "no_production_credentials"
+      ]
+    },
+    {
+      "id": "OPP-022",
+      "name": "OpenTelemetry GenAI and MCP observability",
+      "category": "OBSERVABILITY",
+      "priority": "P1",
+      "owner_domain": "QZ",
+      "status": "RESEARCH",
+      "rationale": "Evaluate GenAI and MCP semantic conventions for consistent traces, metrics and logs across model calls, agents, retrieval and tool execution.",
+      "dependencies": [
+        "trace_context_contract",
+        "data_redaction_policy",
+        "retention_policy"
+      ],
+      "acceptance": [
+        "trace_correlation",
+        "sensitive_data_redaction",
+        "low_cardinality_metrics",
+        "cost_latency_attribution",
+        "sampling_policy",
+        "no_prompt_secret_capture"
+      ]
     }
   ],
   "governance": {
