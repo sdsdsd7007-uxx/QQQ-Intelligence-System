@@ -73,3 +73,20 @@ def test_demo_token_endpoint_uses_oauth2_form():
     assert response.status_code == 200
     assert response.json()["token_type"] == "bearer"
     assert response.json()["expires_in"] == 1200
+
+def test_kpi_and_evidence_are_linked_to_tenant_objective():
+    headers = auth()
+    objective = client.post("/objectives", json={"name":"KPI objective","owner":"Team"}, headers=headers)
+    assert objective.status_code == 201
+    objective_id = objective.json()["objective_id"]
+    kpi = client.post("/kpis", json={"objective_id":objective_id,"name":"Trust","formula":"verified/total","target":95,"unit":"percent"}, headers=headers)
+    assert kpi.status_code == 201
+    assert kpi.json()["objective_id"] == objective_id
+    evidence = client.post("/evidence", json={"objective_id":objective_id,"source":"signed report","evidence_type":"FACT","confidence":99,"observed_at":"2026-12-08T07:00:00Z"}, headers=headers)
+    assert evidence.status_code == 201
+    assert evidence.json()["evidence_type"] == "FACT"
+
+def test_kpi_cannot_reference_unknown_objective():
+    import uuid
+    response = client.post("/kpis", json={"objective_id":str(uuid.uuid4()),"name":"KPI","formula":"x/y","target":1,"unit":"count"}, headers=auth())
+    assert response.status_code == 404
