@@ -92,3 +92,17 @@ This is a foundation baseline, not an application implementation. External conne
 - [pytest coverage](tests/test_omega_api.py) and [Python assurance workflow](.github/workflows/qqq-omega-python.yml).
 
 The API currently uses ephemeral in-memory storage and demonstration identities; it is not connected to PostgreSQL or a production identity provider. The SQL migration is a separate database foundation. Execution remains disabled and Production HOLD.
+
+
+## QQQ Omega Algorithm Mesh and REC
+
+- [Algorithm Mesh and REC architecture](docs/qqq-omega-algorithm-mesh-rec.md) — shared algorithm capability layer for AUTO-1 through AUTO-15, event-driven activation, REC scoring and governance boundaries.
+- [AUTO-1 to AUTO-15 algorithm bindings](catalogues/qqq-auto-1-to-15.json) — engine-by-engine algorithm capabilities and shared REC.
+- [Algorithm Mesh registry](catalogues/qqq-omega-algorithm-mesh.json) — event types, lifecycle and selector catalogue.
+- [Trust and risk indicators](catalogues/qqq-trust-risk-indicators.json) — ten proposed indicators with formulas, targets and thresholds; unmeasured values remain UNKNOWN.
+- [Algorithm selector prototype](qqq_omega/algorithm_mesh.py) — deterministic event classification, lazy capability selection and advisory REC scoring; no algorithm workers or execution are started.
+- [Algorithm Mesh SQL migration](db/migrations/0002_qqq_algorithm_mesh.sql) — tenant-scoped dispatch, recommendation and trust/risk observation tables with RLS.
+
+API routes: `POST /algorithm-mesh/dispatch`, `GET /algorithm-mesh/engines`, `POST /recommendations/evaluate`, and `GET /trust-risk/indicators`.
+
+The selector is a prototype, not a production algorithm runtime. Listed algorithms are capabilities to be implemented behind separately tested adapters. API persistence remains in-memory until PostgreSQL integration is completed. Execution authorization remains false and Production HOLD.
