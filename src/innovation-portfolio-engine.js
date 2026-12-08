@@ -21,9 +21,9 @@ function validateBacklog(backlog) {
   const errors = [];
   if (!isRecord(backlog)) return { valid: false, errors: ['Backlog must be an object.'] };
   if (backlog.registry_id !== 'QQQ-INNOVATION-BACKLOG') errors.push('registry_id is not canonical.');
-  if (!/^\\d+\\.\\d+\\.\\d+$/.test(backlog.version || '')) errors.push('version must be semantic versioning.');
+  if (!/^\d+\.\d+\.\d+$/.test(backlog.version || '')) errors.push('version must be semantic versioning.');
   if (!['PROPOSED_RESEARCH_PORTFOLIO', 'ACTIVE_RESEARCH_PORTFOLIO'].includes(backlog.status)) errors.push('status is invalid.');
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(backlog.as_of || '') || Number.isNaN(Date.parse(backlog.as_of))) errors.push('as_of must be an ISO date.');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(backlog.as_of || '') || Number.isNaN(Date.parse(backlog.as_of))) errors.push('as_of must be an ISO date.');
   if (!isRecord(backlog.scoring_weights)) errors.push('scoring_weights must be an object.');
   else {
     const keys = Object.keys(backlog.scoring_weights).sort();
@@ -43,7 +43,7 @@ function validateBacklog(backlog) {
     const ids = new Set();
     for (const item of backlog.opportunities) {
       if (!isRecord(item)) { errors.push('Every opportunity must be an object.'); continue; }
-      if (!/^OPP-\\d{3,}$/.test(item.id || '')) errors.push('Invalid opportunity ID: ' + String(item.id));
+      if (!/^OPP-\d{3,}$/.test(item.id || '')) errors.push('Invalid opportunity ID: ' + String(item.id));
       if (ids.has(item.id)) errors.push('Duplicate opportunity ID: ' + item.id);
       ids.add(item.id);
       if (typeof item.name !== 'string' || item.name.trim().length < 3) errors.push('Invalid name for ' + item.id);
