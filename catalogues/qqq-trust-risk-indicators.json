@@ -1,0 +1,149 @@
+{
+  "catalogue_id": "QQQ-TRUST-RISK-INDICATORS",
+  "version": "1.0.0",
+  "status": "METRIC_DEFINITIONS_NOT_CALIBRATED",
+  "scale": {
+    "minimum": 0,
+    "maximum": 100,
+    "interpretation": "Higher trust indicators are better; higher risk indicators are worse. Missing evidence is UNKNOWN, never zero."
+  },
+  "indicators": [
+    {
+      "id": "TRUST-EVIDENCE-COVERAGE",
+      "name": "Evidence coverage",
+      "type": "trust",
+      "formula": "verified_required_evidence / total_required_evidence * 100",
+      "target": 95,
+      "thresholds": {
+        "low": "<60",
+        "watch": "60-79",
+        "strong": ">=80"
+      },
+      "unit": "percent"
+    },
+    {
+      "id": "TRUST-SOURCE-QUALITY",
+      "name": "Source quality",
+      "type": "trust",
+      "formula": "weighted_source_reliability_score",
+      "target": 90,
+      "thresholds": {
+        "low": "<60",
+        "watch": "60-79",
+        "strong": ">=80"
+      },
+      "unit": "score"
+    },
+    {
+      "id": "TRUST-PROVENANCE-COMPLETENESS",
+      "name": "Provenance completeness",
+      "type": "trust",
+      "formula": "records_with_source_time_owner_hash / records_reviewed * 100",
+      "target": 100,
+      "thresholds": {
+        "low": "<80",
+        "watch": "80-94",
+        "strong": ">=95"
+      },
+      "unit": "percent"
+    },
+    {
+      "id": "TRUST-CALIBRATION",
+      "name": "Confidence calibration",
+      "type": "trust",
+      "formula": "100 * (1 - normalized_calibration_error)",
+      "target": 90,
+      "thresholds": {
+        "low": "<60",
+        "watch": "60-79",
+        "strong": ">=80"
+      },
+      "unit": "score"
+    },
+    {
+      "id": "TRUST-REPRODUCIBILITY",
+      "name": "Reproducibility",
+      "type": "trust",
+      "formula": "reproducible_results / attempted_reproductions * 100",
+      "target": 95,
+      "thresholds": {
+        "low": "<70",
+        "watch": "70-89",
+        "strong": ">=90"
+      },
+      "unit": "percent"
+    },
+    {
+      "id": "RISK-EXPOSURE",
+      "name": "Risk exposure",
+      "type": "risk",
+      "formula": "calibrated_likelihood * impact with severity override",
+      "target": 20,
+      "thresholds": {
+        "low": "<=20",
+        "watch": "21-59",
+        "high": ">=60"
+      },
+      "unit": "score"
+    },
+    {
+      "id": "RISK-UNCERTAINTY",
+      "name": "Decision uncertainty",
+      "type": "risk",
+      "formula": "100 - confidence_adjusted_evidence_score",
+      "target": 20,
+      "thresholds": {
+        "low": "<=20",
+        "watch": "21-59",
+        "high": ">=60"
+      },
+      "unit": "score"
+    },
+    {
+      "id": "RISK-CONTRADICTION",
+      "name": "Unresolved contradiction severity",
+      "type": "risk",
+      "formula": "max severity of unresolved material contradictions",
+      "target": 10,
+      "thresholds": {
+        "low": "<=10",
+        "watch": "11-49",
+        "high": ">=50"
+      },
+      "unit": "score"
+    },
+    {
+      "id": "RISK-GOVERNANCE-GAP",
+      "name": "Governance gap",
+      "type": "risk",
+      "formula": "100 - applicable_controls_verified_percent",
+      "target": 0,
+      "thresholds": {
+        "low": "<=10",
+        "watch": "11-29",
+        "high": ">=30"
+      },
+      "unit": "score"
+    },
+    {
+      "id": "RISK-RECOVERY",
+      "name": "Recovery exposure",
+      "type": "risk",
+      "formula": "100 - tested_recovery_readiness_score",
+      "target": 10,
+      "thresholds": {
+        "low": "<=10",
+        "watch": "11-39",
+        "high": ">=40"
+      },
+      "unit": "score"
+    }
+  ],
+  "hard_overrides": [
+    "Critical impact cannot be averaged away by low likelihood",
+    "Missing authorization means HOLD",
+    "Unknown metric values remain UNKNOWN",
+    "High trust score cannot cancel a legal or safety prohibition",
+    "Recommendation never grants execution authority"
+  ]
+}
