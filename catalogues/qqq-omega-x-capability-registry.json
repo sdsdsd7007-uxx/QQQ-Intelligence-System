@@ -686,7 +686,41 @@
       "lifecycle_state": "PROPOSED",
       "execution_authority": false,
       "activation": "EVENT_DRIVEN",
-      "default_state": "SLEEP"
+      "default_state": "SLEEP",
+      "owner_role": "QQQ Architecture Owner",
+      "consumers": [
+        "AUTO-1..AUTO-20",
+        "AUTO-26..AUTO-39",
+        "OMEGA-FABRICS"
+      ],
+      "inputs": [
+        "versioned_event",
+        "scoped_context",
+        "evidence_refs"
+      ],
+      "outputs": [
+        "typed_result",
+        "evidence_refs",
+        "limitations"
+      ],
+      "dependencies": [],
+      "evidence_requirements": [
+        "contract_tests",
+        "provenance",
+        "independent_review"
+      ],
+      "trust_requirements": [
+        "verified_identity",
+        "scope_authorization"
+      ],
+      "risk_classification": "UNKNOWN",
+      "autonomy_ceiling": "ADVISORY_ONLY",
+      "resource_budget": {
+        "mode": "ON_DEMAND"
+      },
+      "network_requirement": "NONE",
+      "test_refs": [],
+      "kpi_refs": []
     },
     {
       "capability_id": "CAP-CAUSAL",
@@ -695,7 +729,41 @@
       "lifecycle_state": "PROPOSED",
       "execution_authority": false,
       "activation": "EVENT_DRIVEN",
-      "default_state": "SLEEP"
+      "default_state": "SLEEP",
+      "owner_role": "QQQ Architecture Owner",
+      "consumers": [
+        "AUTO-1..AUTO-20",
+        "AUTO-26..AUTO-39",
+        "OMEGA-FABRICS"
+      ],
+      "inputs": [
+        "versioned_event",
+        "scoped_context",
+        "evidence_refs"
+      ],
+      "outputs": [
+        "typed_result",
+        "evidence_refs",
+        "limitations"
+      ],
+      "dependencies": [],
+      "evidence_requirements": [
+        "contract_tests",
+        "provenance",
+        "independent_review"
+      ],
+      "trust_requirements": [
+        "verified_identity",
+        "scope_authorization"
+      ],
+      "risk_classification": "UNKNOWN",
+      "autonomy_ceiling": "ADVISORY_ONLY",
+      "resource_budget": {
+        "mode": "ON_DEMAND"
+      },
+      "network_requirement": "NONE",
+      "test_refs": [],
+      "kpi_refs": []
     },
     {
       "capability_id": "CAP-UNCERTAINTY",
@@ -704,7 +772,41 @@
       "lifecycle_state": "PROPOSED",
       "execution_authority": false,
       "activation": "EVENT_DRIVEN",
-      "default_state": "SLEEP"
+      "default_state": "SLEEP",
+      "owner_role": "QQQ Architecture Owner",
+      "consumers": [
+        "AUTO-1..AUTO-20",
+        "AUTO-26..AUTO-39",
+        "OMEGA-FABRICS"
+      ],
+      "inputs": [
+        "versioned_event",
+        "scoped_context",
+        "evidence_refs"
+      ],
+      "outputs": [
+        "typed_result",
+        "evidence_refs",
+        "limitations"
+      ],
+      "dependencies": [],
+      "evidence_requirements": [
+        "contract_tests",
+        "provenance",
+        "independent_review"
+      ],
+      "trust_requirements": [
+        "verified_identity",
+        "scope_authorization"
+      ],
+      "risk_classification": "UNKNOWN",
+      "autonomy_ceiling": "ADVISORY_ONLY",
+      "resource_budget": {
+        "mode": "ON_DEMAND"
+      },
+      "network_requirement": "NONE",
+      "test_refs": [],
+      "kpi_refs": []
     },
     {
       "capability_id": "CAP-COUNTERFACTUAL",
@@ -713,7 +815,41 @@
       "lifecycle_state": "PROPOSED",
       "execution_authority": false,
       "activation": "EVENT_DRIVEN",
-      "default_state": "SLEEP"
+      "default_state": "SLEEP",
+      "owner_role": "QQQ Architecture Owner",
+      "consumers": [
+        "AUTO-1..AUTO-20",
+        "AUTO-26..AUTO-39",
+        "OMEGA-FABRICS"
+      ],
+      "inputs": [
+        "versioned_event",
+        "scoped_context",
+        "evidence_refs"
+      ],
+      "outputs": [
+        "typed_result",
+        "evidence_refs",
+        "limitations"
+      ],
+      "dependencies": [],
+      "evidence_requirements": [
+        "contract_tests",
+        "provenance",
+        "independent_review"
+      ],
+      "trust_requirements": [
+        "verified_identity",
+        "scope_authorization"
+      ],
+      "risk_classification": "UNKNOWN",
+      "autonomy_ceiling": "ADVISORY_ONLY",
+      "resource_budget": {
+        "mode": "ON_DEMAND"
+      },
+      "network_requirement": "NONE",
+      "test_refs": [],
+      "kpi_refs": []
     },
     {
       "capability_id": "CAP-DEBATE",
@@ -722,7 +858,41 @@
       "lifecycle_state": "PROPOSED",
       "execution_authority": false,
       "activation": "EVENT_DRIVEN",
-      "default_state": "SLEEP"
+      "default_state": "SLEEP",
+      "owner_role": "QQQ Architecture Owner",
+      "consumers": [
+        "AUTO-1..AUTO-20",
+        "AUTO-26..AUTO-39",
+        "OMEGA-FABRICS"
+      ],
+      "inputs": [
+        "versioned_event",
+        "scoped_context",
+        "evidence_refs"
+      ],
+      "outputs": [
+        "typed_result",
+        "evidence_refs",
+        "limitations"
+      ],
+      "dependencies": [],
+      "evidence_requirements": [
+        "contract_tests",
+        "provenance",
+        "independent_review"
+      ],
+      "trust_requirements": [
+        "verified_identity",
+        "scope_authorization"
+      ],
+      "risk_classification": "UNKNOWN",
+      "autonomy_ceiling": "ADVISORY_ONLY",
+      "resource_budget": {
+        "mode": "ON_DEMAND"
+      },
+      "network_requirement": "NONE",
+      "test_refs": [],
+      "kpi_refs": []
     },
     {
       "capability_id": "CAP-PATTERN-DISCOVERY",
@@ -731,7 +901,41 @@
       "lifecycle_state": "PROPOSED",
       "execution_authority": false,
       "activation": "EVENT_DRIVEN",
-      "default_state": "SLEEP"
+      "default_state": "SLEEP",
+      "owner_role": "QQQ Architecture Owner",
+      "consumers": [
+        "AUTO-1..AUTO-20",
+        "AUTO-26..AUTO-39",
+        "OMEGA-FABRICS"
+      ],
+      "inputs": [
+        "versioned_event",
+        "scoped_context",
+        "evidence_refs"
+      ],
+      "outputs": [
+        "typed_result",
+        "evidence_refs",
+        "limitations"
+      ],
+      "dependencies": [],
+      "evidence_requirements": [
+        "contract_tests",
+        "provenance",
+        "independent_review"
+      ],
+      "trust_requirements": [
+        "verified_identity",
+        "scope_authorization"
+      ],
+      "risk_classification": "UNKNOWN",
+      "autonomy_ceiling": "ADVISORY_ONLY",
+      "resource_budget": {
+        "mode": "ON_DEMAND"
+      },
+      "network_requirement": "NONE",
+      "test_refs": [],
+      "kpi_refs": []
     },
     {
       "capability_id": "CAP-OUTCOME-LEARNING",
@@ -740,7 +944,41 @@
       "lifecycle_state": "PROPOSED",
       "execution_authority": false,
       "activation": "EVENT_DRIVEN",
-      "default_state": "SLEEP"
+      "default_state": "SLEEP",
+      "owner_role": "QQQ Architecture Owner",
+      "consumers": [
+        "AUTO-1..AUTO-20",
+        "AUTO-26..AUTO-39",
+        "OMEGA-FABRICS"
+      ],
+      "inputs": [
+        "versioned_event",
+        "scoped_context",
+        "evidence_refs"
+      ],
+      "outputs": [
+        "typed_result",
+        "evidence_refs",
+        "limitations"
+      ],
+      "dependencies": [],
+      "evidence_requirements": [
+        "contract_tests",
+        "provenance",
+        "independent_review"
+      ],
+      "trust_requirements": [
+        "verified_identity",
+        "scope_authorization"
+      ],
+      "risk_classification": "UNKNOWN",
+      "autonomy_ceiling": "ADVISORY_ONLY",
+      "resource_budget": {
+        "mode": "ON_DEMAND"
+      },
+      "network_requirement": "NONE",
+      "test_refs": [],
+      "kpi_refs": []
     },
     {
       "capability_id": "CAP-RESOURCE-INTELLIGENCE",
@@ -749,7 +987,41 @@
       "lifecycle_state": "PROPOSED",
       "execution_authority": false,
       "activation": "EVENT_DRIVEN",
-      "default_state": "SLEEP"
+      "default_state": "SLEEP",
+      "owner_role": "QQQ Architecture Owner",
+      "consumers": [
+        "AUTO-1..AUTO-20",
+        "AUTO-26..AUTO-39",
+        "OMEGA-FABRICS"
+      ],
+      "inputs": [
+        "versioned_event",
+        "scoped_context",
+        "evidence_refs"
+      ],
+      "outputs": [
+        "typed_result",
+        "evidence_refs",
+        "limitations"
+      ],
+      "dependencies": [],
+      "evidence_requirements": [
+        "contract_tests",
+        "provenance",
+        "independent_review"
+      ],
+      "trust_requirements": [
+        "verified_identity",
+        "scope_authorization"
+      ],
+      "risk_classification": "UNKNOWN",
+      "autonomy_ceiling": "ADVISORY_ONLY",
+      "resource_budget": {
+        "mode": "ON_DEMAND"
+      },
+      "network_requirement": "NONE",
+      "test_refs": [],
+      "kpi_refs": []
     },
     {
       "capability_id": "CAP-MODEL-SELECTION",
@@ -758,7 +1030,41 @@
       "lifecycle_state": "PROPOSED",
       "execution_authority": false,
       "activation": "EVENT_DRIVEN",
-      "default_state": "SLEEP"
+      "default_state": "SLEEP",
+      "owner_role": "QQQ Architecture Owner",
+      "consumers": [
+        "AUTO-1..AUTO-20",
+        "AUTO-26..AUTO-39",
+        "OMEGA-FABRICS"
+      ],
+      "inputs": [
+        "versioned_event",
+        "scoped_context",
+        "evidence_refs"
+      ],
+      "outputs": [
+        "typed_result",
+        "evidence_refs",
+        "limitations"
+      ],
+      "dependencies": [],
+      "evidence_requirements": [
+        "contract_tests",
+        "provenance",
+        "independent_review"
+      ],
+      "trust_requirements": [
+        "verified_identity",
+        "scope_authorization"
+      ],
+      "risk_classification": "UNKNOWN",
+      "autonomy_ceiling": "ADVISORY_ONLY",
+      "resource_budget": {
+        "mode": "ON_DEMAND"
+      },
+      "network_requirement": "NONE",
+      "test_refs": [],
+      "kpi_refs": []
     },
     {
       "capability_id": "CAP-MEMORY-EVOLUTION",
@@ -767,7 +1073,41 @@
       "lifecycle_state": "PROPOSED",
       "execution_authority": false,
       "activation": "EVENT_DRIVEN",
-      "default_state": "SLEEP"
+      "default_state": "SLEEP",
+      "owner_role": "QQQ Architecture Owner",
+      "consumers": [
+        "AUTO-1..AUTO-20",
+        "AUTO-26..AUTO-39",
+        "OMEGA-FABRICS"
+      ],
+      "inputs": [
+        "versioned_event",
+        "scoped_context",
+        "evidence_refs"
+      ],
+      "outputs": [
+        "typed_result",
+        "evidence_refs",
+        "limitations"
+      ],
+      "dependencies": [],
+      "evidence_requirements": [
+        "contract_tests",
+        "provenance",
+        "independent_review"
+      ],
+      "trust_requirements": [
+        "verified_identity",
+        "scope_authorization"
+      ],
+      "risk_classification": "UNKNOWN",
+      "autonomy_ceiling": "ADVISORY_ONLY",
+      "resource_budget": {
+        "mode": "ON_DEMAND"
+      },
+      "network_requirement": "NONE",
+      "test_refs": [],
+      "kpi_refs": []
     }
   ],
   "universal_reasoning_contract": {
@@ -827,5 +1167,269 @@
     "continuous_polling": false,
     "resource_budget_required": true,
     "minimum_sufficient_capabilities": true
-  }
+  },
+  "algorithm_capabilities": [
+    {
+      "consumer_engine_id": "AUTO-1",
+      "capability_ids": [
+        "ALG-SOURCE-VALIDATION",
+        "ALG-DESCRIPTIVE-STATISTICS",
+        "ALG-ANOMALY-DETECTION"
+      ],
+      "algorithms": [
+        "source_validation",
+        "descriptive_statistics",
+        "anomaly_detection"
+      ],
+      "execution_authority": false,
+      "lifecycle_state": "PROPOSED"
+    },
+    {
+      "consumer_engine_id": "AUTO-2",
+      "capability_ids": [
+        "ALG-MULTI-CRITERIA-DECISION-ANALYSIS",
+        "ALG-EVIDENCE-WEIGHTING",
+        "ALG-RECOMMENDATION-RANKING"
+      ],
+      "algorithms": [
+        "multi_criteria_decision_analysis",
+        "evidence_weighting",
+        "recommendation_ranking"
+      ],
+      "execution_authority": false,
+      "lifecycle_state": "PROPOSED"
+    },
+    {
+      "consumer_engine_id": "AUTO-3",
+      "capability_ids": [
+        "ALG-CONSTRAINT-REASONING",
+        "ALG-RULE-EVALUATION",
+        "ALG-SENSITIVITY-ANALYSIS"
+      ],
+      "algorithms": [
+        "constraint_reasoning",
+        "rule_evaluation",
+        "sensitivity_analysis"
+      ],
+      "execution_authority": false,
+      "lifecycle_state": "PROPOSED"
+    },
+    {
+      "consumer_engine_id": "AUTO-4",
+      "capability_ids": [
+        "ALG-BAYESIAN-UPDATING",
+        "ALG-TIME-SERIES-FORECASTING",
+        "ALG-SCENARIO-SAMPLING"
+      ],
+      "algorithms": [
+        "bayesian_updating",
+        "time_series_forecasting",
+        "scenario_sampling"
+      ],
+      "execution_authority": false,
+      "lifecycle_state": "PROPOSED"
+    },
+    {
+      "consumer_engine_id": "AUTO-5",
+      "capability_ids": [
+        "ALG-POLICY-RULE-EVALUATION",
+        "ALG-AUTHORIZATION-CHECK",
+        "ALG-IDEMPOTENCY-CHECK"
+      ],
+      "algorithms": [
+        "policy_rule_evaluation",
+        "authorization_check",
+        "idempotency_check"
+      ],
+      "execution_authority": false,
+      "lifecycle_state": "PROPOSED"
+    },
+    {
+      "consumer_engine_id": "AUTO-6",
+      "capability_ids": [
+        "ALG-CAUSAL-GRAPHS",
+        "ALG-COUNTERFACTUAL-ANALYSIS",
+        "ALG-CONFOUNDING-CHECKS"
+      ],
+      "algorithms": [
+        "causal_graphs",
+        "counterfactual_analysis",
+        "confounding_checks"
+      ],
+      "execution_authority": false,
+      "lifecycle_state": "PROPOSED"
+    },
+    {
+      "consumer_engine_id": "AUTO-7",
+      "capability_ids": [
+        "ALG-PORTFOLIO-OPTIMIZATION",
+        "ALG-CRITICAL-PATH-ANALYSIS",
+        "ALG-STRATEGIC-ALIGNMENT-SCORING"
+      ],
+      "algorithms": [
+        "portfolio_optimization",
+        "critical_path_analysis",
+        "strategic_alignment_scoring"
+      ],
+      "execution_authority": false,
+      "lifecycle_state": "PROPOSED"
+    },
+    {
+      "consumer_engine_id": "AUTO-8",
+      "capability_ids": [
+        "ALG-PRECAUTIONARY-PRINCIPLE",
+        "ALG-REVERSIBILITY-ANALYSIS",
+        "ALG-RISK-ADJUSTED-VALUE"
+      ],
+      "algorithms": [
+        "precautionary_principle",
+        "reversibility_analysis",
+        "risk_adjusted_value"
+      ],
+      "execution_authority": false,
+      "lifecycle_state": "PROPOSED"
+    },
+    {
+      "consumer_engine_id": "AUTO-9",
+      "capability_ids": [
+        "ALG-ALGORITHM-SELECTION",
+        "ALG-CALIBRATION-REVIEW",
+        "ALG-META-EVALUATION"
+      ],
+      "algorithms": [
+        "algorithm_selection",
+        "calibration_review",
+        "meta_evaluation"
+      ],
+      "execution_authority": false,
+      "lifecycle_state": "PROPOSED"
+    },
+    {
+      "consumer_engine_id": "AUTO-10",
+      "capability_ids": [
+        "ALG-CAPABILITY-MATCHING",
+        "ALG-TRUST-GRAPH-ROUTING",
+        "ALG-LOAD-AWARE-SCHEDULING"
+      ],
+      "algorithms": [
+        "capability_matching",
+        "trust_graph_routing",
+        "load_aware_scheduling"
+      ],
+      "execution_authority": false,
+      "lifecycle_state": "PROPOSED"
+    },
+    {
+      "consumer_engine_id": "AUTO-11",
+      "capability_ids": [
+        "ALG-DEPENDENCY-GRAPHS",
+        "ALG-DIJKSTRA",
+        "ALG-A-STAR",
+        "ALG-TOPOLOGICAL-SORT",
+        "ALG-PAGERANK",
+        "ALG-COMMUNITY-DETECTION",
+        "ALG-CRITICAL-PATH-ANALYSIS"
+      ],
+      "algorithms": [
+        "dependency_graphs",
+        "dijkstra",
+        "a_star",
+        "topological_sort",
+        "pagerank",
+        "community_detection",
+        "critical_path_analysis"
+      ],
+      "execution_authority": false,
+      "lifecycle_state": "PROPOSED"
+    },
+    {
+      "consumer_engine_id": "AUTO-12",
+      "capability_ids": [
+        "ALG-CONSTRAINT-SATISFACTION",
+        "ALG-RULE-CONFLICT-DETECTION",
+        "ALG-SAT-SOLVING",
+        "ALG-CONSISTENCY-CHECKING",
+        "ALG-TRADE-OFF-ANALYSIS"
+      ],
+      "algorithms": [
+        "constraint_satisfaction",
+        "rule_conflict_detection",
+        "sat_solving",
+        "consistency_checking",
+        "trade_off_analysis"
+      ],
+      "execution_authority": false,
+      "lifecycle_state": "PROPOSED"
+    },
+    {
+      "consumer_engine_id": "AUTO-13",
+      "capability_ids": [
+        "ALG-COST-BENEFIT-ANALYSIS",
+        "ALG-MCDA",
+        "ALG-EXPECTED-VALUE",
+        "ALG-OPPORTUNITY-COST",
+        "ALG-PORTFOLIO-OPTIMIZATION"
+      ],
+      "algorithms": [
+        "cost_benefit_analysis",
+        "mcda",
+        "expected_value",
+        "opportunity_cost",
+        "portfolio_optimization"
+      ],
+      "execution_authority": false,
+      "lifecycle_state": "PROPOSED"
+    },
+    {
+      "consumer_engine_id": "AUTO-14",
+      "capability_ids": [
+        "ALG-MONTE-CARLO",
+        "ALG-SCENARIO-TREES",
+        "ALG-BAYESIAN-NETWORKS",
+        "ALG-MARKOV-MODELS",
+        "ALG-TIME-SERIES-FORECASTING",
+        "ALG-TREND-DETECTION",
+        "ALG-SIGNAL-ANALYSIS"
+      ],
+      "algorithms": [
+        "monte_carlo",
+        "scenario_trees",
+        "bayesian_networks",
+        "markov_models",
+        "time_series_forecasting",
+        "trend_detection",
+        "signal_analysis"
+      ],
+      "execution_authority": false,
+      "lifecycle_state": "PROPOSED"
+    },
+    {
+      "consumer_engine_id": "AUTO-15",
+      "capability_ids": [
+        "ALG-SYSTEM-DYNAMICS",
+        "ALG-NETWORK-EFFECTS",
+        "ALG-RESILIENCE-MODELS",
+        "ALG-SUSTAINABILITY-INDICATORS",
+        "ALG-LONG-HORIZON-SCENARIOS"
+      ],
+      "algorithms": [
+        "system_dynamics",
+        "network_effects",
+        "resilience_models",
+        "sustainability_indicators",
+        "long_horizon_scenarios"
+      ],
+      "execution_authority": false,
+      "lifecycle_state": "PROPOSED"
+    }
+  ],
+  "supreme_axioms": [
+    "TRUTH",
+    "EVIDENCE",
+    "REALITY",
+    "TRUST",
+    "WISDOM",
+    "STEWARDSHIP",
+    "BENEFICIAL_VALUE"
+  ]
 }
