@@ -237,6 +237,110 @@
         "Confidence and provenance tests"
       ],
       "status": "NOT_STARTED"
+    },
+    {
+      "milestone_id": "M11",
+      "name": "Distributed Resource Wisdom Mesh",
+      "objective": "Define contract-mediated node discovery and event-driven workload allocation using existing authorized resources, with measurable resource accounting and sleep-by-default.",
+      "owner_role": "Resource Intelligence Owner",
+      "reviewer_role": "Independent Platform and Security Reviewer",
+      "acceptance_criteria": [
+        "All-to-all means policy-mediated routing, not unrestricted peer access",
+        "One best-fit node is the default; parallelism requires measured net benefit",
+        "No-power, offline and low-power behavior is defined",
+        "Resource use is measured or explicitly UNKNOWN",
+        "No additional drivers, kernel access or always-on polling"
+      ],
+      "evidence_requirements": [
+        "Node capability contract tests",
+        "Offline and power-state tests",
+        "Resource measurement methodology",
+        "Threat model for node-to-node trust"
+      ],
+      "status": "NOT_STARTED"
+    },
+    {
+      "milestone_id": "M12",
+      "name": "S03 Global Intelligence Language",
+      "objective": "Define S03 as a global intelligence layer with a typed signal language, ontology, taxonomy, evidence provenance, relationship analysis, early warning and calibrated forecasting.",
+      "owner_role": "S03 Intelligence Owner",
+      "reviewer_role": "Independent Domain and Evidence Reviewer",
+      "acceptance_criteria": [
+        "Semantic kinds FACT, OBSERVATION, INFERENCE, HYPOTHESIS, SCENARIO and FORECAST remain distinct",
+        "Signal sources, timestamps, confidence, probability and evidence references are explicit",
+        "Ontology and taxonomy are versioned",
+        "Causal claims are distinguished from correlation",
+        "No unverified source is promoted to fact"
+      ],
+      "evidence_requirements": [
+        "JSON schema validation",
+        "Positive and negative signal fixtures",
+        "Ontology and taxonomy review",
+        "Confidence and provenance tests"
+      ],
+      "status": "NOT_STARTED"
+    },
+    {
+      "milestone_id": "M13",
+      "name": "S03 to S04 Governed Intelligence Bridge",
+      "objective": "Transfer eligible S03 intelligence to S04 using versioned, idempotent, evidence-bearing envelopes and configurable relevance/confidence thresholds.",
+      "owner_role": "Strategic Intelligence Integration Owner",
+      "reviewer_role": "Independent Integration Reviewer",
+      "acceptance_criteria": [
+        "S04 defaults to SLEEP",
+        "Threshold failure does not queue work",
+        "Eligible transfer queues review only and does not start a model or worker",
+        "Duplicate identical transfers are idempotent",
+        "Changed duplicate content is a conflict",
+        "S03 semantic kind is preserved without promotion"
+      ],
+      "evidence_requirements": [
+        "SQLite migration tests",
+        "Bridge unit tests",
+        "Idempotency and conflict tests",
+        "Threshold boundary tests"
+      ],
+      "status": "NOT_STARTED"
+    },
+    {
+      "milestone_id": "M14",
+      "name": "AUTO-1 to AUTO-15 Responsibility Catalogue",
+      "objective": "Define AUTO-1 through AUTO-15 as logical capabilities coordinated by QQQ Core, not 15 mandatory services.",
+      "owner_role": "QQQ Orchestration Owner",
+      "reviewer_role": "Independent Architecture Reviewer",
+      "acceptance_criteria": [
+        "Each capability has bounded responsibility and owner",
+        "Default activation is event-driven and sleep-by-default",
+        "No module self-approves or changes policy",
+        "AUTO-11 through AUTO-15 extend systems, contradiction, value, foresight and civilization-scale research"
+      ],
+      "evidence_requirements": [
+        "Versioned catalogue",
+        "Capability overlap and dependency review",
+        "Activation and governance tests"
+      ],
+      "status": "NOT_STARTED"
+    },
+    {
+      "milestone_id": "M15",
+      "name": "Omega Wisdom, Meta-Governance and Value Arbitration",
+      "objective": "Introduce strategic wisdom arbitration above intelligence, testing objective validity, evidence quality, causal assumptions, contradictions, alternatives, reversibility, impact and long-term value.",
+      "owner_role": "Strategic Wisdom Owner",
+      "reviewer_role": "Independent Governance and Ethics Reviewer",
+      "acceptance_criteria": [
+        "WAIT, ASK and DO NOTHING are valid outcomes",
+        "Composite scores disclose normalization, weights, units and sensitivity",
+        "Critical-risk overrides cannot be offset by benefit scores",
+        "Meta-governance cannot self-modify policy or approvals",
+        "Civilization-scale intelligence remains advisory and evidence-grounded"
+      ],
+      "evidence_requirements": [
+        "Decision framework test vectors",
+        "Sensitivity analysis",
+        "Critical override tests",
+        "Independent ethics and governance review"
+      ],
+      "status": "NOT_STARTED"
     }
   ],
   "automated_review_and_development": {
