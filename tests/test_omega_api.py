@@ -48,7 +48,7 @@ def test_wisdom_never_authorizes_execution_and_holds_low_safety():
     assert response.json()["execution_authorized"] is False
 
 def test_expired_or_invalid_token_rejected():
-    response = client.get("/systems/analyze", headers={"Authorization":"Bearer invalid"})
+    response = client.post("/systems/analyze", json={"subject":"test","evidence_ids":[]}, headers={"Authorization":"Bearer invalid"})
     assert response.status_code == 401
 
 def test_openapi_contract_is_valid_yaml_and_declares_auth():
@@ -67,3 +67,9 @@ def test_database_contract_has_tenant_rls_and_non_execution_constraint():
     assert "ENABLE ROW LEVEL SECURITY" in sql
     assert "CHECK (execution_authorized = false)" in sql
     assert "FOREIGN KEY (tenant_id, objective_id)" in sql
+
+def test_demo_token_endpoint_uses_oauth2_form():
+    response = client.post("/token", data={"username":"analyst","password":"change-me-analyst"})
+    assert response.status_code == 200
+    assert response.json()["token_type"] == "bearer"
+    assert response.json()["expires_in"] == 1200
