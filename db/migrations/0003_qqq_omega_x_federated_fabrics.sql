@@ -73,7 +73,7 @@ ALTER TABLE countries ADD CONSTRAINT countries_legal_activation_requires_review
 ALTER TABLE jurisdictions ADD CONSTRAINT jurisdictions_legal_activation_requires_review
   CHECK (policy_status NOT IN ('APPROVED','ACTIVE') OR (legal_review_evidence_ref IS NOT NULL AND legal_reviewed_by IS NOT NULL));
 
-CREATE OR REPLACE FUNCTION qqq_require_country_scope_for_new_tenants() RETURNS trigger LANGUAGE plpgsql AS $
+CREATE OR REPLACE FUNCTION qqq_require_country_scope_for_new_tenants() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
   IF TG_OP = 'INSERT' AND (NEW.country_code IS NULL OR NEW.jurisdiction_id IS NULL) THEN
     RAISE EXCEPTION 'New tenants require an explicit country and jurisdiction';
@@ -82,7 +82,7 @@ BEGIN
     RAISE EXCEPTION 'Tenant country/jurisdiction scope cannot be cleared';
   END IF;
   RETURN NEW;
-END $;
+END $$;
 CREATE TRIGGER tenants_require_geographic_scope
   BEFORE INSERT OR UPDATE OF country_code, jurisdiction_id ON tenants
   FOR EACH ROW EXECUTE FUNCTION qqq_require_country_scope_for_new_tenants();
@@ -218,7 +218,7 @@ CREATE TRIGGER hierarchy_nodes_no_cycle
   BEFORE INSERT OR UPDATE OF parent_node_id ON hierarchy_nodes
   FOR EACH ROW EXECUTE FUNCTION qqq_prevent_hierarchy_cycle();
 
-CREATE OR REPLACE FUNCTION qqq_validate_hierarchy_parent() RETURNS trigger LANGUAGE plpgsql AS $
+CREATE OR REPLACE FUNCTION qqq_validate_hierarchy_parent() RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE p hierarchy_nodes%ROWTYPE;
 DECLARE expected_parent text;
 BEGIN
@@ -260,7 +260,7 @@ BEGIN
     RAISE EXCEPTION 'Federation scope cannot escape its hierarchy parent';
   END IF;
   RETURN NEW;
-END $;
+END $$;
 CREATE TRIGGER hierarchy_nodes_parent_scope
   BEFORE INSERT OR UPDATE OF parent_node_id, node_type, federation_id, country_code, jurisdiction_id, tenant_id
   ON hierarchy_nodes
