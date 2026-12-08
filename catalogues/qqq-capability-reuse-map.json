@@ -198,6 +198,27 @@
       ],
       "disposition": "EXTEND_EXISTING",
       "extension": "Evidence-linked brief/report generation, review workflow, correction history and publication controls."
+    },
+    {
+      "opportunity_id": "OPP-021",
+      "reuse_modules": [
+        "runtime.sandbox",
+        "learning.evaluation",
+        "operations.capacity"
+      ],
+      "disposition": "EXTEND_EXISTING",
+      "extension": "Evaluate reproducible agent task environments for training/evaluation; keep environment execution isolated and data synthetic."
+    },
+    {
+      "opportunity_id": "OPP-022",
+      "reuse_modules": [
+        "operations.telemetry",
+        "governance.audit",
+        "runtime.gateway",
+        "learning.evaluation"
+      ],
+      "disposition": "EXTEND_EXISTING",
+      "extension": "Adopt OpenTelemetry GenAI/MCP spans and metrics with privacy filtering, low-cardinality attributes and opt-in capture of sensitive payloads."
     }
   ]
 }
