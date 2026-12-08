@@ -1,0 +1,376 @@
+{
+  "registry_id": "QQQ-INNOVATION-BACKLOG",
+  "version": "1.0.0",
+  "status": "PROPOSED_RESEARCH_PORTFOLIO",
+  "as_of": "2026-12-08",
+  "scoring_model": "weighted_0_to_100_plus_hard_gates",
+  "scoring_weights": {
+    "strategic_alignment": 20,
+    "user_or_public_benefit": 15,
+    "capability_gap_non_duplication": 15,
+    "feasibility_maturity": 15,
+    "security_privacy_safety": 15,
+    "total_cost_resource_fit": 10,
+    "interoperability_reversibility": 5,
+    "measurable_outcomes": 5
+  },
+  "decision_states": [
+    "DISCOVERED",
+    "SOURCE_CHECKED",
+    "DUPLICATE_CHECKED",
+    "TRIAGED",
+    "RESEARCH",
+    "PROTOTYPE_PROPOSED",
+    "SANDBOX_TEST",
+    "INDEPENDENT_REVIEW",
+    "APPROVED",
+    "DEFERRED",
+    "REJECTED",
+    "RETIRED"
+  ],
+  "hard_gates": [
+    "legal_and_license",
+    "privacy_and_data_minimization",
+    "threat_model",
+    "accountable_owner",
+    "explicit_budget",
+    "credible_sources",
+    "reversibility",
+    "project_constraints"
+  ],
+  "opportunities": [
+    {
+      "id": "OPP-001",
+      "name": "MCP tool and resource adapter",
+      "category": "INTEROPERABILITY",
+      "priority": "P0",
+      "owner_domain": "QZ",
+      "status": "RESEARCH",
+      "rationale": "Standardize model-to-tool/resource boundaries; prototype one read-only adapter.",
+      "dependencies": [
+        "contract_registry",
+        "identity_policy"
+      ],
+      "acceptance": [
+        "schema_validation",
+        "least_privilege",
+        "prompt_injection_tests",
+        "audit_trace",
+        "negative_authorization_tests"
+      ]
+    },
+    {
+      "id": "OPP-002",
+      "name": "A2A agent task handoff",
+      "category": "INTEROPERABILITY",
+      "priority": "P0",
+      "owner_domain": "QQQ",
+      "status": "RESEARCH",
+      "rationale": "Standardize agent discovery/delegation without bespoke pairwise links.",
+      "dependencies": [
+        "agent_manifest",
+        "MCP_or_equivalent_tool_boundary"
+      ],
+      "acceptance": [
+        "agent_identity",
+        "task_scope",
+        "timeout_cancel",
+        "idempotency",
+        "handoff_audit",
+        "untrusted_output_validation"
+      ]
+    },
+    {
+      "id": "OPP-003",
+      "name": "Agent Skills capability packages",
+      "category": "AGENT_ENGINEERING",
+      "priority": "P1",
+      "owner_domain": "QQQ",
+      "status": "MONITOR_AND_EVALUATE",
+      "rationale": "Portable, versioned specialist capabilities and operating instructions.",
+      "dependencies": [
+        "skill_manifest",
+        "evaluation_suite"
+      ],
+      "acceptance": [
+        "version_pin",
+        "provenance",
+        "scope_limits",
+        "regression_tests"
+      ]
+    },
+    {
+      "id": "OPP-004",
+      "name": "Open Responses provider adapter",
+      "category": "MODEL_INTEROPERABILITY",
+      "priority": "P1",
+      "owner_domain": "QQQ",
+      "status": "MONITOR_AND_EVALUATE",
+      "rationale": "Reduce provider lock-in and normalize response/tool lifecycle.",
+      "dependencies": [
+        "provider_adapter_contract"
+      ],
+      "acceptance": [
+        "schema_conformance",
+        "streaming_behavior",
+        "tool_call_semantics",
+        "error_mapping",
+        "provider_regression"
+      ]
+    },
+    {
+      "id": "OPP-005",
+      "name": "OpenSandbox execution isolation evaluation",
+      "category": "RUNTIME_SECURITY",
+      "priority": "P1",
+      "owner_domain": "QQQ",
+      "status": "RESEARCH",
+      "rationale": "Evaluate safer isolated execution for untrusted code only.",
+      "dependencies": [
+        "threat_model",
+        "resource_governor",
+        "egress_gateway"
+      ],
+      "acceptance": [
+        "escape_tests",
+        "resource_limits",
+        "no_host_secrets",
+        "egress_deny",
+        "kill_switch",
+        "forensic_logs"
+      ]
+    },
+    {
+      "id": "OPP-006",
+      "name": "OPA + Conftest policy-as-code prototype",
+      "category": "GOVERNANCE",
+      "priority": "P0",
+      "owner_domain": "Q",
+      "status": "PROTOTYPE_PROPOSED",
+      "rationale": "Test policies as code with negative and boundary tests; preserve existing GitHub Actions.",
+      "dependencies": [
+        "policy_catalogue",
+        "test_fixtures"
+      ],
+      "acceptance": [
+        "positive_negative_boundary_tests",
+        "policy_version",
+        "decision_audit",
+        "fail_closed"
+      ]
+    },
+    {
+      "id": "OPP-007",
+      "name": "GitHub Actions supply-chain hardening",
+      "category": "DEVSECOPS",
+      "priority": "P0",
+      "owner_domain": "QZ",
+      "status": "INVENTORY_REQUIRED",
+      "rationale": "Review permissions, action SHA pins, protected environments, artifact provenance and dependency posture.",
+      "dependencies": [
+        "workflow_inventory"
+      ],
+      "acceptance": [
+        "least_privilege_token",
+        "verified_full_sha",
+        "protected_environment",
+        "secret_redaction",
+        "artifact_provenance"
+      ]
+    },
+    {
+      "id": "OPP-008",
+      "name": "Event-driven telemetry and workflow prototype",
+      "category": "DATA_PLATFORM",
+      "priority": "P1",
+      "owner_domain": "QZ",
+      "status": "RESEARCH",
+      "rationale": "Evaluate event-driven state changes and asynchronous processing before cloud adoption.",
+      "dependencies": [
+        "event_envelope",
+        "idempotency",
+        "cost_budget",
+        "identity"
+      ],
+      "acceptance": [
+        "dedupe",
+        "replay",
+        "ordering_assumptions",
+        "dead_letter",
+        "backpressure",
+        "cost_report"
+      ]
+    },
+    {
+      "id": "OPP-009",
+      "name": "SI/UTC measurement contract",
+      "category": "METROLOGY",
+      "priority": "P0",
+      "owner_domain": "QZ",
+      "status": "DESIGN_CORRECTION_REQUIRED",
+      "rationale": "Correct units, uncertainty, calibration, event-time and ingestion-time handling; avoid unsupported femtosecond claims.",
+      "dependencies": [
+        "telemetry_schema"
+      ],
+      "acceptance": [
+        "unit_dimension_validation",
+        "utc_roundtrip",
+        "clock_skew",
+        "source_precision",
+        "uncertainty_metadata"
+      ]
+    },
+    {
+      "id": "OPP-010",
+      "name": "Gemini provider adapter and eval harness",
+      "category": "MODEL_INTEGRATION",
+      "priority": "P1",
+      "owner_domain": "QQQ",
+      "status": "NOT_CONNECTED",
+      "rationale": "Prepare provider-neutral adapter with scoped keys, data minimization, structured outputs and evaluation.",
+      "dependencies": [
+        "secret_manager",
+        "provider_contract",
+        "eval_dataset"
+      ],
+      "acceptance": [
+        "no_secret_logs",
+        "schema_validation",
+        "timeout_retry_budget",
+        "data_classification",
+        "red_team_eval"
+      ]
+    },
+    {
+      "id": "OPP-011",
+      "name": "Open education pilot",
+      "category": "SOCIAL_IMPACT",
+      "priority": "P2",
+      "owner_domain": "Z",
+      "status": "PARTNER_DUE_DILIGENCE",
+      "rationale": "Multilingual, accessible and offline-capable learning resources with educator review.",
+      "dependencies": [
+        "local_educator_partner",
+        "curriculum_review",
+        "impact_baseline"
+      ],
+      "acceptance": [
+        "learner_outcome",
+        "accessibility",
+        "privacy",
+        "safeguarding",
+        "feedback_and_correction"
+      ]
+    },
+    {
+      "id": "OPP-012",
+      "name": "Essential health access logistics pilot",
+      "category": "SOCIAL_IMPACT",
+      "priority": "P2",
+      "owner_domain": "Z",
+      "status": "PARTNER_DUE_DILIGENCE",
+      "rationale": "Auditable logistics with licensed clinical/pharmacy partners; no automated diagnosis or prescribing.",
+      "dependencies": [
+        "licensed_partner",
+        "clinical_governance",
+        "supply_chain_owner"
+      ],
+      "acceptance": [
+        "stock_traceability",
+        "quality_controls",
+        "privacy",
+        "equitable_access",
+        "complaint_and_recall_process"
+      ]
+    },
+    {
+      "id": "OPP-013",
+      "name": "Energy and water resilience analytics",
+      "category": "SUSTAINABILITY",
+      "priority": "P2",
+      "owner_domain": "Z",
+      "status": "RESEARCH",
+      "rationale": "Explore demand, losses, reliability and local infrastructure improvement use cases.",
+      "dependencies": [
+        "data_owner",
+        "local_partner",
+        "measurement_baseline"
+      ],
+      "acceptance": [
+        "metering_quality",
+        "uncertainty",
+        "local_safety",
+        "measurable_loss_reduction"
+      ]
+    },
+    {
+      "id": "OPP-014",
+      "name": "Strategic foresight and evidence radar",
+      "category": "INTELLIGENCE",
+      "priority": "P1",
+      "owner_domain": "SIN",
+      "status": "DESIGN_PROPOSAL",
+      "rationale": "Source-backed signal detection, scenario tracking and impact pathways across domains.",
+      "dependencies": [
+        "source_registry",
+        "evidence_quality",
+        "topic_taxonomy"
+      ],
+      "acceptance": [
+        "primary_source_ratio",
+        "freshness",
+        "corroboration",
+        "false_alarm_review",
+        "scenario_calibration"
+      ]
+    },
+    {
+      "id": "OPP-015",
+      "name": "Research and university partnership programme",
+      "category": "PARTNERSHIPS",
+      "priority": "P2",
+      "owner_domain": "Z",
+      "status": "PARTNER_MAPPING",
+      "rationale": "Independent evaluation, reproducible student projects and applied research.",
+      "dependencies": [
+        "partner_due_diligence",
+        "IP_data_agreements"
+      ],
+      "acceptance": [
+        "written_scope",
+        "data_rights",
+        "ethics_review",
+        "publication_and_exit_terms"
+      ]
+    },
+    {
+      "id": "OPP-016",
+      "name": "Portfolio capability and duplication graph",
+      "category": "PORTFOLIO_GOVERNANCE",
+      "priority": "P0",
+      "owner_domain": "QZ",
+      "status": "INVENTORY_REQUIRED",
+      "rationale": "Map existing modules, proposed engines, owners, dependencies, overlap and lifecycle to prevent duplication.",
+      "dependencies": [
+        "module_catalogue",
+        "project_registry"
+      ],
+      "acceptance": [
+        "stable_ids",
+        "owner_coverage",
+        "duplicate_detection_review",
+        "dependency_cycles",
+        "stale_entries"
+      ]
+    }
+  ],
+  "governance": {
+    "default_mode": "READ_ANALYZE_RECOMMEND",
+    "external_spend_usd": 0,
+    "background_jobs_enabled": false,
+    "production_release": "HOLD",
+    "self_approval": false,
+    "rollback_required": true,
+    "manual_authorization_for_mutations": true
+  }
+}
