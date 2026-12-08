@@ -109,3 +109,9 @@ def test_readme_indexes_prototype_and_marks_nonproduction_boundary():
     assert "openapi/qqq-omega.openapi.yaml" in readme
     assert "omega_api/main.py" in readme
     assert "Production HOLD" in readme
+
+def test_alembic_migration_is_registered():
+    from pathlib import Path
+    migration = Path("alembic/versions/0001_qqq_omega_core.py").read_text(encoding="utf-8")
+    assert 'revision = "0001_qqq_omega_core"' in migration
+    assert 'def upgrade()' in migration
