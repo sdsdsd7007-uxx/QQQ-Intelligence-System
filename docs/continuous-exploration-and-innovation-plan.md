@@ -15,7 +15,7 @@ This plan does not authorize continuous background execution, external spend, cl
 
 | Lane | Scope | Primary outputs | Existing owner / fit |
 |---|---|---|---|
-| Standards & interoperability | MCP, A2A, agent skills, Open Responses, API/event contracts | standards radar, compatibility matrix, adapters proposal | QZ contracts; QQQ orchestration |
+| Standards & interoperability | MCP, A2A, Agent Skills, Open Responses, OpenEnv, OpenSandbox, OpenTelemetry GenAI conventions, API/event contracts | standards radar, compatibility matrix, adapters proposal | QZ contracts; QQQ orchestration |
 | Security & assurance | OPA, Conftest, identity, supply-chain, sandboxing, threat modelling | policy tests, threat model, control evidence | Q governance; QZ assurance |
 | Data & metrology | data contracts, SI units, UTC, clock quality, lineage, time-series storage | data dictionary, measurement contracts, quality tests | Q evidence; QZ telemetry |
 | Agent systems | task routing, delegation, specialist agents, tool boundaries, evaluations | agent manifests, benchmark suite, routing proposal | QQQ |
@@ -66,12 +66,14 @@ Suggested triage:
 
 ### 5.1 Agent interoperability
 - MCP is appropriate for standardizing tool/resource exposure to model clients.
-- A2A is appropriate for agent discovery, task delegation and cross-framework agent collaboration.
+- A2A is appropriate for agent discovery, task delegation and cross-framework agent collaboration; the current official development specification identifies release 1.0.0, so version pinning is required.
 - Agent Skills can package reusable agent instructions/capabilities.
 - Open Responses is worth tracking as an interoperable model-response API direction.
 - OpenSandbox is worth evaluating for isolation of untrusted agent/code execution.
+- OpenEnv is worth monitoring for reproducible agent training and evaluation environments; it is not a production runtime dependency by default.
+- OpenTelemetry GenAI semantic conventions are worth evaluating for consistent traces and metrics across model calls, agents, retrieval, tools and MCP; sensitive prompts and credentials must be redacted and metric cardinality bounded.
 
-Recommendation: use MCP and A2A for different boundaries, not as competing replacements. Pilot a single read-only tool server and a single mock agent-to-agent handoff before building a mesh. Validate authentication, authorization, identity, trust, prompt injection boundaries, payload schemas, retries, timeouts, cancellation and audit. Treat newer AAIF projects as evaluation candidates, not automatically production-ready dependencies.
+Recommendation: use MCP and A2A for different boundaries, not as competing replacements. Pilot a single read-only tool server and a single mock agent-to-agent handoff before building a mesh. Validate authentication, authorization, identity, trust, prompt injection boundaries, payload schemas, retries, timeouts, cancellation and audit. Treat newer AAIF projects as evaluation candidates, not automatically production-ready dependencies. For A2A, pin and explicitly review the 1.0.0 specification rather than mixing older 0.x schemas.
 
 ### 5.2 Policy-as-code and CI
 - Reuse the existing GitHub Actions pipeline; do not add CircleCI unless a demonstrated need exists.
@@ -113,7 +115,7 @@ Each pilot requires a named accountable partner, beneficiary safeguards, consent
 ## 7. Partnership strategy
 
 Potential partner categories to investigate (not existing partnerships or endorsements):
-- Linux Foundation / Agentic AI Foundation and project maintainers for MCP, A2A, Agent Skills, Open Responses and OpenSandbox.
+- Linux Foundation / Agentic AI Foundation and project maintainers for MCP, A2A, Agent Skills, Open Responses, OpenEnv and OpenSandbox.
 - Google developer ecosystem for Gemini API, Cloud Run, Pub/Sub and Eventarc technical evaluation.
 - Open Policy Agent community for policy architecture and test patterns.
 - Universities and research institutes for independent evaluation, student projects and peer review.
@@ -138,7 +140,7 @@ Due diligence before outreach or integration: legal entity and authority, techni
 | Window | Work | Exit evidence |
 |---|---|---|
 | Weeks 1–2 | Inventory module catalogue, tests, policies, open PRs and data contracts; identify duplicate proposals | reconciled inventory, owners, gaps and dependency map |
-| Weeks 3–4 | MCP/A2A/Agent Skills/Open Responses/OpenSandbox standards review; OPA/Conftest design; metrology contract review | ADRs, threat model, standards compatibility and hard-gate review |
+| Weeks 3–4 | MCP/A2A/Agent Skills/Open Responses/OpenEnv/OpenSandbox and OpenTelemetry standards review; OPA/Conftest design; metrology contract review | ADRs, threat model, standards compatibility and hard-gate review |
 | Weeks 5–6 | Implement offline schema and policy test prototypes using synthetic data | reproducible tests, negative cases, no external credentials |
 | Weeks 7–8 | Mock MCP server and mock A2A handoff; prompt/model evaluation baseline | contract/security tests, traceability, cost/latency baseline |
 | Weeks 9–10 | Event-driven architecture simulation and time-series precision experiment | idempotency/replay/ordering tests, clock and uncertainty report |
@@ -169,6 +171,9 @@ Set targets only after establishing a baseline. Never optimize a composite KPI a
 Sources checked 2026-12-08; primary-source links preferred:
 - AAIF, new projects announcement (22 Oct 2026): https://www.linuxfoundation.org/press/agentic-ai-foundation-announces-four-new-projects-agent-skills-open-responses-openenv-and-opensandbox
 - AAIF, A2A joins the open agentic stack (17 Aug 2026): https://aaif.io/blog/a2a-joins-aaif
+- A2A official development specification (release 1.0.0): https://a2a-protocol.org/dev/specification/
+- MCP specification (28 Jul 2026): https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2026-07-28/index.mdx
+- OpenTelemetry GenAI semantic conventions: https://github.com/open-telemetry/semantic-conventions-genai
 - Open Policy Agent, CI/CD: https://www.openpolicyagent.org/docs/cicd
 - Open Policy Agent, policy testing: https://www.openpolicyagent.org/docs/policy-testing
 - Open Policy Agent, decision logs: https://www.openpolicyagent.org/docs/management-decision-logs
