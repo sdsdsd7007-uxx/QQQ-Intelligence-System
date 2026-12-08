@@ -1,0 +1,83 @@
+{
+  "policy_id": "OMEGA-MOBILE-PRIVACY-EXECUTION",
+  "version": "1.0.0",
+  "status": "PROPOSED_NOT_ENFORCED",
+  "production_release": "HOLD",
+  "execution_authorized": false,
+  "default_decision": "DENY",
+  "default_permissions": ["READ", "ANALYZE", "RECOMMEND"],
+  "identity": {
+    "device_id": "SERVER_ISSUED_RANDOM_UUID",
+    "installation_id": "RANDOM_PER_INSTALLATION_UUID",
+    "prohibited_as_universal_identity": ["IMEI", "SERIAL_NUMBER", "MAC_ADDRESS", "ADVERTISING_ID"],
+    "credential_storage": ["ANDROID_KEYSTORE", "APPLE_KEYCHAIN"],
+    "enrollment_required": true,
+    "revocation_required": true
+  },
+  "data_minimization": {
+    "purpose_binding_required": true,
+    "collection_allowlist_required": true,
+    "default_sensor_collection": false,
+    "default_location_collection": false,
+    "default_screen_capture": false,
+    "default_microphone_capture": false,
+    "default_camera_capture": false,
+    "binary_media_in_event_payload": false,
+    "large_media_storage": "AUTHORIZED_LOCAL_OR_OBJECT_STORAGE_REFERENCE",
+    "retention_policy_required": true,
+    "deletion_workflow_required": true
+  },
+  "permission_rules": [
+    { "scope": "DEVICE_METADATA", "default": "DENY", "authorization": "ENROLLMENT_AND_PURPOSE" },
+    { "scope": "NETWORK_STATE", "default": "DENY", "authorization": "JUST_IN_TIME_DISCLOSURE" },
+    { "scope": "POWER_STATE", "default": "DENY", "authorization": "JUST_IN_TIME_DISCLOSURE" },
+    { "scope": "CAMERA", "default": "DENY", "authorization": "JUST_IN_TIME_USER_PERMISSION" },
+    { "scope": "MICROPHONE", "default": "DENY", "authorization": "JUST_IN_TIME_USER_PERMISSION" },
+    { "scope": "SCREEN_CAPTURE", "default": "DENY", "authorization": "EXPLICIT_PER_SESSION_CONSENT" },
+    { "scope": "LOCATION", "default": "DENY", "authorization": "EXPLICIT_PURPOSE_AND_PLATFORM_PERMISSION" },
+    { "scope": "MOTION_SENSORS", "default": "DENY", "authorization": "FEATURE_SPECIFIC_PERMISSION" },
+    { "scope": "BACKGROUND_SYNC", "default": "DENY", "authorization": "ENROLLMENT_DESTINATION_AND_OS_POLICY" },
+    { "scope": "ENTERPRISE_MANAGEMENT", "default": "DENY", "authorization": "EXPLICIT_MANAGED_ENROLLMENT" }
+  ],
+  "execution_rules": {
+    "simulation_default": true,
+    "production_execution_authorized": false,
+    "requires_authenticated_principal": true,
+    "requires_current_scope_grant": true,
+    "requires_valid_policy": true,
+    "requires_risk_assessment": true,
+    "requires_target_binding": true,
+    "requires_expiry": true,
+    "requires_idempotency_key": true,
+    "requires_cancellation": true,
+    "requires_checkpoint_for_batch": true,
+    "requires_verification": true,
+    "requires_human_approval_for": ["THIRD_PARTY_SIDE_EFFECT", "DEVICE_CONFIGURATION_CHANGE", "PERMANENT_DELETE", "CREDENTIAL_CHANGE", "ENTERPRISE_POLICY_CHANGE", "PRODUCTION_RELEASE"],
+    "forbidden": ["HIDDEN_CAPTURE", "COVERT_RECORDING", "UNAUTHORIZED_KEYSTROKE_COLLECTION", "PERMISSION_BYPASS", "SILENT_ENROLLMENT", "UNRESTRICTED_CROSS_APP_AUTOMATION", "SELF_APPROVAL", "POLICY_SELF_MODIFICATION"]
+  },
+  "offline_rules": {
+    "local_queue_encryption_required": true,
+    "durable_checkpoint_required": true,
+    "bounded_retry_required": true,
+    "re_authenticate_before_egress": true,
+    "reconcile_before_remote_mutation": true,
+    "no_computation_without_power": true,
+    "no_claim_of_immediate_background_execution": true
+  },
+  "data_classification": {
+    "PUBLIC": "Public application metadata",
+    "INTERNAL": "Purpose-limited operational telemetry",
+    "CONFIDENTIAL": "Tenant-linked device and workflow information",
+    "RESTRICTED": "Screen, audio, camera, location and other sensitive content"
+  },
+  "audit": {
+    "permission_requests": true,
+    "consent_changes": true,
+    "enrollment_and_revocation": true,
+    "egress_decisions": true,
+    "replay_requests_and_attempts": true,
+    "verification_outcomes": true,
+    "retention_and_deletion": true,
+    "policy_version_pinned": true
+  }
+}
