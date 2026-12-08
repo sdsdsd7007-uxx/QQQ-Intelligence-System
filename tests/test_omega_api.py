@@ -90,3 +90,13 @@ def test_kpi_cannot_reference_unknown_objective():
     import uuid
     response = client.post("/kpis", json={"objective_id":str(uuid.uuid4()),"name":"KPI","formula":"x/y","target":1,"unit":"count"}, headers=auth())
     assert response.status_code == 404
+
+def test_fastapi_implements_core_resource_paths():
+    routes = {(route.path, method) for route in app.routes for method in getattr(route, "methods", set())}
+    assert ("/objectives", "GET") in routes
+    assert ("/objectives", "POST") in routes
+    assert ("/kpis", "GET") in routes
+    assert ("/kpis", "POST") in routes
+    assert ("/evidence", "POST") in routes
+    assert ("/wisdom/evaluate", "POST") in routes
+    assert ("/governance/review", "POST") in routes
