@@ -130,7 +130,12 @@ def test_mobile_event_rejects_device_identity_mismatch():
 def test_mobile_twin_preserves_unknown_and_requires_evidence_for_verified_state():
     twin = valid_twin()
     validate_mobile_twin(twin)
-    twin["verified_state"] = {"verified_by": "reviewer-1", "verified_at": "2026-12-08T13:30:00Z"}
+    twin["verified_state"] = {
+        "state": {"runtime": "FOREGROUND"},
+        "verified_by": "reviewer-1",
+        "verified_at": "2026-12-08T13:30:00Z",
+        "evidence_refs": ["EVT-MOB-001"]
+    }
     twin["provenance_refs"] = []
     with pytest.raises(MobileContractError, match="provenance references"):
         validate_mobile_twin(twin)
@@ -193,6 +198,11 @@ def test_mobile_database_migration_has_tenant_rls_and_replay_ledger():
     assert "UNIQUE (tenant_id, idempotency_key)" in sql
     assert "mobile_event_records_append_only" in sql
     assert "approval_principal_id <> requested_by" in sql
+    assert "UNIQUE (tenant_id, recording_id, device_id)" in sql
+    assert "FOREIGN KEY (tenant_id, recording_id, device_id)" in sql
+    assert "qqq_mobile_validate_replay_source" in sql
+    assert "source_status <> 'VALIDATED'" in sql
+    assert "source_eligibility NOT IN ('ELIGIBLE_FOR_SIMULATION','ELIGIBLE_FOR_REVIEW')" in sql
     assert "execution_authorized boolean NOT NULL DEFAULT false" in sql
 
 
