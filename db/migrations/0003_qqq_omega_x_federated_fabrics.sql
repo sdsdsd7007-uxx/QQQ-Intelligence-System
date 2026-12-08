@@ -133,6 +133,7 @@ CREATE TABLE country_memberships (
   created_at timestamptz NOT NULL DEFAULT now(),
   UNIQUE (country_code, principal_id, membership_id),
   CHECK (valid_to IS NULL OR valid_to > valid_from),
+  CHECK (membership_status <> 'ACTIVE' OR approved_by IS NOT NULL),
   CHECK (approved_by IS NULL OR approved_by <> principal_id)
 );
 
@@ -148,6 +149,7 @@ CREATE TABLE tenant_memberships (
   created_at timestamptz NOT NULL DEFAULT now(),
   UNIQUE (tenant_id, principal_id, membership_id),
   CHECK (valid_to IS NULL OR valid_to > valid_from),
+  CHECK (membership_status <> 'ACTIVE' OR approved_by IS NOT NULL),
   CHECK (approved_by IS NULL OR approved_by <> principal_id)
 );
 
