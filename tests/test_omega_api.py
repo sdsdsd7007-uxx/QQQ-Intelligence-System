@@ -100,3 +100,10 @@ def test_fastapi_implements_core_resource_paths():
     assert ("/evidence", "POST") in routes
     assert ("/wisdom/evaluate", "POST") in routes
     assert ("/governance/review", "POST") in routes
+
+def test_readme_indexes_prototype_and_marks_nonproduction_boundary():
+    from pathlib import Path
+    readme = Path("README.md").read_text(encoding="utf-8")
+    assert "openapi/qqq-omega.openapi.yaml" in readme
+    assert "omega_api/main.py" in readme
+    assert "Production HOLD" in readme
