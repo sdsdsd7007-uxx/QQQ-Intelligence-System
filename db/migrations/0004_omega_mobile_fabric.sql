@@ -180,6 +180,7 @@ CREATE TABLE mobile_recordings (
   reviewed_by uuid REFERENCES principals(principal_id) ON DELETE RESTRICT,
   reviewed_at timestamptz,
   UNIQUE (tenant_id, recording_id),
+  UNIQUE (tenant_id, recording_id, device_id),
   CHECK (reviewed_by IS NULL OR reviewed_by <> owner_principal_id),
   CHECK (recording_status NOT IN ('VALIDATED') OR (reviewed_by IS NOT NULL AND reviewed_at IS NOT NULL)),
   FOREIGN KEY (tenant_id, device_id) REFERENCES mobile_devices(tenant_id, device_id) ON DELETE RESTRICT,
@@ -216,8 +217,42 @@ CREATE TABLE mobile_replay_jobs (
   CHECK (NOT execution_authorized OR (approval_principal_id IS NOT NULL AND authorization_ref IS NOT NULL AND authorization_expires_at IS NOT NULL)),
   CHECK (execution_environment <> 'PRODUCTION' OR (execution_authorized AND approval_principal_id IS NOT NULL)),
   FOREIGN KEY (tenant_id, device_id) REFERENCES mobile_devices(tenant_id, device_id) ON DELETE RESTRICT,
-  FOREIGN KEY (tenant_id, recording_id) REFERENCES mobile_recordings(tenant_id, recording_id) ON DELETE RESTRICT
+  FOREIGN KEY (tenant_id, recording_id, device_id)
+    REFERENCES mobile_recordings(tenant_id, recording_id, device_id) ON DELETE RESTRICT
 );
+
+-- A replay proposal may reference only a validated, replay-eligible source recording
+-- belonging to the same device and tenant. This validates source eligibility; it does
+-- not execute the replay or grant production authority.
+CREATE OR REPLACE FUNCTION qqq_mobile_validate_replay_source() RETURNS trigger
+LANGUAGE plpgsql AS $
+DECLARE source_status text;
+DECLARE source_eligibility text;
+BEGIN
+  SELECT recording_status, replay_eligibility
+    INTO source_status, source_eligibility
+    FROM mobile_recordings
+   WHERE tenant_id = NEW.tenant_id
+     AND recording_id = NEW.recording_id
+     AND device_id = NEW.device_id
+   FOR KEY SHARE;
+
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'Replay source recording does not belong to the supplied tenant and device';
+  END IF;
+  IF source_status <> 'VALIDATED' THEN
+    RAISE EXCEPTION 'Replay source recording must be VALIDATED';
+  END IF;
+  IF source_eligibility NOT IN ('ELIGIBLE_FOR_SIMULATION','ELIGIBLE_FOR_REVIEW') THEN
+    RAISE EXCEPTION 'Replay source recording is not eligible for simulation or review';
+  END IF;
+  RETURN NEW;
+END $;
+
+CREATE TRIGGER mobile_replay_source_eligibility
+  BEFORE INSERT OR UPDATE OF tenant_id, device_id, recording_id ON mobile_replay_jobs
+  FOR EACH ROW EXECUTE FUNCTION qqq_mobile_validate_replay_source();
+
 CREATE INDEX mobile_replay_jobs_status_idx ON mobile_replay_jobs(tenant_id, job_status, created_at DESC);
 
 CREATE TABLE mobile_replay_attempts (
