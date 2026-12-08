@@ -37,7 +37,7 @@ REC_CAPABILITIES = [
 EVENT_ALGORITHMS = {
     "observation": ["source_validation", "descriptive_statistics", "anomaly_detection"],
     "dependency_change": ["dependency_graphs", "topological_sort", "critical_path_analysis"],
-    "contradiction": ["constraint_satisfaction", "rule_conflict_detection", "consistency_checking"],
+    "contradiction": ["constraint_satisfaction", "rule_conflict_detection", "sat_solving", "consistency_checking"],
     "value_review": ["cost_benefit_analysis", "mcda", "expected_value", "opportunity_cost"],
     "forecast_request": ["bayesian_updating", "monte_carlo", "scenario_trees", "time_series_forecasting"],
     "strategic_horizon": ["system_dynamics", "resilience_models", "sustainability_indicators"],
