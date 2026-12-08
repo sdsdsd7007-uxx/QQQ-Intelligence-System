@@ -33,8 +33,10 @@ Therefore the 16 innovation opportunities should not be interpreted as 16 new en
 | Finance/resource allocation | operations.capacity, intelligence.decision, governance.audit | Extend; isolate personal financial data |
 | Sustainability/impact measurement | operations.telemetry, quality.integrity, intelligence.forecast, learning.evaluation | Extend; define units, baselines and uncertainty |
 | Communication/reporting | evidence.sources, intelligence.coordinator, governance.audit | Extend; evidence-linked reports and correction controls |
+| OpenEnv task environments | runtime.sandbox, learning.evaluation, operations.capacity | Extend; isolated, reproducible agent training/evaluation environments |
+| GenAI/MCP observability | operations.telemetry, governance.audit, runtime.gateway, learning.evaluation | Extend with privacy filtering and low-cardinality telemetry |
 
-The machine-readable mapping is in [qqq-capability-reuse-map.json](../catalogues/qqq-capability-reuse-map.json).
+The machine-readable mapping is in [qqq-capability-reuse-map.json](../catalogues/qqq-capability-reuse-map.json). OpenEnv is an AAIF project for interoperable agent training/evaluation environments; OpenTelemetry's GenAI semantic conventions include dedicated MCP spans and metrics. Evaluate both as extensions to existing sandbox, evaluation and telemetry modules rather than standalone engines.
 
 ## Required inventory process
 
