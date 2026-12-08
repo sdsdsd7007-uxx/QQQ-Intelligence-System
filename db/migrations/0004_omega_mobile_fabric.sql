@@ -316,7 +316,7 @@ LANGUAGE plpgsql AS $mobile$
 BEGIN
   RAISE EXCEPTION '% is append-only; insert a superseding record instead', TG_TABLE_NAME;
 END;
-$;
+$mobile$;
 
 CREATE TRIGGER mobile_event_records_append_only
   BEFORE UPDATE OR DELETE ON mobile_event_records
