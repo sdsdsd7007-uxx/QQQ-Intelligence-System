@@ -225,7 +225,7 @@ CREATE TABLE mobile_replay_jobs (
 -- belonging to the same device and tenant. This validates source eligibility; it does
 -- not execute the replay or grant production authority.
 CREATE OR REPLACE FUNCTION qqq_mobile_validate_replay_source() RETURNS trigger
-LANGUAGE plpgsql AS $
+LANGUAGE plpgsql AS $mobile$
 DECLARE source_status text;
 DECLARE source_eligibility text;
 BEGIN
@@ -247,7 +247,7 @@ BEGIN
     RAISE EXCEPTION 'Replay source recording is not eligible for simulation or review';
   END IF;
   RETURN NEW;
-END $;
+END $mobile$;
 
 CREATE TRIGGER mobile_replay_source_eligibility
   BEFORE INSERT OR UPDATE OF tenant_id, device_id, recording_id ON mobile_replay_jobs
@@ -311,7 +311,7 @@ CREATE TABLE mobile_verifications (
 CREATE INDEX mobile_verifications_job_idx ON mobile_verifications(tenant_id, replay_id, created_at DESC);
 
 CREATE OR REPLACE FUNCTION qqq_mobile_reject_append_only_mutation() RETURNS trigger
-LANGUAGE plpgsql AS $$
+LANGUAGE plpgsql AS $mobile$$
 BEGIN
   RAISE EXCEPTION '% is append-only; insert a superseding record instead', TG_TABLE_NAME;
 END $$;
