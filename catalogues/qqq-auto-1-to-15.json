@@ -1,6 +1,6 @@
 {
   "catalogue_id": "QQQ-AUTO-1-TO-15-RESPONSIBILITY-CATALOGUE",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "DESIGN_ONLY_NOT_IMPLEMENTED",
   "principle": "Logical responsibilities coordinated by QQQ Core; not necessarily 15 separate services or always-running agents.",
   "responsibilities": [
@@ -10,7 +10,13 @@
       "mission": "Collect authorized observations and source metadata.",
       "activation": "EVENT_DRIVEN",
       "default_state": "SLEEP",
-      "execution_authority": false
+      "execution_authority": false,
+      "algorithm_capabilities": [
+        "source_validation",
+        "descriptive_statistics",
+        "anomaly_detection"
+      ],
+      "rec_enabled": true
     },
     {
       "id": "AUTO-2",
@@ -18,7 +24,13 @@
       "mission": "Generate evidence-linked recommendations; no execution authority.",
       "activation": "EVENT_DRIVEN",
       "default_state": "SLEEP",
-      "execution_authority": false
+      "execution_authority": false,
+      "algorithm_capabilities": [
+        "multi_criteria_decision_analysis",
+        "evidence_weighting",
+        "recommendation_ranking"
+      ],
+      "rec_enabled": true
     },
     {
       "id": "AUTO-3",
@@ -26,7 +38,13 @@
       "mission": "Structure context, assumptions, constraints and logical inference.",
       "activation": "EVENT_DRIVEN",
       "default_state": "SLEEP",
-      "execution_authority": false
+      "execution_authority": false,
+      "algorithm_capabilities": [
+        "constraint_reasoning",
+        "rule_evaluation",
+        "sensitivity_analysis"
+      ],
+      "rec_enabled": true
     },
     {
       "id": "AUTO-4",
@@ -34,7 +52,13 @@
       "mission": "Generate calibrated forecasts, alternatives and possibility spaces.",
       "activation": "EVENT_DRIVEN",
       "default_state": "SLEEP",
-      "execution_authority": false
+      "execution_authority": false,
+      "algorithm_capabilities": [
+        "bayesian_updating",
+        "time_series_forecasting",
+        "scenario_sampling"
+      ],
+      "rec_enabled": true
     },
     {
       "id": "AUTO-5",
@@ -42,7 +66,13 @@
       "mission": "Enforce scoped authorization, reversible action boundaries and verification.",
       "activation": "EVENT_DRIVEN",
       "default_state": "SLEEP",
-      "execution_authority": false
+      "execution_authority": false,
+      "algorithm_capabilities": [
+        "policy_rule_evaluation",
+        "authorization_check",
+        "idempotency_check"
+      ],
+      "rec_enabled": true
     },
     {
       "id": "AUTO-6",
@@ -50,7 +80,13 @@
       "mission": "Separate causation hypotheses from correlation and test causal claims.",
       "activation": "EVENT_DRIVEN",
       "default_state": "SLEEP",
-      "execution_authority": false
+      "execution_authority": false,
+      "algorithm_capabilities": [
+        "causal_graphs",
+        "counterfactual_analysis",
+        "confounding_checks"
+      ],
+      "rec_enabled": true
     },
     {
       "id": "AUTO-7",
@@ -58,7 +94,13 @@
       "mission": "Connect objectives, portfolios, stakeholders, constraints and outcomes.",
       "activation": "EVENT_DRIVEN",
       "default_state": "SLEEP",
-      "execution_authority": false
+      "execution_authority": false,
+      "algorithm_capabilities": [
+        "portfolio_optimization",
+        "critical_path_analysis",
+        "strategic_alignment_scoring"
+      ],
+      "rec_enabled": true
     },
     {
       "id": "AUTO-8",
@@ -66,7 +108,13 @@
       "mission": "Evaluate benefit, harm, reversibility, uncertainty and long-term stewardship.",
       "activation": "EVENT_DRIVEN",
       "default_state": "SLEEP",
-      "execution_authority": false
+      "execution_authority": false,
+      "algorithm_capabilities": [
+        "precautionary_principle",
+        "reversibility_analysis",
+        "risk_adjusted_value"
+      ],
+      "rec_enabled": true
     },
     {
       "id": "AUTO-9",
@@ -74,7 +122,13 @@
       "mission": "Select capabilities, detect reasoning gaps and assess process quality.",
       "activation": "EVENT_DRIVEN",
       "default_state": "SLEEP",
-      "execution_authority": false
+      "execution_authority": false,
+      "algorithm_capabilities": [
+        "algorithm_selection",
+        "calibration_review",
+        "meta_evaluation"
+      ],
+      "rec_enabled": true
     },
     {
       "id": "AUTO-10",
@@ -82,7 +136,13 @@
       "mission": "Discover and coordinate authorized specialist nodes through contracts.",
       "activation": "EVENT_DRIVEN",
       "default_state": "SLEEP",
-      "execution_authority": false
+      "execution_authority": false,
+      "algorithm_capabilities": [
+        "capability_matching",
+        "trust_graph_routing",
+        "load_aware_scheduling"
+      ],
+      "rec_enabled": true
     },
     {
       "id": "AUTO-11",
@@ -90,7 +150,17 @@
       "mission": "Model dependencies, feedback loops, leverage points and emergent effects.",
       "activation": "EVENT_DRIVEN",
       "default_state": "SLEEP",
-      "execution_authority": false
+      "execution_authority": false,
+      "algorithm_capabilities": [
+        "dependency_graphs",
+        "dijkstra",
+        "a_star",
+        "topological_sort",
+        "pagerank",
+        "community_detection",
+        "critical_path_analysis"
+      ],
+      "rec_enabled": true
     },
     {
       "id": "AUTO-12",
@@ -98,7 +168,15 @@
       "mission": "Detect conflicting objectives, KPIs, policies, evidence and trade-offs.",
       "activation": "EVENT_DRIVEN",
       "default_state": "SLEEP",
-      "execution_authority": false
+      "execution_authority": false,
+      "algorithm_capabilities": [
+        "constraint_satisfaction",
+        "rule_conflict_detection",
+        "sat_solving",
+        "consistency_checking",
+        "trade_off_analysis"
+      ],
+      "rec_enabled": true
     },
     {
       "id": "AUTO-13",
@@ -106,7 +184,15 @@
       "mission": "Assess value created, preserved, destroyed and opportunity cost.",
       "activation": "EVENT_DRIVEN",
       "default_state": "SLEEP",
-      "execution_authority": false
+      "execution_authority": false,
+      "algorithm_capabilities": [
+        "cost_benefit_analysis",
+        "mcda",
+        "expected_value",
+        "opportunity_cost",
+        "portfolio_optimization"
+      ],
+      "rec_enabled": true
     },
     {
       "id": "AUTO-14",
@@ -114,7 +200,17 @@
       "mission": "Compare possible, plausible, probable, preferred and risk futures.",
       "activation": "EVENT_DRIVEN",
       "default_state": "SLEEP",
-      "execution_authority": false
+      "execution_authority": false,
+      "algorithm_capabilities": [
+        "monte_carlo",
+        "scenario_trees",
+        "bayesian_networks",
+        "markov_models",
+        "time_series_forecasting",
+        "trend_detection",
+        "signal_analysis"
+      ],
+      "rec_enabled": true
     },
     {
       "id": "AUTO-15",
@@ -122,8 +218,27 @@
       "mission": "Research resilience, sustainability and human development at strategic scale; advisory only.",
       "activation": "EVENT_DRIVEN",
       "default_state": "SLEEP",
-      "execution_authority": false
+      "execution_authority": false,
+      "algorithm_capabilities": [
+        "system_dynamics",
+        "network_effects",
+        "resilience_models",
+        "sustainability_indicators",
+        "long_horizon_scenarios"
+      ],
+      "rec_enabled": true
     }
   ],
-  "governance": "AUTO modules cannot self-approve, change policy, alter permissions, promote models or authorize production."
+  "governance": "AUTO modules cannot self-approve, change policy, alter permissions, promote models or authorize production.",
+  "algorithm_mesh_ref": "catalogues/qqq-omega-algorithm-mesh.json",
+  "shared_rec_capabilities": [
+    "goal_recommendation",
+    "kpi_recommendation",
+    "risk_recommendation",
+    "value_recommendation",
+    "governance_recommendation",
+    "scenario_recommendation",
+    "learning_recommendation",
+    "improvement_recommendation"
+  ]
 }
