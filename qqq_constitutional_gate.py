@@ -27,6 +27,15 @@ REQUIRED_REVIEW_DIMENSIONS = {
 ALLOWED_MILESTONE_STATES = {
     "NOT_STARTED", "IN_PROGRESS", "READY_FOR_REVIEW", "ACCEPTED", "BLOCKED"
 }
+LIFECYCLE_STATES = {
+    "design_status": {"NOT_DESIGNED", "DESIGNED"},
+    "implementation_status": {"NOT_IMPLEMENTED", "PROTOTYPE", "IMPLEMENTED"},
+    "test_status": {"NOT_RUN", "PASS", "FAIL", "INCONCLUSIVE"},
+    "verification_status": {"NOT_VERIFIED", "VERIFIED"},
+    "acceptance_status": {"NOT_REQUESTED", "PENDING", "ACCEPTED", "REJECTED"},
+    "release_status": {"HOLD", "APPROVED", "RELEASED"},
+    "operational_status": {"NOT_RUNNING", "PILOT", "LIMITED", "PRODUCTION", "RETIRED"},
+}
 
 
 class GateError(Exception):
@@ -91,6 +100,22 @@ def validate_registry(registry: dict[str, Any]) -> list[str]:
                 f"Milestone {milestone_id} has no acceptance criteria.")
         require(bool(milestone.get("evidence_requirements")),
                 f"Milestone {milestone_id} has no evidence requirements.")
+
+    milestone_ids = {f"M{i}" for i in range(1, 16)}
+    require(seen == milestone_ids, "Registry must contain exactly M1 through M15.")
+    require(set(registry.get("milestone_lifecycle_model", {})) == set(LIFECYCLE_STATES),
+            "Independent milestone lifecycle dimensions are incomplete.")
+    for milestone in milestones:
+        lifecycle = milestone.get("lifecycle", {})
+        require(set(lifecycle) == set(LIFECYCLE_STATES),
+                f"Milestone {milestone['milestone_id']} lifecycle dimensions are incomplete.")
+        for field, allowed in LIFECYCLE_STATES.items():
+            require(lifecycle.get(field) in allowed,
+                    f"Invalid {field} for {milestone['milestone_id']}.")
+        require(lifecycle.get("release_status") == "HOLD",
+                f"Milestone {milestone['milestone_id']} must remain on release HOLD.")
+        require(lifecycle.get("operational_status") != "PRODUCTION",
+                f"Milestone {milestone['milestone_id']} cannot claim production operation.")
 
     automation = registry.get("automated_review_and_development", {})
     require(automation.get("patch_authority") == "PROPOSAL_ONLY_ON_NON_MAIN_BRANCH",
@@ -173,6 +198,25 @@ def validate_contract(contract: dict[str, Any]) -> list[str]:
     return errors
 
 
+def validate_supporting_artifacts(root: Path) -> None:
+    language = load_json(root / "schemas" / "s03-signal-language.schema.json")
+    resource = load_json(root / "policies" / "qqq-distributed-resource-wisdom.json")
+    auto = load_json(root / "catalogues" / "qqq-auto-1-to-15.json")
+    require(language.get("$id") == "urn:qqq:s03-signal-language:1.0.0",
+            "S03 signal language schema identifier is invalid.")
+    require(resource.get("principle") == "ZERO_CENTRALIZED_ADDITIONAL_CONSUMPTION",
+            "Distributed resource wisdom principle is missing.")
+    require("authenticated" in resource.get("all_to_all_semantics", "").lower(),
+            "All-to-all routing must be authenticated and policy-mediated.")
+    responsibilities = auto.get("responsibilities", [])
+    require(len(responsibilities) == 15
+            and {item.get("id") for item in responsibilities} == {f"AUTO-{i}" for i in range(1, 16)},
+            "AUTO catalogue must contain exactly AUTO-1 through AUTO-15.")
+    for path in (root / "src" / "s03_s04_bridge.py", root / "db" / "s03_s04_bridge_v1.sql",
+                 root / "tests" / "test_s03_s04_bridge.py"):
+        require(path.is_file(), f"Required S03-S04 bridge artifact missing: {path}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--registry", default="HPIT_MILESTONE_REGISTRY.json")
@@ -184,6 +228,7 @@ def main() -> int:
         contract = load_json(Path(args.contract))
         validate_registry(registry)
         validate_contract(contract)
+        validate_supporting_artifacts(Path.cwd())
     except GateError as exc:
         print(json.dumps({"gate": "FAIL", "reason": str(exc)}, indent=2))
         return 1
