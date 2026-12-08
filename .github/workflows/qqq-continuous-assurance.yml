@@ -37,6 +37,15 @@ jobs:
         with:
           node-version: 24
 
+      - name: Run QQQ constitutional contract gate
+        id: constitutional
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 --version
+          python3 qqq_constitutional_gate.py
+
       - name: Run repository test suite
         id: tests
         continue-on-error: true
@@ -91,6 +100,7 @@ jobs:
         if: always()
         env:
           TEST_OUTCOME: ${{ steps.tests.outcome }}
+          CONSTITUTIONAL_OUTCOME: ${{ steps.constitutional.outcome }}
           BENCHMARK_OUTCOME: ${{ steps.benchmark.outcome }}
           BENCHMARK_STATUS: ${{ steps.benchmark.outputs.benchmark_status }}
           EXACT_OUTCOME: ${{ steps.exact.outcome }}
@@ -105,10 +115,11 @@ jobs:
           let benchmark = {status: 'NOT_AVAILABLE'};
           try { benchmark = JSON.parse(fs.readFileSync(benchmarkPath, 'utf8')); } catch {}
           const testPass = process.env.TEST_OUTCOME === 'success';
+          const constitutionalPass = process.env.CONSTITUTIONAL_OUTCOME === 'success';
           const exactPass = process.env.EXACT_OUTCOME === 'success';
           const benchmarkRequired = process.env.BENCHMARK_STATUS !== 'NOT_AVAILABLE';
           const benchmarkPass = !benchmarkRequired || process.env.BENCHMARK_OUTCOME === 'success';
-          const technicalPass = testPass && exactPass && benchmarkPass;
+          const technicalPass = testPass && constitutionalPass && exactPass && benchmarkPass;
           const evidence = {
             schema_version: '1.0',
             engine: 'QQQ_CONTINUOUS_ASSURANCE',
@@ -118,6 +129,7 @@ jobs:
             expected_sha: process.env.EXPECTED_SHA || null,
             checks: {
               repository_tests: testPass ? 'PASS' : 'FAIL',
+              constitutional_contract_gate: constitutionalPass ? 'PASS' : 'FAIL',
               exact_event_head: exactPass ? 'PASS' : 'FAIL',
               planner_benchmark: process.env.BENCHMARK_STATUS || 'NOT_AVAILABLE',
               benchmark_step: process.env.BENCHMARK_OUTCOME || 'UNKNOWN'
@@ -162,12 +174,14 @@ jobs:
         if: always()
         env:
           TEST_OUTCOME: ${{ steps.tests.outcome }}
+          CONSTITUTIONAL_OUTCOME: ${{ steps.constitutional.outcome }}
           EXACT_OUTCOME: ${{ steps.exact.outcome }}
           BENCHMARK_OUTCOME: ${{ steps.benchmark.outcome }}
           BENCHMARK_STATUS: ${{ steps.benchmark.outputs.benchmark_status }}
         run: |
           set -euo pipefail
           test "$TEST_OUTCOME" = "success"
+          test "$CONSTITUTIONAL_OUTCOME" = "success"
           test "$EXACT_OUTCOME" = "success"
           if [[ "$BENCHMARK_STATUS" != "NOT_AVAILABLE" ]]; then
             test "$BENCHMARK_OUTCOME" = "success"
