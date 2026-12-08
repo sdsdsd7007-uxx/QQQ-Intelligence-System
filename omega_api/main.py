@@ -8,7 +8,7 @@ import uuid
 
 import jwt
 from fastapi import Depends, FastAPI, HTTPException, status
-from fastapi.security import OAuth2PasswordBearer
+from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from pydantic import BaseModel, ConfigDict, Field
 
 SECRET = os.environ.get("QQQ_JWT_SECRET", "")
@@ -66,7 +66,8 @@ def require_roles(*roles: str):
     return guard
 
 @app.post("/token")
-def token(username: str, password: str):
+def token(form_data: OAuth2PasswordRequestForm = Depends()):
+    username, password = form_data.username, form_data.password
     user = DEMO_USERS.get(username)
     if not user or not hmac.compare_digest(user["password"], password):
         raise HTTPException(status_code=401, detail="Invalid credentials")
