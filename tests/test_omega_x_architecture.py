@@ -133,7 +133,7 @@ def test_execution_architecture_preserves_separation_of_authority_and_wisdom():
     for phrase in [
         "OMEGA-Δ", "OMEGA-Σ", "OMEGA-Ω", "OMEGA-Λ", "OMEGA-Ψ",
         "OMEGA-Φ", "OMEGA-Ξ", "OMEGA-∞", "Pre-Execution Assurance Gate",
-        "parent-level membership does not automatically grant access",
+        "Parent-level membership does not automatically grant access",
         "Five engines using one source and one model are one correlated evidence cluster",
         "No Intelligence Approves Its Own Authority"
     ]:
