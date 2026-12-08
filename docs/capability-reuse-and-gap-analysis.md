@@ -1,0 +1,50 @@
+# Capability Reuse and Gap Analysis
+
+**Status:** DESIGN_ONLY — requires domain-owner validation  
+**Date:** 2026-12-08
+
+## Finding
+
+The current QQQ module catalogue already defines 26 logical modules across governance, evidence, intelligence, learning, runtime and operations. The enterprise registry already defines Q, Z, QZ, QQQ, SIN and SAADA as system boundaries, with SIN linkage and SAADA integration explicitly requiring verification.
+
+Therefore the 16 innovation opportunities should not be interpreted as 16 new engines. Most are capability extensions to existing modules. Education, health-access and university work are programmes/partnerships, not engines.
+
+## Reuse-first decisions
+
+| Opportunity | Reuse existing modules | Recommended disposition |
+|---|---|---|
+| MCP adapter | runtime.gateway, governance.identity, quality.integrity | Extend |
+| A2A handoff | intelligence.router, intelligence.coordinator, governance.audit | Extend |
+| Agent Skills | intelligence.specialists, learning.registry | Extend |
+| Open Responses | runtime.gateway, intelligence.coordinator, learning.evaluation | Extend |
+| OpenSandbox | runtime.sandbox, runtime.gateway, operations.capacity | Extend |
+| OPA/Conftest | governance.policy, governance.audit, runtime.release | Extend |
+| CI supply-chain | governance.identity, governance.audit, runtime.release | Extend |
+| Event-driven telemetry | operations.telemetry, quality.integrity, runtime.gateway | Extend |
+| SI/UTC contract | quality.integrity, operations.telemetry, evidence.ingestion | Extend |
+| Gemini adapter | runtime.gateway, learning.evaluation, governance.identity | Extend, not connected |
+| Open education | no direct engine | Governed programme |
+| Health-access logistics | operations.telemetry, quality.integrity, operations.recovery | Extend with licensed partners |
+| Energy/water analytics | operations.telemetry, learning.drift, quality.integrity | Extend |
+| Strategic evidence radar | evidence.sources, evidence.ingestion, intelligence.forecast, intelligence.hypothesis | Extend; verify SIN |
+| University partnerships | no direct engine | Partnership programme |
+| Capability/duplication graph | governance.audit, knowledge.context, learning.registry | Extend existing registries |
+
+The machine-readable mapping is in [qqq-capability-reuse-map.json](../catalogues/qqq-capability-reuse-map.json).
+
+## Required inventory process
+
+1. Compare every proposed capability to the 26-module catalogue and current repository files.
+2. Confirm module owner, implementation status, evidence status, contract version and test coverage.
+3. Classify each finding as reuse, extension, new module, programme, partnership, monitor or reject.
+4. Create a new module only when a documented capability gap cannot be addressed cleanly by an existing module.
+5. Record dependencies and detect cycles before implementation.
+6. Require independent review for cross-domain interfaces and all authority-bearing changes.
+
+## Important distinction
+
+A catalogue entry is a design declaration, not proof of code or a running service. The current module catalogue is design-only; the enterprise registry explicitly marks several external systems as existing-baseline verification-required. Do not report those as live integrations without operational evidence.
+
+## Stop conditions
+
+Hold any proposed implementation if ownership, data classification, identity, budget, threat model, licence, acceptance tests or rollback path is missing. No self-approval, production release or background activation is authorized by this analysis.
