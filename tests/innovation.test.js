@@ -74,3 +74,23 @@ test('opportunity priorities and owner domains use the controlled vocabulary', (
     assert.ok(domains.has(item.owner_domain), item.id + ' owner domain');
   }
 });
+const reuseMap = JSON.parse(fs.readFileSync(path.join(root, 'catalogues/qqq-capability-reuse-map.json'), 'utf8'));
+const moduleCatalogue = JSON.parse(fs.readFileSync(path.join(root, 'catalogues/qqq-module-catalogue.json'), 'utf8'));
+
+test('capability reuse map covers every opportunity exactly once', () => {
+  const opportunityIds = backlog.opportunities.map(item => item.id).sort();
+  const mappedIds = reuseMap.entries.map(item => item.opportunity_id).sort();
+  assert.deepEqual(mappedIds, opportunityIds);
+  assert.equal(new Set(mappedIds).size, mappedIds.length);
+});
+
+test('capability reuse map references only known modules', () => {
+  const moduleIds = new Set(moduleCatalogue.modules.map(item => item.module_id));
+  for (const entry of reuseMap.entries) {
+    for (const moduleId of entry.reuse_modules) {
+      assert.ok(moduleIds.has(moduleId), entry.opportunity_id + ' references unknown module ' + moduleId);
+    }
+  }
+  assert.ok(reuseMap.entries.some(item => item.disposition === 'PROGRAM_NOT_ENGINE'));
+  assert.ok(reuseMap.entries.some(item => item.disposition === 'PARTNERSHIP_PROGRAMME'));
+});
