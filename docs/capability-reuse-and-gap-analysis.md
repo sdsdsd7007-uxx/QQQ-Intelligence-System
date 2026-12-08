@@ -29,6 +29,10 @@ Therefore the 16 innovation opportunities should not be interpreted as 16 new en
 | Strategic evidence radar | evidence.sources, evidence.ingestion, intelligence.forecast, intelligence.hypothesis | Extend; verify SIN |
 | University partnerships | no direct engine | Partnership programme |
 | Capability/duplication graph | governance.audit, knowledge.context, learning.registry | Extend existing registries |
+| Relationship intelligence | knowledge.context, intelligence.specialists, evidence.sources | Extend; preserve provenance and graph confidence |
+| Finance/resource allocation | operations.capacity, intelligence.decision, governance.audit | Extend; isolate personal financial data |
+| Sustainability/impact measurement | operations.telemetry, quality.integrity, intelligence.forecast, learning.evaluation | Extend; define units, baselines and uncertainty |
+| Communication/reporting | evidence.sources, intelligence.coordinator, governance.audit | Extend; evidence-linked reports and correction controls |
 
 The machine-readable mapping is in [qqq-capability-reuse-map.json](../catalogues/qqq-capability-reuse-map.json).
 
