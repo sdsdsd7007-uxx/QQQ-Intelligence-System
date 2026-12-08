@@ -141,6 +141,18 @@ def test_mobile_twin_preserves_unknown_and_requires_evidence_for_verified_state(
         validate_mobile_twin(twin)
 
 
+def test_mobile_twin_rejects_verified_state_without_direct_evidence_refs():
+    twin = valid_twin()
+    twin["verified_state"] = {
+        "state": {"runtime": "FOREGROUND"},
+        "verified_by": "reviewer-1",
+        "verified_at": "2026-12-08T13:30:00Z",
+        "evidence_refs": []
+    }
+    with pytest.raises(MobileContractError, match="non-empty evidence_refs"):
+        validate_mobile_twin(twin)
+
+
 def test_mobile_twin_rejects_active_state_for_revoked_identity():
     twin = valid_twin()
     twin["identity_status"] = "REVOKED"
