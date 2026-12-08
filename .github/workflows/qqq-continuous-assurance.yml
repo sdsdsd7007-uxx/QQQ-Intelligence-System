@@ -186,6 +186,7 @@ jobs:
         env:
           TEST_OUTCOME: ${{ steps.tests.outcome }}
           CONSTITUTIONAL_OUTCOME: ${{ steps.constitutional.outcome }}
+          BRIDGE_TESTS_OUTCOME: ${{ steps.bridge_tests.outcome }}
           EXACT_OUTCOME: ${{ steps.exact.outcome }}
           BENCHMARK_OUTCOME: ${{ steps.benchmark.outcome }}
           BENCHMARK_STATUS: ${{ steps.benchmark.outputs.benchmark_status }}
