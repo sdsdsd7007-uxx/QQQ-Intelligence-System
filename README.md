@@ -52,6 +52,7 @@ npm test
 
 - [Continuous exploration and innovation plan](docs/continuous-exploration-and-innovation-plan.md) — evidence-led discovery, technology and social-impact research, standards evaluation, partnership due diligence, triage and gated roadmap.
 - [QQQ innovation backlog](catalogues/qqq-innovation-backlog.json) — prioritized opportunity register with dependencies, acceptance criteria and governance constraints.
+- [Innovation backlog schema](schemas/innovation-backlog.schema.json) — machine-readable validation contract for scoring, ownership, opportunity records and fail-closed governance.
 
 ## Evidence and release discipline
 
