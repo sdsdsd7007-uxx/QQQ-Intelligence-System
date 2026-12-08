@@ -81,3 +81,14 @@ npm test
 ## Current limitations
 
 This is a foundation baseline, not an application implementation. External connectors, SIN↔QQQ live linkage, data stores, identity enforcement, policy enforcement, staging, production deployment and rollback have not been verified by this repository. The isolated external connectivity files describe a deny-by-default target and testable policy contract only; no VM/microVM, firewall, route, DNS control or egress gateway is deployed or claimed active.
+
+
+## QQQ Omega API prototype
+
+- [OpenAPI 3.1 contract](openapi/qqq-omega.openapi.yaml) — objectives, KPIs, evidence, AUTO-11–15 advisory routes, wisdom, governance and proposed decisions.
+- [FastAPI prototype](omega_api/main.py) — short-lived JWT bearer authentication, role checks and tenant-scoped in-memory resource routes.
+- [PostgreSQL schema](db/migrations/0001_qqq_omega_core.sql) — relational constraints, tenant row-level security and audit events.
+- [Alembic migration](alembic/versions/0001_qqq_omega_core.py) and [migration configuration](alembic.ini).
+- [pytest coverage](tests/test_omega_api.py) and [Python assurance workflow](.github/workflows/qqq-omega-python.yml).
+
+The API currently uses ephemeral in-memory storage and demonstration identities; it is not connected to PostgreSQL or a production identity provider. The SQL migration is a separate database foundation. Execution remains disabled and Production HOLD.
