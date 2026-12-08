@@ -1,0 +1,831 @@
+{
+  "registry_id": "QQQ-OMEGA-X-CAPABILITY-REGISTRY",
+  "version": "1.0.0",
+  "status": "CANONICAL_TARGET_DESIGN_NOT_OPERATIONALLY_VERIFIED",
+  "governance": {
+    "owner": "QQQ Architecture Governance",
+    "approval_required_for_activation": true,
+    "execution_authority_default": false,
+    "self_approval": false,
+    "production_release": "HOLD"
+  },
+  "hierarchy": [
+    "PLANET",
+    "FEDERATION",
+    "REGION",
+    "COUNTRY",
+    "JURISDICTION",
+    "TENANT",
+    "PORTFOLIO",
+    "PROJECT",
+    "DOMAIN",
+    "WORKSTREAM",
+    "SUBPROJECT",
+    "COMPONENT",
+    "WORK_ITEM"
+  ],
+  "intelligence_levels": [
+    {
+      "level": "L1",
+      "name": "Observe",
+      "group": "Perception",
+      "execution_stage": false
+    },
+    {
+      "level": "L2",
+      "name": "Understand",
+      "group": "Perception",
+      "execution_stage": false
+    },
+    {
+      "level": "L3",
+      "name": "Reason",
+      "group": "Perception",
+      "execution_stage": false
+    },
+    {
+      "level": "L4",
+      "name": "Predict",
+      "group": "Decision Support",
+      "execution_stage": false
+    },
+    {
+      "level": "L5",
+      "name": "Recommend",
+      "group": "Decision Support",
+      "execution_stage": false
+    },
+    {
+      "level": "L6",
+      "name": "Execute",
+      "group": "Controlled Action — only after pre-execution assurance",
+      "execution_stage": true
+    },
+    {
+      "level": "L7",
+      "name": "Verify",
+      "group": "Assurance",
+      "execution_stage": false
+    },
+    {
+      "level": "L8",
+      "name": "Learn",
+      "group": "Cognitive Governance",
+      "execution_stage": false
+    },
+    {
+      "level": "L9",
+      "name": "Govern",
+      "group": "Cognitive Governance",
+      "execution_stage": false
+    },
+    {
+      "level": "L10",
+      "name": "Trust",
+      "group": "Cognitive Governance",
+      "execution_stage": false
+    },
+    {
+      "level": "L11",
+      "name": "Validate Reality",
+      "group": "Cognitive Governance",
+      "execution_stage": false
+    },
+    {
+      "level": "L12",
+      "name": "Resolve Contradictions",
+      "group": "Cognitive Governance",
+      "execution_stage": false
+    },
+    {
+      "level": "L13",
+      "name": "Create Value",
+      "group": "Wisdom & Stewardship",
+      "execution_stage": false
+    },
+    {
+      "level": "L14",
+      "name": "Exercise Wisdom",
+      "group": "Wisdom & Stewardship",
+      "execution_stage": false
+    },
+    {
+      "level": "L15",
+      "name": "Steward Long-Term Benefit",
+      "group": "Wisdom & Stewardship",
+      "execution_stage": false
+    },
+    {
+      "level": "L16",
+      "name": "Understand Knowledge Limits",
+      "group": "Epistemic Awareness",
+      "execution_stage": false
+    },
+    {
+      "level": "L17",
+      "name": "Understand Consequences",
+      "group": "Causal & Consequence",
+      "execution_stage": false
+    },
+    {
+      "level": "L18",
+      "name": "Build Resilience",
+      "group": "Resilience",
+      "execution_stage": false
+    },
+    {
+      "level": "L19",
+      "name": "Protect Principles",
+      "group": "Constitutional Constraints",
+      "execution_stage": false
+    },
+    {
+      "level": "L20",
+      "name": "Maximise Beneficial Outcomes",
+      "group": "Stewardship",
+      "execution_stage": false
+    }
+  ],
+  "engine_registry": [
+    {
+      "engine_id": "AUTO-1",
+      "name": "Observe",
+      "mission": "authorized observations and source metadata",
+      "family": "Perception",
+      "status": "PROPOSED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-2",
+      "name": "Recommend",
+      "mission": "evidence-linked recommendation generation",
+      "family": "Decision Support",
+      "status": "PROPOSED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-3",
+      "name": "Reason",
+      "mission": "context, assumptions, constraints and inference",
+      "family": "Reasoning",
+      "status": "PROPOSED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-4",
+      "name": "Predict & Possibility",
+      "mission": "calibrated forecasts and possibility spaces",
+      "family": "Foresight",
+      "status": "PROPOSED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-5",
+      "name": "Governed Execution",
+      "mission": "scoped authorization and bounded reversible actions",
+      "family": "Controlled Action",
+      "status": "PROPOSED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-6",
+      "name": "Causal Intelligence",
+      "mission": "causal hypotheses, confounding and causal evidence",
+      "family": "Causality",
+      "status": "PROPOSED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-7",
+      "name": "Strategic Intelligence",
+      "mission": "objectives, portfolios, stakeholders and outcomes",
+      "family": "Strategy",
+      "status": "PROPOSED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-8",
+      "name": "Wisdom Intelligence",
+      "mission": "benefit, harm, reversibility and stewardship",
+      "family": "Wisdom",
+      "status": "PROPOSED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-9",
+      "name": "Meta Intelligence",
+      "mission": "capability selection and reasoning-quality assessment",
+      "family": "Meta",
+      "status": "PROPOSED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-10",
+      "name": "Intelligence Mesh",
+      "mission": "authenticated specialist routing and collaboration",
+      "family": "Mesh",
+      "status": "PROPOSED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-11",
+      "name": "Systems Intelligence",
+      "mission": "dependency, feedback, leverage and emergent effects",
+      "family": "Systems",
+      "status": "PROPOSED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-12",
+      "name": "Contradiction Intelligence",
+      "mission": "conflicting objectives, KPIs, policies and evidence",
+      "family": "Contradiction",
+      "status": "PROPOSED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-13",
+      "name": "Value Intelligence",
+      "mission": "value creation, preservation, destruction and opportunity cost",
+      "family": "Value",
+      "status": "PROPOSED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-14",
+      "name": "Strategic Foresight Mesh",
+      "mission": "possible, plausible, probable, preferred and risk futures",
+      "family": "Foresight",
+      "status": "PROPOSED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-15",
+      "name": "Civilization-Scale Intelligence",
+      "mission": "resilience, sustainability and human development; advisory",
+      "family": "Stewardship",
+      "status": "PROPOSED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-16",
+      "name": "Governance Fabric Intelligence",
+      "mission": "coordinate, compare and assure outputs from AUTO-11 to AUTO-15 and other engines",
+      "family": "Governance",
+      "status": "PROPOSED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-17",
+      "name": "Trust Intelligence",
+      "mission": "measure evidence strength, verification, auditability and repeatability",
+      "family": "Trust",
+      "status": "PROPOSED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-18",
+      "name": "Reality Intelligence",
+      "mission": "compare declared, observed, registered and independently verified states",
+      "family": "Reality",
+      "status": "PROPOSED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-19",
+      "name": "Strategic Contradiction Resolution",
+      "mission": "map cross-goal, cross-country, policy and security/usability trade-offs",
+      "family": "Resolution",
+      "status": "PROPOSED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-20",
+      "name": "Wisdom Stewardship Engine",
+      "mission": "assess benefit, wisdom, resilience and long-horizon effects",
+      "family": "Stewardship",
+      "status": "PROPOSED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-21",
+      "name": "RESERVED — NOT DEFINED",
+      "mission": "No mission assigned; cannot be selected or activated",
+      "family": "Reserved",
+      "status": "RESERVED_NOT_DEFINED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-22",
+      "name": "RESERVED — NOT DEFINED",
+      "mission": "No mission assigned; cannot be selected or activated",
+      "family": "Reserved",
+      "status": "RESERVED_NOT_DEFINED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-23",
+      "name": "RESERVED — NOT DEFINED",
+      "mission": "No mission assigned; cannot be selected or activated",
+      "family": "Reserved",
+      "status": "RESERVED_NOT_DEFINED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-24",
+      "name": "RESERVED — NOT DEFINED",
+      "mission": "No mission assigned; cannot be selected or activated",
+      "family": "Reserved",
+      "status": "RESERVED_NOT_DEFINED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-25",
+      "name": "RESERVED — NOT DEFINED",
+      "mission": "No mission assigned; cannot be selected or activated",
+      "family": "Reserved",
+      "status": "RESERVED_NOT_DEFINED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-26",
+      "name": "Epistemic Governance Intelligence",
+      "mission": "distinguish known facts, known unknowns, critical uncertainty and unverifiable assumptions",
+      "family": "Epistemic",
+      "status": "PROPOSED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-27",
+      "name": "Consequence Intelligence",
+      "mission": "trace first-, second-, third-order and systemic effects",
+      "family": "Consequences",
+      "status": "PROPOSED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-28",
+      "name": "Resilience Intelligence",
+      "mission": "test continuity under failure, delay, corruption, uncertainty and resource loss",
+      "family": "Resilience",
+      "status": "PROPOSED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-29",
+      "name": "Ethical Constraint Intelligence",
+      "mission": "apply approved rights, policies and principles; detect prohibited harm",
+      "family": "Ethics",
+      "status": "PROPOSED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-30",
+      "name": "Beneficial Outcome Intelligence",
+      "mission": "measure value created, preserved, destroyed and distributed over time",
+      "family": "Outcomes",
+      "status": "PROPOSED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-31",
+      "name": "Ecosystem Intelligence",
+      "mission": "map relationships and flows of knowledge, evidence, authority and dependency",
+      "family": "Ecology",
+      "status": "PROPOSED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-32",
+      "name": "Diversity Intelligence",
+      "mission": "measure independent diversity of evidence, sources, models and reasoning",
+      "family": "Diversity",
+      "status": "PROPOSED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-33",
+      "name": "Blind Spot Intelligence",
+      "mission": "identify ignored signals, unobserved domains and hidden dependencies",
+      "family": "Discovery",
+      "status": "PROPOSED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-34",
+      "name": "Semantic Understanding",
+      "mission": "validate understanding of question, context, objective and constraints",
+      "family": "Understanding",
+      "status": "PROPOSED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-35",
+      "name": "Meaning Intelligence",
+      "mission": "connect objective, meaning, value and impact",
+      "family": "Meaning",
+      "status": "PROPOSED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-36",
+      "name": "Intergenerational Intelligence",
+      "mission": "evaluate impacts across one-, five-, 25- and 50-year horizons",
+      "family": "Future Stewardship",
+      "status": "PROPOSED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-37",
+      "name": "Sustainability Intelligence",
+      "mission": "assess economic, knowledge, governance and operational sustainability",
+      "family": "Sustainability",
+      "status": "PROPOSED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-38",
+      "name": "Hypothesis Intelligence",
+      "mission": "generate falsifiable hypotheses, experiments and measurements",
+      "family": "Scientific",
+      "status": "PROPOSED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-39",
+      "name": "Refutation Intelligence",
+      "mission": "seek counter-evidence and ways to falsify claims",
+      "family": "Scientific",
+      "status": "PROPOSED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    },
+    {
+      "engine_id": "AUTO-40",
+      "name": "RESERVED — NOT DEFINED",
+      "mission": "No mission assigned; cannot be selected or activated",
+      "family": "Reserved",
+      "status": "RESERVED_NOT_DEFINED",
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP",
+      "execution_authority": false,
+      "shared_rec": true,
+      "implementation_status": "NOT_VERIFIED"
+    }
+  ],
+  "omega_fabrics": [
+    {
+      "id": "OMEGA-DELTA",
+      "name": "Intelligence Governance Fabric",
+      "responsibility": "Independent assurance across governance, trust, reality, contradiction and authority boundaries.",
+      "notAuthority": "Does not grant authority or replace Q policy."
+    },
+    {
+      "id": "OMEGA-SIGMA",
+      "name": "Meta-Intelligence & Cognitive Evolution Fabric",
+      "responsibility": "Evaluate reasoning, context, causal validity, uncertainty, simulation, adversarial robustness, time and learning.",
+      "notAuthority": "Cannot self-approve model changes, permissions or production promotion."
+    },
+    {
+      "id": "OMEGA-OMEGA",
+      "name": "Wisdom, Value & Stewardship Fabric",
+      "responsibility": "Evaluate beneficial impact, reversibility, long-horizon consequences and what must not be done.",
+      "notAuthority": "Wisdom scores are advisory and cannot override prohibitions."
+    },
+    {
+      "id": "OMEGA-LAMBDA",
+      "name": "Intelligence Ecology Fabric",
+      "responsibility": "Coordinate independent intelligences, diversity, competition, resource ecology and anti-groupthink controls.",
+      "notAuthority": "Agreement count is not proof of independence."
+    },
+    {
+      "id": "OMEGA-PSI",
+      "name": "Understanding Fabric",
+      "responsibility": "Semantic understanding of intent, context, goals, meaning and constraints.",
+      "notAuthority": "Cannot infer consent or authority from inferred intent."
+    },
+    {
+      "id": "OMEGA-PHI",
+      "name": "Future Stewardship Fabric",
+      "responsibility": "Evaluate intergenerational consequences and sustainability across long horizons.",
+      "notAuthority": "Future projections remain scenarios with uncertainty."
+    },
+    {
+      "id": "OMEGA-XI",
+      "name": "Scientific Intelligence Fabric",
+      "responsibility": "Hypothesis generation, experiment design, reproducibility, refutation and evidence symmetry.",
+      "notAuthority": "A hypothesis is never silently promoted to fact."
+    },
+    {
+      "id": "OMEGA-INFINITY",
+      "name": "Constitution & Supreme Principles",
+      "responsibility": "Non-compensable principles: truth, evidence, reality, trust, wisdom, stewardship and beneficial value.",
+      "notAuthority": "Principles constrain all engines; no engine can amend them itself."
+    }
+  ],
+  "shared_capabilities": [
+    {
+      "capability_id": "CAP-CONTEXT",
+      "name": "Context Engine",
+      "capability_type": "SHARED_SERVICE",
+      "lifecycle_state": "PROPOSED",
+      "execution_authority": false,
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP"
+    },
+    {
+      "capability_id": "CAP-CAUSAL",
+      "name": "Causal Engine",
+      "capability_type": "SHARED_SERVICE",
+      "lifecycle_state": "PROPOSED",
+      "execution_authority": false,
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP"
+    },
+    {
+      "capability_id": "CAP-UNCERTAINTY",
+      "name": "Uncertainty Engine",
+      "capability_type": "SHARED_SERVICE",
+      "lifecycle_state": "PROPOSED",
+      "execution_authority": false,
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP"
+    },
+    {
+      "capability_id": "CAP-COUNTERFACTUAL",
+      "name": "Counterfactual Engine",
+      "capability_type": "SHARED_SERVICE",
+      "lifecycle_state": "PROPOSED",
+      "execution_authority": false,
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP"
+    },
+    {
+      "capability_id": "CAP-DEBATE",
+      "name": "Debate Engine",
+      "capability_type": "SHARED_SERVICE",
+      "lifecycle_state": "PROPOSED",
+      "execution_authority": false,
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP"
+    },
+    {
+      "capability_id": "CAP-PATTERN-DISCOVERY",
+      "name": "Pattern Discovery Engine",
+      "capability_type": "SHARED_SERVICE",
+      "lifecycle_state": "PROPOSED",
+      "execution_authority": false,
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP"
+    },
+    {
+      "capability_id": "CAP-OUTCOME-LEARNING",
+      "name": "Outcome Learning Engine",
+      "capability_type": "SHARED_SERVICE",
+      "lifecycle_state": "PROPOSED",
+      "execution_authority": false,
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP"
+    },
+    {
+      "capability_id": "CAP-RESOURCE-INTELLIGENCE",
+      "name": "Resource Intelligence Engine",
+      "capability_type": "SHARED_SERVICE",
+      "lifecycle_state": "PROPOSED",
+      "execution_authority": false,
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP"
+    },
+    {
+      "capability_id": "CAP-MODEL-SELECTION",
+      "name": "Model Selection Engine",
+      "capability_type": "SHARED_SERVICE",
+      "lifecycle_state": "PROPOSED",
+      "execution_authority": false,
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP"
+    },
+    {
+      "capability_id": "CAP-MEMORY-EVOLUTION",
+      "name": "Memory Evolution Engine",
+      "capability_type": "SHARED_SERVICE",
+      "lifecycle_state": "PROPOSED",
+      "execution_authority": false,
+      "activation": "EVENT_DRIVEN",
+      "default_state": "SLEEP"
+    }
+  ],
+  "universal_reasoning_contract": {
+    "required_fields": [
+      "analysis",
+      "evidence_refs",
+      "assumptions",
+      "confidence",
+      "uncertainty",
+      "known_limitations",
+      "alternative_explanations",
+      "contradictions",
+      "data_freshness",
+      "model_version",
+      "independent_verification",
+      "recommendation_status"
+    ],
+    "confidence_scale": "0..1",
+    "independent_verification_default": "PENDING",
+    "recommendation_status_default": "REVIEW_REQUIRED"
+  },
+  "pre_execution_assurance_gate": [
+    "evidence_validation",
+    "reality_validation",
+    "independent_trust_verification",
+    "contradiction_resolution",
+    "risk_assessment",
+    "policy_and_governance",
+    "identity_and_scope_authorization",
+    "approval_and_time_scope"
+  ],
+  "constitutional_principles": [
+    "TRUTH_BEFORE_ACTION",
+    "EVIDENCE_BEFORE_CONFIDENCE",
+    "VERIFICATION_BEFORE_TRUST",
+    "AUTHORITY_BEFORE_EXECUTION",
+    "WISDOM_BEFORE_SCALE",
+    "STEWARDSHIP_BEFORE_OPTIMIZATION",
+    "NO_NODE_TRUSTS_ITSELF",
+    "NO_ENGINE_GOVERNS_ITSELF",
+    "NO_COUNTRY_AUTHORIZES_ITSELF",
+    "NO_MODEL_VERIFIES_ITSELF",
+    "NO_INTELLIGENCE_APPROVES_ITS_OWN_AUTHORITY"
+  ],
+  "runtime_levels": [
+    "L0_RETRIEVAL",
+    "L1_CLASSIFICATION",
+    "L2_MULTI_ENGINE",
+    "L3_CAUSAL_RISK_SIMULATION",
+    "L4_OMEGA_ASSURANCE",
+    "L5_HUMAN_LED_STRATEGIC_DELIBERATION"
+  ],
+  "runtime_policy": {
+    "event_driven": true,
+    "sleep_by_default": true,
+    "lazy_loading": true,
+    "continuous_polling": false,
+    "resource_budget_required": true,
+    "minimum_sufficient_capabilities": true
+  }
+}
