@@ -1,0 +1,36 @@
+name: QQQ Omega Python Assurance
+on:
+  pull_request:
+    paths:
+      - 'omega_api/**'
+      - 'openapi/**'
+      - 'db/migrations/**'
+      - 'alembic/**'
+      - 'tests/test_omega_api.py'
+      - 'requirements-omega.txt'
+      - '.github/workflows/qqq-omega-python.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'omega_api/**'
+      - 'openapi/**'
+      - 'db/migrations/**'
+      - 'alembic/**'
+      - 'tests/test_omega_api.py'
+      - 'requirements-omega.txt'
+permissions:
+  contents: read
+jobs:
+  python-assurance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-omega.txt
+      - run: python -m pip install --upgrade pip
+      - run: pip install -r requirements-omega.txt
+      - run: python -m compileall -q omega_api alembic
+      - run: pytest -q tests/test_omega_api.py
