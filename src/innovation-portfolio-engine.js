@@ -92,6 +92,7 @@ function validateBacklog(backlog) {
 function scoreOpportunity(ratings, weights) {
   if (!isRecord(ratings) || !isRecord(weights)) throw new TypeError('ratings and weights must be objects.');
   const keys = [...REQUIRED_WEIGHTS];
+  if (!hasOnlyKeys(ratings, keys) || !hasOnlyKeys(weights, keys)) throw new TypeError('ratings and weights must contain exactly the canonical keys.');
   for (const key of keys) {
     if (!Number.isInteger(ratings[key]) || ratings[key] < 0 || ratings[key] > 5) throw new RangeError('Rating must be an integer from 0 to 5: ' + key);
     if (!Number.isInteger(weights[key]) || weights[key] < 0 || weights[key] > 100) throw new RangeError('Weight must be an integer from 0 to 100: ' + key);
@@ -102,10 +103,13 @@ function scoreOpportunity(ratings, weights) {
   return Number(score.toFixed(2));
 }
 
-function triageOpportunity(score, gateResults) {
+function triageOpportunity(score, gateResults, requiredGates) {
   if (!Number.isFinite(score) || score < 0 || score > 100) throw new RangeError('score must be between 0 and 100.');
-  if (!isRecord(gateResults) || !Object.keys(gateResults).length) return Object.freeze({ decision: 'HOLD', reason: 'Hard-gate evidence is missing.' });
-  const states = Object.values(gateResults);
+  if (!Array.isArray(requiredGates) || !requiredGates.length || requiredGates.some(gate => typeof gate !== 'string' || !gate.trim()) || new Set(requiredGates).size !== requiredGates.length) return Object.freeze({ decision: 'HOLD', reason: 'Canonical hard-gate requirements are missing or invalid.' });
+  if (!isRecord(gateResults)) return Object.freeze({ decision: 'HOLD', reason: 'Hard-gate evidence is missing.' });
+  const supplied = Object.keys(gateResults);
+  if (supplied.length !== requiredGates.length || requiredGates.some(gate => !Object.prototype.hasOwnProperty.call(gateResults, gate)) || supplied.some(gate => !requiredGates.includes(gate))) return Object.freeze({ decision: 'HOLD', reason: 'Hard-gate evidence is incomplete or contains unexpected gates.' });
+  const states = requiredGates.map(gate => gateResults[gate]);
   if (states.some(state => !['PASS', 'FAIL', 'UNKNOWN'].includes(state))) throw new TypeError('Hard-gate states must be PASS, FAIL or UNKNOWN.');
   if (states.some(state => state !== 'PASS')) return Object.freeze({ decision: 'HOLD', reason: 'At least one hard gate is failed or unverified.' });
   if (score >= 80) return Object.freeze({ decision: 'PROTOTYPE_CANDIDATE', reason: 'Score threshold met and all hard gates passed; separate authorization is still required.' });
