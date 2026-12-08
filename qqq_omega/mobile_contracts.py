@@ -149,9 +149,15 @@ def validate_mobile_twin(twin: dict[str, Any]) -> None:
     if verified is not None:
         _require(isinstance(verified, dict), "verified_state must be an object or null")
         _require(bool(refs), "verified_state requires provenance references")
+        _require(isinstance(verified.get("state"), dict),
+                 "verified_state requires a state object")
         _require(isinstance(verified.get("verified_by"), str) and bool(verified["verified_by"]),
                  "verified_state requires an independent verifier reference")
         _timestamp(verified.get("verified_at"), "verified_state.verified_at")
+        evidence_refs = verified.get("evidence_refs")
+        _require(isinstance(evidence_refs, list) and len(evidence_refs) > 0
+                 and all(isinstance(ref, str) and bool(ref) for ref in evidence_refs),
+                 "verified_state requires non-empty evidence_refs")
     if twin.get("identity_status") in {"PENDING", "SUSPENDED", "REVOKED", "UNKNOWN"}:
         _require(twin.get("lifecycle_status") != "ACTIVE",
                  "unverified, suspended or revoked device identity cannot have an ACTIVE twin")
