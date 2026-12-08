@@ -55,7 +55,16 @@
         "Positive and negative test cases",
         "Versioned example events"
       ],
-      "status": "NOT_STARTED"
+      "status": "IN_PROGRESS",
+      "lifecycle": {
+        "design_status": "DESIGNED",
+        "implementation_status": "NOT_IMPLEMENTED",
+        "test_status": "NOT_RUN",
+        "verification_status": "NOT_VERIFIED",
+        "acceptance_status": "NOT_REQUESTED",
+        "release_status": "HOLD",
+        "operational_status": "NOT_RUNNING"
+      }
     },
     {
       "milestone_id": "M2",
@@ -75,7 +84,16 @@
         "Egress-policy test evidence",
         "Resource measurements where available"
       ],
-      "status": "NOT_STARTED"
+      "status": "IN_PROGRESS",
+      "lifecycle": {
+        "design_status": "DESIGNED",
+        "implementation_status": "NOT_IMPLEMENTED",
+        "test_status": "NOT_RUN",
+        "verification_status": "NOT_VERIFIED",
+        "acceptance_status": "NOT_REQUESTED",
+        "release_status": "HOLD",
+        "operational_status": "NOT_RUNNING"
+      }
     },
     {
       "milestone_id": "M3",
@@ -95,7 +113,16 @@
         "Calibration and error report",
         "Escalation tests"
       ],
-      "status": "NOT_STARTED"
+      "status": "IN_PROGRESS",
+      "lifecycle": {
+        "design_status": "DESIGNED",
+        "implementation_status": "NOT_IMPLEMENTED",
+        "test_status": "NOT_RUN",
+        "verification_status": "NOT_VERIFIED",
+        "acceptance_status": "NOT_REQUESTED",
+        "release_status": "HOLD",
+        "operational_status": "NOT_RUNNING"
+      }
     },
     {
       "milestone_id": "M4",
@@ -113,7 +140,16 @@
         "Approval-boundary tests",
         "Audit examples"
       ],
-      "status": "NOT_STARTED"
+      "status": "IN_PROGRESS",
+      "lifecycle": {
+        "design_status": "DESIGNED",
+        "implementation_status": "NOT_IMPLEMENTED",
+        "test_status": "NOT_RUN",
+        "verification_status": "NOT_VERIFIED",
+        "acceptance_status": "NOT_REQUESTED",
+        "release_status": "HOLD",
+        "operational_status": "NOT_RUNNING"
+      }
     },
     {
       "milestone_id": "M5",
@@ -134,7 +170,16 @@
         "Focus-preservation tests",
         "Rollback and stop evidence"
       ],
-      "status": "NOT_STARTED"
+      "status": "IN_PROGRESS",
+      "lifecycle": {
+        "design_status": "DESIGNED",
+        "implementation_status": "NOT_IMPLEMENTED",
+        "test_status": "NOT_RUN",
+        "verification_status": "NOT_VERIFIED",
+        "acceptance_status": "NOT_REQUESTED",
+        "release_status": "HOLD",
+        "operational_status": "NOT_RUNNING"
+      }
     },
     {
       "milestone_id": "M6",
@@ -153,7 +198,16 @@
         "Privacy tests",
         "Accessibility and format checks"
       ],
-      "status": "NOT_STARTED"
+      "status": "IN_PROGRESS",
+      "lifecycle": {
+        "design_status": "DESIGNED",
+        "implementation_status": "NOT_IMPLEMENTED",
+        "test_status": "NOT_RUN",
+        "verification_status": "NOT_VERIFIED",
+        "acceptance_status": "NOT_REQUESTED",
+        "release_status": "HOLD",
+        "operational_status": "NOT_RUNNING"
+      }
     },
     {
       "milestone_id": "M7",
@@ -173,7 +227,16 @@
         "Drift and rollback tests",
         "Reviewer decision"
       ],
-      "status": "NOT_STARTED"
+      "status": "IN_PROGRESS",
+      "lifecycle": {
+        "design_status": "DESIGNED",
+        "implementation_status": "NOT_IMPLEMENTED",
+        "test_status": "NOT_RUN",
+        "verification_status": "NOT_VERIFIED",
+        "acceptance_status": "NOT_REQUESTED",
+        "release_status": "HOLD",
+        "operational_status": "NOT_RUNNING"
+      }
     },
     {
       "milestone_id": "M8",
@@ -193,7 +256,16 @@
         "Platform capability declarations",
         "Offline and power-state tests"
       ],
-      "status": "NOT_STARTED"
+      "status": "IN_PROGRESS",
+      "lifecycle": {
+        "design_status": "DESIGNED",
+        "implementation_status": "NOT_IMPLEMENTED",
+        "test_status": "NOT_RUN",
+        "verification_status": "NOT_VERIFIED",
+        "acceptance_status": "NOT_REQUESTED",
+        "release_status": "HOLD",
+        "operational_status": "NOT_RUNNING"
+      }
     },
     {
       "milestone_id": "M9",
@@ -215,7 +287,16 @@
         "Rollback evidence",
         "Release decision"
       ],
-      "status": "NOT_STARTED"
+      "status": "IN_PROGRESS",
+      "lifecycle": {
+        "design_status": "DESIGNED",
+        "implementation_status": "NOT_IMPLEMENTED",
+        "test_status": "NOT_RUN",
+        "verification_status": "NOT_VERIFIED",
+        "acceptance_status": "NOT_REQUESTED",
+        "release_status": "HOLD",
+        "operational_status": "NOT_RUNNING"
+      }
     },
     {
       "milestone_id": "M10",
@@ -236,7 +317,16 @@
         "Traceable transfer examples",
         "Confidence and provenance tests"
       ],
-      "status": "NOT_STARTED"
+      "status": "IN_PROGRESS",
+      "lifecycle": {
+        "design_status": "DESIGNED",
+        "implementation_status": "NOT_IMPLEMENTED",
+        "test_status": "NOT_RUN",
+        "verification_status": "NOT_VERIFIED",
+        "acceptance_status": "NOT_REQUESTED",
+        "release_status": "HOLD",
+        "operational_status": "NOT_RUNNING"
+      }
     },
     {
       "milestone_id": "M11",
@@ -257,7 +347,16 @@
         "Resource measurement methodology",
         "Threat model for node-to-node trust"
       ],
-      "status": "NOT_STARTED"
+      "status": "IN_PROGRESS",
+      "lifecycle": {
+        "design_status": "DESIGNED",
+        "implementation_status": "NOT_IMPLEMENTED",
+        "test_status": "NOT_RUN",
+        "verification_status": "NOT_VERIFIED",
+        "acceptance_status": "NOT_REQUESTED",
+        "release_status": "HOLD",
+        "operational_status": "NOT_RUNNING"
+      }
     },
     {
       "milestone_id": "M12",
@@ -278,7 +377,16 @@
         "Ontology and taxonomy review",
         "Confidence and provenance tests"
       ],
-      "status": "NOT_STARTED"
+      "status": "IN_PROGRESS",
+      "lifecycle": {
+        "design_status": "DESIGNED",
+        "implementation_status": "NOT_IMPLEMENTED",
+        "test_status": "NOT_RUN",
+        "verification_status": "NOT_VERIFIED",
+        "acceptance_status": "NOT_REQUESTED",
+        "release_status": "HOLD",
+        "operational_status": "NOT_RUNNING"
+      }
     },
     {
       "milestone_id": "M13",
@@ -300,7 +408,16 @@
         "Idempotency and conflict tests",
         "Threshold boundary tests"
       ],
-      "status": "NOT_STARTED"
+      "status": "IN_PROGRESS",
+      "lifecycle": {
+        "design_status": "DESIGNED",
+        "implementation_status": "PROTOTYPE",
+        "test_status": "NOT_RUN",
+        "verification_status": "NOT_VERIFIED",
+        "acceptance_status": "NOT_REQUESTED",
+        "release_status": "HOLD",
+        "operational_status": "NOT_RUNNING"
+      }
     },
     {
       "milestone_id": "M14",
@@ -319,7 +436,16 @@
         "Capability overlap and dependency review",
         "Activation and governance tests"
       ],
-      "status": "NOT_STARTED"
+      "status": "IN_PROGRESS",
+      "lifecycle": {
+        "design_status": "DESIGNED",
+        "implementation_status": "NOT_IMPLEMENTED",
+        "test_status": "NOT_RUN",
+        "verification_status": "NOT_VERIFIED",
+        "acceptance_status": "NOT_REQUESTED",
+        "release_status": "HOLD",
+        "operational_status": "NOT_RUNNING"
+      }
     },
     {
       "milestone_id": "M15",
@@ -340,7 +466,16 @@
         "Critical override tests",
         "Independent ethics and governance review"
       ],
-      "status": "NOT_STARTED"
+      "status": "IN_PROGRESS",
+      "lifecycle": {
+        "design_status": "DESIGNED",
+        "implementation_status": "NOT_IMPLEMENTED",
+        "test_status": "NOT_RUN",
+        "verification_status": "NOT_VERIFIED",
+        "acceptance_status": "NOT_REQUESTED",
+        "release_status": "HOLD",
+        "operational_status": "NOT_RUNNING"
+      }
     }
   ],
   "automated_review_and_development": {
@@ -378,5 +513,45 @@
     "Do not run continuous work without a justified event.",
     "Do not use unavailable or unauthorized resources.",
     "Production remains HOLD until exact-head CI, independent review, trusted authorization, staging acceptance, rollback evidence and explicit release approval are complete."
-  ]
+  ],
+  "milestone_lifecycle_model": {
+    "design_status": [
+      "NOT_DESIGNED",
+      "DESIGNED"
+    ],
+    "implementation_status": [
+      "NOT_IMPLEMENTED",
+      "PROTOTYPE",
+      "IMPLEMENTED"
+    ],
+    "test_status": [
+      "NOT_RUN",
+      "PASS",
+      "FAIL",
+      "INCONCLUSIVE"
+    ],
+    "verification_status": [
+      "NOT_VERIFIED",
+      "VERIFIED"
+    ],
+    "acceptance_status": [
+      "NOT_REQUESTED",
+      "PENDING",
+      "ACCEPTED",
+      "REJECTED"
+    ],
+    "release_status": [
+      "HOLD",
+      "APPROVED",
+      "RELEASED"
+    ],
+    "operational_status": [
+      "NOT_RUNNING",
+      "PILOT",
+      "LIMITED",
+      "PRODUCTION",
+      "RETIRED"
+    ],
+    "rule": "Each dimension is independent. A design or test pass does not imply verification, acceptance, release or operational success."
+  }
 }
