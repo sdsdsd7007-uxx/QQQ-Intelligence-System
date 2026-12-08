@@ -166,6 +166,6 @@ def test_kpi_registry_defines_formulas_without_premature_targets():
 
 def test_technical_spec_contains_live_database_and_signed_context_caveats():
     spec = (ROOT / "docs/qqq-omega-x-technical-spec.md").read_text(encoding="utf-8")
-    assert "Custom PostgreSQL GUCs are not cryptographic claims" in spec
+    assert "Custom GUC values are not cryptographic claims" in spec
     assert "live PostgreSQL tests" in spec
     assert "does not prove a live identity provider" in spec
