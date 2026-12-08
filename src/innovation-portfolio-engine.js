@@ -22,7 +22,7 @@ function hasOnlyKeys(value, allowed) {
 }
 
 function isIsoDate(value) {
-  if (typeof value !== 'string' || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return false;
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const parsed = new Date(value + 'T00:00:00.000Z');
   return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
 }
@@ -35,7 +35,7 @@ function validateBacklog(backlog) {
   if (backlog.registry_id !== 'QQQ-INNOVATION-BACKLOG') errors.push('registry_id is not canonical.');
   if (!/^\d+\.\d+\.\d+$/.test(backlog.version || '')) errors.push('version must be semantic versioning.');
   if (!['PROPOSED_RESEARCH_PORTFOLIO', 'ACTIVE_RESEARCH_PORTFOLIO'].includes(backlog.status)) errors.push('status is invalid.');
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(backlog.as_of || '') || Number.isNaN(Date.parse(backlog.as_of))) errors.push('as_of must be an ISO date.');
+  if (!isIsoDate(backlog.as_of)) errors.push('as_of must be an ISO date.');
   if (!isRecord(backlog.scoring_weights)) errors.push('scoring_weights must be an object.');
   else {
     const keys = Object.keys(backlog.scoring_weights).sort();
@@ -80,8 +80,11 @@ function validateBacklog(backlog) {
     manual_authorization_for_mutations: true
   };
   if (!isRecord(g)) errors.push('governance must be an object.');
-  else for (const [key, expected] of Object.entries(expectedGovernance)) {
-    if (g[key] !== expected) errors.push('Governance invariant failed: ' + key);
+  else {
+    if (!hasOnlyKeys(g, Object.keys(expectedGovernance))) errors.push('Governance contains unsupported properties.');
+    for (const [key, expected] of Object.entries(expectedGovernance)) {
+      if (g[key] !== expected) errors.push('Governance invariant failed: ' + key);
+    }
   }
   return Object.freeze({ valid: errors.length === 0, errors: Object.freeze(errors) });
 }
