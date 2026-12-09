@@ -39,6 +39,10 @@ QQQ is the governed orchestration, intelligence, learning and recommendation lay
 - [Pilot proposal schema](schemas/proactive-pilot-proposal.schema.json) — machine-readable contract for complete, measurable, owner-assigned pilot proposals.
 - [Governed KPI dictionary](catalogues/qqq-kpi-dictionary.json) and [KPI schema](schemas/kpi-definition.schema.json) — versioned numerator/denominator, units, scope, uncertainty and approval contracts.
 - [Formula registry](catalogues/qqq-formula-registry.json) and [formula schema](schemas/formula-definition.schema.json) — typed variables, dimensional constraints, assumptions, null handling and test vectors.
+- [QQQ Algorithm Intelligence](docs/qqq-algorithm-intelligence.md) — governed algorithm registry overview.
+- [Expanded algorithm registry](catalogues/qqq-algorithm-registry.json) — 538 candidate algorithm/method records across 48 families; all remain design-only.
+- [Expanded algorithm taxonomy](docs/qqq-algorithm-taxonomy-expansion.md) — family inventory, evaluation requirements, limitations and references.
+- [Algorithm registry schema](schemas/algorithm-registry.schema.json) and [registry tests](tests/qqq-algorithm-registry.test.js) — provenance, maturity, evaluation and fail-closed status contracts.
 
 ## Run the checks
 
