@@ -12,7 +12,10 @@
     "integration_contracts",
     "principles",
     "algorithm_count",
-    "algorithms"
+    "algorithms",
+    "taxonomy_categories",
+    "coverage_statement",
+    "source_catalogue"
   ],
   "properties": {
     "registry_id": {
@@ -65,7 +68,12 @@
           "owner",
           "independent_reviewer",
           "lifecycle_state",
-          "production_enabled"
+          "production_enabled",
+          "method_type",
+          "maturity_class",
+          "reference_ids",
+          "evaluation_requirements",
+          "known_limitations"
         ],
         "properties": {
           "algorithm_id": {
@@ -134,6 +142,109 @@
           },
           "production_enabled": {
             "const": false
+          },
+          "method_type": {
+            "enum": [
+              "ALGORITHM",
+              "SOLVER",
+              "HEURISTIC",
+              "STATISTICAL_METHOD",
+              "EVALUATION_METHOD",
+              "RETRIEVAL_METHOD",
+              "MODEL_METHOD",
+              "CRYPTOGRAPHIC_ALGORITHM",
+              "PRIVACY_METHOD",
+              "VERIFICATION_METHOD",
+              "SIMULATION_METHOD",
+              "CONTROL_METHOD",
+              "NUMERICAL_METHOD",
+              "SCIENTIFIC_METHOD"
+            ]
+          },
+          "maturity_class": {
+            "enum": [
+              "UNASSESSED",
+              "RESEARCH_REVIEW_REQUIRED",
+              "ESTABLISHED_REFERENCE",
+              "SPECIALIZED_OR_LEGACY"
+            ]
+          },
+          "reference_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z0-9-]+$"
+            }
+          },
+          "evaluation_requirements": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "known_limitations": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "taxonomy_categories": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z]+$"
+      }
+    },
+    "coverage_statement": {
+      "type": "string",
+      "minLength": 30
+    },
+    "source_catalogue": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "name",
+          "source_type",
+          "url",
+          "scope"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "pattern": "^[A-Z0-9-]+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
           }
         }
       }
