@@ -1,0 +1,224 @@
+{
+  "scorecard_id": "QQQ-V50-OPERATING-FITNESS",
+  "version": "1.0.0",
+  "status": "PROPOSED",
+  "purpose": "Hard-gate-first, multidimensional executive decision support. This scorecard diagnoses readiness and trade-offs; it is not a release authorization.",
+  "decision_model": "HARD_GATES_THEN_DIMENSION_VECTOR",
+  "missing_value_policy": "UNKNOWN_NOT_ZERO",
+  "hard_gate_semantics": {
+    "statuses": [
+      "PASS",
+      "FAIL",
+      "UNKNOWN",
+      "NOT_APPLICABLE"
+    ],
+    "rules": [
+      {
+        "condition": "Any critical mandatory gate is FAIL",
+        "decision": "REJECT"
+      },
+      {
+        "condition": "Any mandatory gate is UNKNOWN, STALE or NOT_CONNECTED",
+        "decision": "HOLD"
+      },
+      {
+        "condition": "All applicable mandatory gates PASS",
+        "decision": "ELIGIBLE_FOR_HUMAN_DECISION"
+      }
+    ],
+    "gates": [
+      {
+        "gate_id": "LEGAL_AND_REGULATORY",
+        "description": "Applicable law, regulation, contract and jurisdiction requirements verified."
+      },
+      {
+        "gate_id": "SAFETY_AND_NON_HARM",
+        "description": "Safety risks, stop conditions and affected-party safeguards reviewed."
+      },
+      {
+        "gate_id": "RIGHTS_AND_STEWARDSHIP",
+        "description": "Human rights, data rights, distributional and stewardship impacts reviewed."
+      },
+      {
+        "gate_id": "PRIVACY_AND_DATA_PURPOSE",
+        "description": "Data classification, lawful purpose, minimization, retention and deletion requirements verified."
+      },
+      {
+        "gate_id": "SECURITY_AND_IDENTITY",
+        "description": "Trusted identity, least privilege, isolation and security controls independently verified."
+      },
+      {
+        "gate_id": "BUDGET_AND_RESOURCE_AUTHORITY",
+        "description": "Budget, capacity and resource commitments approved by the accountable authority."
+      },
+      {
+        "gate_id": "EVIDENCE_SUFFICIENCY",
+        "description": "Required evidence is current, traceable, sufficiently independent and scope-compatible."
+      },
+      {
+        "gate_id": "SEPARATION_OF_DUTIES",
+        "description": "Required author, reviewer, owner and approver roles are distinct and authenticated."
+      },
+      {
+        "gate_id": "INTEGRATION_ACCEPTANCE",
+        "description": "Required integration contracts and operational tests pass."
+      },
+      {
+        "gate_id": "STAGING_ACCEPTANCE",
+        "description": "Target staging environment passes the approved acceptance suite."
+      },
+      {
+        "gate_id": "ROLLBACK_READINESS",
+        "description": "Rollback has been tested, is available and has retained evidence."
+      }
+    ]
+  },
+  "dimensions": [
+    {
+      "dimension_id": "TRUTH_AND_EVIDENCE",
+      "name": "Truth and evidence quality",
+      "kpi_ids": [
+        "V36_GRAPH_LINEAGE_COMPLETENESS",
+        "V42_CLAIM_INDEPENDENT_CORROBORATION"
+      ],
+      "direction": "VECTOR",
+      "must_not_be_interpreted_as": "A universal probability that a claim is true."
+    },
+    {
+      "dimension_id": "KNOWLEDGE_AND_MEMORY",
+      "name": "Knowledge and organizational memory",
+      "kpi_ids": [
+        "V33_DECISION_MEMORY_COMPLETENESS",
+        "V47_INTELLIGENCE_ASSET_GOVERNANCE"
+      ],
+      "direction": "VECTOR"
+    },
+    {
+      "dimension_id": "UNDERSTANDING_AND_CAUSALITY",
+      "name": "Understanding and causal model quality",
+      "kpi_ids": [
+        "V36_GRAPH_LINEAGE_COMPLETENESS",
+        "V37_SIMULATION_HOLDOUT_MAE"
+      ],
+      "direction": "VECTOR",
+      "must_not_be_interpreted_as": "Graph connectivity alone does not prove causality."
+    },
+    {
+      "dimension_id": "PREDICTION",
+      "name": "Prediction quality",
+      "kpi_ids": [
+        "V37_SIMULATION_HOLDOUT_MAE"
+      ],
+      "direction": "VECTOR"
+    },
+    {
+      "dimension_id": "STRATEGY_AND_ALIGNMENT",
+      "name": "Strategy and alignment",
+      "kpi_ids": [
+        "V32_EXECUTIVE_PRIORITY_COVERAGE",
+        "V34_BENEFIT_REALIZATION_RATIO"
+      ],
+      "direction": "VECTOR"
+    },
+    {
+      "dimension_id": "JUDGMENT_AND_DECISIONS",
+      "name": "Judgment and decision review",
+      "kpi_ids": [
+        "V40_DECISION_OUTCOME_REVIEW_RATE"
+      ],
+      "direction": "VECTOR"
+    },
+    {
+      "dimension_id": "WISDOM_AND_STEWARDSHIP",
+      "name": "Wisdom and stewardship",
+      "kpi_ids": [
+        "V49_STEWARDSHIP_REVIEW_COVERAGE"
+      ],
+      "direction": "VECTOR"
+    },
+    {
+      "dimension_id": "GOVERNANCE_AND_CONTROL",
+      "name": "Governance and control",
+      "kpi_ids": [
+        "V38_ORCHESTRATION_POLICY_CONFORMANCE",
+        "V41_POLICY_REVIEW_CURRENCY",
+        "V43_SEPARATION_OF_DUTIES_COMPLIANCE"
+      ],
+      "direction": "VECTOR"
+    },
+    {
+      "dimension_id": "DELIVERY_AND_EXECUTION",
+      "name": "Delivery and execution",
+      "kpi_ids": [
+        "V31_MANAGEMENT_OUTCOME_PER_HOUR",
+        "V39_VALUE_STREAM_LEAD_TIME",
+        "V45_IMPROVEMENT_ACCEPTANCE_YIELD"
+      ],
+      "direction": "VECTOR"
+    },
+    {
+      "dimension_id": "LEARNING",
+      "name": "Learning quality",
+      "kpi_ids": [
+        "V44_LEARNING_LOOP_CLOSURE"
+      ],
+      "direction": "VECTOR"
+    },
+    {
+      "dimension_id": "ADAPTATION",
+      "name": "Adaptation quality",
+      "kpi_ids": [
+        "V41_POLICY_REVIEW_CURRENCY",
+        "V45_IMPROVEMENT_ACCEPTANCE_YIELD"
+      ],
+      "direction": "VECTOR"
+    },
+    {
+      "dimension_id": "EVOLUTION",
+      "name": "Evolution quality",
+      "kpi_ids": [
+        "V45_IMPROVEMENT_ACCEPTANCE_YIELD",
+        "V50_MANDATORY_GATE_COMPLETENESS"
+      ],
+      "direction": "VECTOR"
+    },
+    {
+      "dimension_id": "RESILIENCE",
+      "name": "Resilience and continuity",
+      "kpi_ids": [
+        "V46_RESILIENCE_EXERCISE_SUCCESS"
+      ],
+      "direction": "VECTOR"
+    },
+    {
+      "dimension_id": "VALUE_CREATION",
+      "name": "Verified beneficial value",
+      "kpi_ids": [
+        "V31_MANAGEMENT_OUTCOME_PER_HOUR",
+        "V34_BENEFIT_REALIZATION_RATIO"
+      ],
+      "direction": "VECTOR"
+    }
+  ],
+  "optional_weighted_analysis": {
+    "enabled_by_default": false,
+    "preconditions": [
+      "all_mandatory_gates_pass",
+      "every_included_metric_has_current_verified_data",
+      "units_and_scope_are_compatible",
+      "weights_are_approved_by_accountable_owner",
+      "independent_review_is_recorded"
+    ],
+    "constraints": [
+      "Normalize each metric using a disclosed versioned method.",
+      "Weights must be finite, non-negative and sum to 1.",
+      "Run sensitivity analysis and show Pareto alternatives.",
+      "Do not multiply all dimensions into one product.",
+      "A weighted result cannot override a hard-gate failure.",
+      "Do not compare across tenants, periods or populations without a reviewed comparison design."
+    ],
+    "result_label": "OPTIONAL_DECISION_SUPPORT_ONLY"
+  },
+  "outcome": "The system produces a gate state, dimension vector, uncertainty statement and human decision packet. It never grants execution authority.",
+  "production_enabled": false
+}

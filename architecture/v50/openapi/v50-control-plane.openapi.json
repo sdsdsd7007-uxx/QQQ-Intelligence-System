@@ -1,0 +1,825 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "QQQ V50 Local Reference Control Plane API",
+    "version": "1.0.0",
+    "description": "Loopback-only development API for V50 architecture metadata, KPI/dashboard specifications, policy preflight and recommendation-only job proposals. No authentication provider, database adapter, network connector, worker or production action is included."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8787",
+      "description": "Local loopback only. Never expose this prototype to a public network."
+    }
+  ],
+  "tags": [
+    {
+      "name": "Reference"
+    },
+    {
+      "name": "Control"
+    },
+    {
+      "name": "Agent proposals"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "Reference"
+        ],
+        "summary": "Health and execution boundary",
+        "responses": {
+          "200": {
+            "description": "Local prototype status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/architecture": {
+      "get": {
+        "tags": [
+          "Reference"
+        ],
+        "summary": "Canonical architecture contract",
+        "responses": {
+          "200": {
+            "description": "Architecture metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/kpis": {
+      "get": {
+        "tags": [
+          "Reference"
+        ],
+        "summary": "V50 proposed KPI catalogue",
+        "responses": {
+          "200": {
+            "description": "KPI definitions with no fabricated observations",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/dashboards": {
+      "get": {
+        "tags": [
+          "Reference"
+        ],
+        "summary": "Dashboard specifications",
+        "responses": {
+          "200": {
+            "description": "Read-only dashboard definitions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/control/evaluate": {
+      "post": {
+        "tags": [
+          "Control"
+        ],
+        "summary": "Evaluate a local/offline request against the default-deny policy",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ControlRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Offline analysis or recommendation-only proposal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyDecision"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Request held",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyDecision"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/agent-jobs": {
+      "get": {
+        "tags": [
+          "Agent proposals"
+        ],
+        "summary": "List in-memory proposal records",
+        "responses": {
+          "200": {
+            "description": "Process-memory-only records; no workers",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobList"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Agent proposals"
+        ],
+        "summary": "Create a bounded recommendation-only job proposal",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JobProposalRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Idempotent replay",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobProposalResponse"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Proposal recorded in process memory; no execution started",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobProposalResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Proposal held by policy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobProposalResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "tags": [
+          "Reference"
+        ],
+        "summary": "OpenAPI contract for this local service",
+        "responses": {
+          "200": {
+            "description": "OpenAPI 3.1 document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/roles": {
+      "get": {
+        "tags": [
+          "Reference"
+        ],
+        "summary": "V50 logical agent roles and forbidden authorities",
+        "responses": {
+          "200": {
+            "description": "Agent constitution",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dashboard": {
+      "get": {
+        "tags": [
+          "Reference"
+        ],
+        "summary": "Local read-only V50 dashboard UI",
+        "responses": {
+          "200": {
+            "description": "Static local dashboard shell",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/scorecard": {
+      "get": {
+        "tags": [
+          "Reference"
+        ],
+        "summary": "Hard-gate-first operating fitness scorecard",
+        "responses": {
+          "200": {
+            "description": "11 mandatory gates and 14 separate KPI dimensions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/autopilots": {
+      "get": {
+        "tags": [
+          "Reference"
+        ],
+        "summary": "Executive strategic autopilot dashboard",
+        "responses": {
+          "200": {
+            "description": "Ten strategic copilot profiles",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/autopilots": {
+      "get": {
+        "tags": [
+          "Autopilots"
+        ],
+        "summary": "List strategic autopilot profiles",
+        "responses": {
+          "200": {
+            "description": "Ten executive-facing profiles with proposed metrics and stop conditions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/autopilot-maturity": {
+      "get": {
+        "tags": [
+          "Autopilots"
+        ],
+        "summary": "Read maturity levels and current assessments",
+        "responses": {
+          "200": {
+            "description": "M0 to M5 roadmap and UNASSESSED status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/autopilot-speaker-notes": {
+      "get": {
+        "tags": [
+          "Autopilots"
+        ],
+        "summary": "Retrieve presenter notes for each strategic autopilot",
+        "responses": {
+          "200": {
+            "description": "Speaker notes document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/autopilot-plans": {
+      "get": {
+        "tags": [
+          "Autopilots"
+        ],
+        "summary": "List in-memory plan proposals",
+        "responses": {
+          "200": {
+            "description": "Proposal-only records; no workers",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/autopilots/plan": {
+      "post": {
+        "tags": [
+          "Autopilots"
+        ],
+        "summary": "Prepare a dependency-aware autopilot plan",
+        "description": "Creates a proposal only. Requires scoped contexts for all root and transitive dependency units. No scheduler or worker is started.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AutopilotPlanRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Idempotent replay",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AutopilotPlanResponse"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Proposal recorded, not executed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AutopilotPlanResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Held for missing context, dependency or policy gate",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AutopilotPlanResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Health": {
+        "type": "object",
+        "required": [
+          "service",
+          "status",
+          "network_enabled",
+          "execution_enabled",
+          "production_enabled"
+        ],
+        "properties": {
+          "service": {
+            "type": "string"
+          },
+          "status": {
+            "const": "LOCAL_PROTOTYPE"
+          },
+          "network_enabled": {
+            "const": false
+          },
+          "execution_enabled": {
+            "const": false
+          },
+          "production_enabled": {
+            "const": false
+          }
+        }
+      },
+      "ControlRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "action",
+          "capability",
+          "actor",
+          "requested_autonomy",
+          "environment",
+          "network",
+          "tenant_id",
+          "correlation_id",
+          "role_id"
+        ],
+        "properties": {
+          "action": {
+            "enum": [
+              "observe",
+              "analyze",
+              "recommend",
+              "simulate"
+            ]
+          },
+          "capability": {
+            "enum": [
+              "research",
+              "analysis",
+              "planning",
+              "evidence_audit",
+              "risk_review",
+              "scenario_simulation"
+            ]
+          },
+          "actor": {
+            "type": "string",
+            "minLength": 1
+          },
+          "requested_autonomy": {
+            "enum": [
+              "A0",
+              "A1",
+              "A2",
+              "A3"
+            ]
+          },
+          "environment": {
+            "enum": [
+              "local_offline",
+              "isolated_sandbox"
+            ]
+          },
+          "network": {
+            "const": false
+          },
+          "tenant_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "correlation_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "role_id": {
+            "type": "string",
+            "enum": [
+              "executive_support",
+              "research",
+              "analysis",
+              "planning",
+              "safety",
+              "audit",
+              "governance"
+            ]
+          }
+        }
+      },
+      "PolicyDecision": {
+        "type": "object",
+        "required": [
+          "decision",
+          "allowed",
+          "execution_authorized",
+          "reason"
+        ],
+        "properties": {
+          "decision": {
+            "type": "string"
+          },
+          "allowed": {
+            "type": "boolean"
+          },
+          "execution_authorized": {
+            "const": false
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "JobProposalRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "capability",
+          "purpose",
+          "actor",
+          "tenant_id",
+          "correlation_id",
+          "requested_autonomy",
+          "environment",
+          "network",
+          "idempotency_key",
+          "role_id"
+        ],
+        "properties": {
+          "capability": {
+            "enum": [
+              "research",
+              "analysis",
+              "planning",
+              "evidence_audit",
+              "risk_review",
+              "scenario_simulation"
+            ]
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 8
+          },
+          "actor": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tenant_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "correlation_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "requested_autonomy": {
+            "enum": [
+              "A0",
+              "A1",
+              "A2",
+              "A3"
+            ]
+          },
+          "environment": {
+            "enum": [
+              "local_offline",
+              "isolated_sandbox"
+            ]
+          },
+          "network": {
+            "const": false
+          },
+          "input_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role_id": {
+            "type": "string",
+            "enum": [
+              "executive_support",
+              "research",
+              "analysis",
+              "planning",
+              "safety",
+              "audit",
+              "governance"
+            ]
+          }
+        }
+      },
+      "JobProposalResponse": {
+        "type": "object",
+        "properties": {
+          "decision": {
+            "type": "string"
+          },
+          "job": {
+            "type": "object",
+            "properties": {
+              "job_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "state": {
+                "const": "PROPOSED"
+              },
+              "execution_authorized": {
+                "const": false
+              },
+              "worker_started": {
+                "const": false
+              },
+              "network_enabled": {
+                "const": false
+              }
+            }
+          }
+        }
+      },
+      "JobList": {
+        "type": "object",
+        "required": [
+          "items",
+          "storage",
+          "worker_started",
+          "execution_enabled"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "storage": {
+            "const": "process_memory_only"
+          },
+          "worker_started": {
+            "const": false
+          },
+          "execution_enabled": {
+            "const": false
+          }
+        }
+      },
+      "AutopilotPlanRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "strategic_autopilot_id",
+          "actor",
+          "tenant_id",
+          "correlation_id",
+          "network",
+          "context_by_autopilot",
+          "idempotency_key"
+        ],
+        "properties": {
+          "strategic_autopilot_id": {
+            "type": "string",
+            "enum": [
+              "STRAT_AP01_TRUTH",
+              "STRAT_AP02_KNOWLEDGE",
+              "STRAT_AP03_PRINCIPLES",
+              "STRAT_AP04_CONTRADICTIONS",
+              "STRAT_AP05_WISDOM",
+              "STRAT_AP06_GOVERNANCE",
+              "STRAT_AP07_FUTURE_READINESS",
+              "STRAT_AP08_RISK",
+              "STRAT_AP09_DECISION_QUALITY",
+              "STRAT_AP10_CONTINUOUS_IMPROVEMENT"
+            ]
+          },
+          "actor": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tenant_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "correlation_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "network": {
+            "const": false
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "context_by_autopilot": {
+            "type": "object",
+            "description": "Keyed by operational autopilot IDs in the transitive dependency closure. Each unit must include its required_inputs. Extra keys cause HOLD.",
+            "additionalProperties": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "AutopilotPlanResponse": {
+        "type": "object",
+        "required": [
+          "decision"
+        ],
+        "properties": {
+          "decision": {
+            "enum": [
+              "PROPOSED_NOT_EXECUTED",
+              "HOLD",
+              "IDEMPOTENT_REPLAY"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "plan": {
+            "type": "object",
+            "properties": {
+              "plan_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "state": {
+                "type": "string"
+              },
+              "tasks": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "evidence_status": {
+                "const": "NOT_VERIFIED"
+              },
+              "evidence_validation": {
+                "const": "NOT_PERFORMED_NO_SOURCE_CONNECTOR"
+              },
+              "execution_authorized": {
+                "const": false
+              },
+              "workers_started": {
+                "const": false
+              },
+              "network_enabled": {
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

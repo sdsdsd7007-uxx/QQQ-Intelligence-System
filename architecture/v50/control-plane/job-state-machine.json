@@ -1,0 +1,66 @@
+{
+  "state_machine_id": "QQQ-V50-AGENT-PROPOSAL-LIFECYCLE",
+  "version": "1.0.0",
+  "status": "PROPOSED",
+  "states": [
+    "DRAFT",
+    "VALIDATED",
+    "PROPOSED",
+    "REVIEWED",
+    "HOLD",
+    "CLOSED"
+  ],
+  "transitions": [
+    {
+      "from": "DRAFT",
+      "to": "VALIDATED",
+      "guard": "schema_and_scope_valid"
+    },
+    {
+      "from": "DRAFT",
+      "to": "HOLD",
+      "guard": "missing_or_invalid_required_evidence"
+    },
+    {
+      "from": "VALIDATED",
+      "to": "PROPOSED",
+      "guard": "default_deny_policy_returns_proposal_only"
+    },
+    {
+      "from": "VALIDATED",
+      "to": "HOLD",
+      "guard": "policy_rejects_or_scope_unknown"
+    },
+    {
+      "from": "PROPOSED",
+      "to": "REVIEWED",
+      "guard": "distinct_human_reviewer_records_decision"
+    },
+    {
+      "from": "PROPOSED",
+      "to": "HOLD",
+      "guard": "review_fails_or_expires"
+    },
+    {
+      "from": "REVIEWED",
+      "to": "CLOSED",
+      "guard": "outcome_and_record_complete"
+    },
+    {
+      "from": "REVIEWED",
+      "to": "HOLD",
+      "guard": "contradictory_or_stale_evidence"
+    }
+  ],
+  "excluded_states": [
+    "QUEUED",
+    "RUNNING",
+    "EXECUTED",
+    "DEPLOYED"
+  ],
+  "idempotency": "A repeat with the same idempotency key returns the existing proposal; it does not create another job.",
+  "retry_rule": "No automatic retries. A corrected submission creates a new linked proposal and preserves the previous state.",
+  "execution_rule": "This reference implementation has no worker; every proposal has worker_started=false and execution_authorized=false.",
+  "hold_rule": "Unknown, stale, contradicted or untrusted evidence forces HOLD.",
+  "production_enabled": false
+}

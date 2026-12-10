@@ -1,0 +1,939 @@
+{
+  "catalogue_id": "QQQ-V50-KPI-EXTENSION",
+  "version": "1.0.0",
+  "status": "DESIGN_ONLY",
+  "extends_existing_catalogue": "catalogues/qqq-kpi-dictionary.json",
+  "definition_source_schema": "architecture/v50/schemas/v50-kpi-catalogue.schema.json",
+  "canonical_domain": "QQQ",
+  "governance_rules": [
+    "This is an extension, not a replacement of the existing QQQ KPI dictionary.",
+    "Every KPI must have an owner, independent reviewer, approved formula version and source IDs before activation.",
+    "Baseline and target are UNSET; no actual measurements are fabricated.",
+    "Unknown, suppressed, not-applicable and zero are distinct states; UNKNOWN is never coerced to zero.",
+    "Ratios require compatible population, geography, scope, period and units; denominator zero yields UNKNOWN or HOLD.",
+    "A composite score cannot override a failed or unknown legal, safety, privacy, rights, security, budget or evidence gate.",
+    "Do not treat intelligence inventory as a recognized accounting asset without separate accounting-policy assessment."
+  ],
+  "executive_method": {
+    "name": "hard-gate-first multidimensional scorecard",
+    "steps": [
+      "evaluate mandatory gates",
+      "show independent KPI dimensions",
+      "show uncertainty and data freshness",
+      "show Pareto trade-offs where meaningful",
+      "use only approved normalized weights for optional scenario analysis",
+      "record human judgment and decision"
+    ],
+    "disallowed": "Uncalibrated product-of-scores divided by a multiplicative risk/debt denominator.",
+    "missing_value_policy": "UNKNOWN_NOT_ZERO"
+  },
+  "counts": {
+    "theory_versions": 20,
+    "kpis": 20,
+    "approved": 0,
+    "production_enabled": 0
+  },
+  "definitions": [
+    {
+      "kpi_id": "V31_MANAGEMENT_OUTCOME_PER_HOUR",
+      "version": "1.0.0",
+      "theory_version": "V31",
+      "name": "Management outcome rate",
+      "formula": "accepted_outcomes / coordination_hours",
+      "unit": "accepted outcome per coordination hour",
+      "direction": "MAXIMIZE",
+      "population": "Count of owned work outcomes accepted against pre-registered criteria",
+      "scope": "Tenant + named portfolio/value stream + declared time window",
+      "cadence": "PER_REVIEW_PERIOD",
+      "baseline": {
+        "value": null,
+        "state": "NOT_MEASURED"
+      },
+      "target": {
+        "value": null,
+        "state": "UNSET"
+      },
+      "source_ids": [],
+      "evidence_requirements": [
+        "source_lineage",
+        "observed_at",
+        "scope",
+        "unit",
+        "owner",
+        "review_status"
+      ],
+      "uncertainty": {
+        "method": "TO_BE_DEFINED_PER_DOMAIN",
+        "interval": null,
+        "limitations": [
+          "coordination hours > 0; all outcomes and hours use same unit of work and review window."
+        ]
+      },
+      "aggregation": "NON_AGGREGATABLE_UNTIL_SCOPE_AND_UNITS_VALIDATED",
+      "missing_value_policy": "UNKNOWN_NOT_ZERO",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "status": "PROPOSED",
+      "data_connection": "NOT_CONNECTED",
+      "production_enabled": false,
+      "formula_id": "V50_V31_MANAGEMENT_OUTCOME_PER_HOUR_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
+    },
+    {
+      "kpi_id": "V32_EXECUTIVE_PRIORITY_COVERAGE",
+      "version": "1.0.0",
+      "theory_version": "V32",
+      "name": "Executive priority coverage",
+      "formula": "active_priorities_with_approved_objective / all_active_priorities",
+      "unit": "ratio",
+      "direction": "MAXIMIZE",
+      "population": "Active strategic priorities in the approved portfolio",
+      "scope": "Tenant + named portfolio/value stream + declared time window",
+      "cadence": "PER_REVIEW_PERIOD",
+      "baseline": {
+        "value": null,
+        "state": "NOT_MEASURED"
+      },
+      "target": {
+        "value": null,
+        "state": "UNSET"
+      },
+      "source_ids": [],
+      "evidence_requirements": [
+        "source_lineage",
+        "observed_at",
+        "scope",
+        "unit",
+        "owner",
+        "review_status"
+      ],
+      "uncertainty": {
+        "method": "TO_BE_DEFINED_PER_DOMAIN",
+        "interval": null,
+        "limitations": [
+          "No objective is inferred from a model-generated recommendation."
+        ]
+      },
+      "aggregation": "NON_AGGREGATABLE_UNTIL_SCOPE_AND_UNITS_VALIDATED",
+      "missing_value_policy": "UNKNOWN_NOT_ZERO",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "status": "PROPOSED",
+      "data_connection": "NOT_CONNECTED",
+      "production_enabled": false,
+      "formula_id": "V50_V32_EXECUTIVE_PRIORITY_COVERAGE_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
+    },
+    {
+      "kpi_id": "V33_DECISION_MEMORY_COMPLETENESS",
+      "version": "1.0.0",
+      "theory_version": "V33",
+      "name": "Decision memory completeness",
+      "formula": "material_decisions_with_owner_source_rationale_and_review_date / material_decisions_sampled",
+      "unit": "ratio",
+      "direction": "MAXIMIZE",
+      "population": "Material decisions selected under the approved review scope",
+      "scope": "Tenant + named portfolio/value stream + declared time window",
+      "cadence": "PER_REVIEW_PERIOD",
+      "baseline": {
+        "value": null,
+        "state": "NOT_MEASURED"
+      },
+      "target": {
+        "value": null,
+        "state": "UNSET"
+      },
+      "source_ids": [],
+      "evidence_requirements": [
+        "source_lineage",
+        "observed_at",
+        "scope",
+        "unit",
+        "owner",
+        "review_status"
+      ],
+      "uncertainty": {
+        "method": "TO_BE_DEFINED_PER_DOMAIN",
+        "interval": null,
+        "limitations": [
+          "A stored decision without source provenance or correction history is incomplete."
+        ]
+      },
+      "aggregation": "NON_AGGREGATABLE_UNTIL_SCOPE_AND_UNITS_VALIDATED",
+      "missing_value_policy": "UNKNOWN_NOT_ZERO",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "status": "PROPOSED",
+      "data_connection": "NOT_CONNECTED",
+      "production_enabled": false,
+      "formula_id": "V50_V33_DECISION_MEMORY_COMPLETENESS_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
+    },
+    {
+      "kpi_id": "V34_BENEFIT_REALIZATION_RATIO",
+      "version": "1.0.0",
+      "theory_version": "V34",
+      "name": "Verified portfolio benefit realization",
+      "formula": "verified_realized_benefits / approved_forecast_benefits",
+      "unit": "ratio",
+      "direction": "MAXIMIZE",
+      "population": "Benefits with an approved measurement boundary and matched forecast vintage",
+      "scope": "Tenant + named portfolio/value stream + declared time window",
+      "cadence": "PER_REVIEW_PERIOD",
+      "baseline": {
+        "value": null,
+        "state": "NOT_MEASURED"
+      },
+      "target": {
+        "value": null,
+        "state": "UNSET"
+      },
+      "source_ids": [],
+      "evidence_requirements": [
+        "source_lineage",
+        "observed_at",
+        "scope",
+        "unit",
+        "owner",
+        "review_status"
+      ],
+      "uncertainty": {
+        "method": "TO_BE_DEFINED_PER_DOMAIN",
+        "interval": null,
+        "limitations": [
+          "Requires attribution method and compatible units; denominator zero yields UNKNOWN."
+        ]
+      },
+      "aggregation": "NON_AGGREGATABLE_UNTIL_SCOPE_AND_UNITS_VALIDATED",
+      "missing_value_policy": "UNKNOWN_NOT_ZERO",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "status": "PROPOSED",
+      "data_connection": "NOT_CONNECTED",
+      "production_enabled": false,
+      "formula_id": "V50_V34_BENEFIT_REALIZATION_RATIO_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
+    },
+    {
+      "kpi_id": "V35_CAPABILITY_EVIDENCE_MATURITY",
+      "version": "1.0.0",
+      "theory_version": "V35",
+      "name": "Capability evidence acceptance",
+      "formula": "capabilities_meeting_approved_evidence_standard / capabilities_assessed",
+      "unit": "ratio",
+      "direction": "MAXIMIZE",
+      "population": "Capabilities with a named owner and defined service/outcome standard",
+      "scope": "Tenant + named portfolio/value stream + declared time window",
+      "cadence": "PER_REVIEW_PERIOD",
+      "baseline": {
+        "value": null,
+        "state": "NOT_MEASURED"
+      },
+      "target": {
+        "value": null,
+        "state": "UNSET"
+      },
+      "source_ids": [],
+      "evidence_requirements": [
+        "source_lineage",
+        "observed_at",
+        "scope",
+        "unit",
+        "owner",
+        "review_status"
+      ],
+      "uncertainty": {
+        "method": "TO_BE_DEFINED_PER_DOMAIN",
+        "interval": null,
+        "limitations": [
+          "Maturity level is not self-attested; accepted evidence and reviewer required."
+        ]
+      },
+      "aggregation": "NON_AGGREGATABLE_UNTIL_SCOPE_AND_UNITS_VALIDATED",
+      "missing_value_policy": "UNKNOWN_NOT_ZERO",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "status": "PROPOSED",
+      "data_connection": "NOT_CONNECTED",
+      "production_enabled": false,
+      "formula_id": "V50_V35_CAPABILITY_EVIDENCE_MATURITY_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
+    },
+    {
+      "kpi_id": "V36_GRAPH_LINEAGE_COMPLETENESS",
+      "version": "1.0.0",
+      "theory_version": "V36",
+      "name": "Enterprise graph lineage completeness",
+      "formula": "material_graph_assertions_with_valid_source_lineage / material_graph_assertions_sampled",
+      "unit": "ratio",
+      "direction": "MAXIMIZE",
+      "population": "Material nodes and edges in one tenant-scoped graph snapshot",
+      "scope": "Tenant + named portfolio/value stream + declared time window",
+      "cadence": "PER_REVIEW_PERIOD",
+      "baseline": {
+        "value": null,
+        "state": "NOT_MEASURED"
+      },
+      "target": {
+        "value": null,
+        "state": "UNSET"
+      },
+      "source_ids": [],
+      "evidence_requirements": [
+        "source_lineage",
+        "observed_at",
+        "scope",
+        "unit",
+        "owner",
+        "review_status"
+      ],
+      "uncertainty": {
+        "method": "TO_BE_DEFINED_PER_DOMAIN",
+        "interval": null,
+        "limitations": [
+          "Graph connectivity is not causal proof; cross-tenant links are invalid."
+        ]
+      },
+      "aggregation": "NON_AGGREGATABLE_UNTIL_SCOPE_AND_UNITS_VALIDATED",
+      "missing_value_policy": "UNKNOWN_NOT_ZERO",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "status": "PROPOSED",
+      "data_connection": "NOT_CONNECTED",
+      "production_enabled": false,
+      "formula_id": "V50_V36_GRAPH_LINEAGE_COMPLETENESS_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
+    },
+    {
+      "kpi_id": "V37_SIMULATION_HOLDOUT_MAE",
+      "version": "1.0.0",
+      "theory_version": "V37",
+      "name": "Simulation holdout mean absolute error",
+      "formula": "mean(abs(actual - simulated)) on frozen holdout",
+      "unit": "domain unit",
+      "direction": "MINIMIZE",
+      "population": "Paired observations in a frozen, leakage-controlled holdout set",
+      "scope": "Tenant + named portfolio/value stream + declared time window",
+      "cadence": "PER_REVIEW_PERIOD",
+      "baseline": {
+        "value": null,
+        "state": "NOT_MEASURED"
+      },
+      "target": {
+        "value": null,
+        "state": "UNSET"
+      },
+      "source_ids": [],
+      "evidence_requirements": [
+        "source_lineage",
+        "observed_at",
+        "scope",
+        "unit",
+        "owner",
+        "review_status"
+      ],
+      "uncertainty": {
+        "method": "TO_BE_DEFINED_PER_DOMAIN",
+        "interval": null,
+        "limitations": [
+          "Actual and simulated values must share units, population, geography and time basis."
+        ]
+      },
+      "aggregation": "NON_AGGREGATABLE_UNTIL_SCOPE_AND_UNITS_VALIDATED",
+      "missing_value_policy": "UNKNOWN_NOT_ZERO",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "status": "PROPOSED",
+      "data_connection": "NOT_CONNECTED",
+      "production_enabled": false,
+      "formula_id": "V50_V37_SIMULATION_HOLDOUT_MAE_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
+    },
+    {
+      "kpi_id": "V38_ORCHESTRATION_POLICY_CONFORMANCE",
+      "version": "1.0.0",
+      "theory_version": "V38",
+      "name": "Orchestration policy conformance",
+      "formula": "jobs_with_policy_preflight_pass / jobs_submitted_for_policy_review",
+      "unit": "ratio",
+      "direction": "MAXIMIZE",
+      "population": "Agent and human work requests evaluated by the policy decision point",
+      "scope": "Tenant + named portfolio/value stream + declared time window",
+      "cadence": "PER_REVIEW_PERIOD",
+      "baseline": {
+        "value": null,
+        "state": "NOT_MEASURED"
+      },
+      "target": {
+        "value": null,
+        "state": "UNSET"
+      },
+      "source_ids": [],
+      "evidence_requirements": [
+        "source_lineage",
+        "observed_at",
+        "scope",
+        "unit",
+        "owner",
+        "review_status"
+      ],
+      "uncertainty": {
+        "method": "TO_BE_DEFINED_PER_DOMAIN",
+        "interval": null,
+        "limitations": [
+          "Blocked and held requests remain in denominator; this metric cannot reward bypass."
+        ]
+      },
+      "aggregation": "NON_AGGREGATABLE_UNTIL_SCOPE_AND_UNITS_VALIDATED",
+      "missing_value_policy": "UNKNOWN_NOT_ZERO",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "status": "PROPOSED",
+      "data_connection": "NOT_CONNECTED",
+      "production_enabled": false,
+      "formula_id": "V50_V38_ORCHESTRATION_POLICY_CONFORMANCE_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
+    },
+    {
+      "kpi_id": "V39_VALUE_STREAM_LEAD_TIME",
+      "version": "1.0.0",
+      "theory_version": "V39",
+      "name": "Value stream end-to-end lead time",
+      "formula": "median(outcome_accepted_at - valid_input_received_at)",
+      "unit": "hours",
+      "direction": "MINIMIZE",
+      "population": "Completed work items in the named value stream and period",
+      "scope": "Tenant + named portfolio/value stream + declared time window",
+      "cadence": "PER_REVIEW_PERIOD",
+      "baseline": {
+        "value": null,
+        "state": "NOT_MEASURED"
+      },
+      "target": {
+        "value": null,
+        "state": "UNSET"
+      },
+      "source_ids": [],
+      "evidence_requirements": [
+        "source_lineage",
+        "observed_at",
+        "scope",
+        "unit",
+        "owner",
+        "review_status"
+      ],
+      "uncertainty": {
+        "method": "TO_BE_DEFINED_PER_DOMAIN",
+        "interval": null,
+        "limitations": [
+          "Report throughput and rework alongside lead time to prevent quality erosion."
+        ]
+      },
+      "aggregation": "NON_AGGREGATABLE_UNTIL_SCOPE_AND_UNITS_VALIDATED",
+      "missing_value_policy": "UNKNOWN_NOT_ZERO",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "status": "PROPOSED",
+      "data_connection": "NOT_CONNECTED",
+      "production_enabled": false,
+      "formula_id": "V50_V39_VALUE_STREAM_LEAD_TIME_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
+    },
+    {
+      "kpi_id": "V40_DECISION_OUTCOME_REVIEW_RATE",
+      "version": "1.0.0",
+      "theory_version": "V40",
+      "name": "Decision outcome review completion",
+      "formula": "decisions_due_with_outcome_review / decisions_due_for_review",
+      "unit": "ratio",
+      "direction": "MAXIMIZE",
+      "population": "Decisions whose scheduled outcome-review date has passed",
+      "scope": "Tenant + named portfolio/value stream + declared time window",
+      "cadence": "PER_REVIEW_PERIOD",
+      "baseline": {
+        "value": null,
+        "state": "NOT_MEASURED"
+      },
+      "target": {
+        "value": null,
+        "state": "UNSET"
+      },
+      "source_ids": [],
+      "evidence_requirements": [
+        "source_lineage",
+        "observed_at",
+        "scope",
+        "unit",
+        "owner",
+        "review_status"
+      ],
+      "uncertainty": {
+        "method": "TO_BE_DEFINED_PER_DOMAIN",
+        "interval": null,
+        "limitations": [
+          "A review must compare expected and observed outcomes and record uncertainty."
+        ]
+      },
+      "aggregation": "NON_AGGREGATABLE_UNTIL_SCOPE_AND_UNITS_VALIDATED",
+      "missing_value_policy": "UNKNOWN_NOT_ZERO",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "status": "PROPOSED",
+      "data_connection": "NOT_CONNECTED",
+      "production_enabled": false,
+      "formula_id": "V50_V40_DECISION_OUTCOME_REVIEW_RATE_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
+    },
+    {
+      "kpi_id": "V41_POLICY_REVIEW_CURRENCY",
+      "version": "1.0.0",
+      "theory_version": "V41",
+      "name": "Policy review currency",
+      "formula": "active_policies_with_current_approval_and_review / active_policies",
+      "unit": "ratio",
+      "direction": "MAXIMIZE",
+      "population": "Active policy versions within their review windows",
+      "scope": "Tenant + named portfolio/value stream + declared time window",
+      "cadence": "PER_REVIEW_PERIOD",
+      "baseline": {
+        "value": null,
+        "state": "NOT_MEASURED"
+      },
+      "target": {
+        "value": null,
+        "state": "UNSET"
+      },
+      "source_ids": [],
+      "evidence_requirements": [
+        "source_lineage",
+        "observed_at",
+        "scope",
+        "unit",
+        "owner",
+        "review_status"
+      ],
+      "uncertainty": {
+        "method": "TO_BE_DEFINED_PER_DOMAIN",
+        "interval": null,
+        "limitations": [
+          "Expired, stale, missing or unapproved policies are not current."
+        ]
+      },
+      "aggregation": "NON_AGGREGATABLE_UNTIL_SCOPE_AND_UNITS_VALIDATED",
+      "missing_value_policy": "UNKNOWN_NOT_ZERO",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "status": "PROPOSED",
+      "data_connection": "NOT_CONNECTED",
+      "production_enabled": false,
+      "formula_id": "V50_V41_POLICY_REVIEW_CURRENCY_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
+    },
+    {
+      "kpi_id": "V42_CLAIM_INDEPENDENT_CORROBORATION",
+      "version": "1.0.0",
+      "theory_version": "V42",
+      "name": "Independent claim corroboration coverage",
+      "formula": "material_claims_with_independent_source_families / material_claims_assessed",
+      "unit": "ratio",
+      "direction": "MAXIMIZE",
+      "population": "Material claims requiring corroboration under their evidence policy",
+      "scope": "Tenant + named portfolio/value stream + declared time window",
+      "cadence": "PER_REVIEW_PERIOD",
+      "baseline": {
+        "value": null,
+        "state": "NOT_MEASURED"
+      },
+      "target": {
+        "value": null,
+        "state": "UNSET"
+      },
+      "source_ids": [],
+      "evidence_requirements": [
+        "source_lineage",
+        "observed_at",
+        "scope",
+        "unit",
+        "owner",
+        "review_status"
+      ],
+      "uncertainty": {
+        "method": "TO_BE_DEFINED_PER_DOMAIN",
+        "interval": null,
+        "limitations": [
+          "Multiple copies or outputs derived from one source family count once."
+        ]
+      },
+      "aggregation": "NON_AGGREGATABLE_UNTIL_SCOPE_AND_UNITS_VALIDATED",
+      "missing_value_policy": "UNKNOWN_NOT_ZERO",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "status": "PROPOSED",
+      "data_connection": "NOT_CONNECTED",
+      "production_enabled": false,
+      "formula_id": "V50_V42_CLAIM_INDEPENDENT_CORROBORATION_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
+    },
+    {
+      "kpi_id": "V43_SEPARATION_OF_DUTIES_COMPLIANCE",
+      "version": "1.0.0",
+      "theory_version": "V43",
+      "name": "Separation-of-duties compliance",
+      "formula": "approval_cases_with_distinct_required_actors / approval_cases_sampled",
+      "unit": "ratio",
+      "direction": "MAXIMIZE",
+      "population": "Approvals for which policy requires distinct requester, author, reviewer and approver",
+      "scope": "Tenant + named portfolio/value stream + declared time window",
+      "cadence": "PER_REVIEW_PERIOD",
+      "baseline": {
+        "value": null,
+        "state": "NOT_MEASURED"
+      },
+      "target": {
+        "value": null,
+        "state": "UNSET"
+      },
+      "source_ids": [],
+      "evidence_requirements": [
+        "source_lineage",
+        "observed_at",
+        "scope",
+        "unit",
+        "owner",
+        "review_status"
+      ],
+      "uncertainty": {
+        "method": "TO_BE_DEFINED_PER_DOMAIN",
+        "interval": null,
+        "limitations": [
+          "Identity authenticity and reviewer independence require external verification."
+        ]
+      },
+      "aggregation": "NON_AGGREGATABLE_UNTIL_SCOPE_AND_UNITS_VALIDATED",
+      "missing_value_policy": "UNKNOWN_NOT_ZERO",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "status": "PROPOSED",
+      "data_connection": "NOT_CONNECTED",
+      "production_enabled": false,
+      "formula_id": "V50_V43_SEPARATION_OF_DUTIES_COMPLIANCE_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
+    },
+    {
+      "kpi_id": "V44_LEARNING_LOOP_CLOSURE",
+      "version": "1.0.0",
+      "theory_version": "V44",
+      "name": "Validated learning loop closure",
+      "formula": "learning_loops_with_verified_outcome_and_reviewed_lesson / learning_loops_due",
+      "unit": "ratio",
+      "direction": "MAXIMIZE",
+      "population": "Learning loops reaching their pre-registered outcome review date",
+      "scope": "Tenant + named portfolio/value stream + declared time window",
+      "cadence": "PER_REVIEW_PERIOD",
+      "baseline": {
+        "value": null,
+        "state": "NOT_MEASURED"
+      },
+      "target": {
+        "value": null,
+        "state": "UNSET"
+      },
+      "source_ids": [],
+      "evidence_requirements": [
+        "source_lineage",
+        "observed_at",
+        "scope",
+        "unit",
+        "owner",
+        "review_status"
+      ],
+      "uncertainty": {
+        "method": "TO_BE_DEFINED_PER_DOMAIN",
+        "interval": null,
+        "limitations": [
+          "Generated lessons without verified outcome evidence are not closed."
+        ]
+      },
+      "aggregation": "NON_AGGREGATABLE_UNTIL_SCOPE_AND_UNITS_VALIDATED",
+      "missing_value_policy": "UNKNOWN_NOT_ZERO",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "status": "PROPOSED",
+      "data_connection": "NOT_CONNECTED",
+      "production_enabled": false,
+      "formula_id": "V50_V44_LEARNING_LOOP_CLOSURE_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
+    },
+    {
+      "kpi_id": "V45_IMPROVEMENT_ACCEPTANCE_YIELD",
+      "version": "1.0.0",
+      "theory_version": "V45",
+      "name": "Improvement acceptance yield",
+      "formula": "candidate_improvements_passing_frozen_acceptance / candidate_improvements_tested",
+      "unit": "ratio",
+      "direction": "MAXIMIZE",
+      "population": "Versioned candidate improvements evaluated against a frozen baseline",
+      "scope": "Tenant + named portfolio/value stream + declared time window",
+      "cadence": "PER_REVIEW_PERIOD",
+      "baseline": {
+        "value": null,
+        "state": "NOT_MEASURED"
+      },
+      "target": {
+        "value": null,
+        "state": "UNSET"
+      },
+      "source_ids": [],
+      "evidence_requirements": [
+        "source_lineage",
+        "observed_at",
+        "scope",
+        "unit",
+        "owner",
+        "review_status"
+      ],
+      "uncertainty": {
+        "method": "TO_BE_DEFINED_PER_DOMAIN",
+        "interval": null,
+        "limitations": [
+          "A high yield does not justify reducing test coverage or changing acceptance criteria."
+        ]
+      },
+      "aggregation": "NON_AGGREGATABLE_UNTIL_SCOPE_AND_UNITS_VALIDATED",
+      "missing_value_policy": "UNKNOWN_NOT_ZERO",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "status": "PROPOSED",
+      "data_connection": "NOT_CONNECTED",
+      "production_enabled": false,
+      "formula_id": "V50_V45_IMPROVEMENT_ACCEPTANCE_YIELD_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
+    },
+    {
+      "kpi_id": "V46_RESILIENCE_EXERCISE_SUCCESS",
+      "version": "1.0.0",
+      "theory_version": "V46",
+      "name": "Resilience exercise success rate",
+      "formula": "exercises_meeting_approved_recovery_objectives / completed_resilience_exercises",
+      "unit": "ratio",
+      "direction": "MAXIMIZE",
+      "population": "Completed recovery, continuity and failover exercises",
+      "scope": "Tenant + named portfolio/value stream + declared time window",
+      "cadence": "PER_REVIEW_PERIOD",
+      "baseline": {
+        "value": null,
+        "state": "NOT_MEASURED"
+      },
+      "target": {
+        "value": null,
+        "state": "UNSET"
+      },
+      "source_ids": [],
+      "evidence_requirements": [
+        "source_lineage",
+        "observed_at",
+        "scope",
+        "unit",
+        "owner",
+        "review_status"
+      ],
+      "uncertainty": {
+        "method": "TO_BE_DEFINED_PER_DOMAIN",
+        "interval": null,
+        "limitations": [
+          "A plan or dashboard is not an exercise; record achieved recovery times and scope."
+        ]
+      },
+      "aggregation": "NON_AGGREGATABLE_UNTIL_SCOPE_AND_UNITS_VALIDATED",
+      "missing_value_policy": "UNKNOWN_NOT_ZERO",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "status": "PROPOSED",
+      "data_connection": "NOT_CONNECTED",
+      "production_enabled": false,
+      "formula_id": "V50_V46_RESILIENCE_EXERCISE_SUCCESS_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
+    },
+    {
+      "kpi_id": "V47_INTELLIGENCE_ASSET_GOVERNANCE",
+      "version": "1.0.0",
+      "theory_version": "V47",
+      "name": "Intelligence asset governance coverage",
+      "formula": "assets_with_owner_rights_lineage_purpose_and_expiry / assets_in_inventory",
+      "unit": "ratio",
+      "direction": "MAXIMIZE",
+      "population": "Knowledge, prediction, decision, governance and learning assets in the register",
+      "scope": "Tenant + named portfolio/value stream + declared time window",
+      "cadence": "PER_REVIEW_PERIOD",
+      "baseline": {
+        "value": null,
+        "state": "NOT_MEASURED"
+      },
+      "target": {
+        "value": null,
+        "state": "UNSET"
+      },
+      "source_ids": [],
+      "evidence_requirements": [
+        "source_lineage",
+        "observed_at",
+        "scope",
+        "unit",
+        "owner",
+        "review_status"
+      ],
+      "uncertainty": {
+        "method": "TO_BE_DEFINED_PER_DOMAIN",
+        "interval": null,
+        "limitations": [
+          "A management inventory is not a statutory financial balance sheet."
+        ]
+      },
+      "aggregation": "NON_AGGREGATABLE_UNTIL_SCOPE_AND_UNITS_VALIDATED",
+      "missing_value_policy": "UNKNOWN_NOT_ZERO",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "status": "PROPOSED",
+      "data_connection": "NOT_CONNECTED",
+      "production_enabled": false,
+      "formula_id": "V50_V47_INTELLIGENCE_ASSET_GOVERNANCE_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
+    },
+    {
+      "kpi_id": "V48_MULTI_HORIZON_SCENARIO_COVERAGE",
+      "version": "1.0.0",
+      "theory_version": "V48",
+      "name": "Multi-horizon strategy scenario coverage",
+      "formula": "strategies_with_all_required_horizon_scenarios / strategies_reviewed",
+      "unit": "ratio",
+      "direction": "MAXIMIZE",
+      "population": "Strategies where present, emerging, future and transformational horizons apply",
+      "scope": "Tenant + named portfolio/value stream + declared time window",
+      "cadence": "PER_REVIEW_PERIOD",
+      "baseline": {
+        "value": null,
+        "state": "NOT_MEASURED"
+      },
+      "target": {
+        "value": null,
+        "state": "UNSET"
+      },
+      "source_ids": [],
+      "evidence_requirements": [
+        "source_lineage",
+        "observed_at",
+        "scope",
+        "unit",
+        "owner",
+        "review_status"
+      ],
+      "uncertainty": {
+        "method": "TO_BE_DEFINED_PER_DOMAIN",
+        "interval": null,
+        "limitations": [
+          "Scenario count does not measure forecast quality; publish uncertainty and assumptions."
+        ]
+      },
+      "aggregation": "NON_AGGREGATABLE_UNTIL_SCOPE_AND_UNITS_VALIDATED",
+      "missing_value_policy": "UNKNOWN_NOT_ZERO",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "status": "PROPOSED",
+      "data_connection": "NOT_CONNECTED",
+      "production_enabled": false,
+      "formula_id": "V50_V48_MULTI_HORIZON_SCENARIO_COVERAGE_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
+    },
+    {
+      "kpi_id": "V49_STEWARDSHIP_REVIEW_COVERAGE",
+      "version": "1.0.0",
+      "theory_version": "V49",
+      "name": "Stewardship review coverage",
+      "formula": "material_decisions_with_rights_distribution_and_stewardship_review / material_decisions_requiring_review",
+      "unit": "ratio",
+      "direction": "MAXIMIZE",
+      "population": "Material decisions subject to rights, distributional or stewardship review",
+      "scope": "Tenant + named portfolio/value stream + declared time window",
+      "cadence": "PER_REVIEW_PERIOD",
+      "baseline": {
+        "value": null,
+        "state": "NOT_MEASURED"
+      },
+      "target": {
+        "value": null,
+        "state": "UNSET"
+      },
+      "source_ids": [],
+      "evidence_requirements": [
+        "source_lineage",
+        "observed_at",
+        "scope",
+        "unit",
+        "owner",
+        "review_status"
+      ],
+      "uncertainty": {
+        "method": "TO_BE_DEFINED_PER_DOMAIN",
+        "interval": null,
+        "limitations": [
+          "No universal civilization score; disaggregate by relevant context and jurisdiction."
+        ]
+      },
+      "aggregation": "NON_AGGREGATABLE_UNTIL_SCOPE_AND_UNITS_VALIDATED",
+      "missing_value_policy": "UNKNOWN_NOT_ZERO",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "status": "PROPOSED",
+      "data_connection": "NOT_CONNECTED",
+      "production_enabled": false,
+      "formula_id": "V50_V49_STEWARDSHIP_REVIEW_COVERAGE_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
+    },
+    {
+      "kpi_id": "V50_MANDATORY_GATE_COMPLETENESS",
+      "version": "1.0.0",
+      "theory_version": "V50",
+      "name": "V50 mandatory gate evidence completeness",
+      "formula": "applicable_mandatory_gates_with_fresh_verified_evidence / applicable_mandatory_gates",
+      "unit": "ratio",
+      "direction": "MAXIMIZE",
+      "population": "Hard gates applicable to the named release or strategic decision",
+      "scope": "Tenant + named portfolio/value stream + declared time window",
+      "cadence": "PER_REVIEW_PERIOD",
+      "baseline": {
+        "value": null,
+        "state": "NOT_MEASURED"
+      },
+      "target": {
+        "value": null,
+        "state": "UNSET"
+      },
+      "source_ids": [],
+      "evidence_requirements": [
+        "source_lineage",
+        "observed_at",
+        "scope",
+        "unit",
+        "owner",
+        "review_status"
+      ],
+      "uncertainty": {
+        "method": "TO_BE_DEFINED_PER_DOMAIN",
+        "interval": null,
+        "limitations": [
+          "A full ratio is not approval by itself; any failed gate is REJECT and any unknown gate is HOLD."
+        ]
+      },
+      "aggregation": "NON_AGGREGATABLE_UNTIL_SCOPE_AND_UNITS_VALIDATED",
+      "missing_value_policy": "UNKNOWN_NOT_ZERO",
+      "owner": "UNASSIGNED",
+      "independent_reviewer": "REQUIRED",
+      "status": "PROPOSED",
+      "data_connection": "NOT_CONNECTED",
+      "production_enabled": false,
+      "formula_id": "V50_V50_MANDATORY_GATE_COMPLETENESS_FORMULA",
+      "formula_status": "SPECIFICATION_ONLY"
+    }
+  ],
+  "schema_version": "1.0.0"
+}

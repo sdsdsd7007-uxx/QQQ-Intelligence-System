@@ -63,3 +63,24 @@ npm test
 ## Current limitations
 
 This is a foundation baseline, not an application implementation. External connectors, SIN↔QQQ live linkage, data stores, identity enforcement, policy enforcement, staging, production deployment and rollback have not been verified by this repository. The isolated external connectivity files describe a deny-by-default target and testable policy contract only; no VM/microVM, firewall, route, DNS control or egress gateway is deployed or claimed active.
+
+
+## V50 enterprise self-management and intelligence architecture
+
+- [Strategic Theory V31–V50](docs/strategic-theory-v31-v50.md) — refined concepts, corrected executive scorecard method, governance principles and implementation phases.
+- [V50 reference implementation](architecture/v50/README.md) — local executable API and control plane, relational SQL model, event contracts, graph projection, KPI catalogue and dashboard specifications.
+- [V50 relational model](architecture/v50/model/enterprise-v50.sql) is proposed DDL only; it has not been applied to staging or production.
+- [V50 KPI extension](architecture/v50/catalogues/v50-kpi-catalogue.json) adds 20 proposed V31–V50 definitions without duplicating the existing QQQ KPI master catalogue.
+
+The local V50 API binds to loopback only, stores job proposals in process memory and never executes privileged actions. All targets remain unset and the V50 specification is not production-enabled.
+
+
+## Strategic autopilot suite (V50)
+
+- [Executive autopilot dashboard](architecture/v50/autopilots/autopilot-dashboard.html) — ten strategic copilots with unassessed status and six-level maturity roadmap.
+- [Strategic autopilot profiles](architecture/v50/autopilots/strategic-autopilot-layer.json) — mission, monitors, outputs, KPI proposals, stop conditions and speaker notes.
+- [Presenter speaker notes](architecture/v50/autopilots/strategic-autopilot-speaker-notes.md) — notes for each of the ten autopilots.
+- [Autopilot maturity roadmap](architecture/v50/autopilots/autopilot-maturity-roadmap.json) — M0–M5 acceptance-based maturity, not calendar deadlines.
+- [Dependency-aware planner](architecture/v50/control-plane/autopilot-planner.js) — validates supplied context and local role policy, then creates proposal-only plans; evidence references are not source-verified.
+
+The ten strategic profiles reuse the ten logical operational autopilot workflows. They do not add ten independently deployed agents, separate data stores or autonomous production authority.

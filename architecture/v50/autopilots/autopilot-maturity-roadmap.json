@@ -1,0 +1,301 @@
+{
+  "roadmap_id": "QQQ-V50-AUTOPILOT-MATURITY-ROADMAP",
+  "version": "1.0.0",
+  "status": "PROPOSED",
+  "scheduling": "NO_DATES_COMMITTED",
+  "maturity_levels": [
+    {
+      "level": "M0",
+      "name": "Uninstrumented",
+      "purpose": "The problem and owner are not yet consistently defined.",
+      "exit_criteria": [
+        "Named accountable business owner",
+        "Defined intended users and permitted purpose",
+        "Initial risk, privacy and rights classification",
+        "No assumption that data or integration exists"
+      ]
+    },
+    {
+      "level": "M1",
+      "name": "Governed specification",
+      "purpose": "Autopilot is described and measurable, but remains a design proposal.",
+      "exit_criteria": [
+        "Mission, scope, non-goals and stop conditions approved",
+        "Inputs, outputs, evidence and KPIs defined",
+        "Speaker notes and operating procedure prepared",
+        "Role, autonomy ceiling and human checkpoints defined",
+        "Source and data owners identified"
+      ]
+    },
+    {
+      "level": "M2",
+      "name": "Read-only observability",
+      "purpose": "Approved data is available for monitoring without changing source systems.",
+      "exit_criteria": [
+        "Source access approved and least-privilege verified",
+        "Data lineage, freshness, rights and retention validated",
+        "Tenant/scope isolation tests pass",
+        "Baseline and denominator rules are approved",
+        "Dashboard status derives from evidence, not defaults",
+        "Unknown and stale data cause HOLD"
+      ]
+    },
+    {
+      "level": "M3",
+      "name": "Validated analytical copilot",
+      "purpose": "The autopilot produces reproducible analyses and proposals on approved evidence.",
+      "exit_criteria": [
+        "Frozen test cases and expected results exist",
+        "False positives/negatives and uncertainty are evaluated",
+        "Independent reviewer checks output quality",
+        "Contradictions and abstentions are retained",
+        "No write, external execution or autonomous approval path exists"
+      ]
+    },
+    {
+      "level": "M4",
+      "name": "Governed orchestration",
+      "purpose": "Autopilot proposals are routed through accountable review and recorded workflows.",
+      "exit_criteria": [
+        "Identity and role claims are authenticated by trusted provider",
+        "Separation of duties is enforced outside the model",
+        "Approvals are scoped, time-bound and revocable",
+        "Idempotency, audit, backpressure and failure handling tested",
+        "Human decision and post-action outcome are traceable",
+        "Staging acceptance and rollback evidence retained"
+      ]
+    },
+    {
+      "level": "M5",
+      "name": "Evidence-led adaptive copilot",
+      "purpose": "Quality improves over time using verified outcomes while authority stays with humans.",
+      "exit_criteria": [
+        "Forecasts are versioned and assessed against frozen outcome vintages",
+        "Learning data is rights-cleared and reviewed",
+        "Drift, poisoning, leakage and regression controls pass",
+        "Candidate model/policy improvements use shadow evaluation",
+        "Independent approval is required before any promotion",
+        "No self-expansion of permissions, scope or autonomy"
+      ]
+    }
+  ],
+  "promotion_rule": "A maturity level is awarded only when every applicable exit criterion has independently reviewable evidence. Any failed critical control blocks promotion; unknown evidence means HOLD.",
+  "shared_phase_sequence": [
+    {
+      "phase": 0,
+      "name": "Portfolio foundation",
+      "target_level": "M1",
+      "autopilots": [
+        "ALL"
+      ],
+      "deliverables": [
+        "Appoint owners and reviewers",
+        "Approve scope and data classification",
+        "Accept KPI semantics and dashboard status policy",
+        "Map existing source systems and integration contracts"
+      ]
+    },
+    {
+      "phase": 1,
+      "name": "Evidence and measurement connectivity",
+      "target_level": "M2",
+      "autopilots": [
+        "STRAT_AP01_TRUTH",
+        "STRAT_AP02_KNOWLEDGE",
+        "STRAT_AP06_GOVERNANCE",
+        "STRAT_AP08_RISK"
+      ],
+      "deliverables": [
+        "Read-only approved source access",
+        "Evidence lineage and freshness checks",
+        "KPI baseline snapshots",
+        "Control and risk registers"
+      ]
+    },
+    {
+      "phase": 2,
+      "name": "Analytical pilots",
+      "target_level": "M3",
+      "autopilots": [
+        "STRAT_AP03_PRINCIPLES",
+        "STRAT_AP04_CONTRADICTIONS",
+        "STRAT_AP05_WISDOM",
+        "STRAT_AP07_FUTURE_READINESS",
+        "STRAT_AP09_DECISION_QUALITY"
+      ],
+      "deliverables": [
+        "Frozen evaluation datasets",
+        "Evidence-backed reports",
+        "Contradiction and decision-quality validation",
+        "Independent analytical review"
+      ]
+    },
+    {
+      "phase": 3,
+      "name": "Portfolio orchestration",
+      "target_level": "M4",
+      "autopilots": [
+        "STRAT_AP10_CONTINUOUS_IMPROVEMENT",
+        "ALL"
+      ],
+      "deliverables": [
+        "Governed proposal backlog",
+        "Human review and approval routing",
+        "Authenticated identities and separation of duties",
+        "Staging acceptance and tested rollback"
+      ]
+    },
+    {
+      "phase": 4,
+      "name": "Adaptive learning",
+      "target_level": "M5",
+      "autopilots": [
+        "ALL"
+      ],
+      "deliverables": [
+        "Verified outcome feedback",
+        "Model/policy candidate evaluation",
+        "Shadow testing and drift monitoring",
+        "Independent promotion decisions and rollback evidence"
+      ]
+    }
+  ],
+  "individual_sequences": [
+    {
+      "autopilot_id": "STRAT_AP01_TRUTH",
+      "priority": "FOUNDATION",
+      "sequence": [
+        "M1 mission/data rules",
+        "M2 source lineage and freshness",
+        "M3 contradiction and calibration evaluation",
+        "M4 reviewed remediation workflows",
+        "M5 outcome-based source calibration"
+      ]
+    },
+    {
+      "autopilot_id": "STRAT_AP02_KNOWLEDGE",
+      "priority": "FOUNDATION",
+      "sequence": [
+        "M1 knowledge taxonomy and retention",
+        "M2 read-only asset inventory",
+        "M3 gap/reuse/freshness evaluation",
+        "M4 owner-reviewed curation queue",
+        "M5 validated retrieval improvement"
+      ]
+    },
+    {
+      "autopilot_id": "STRAT_AP03_PRINCIPLES",
+      "priority": "DEPENDENT",
+      "sequence": [
+        "M1 principle record schema",
+        "M2 link reviewed lessons",
+        "M3 candidate principle testing with counter-examples",
+        "M4 human approval and review calendar",
+        "M5 outcome-based relevance assessment"
+      ]
+    },
+    {
+      "autopilot_id": "STRAT_AP04_CONTRADICTIONS",
+      "priority": "HIGH",
+      "sequence": [
+        "M1 typed contradiction classes",
+        "M2 compare scoped records",
+        "M3 severity/confidence validation",
+        "M4 owner-directed resolution workflow",
+        "M5 repeat-conflict trend learning"
+      ]
+    },
+    {
+      "autopilot_id": "STRAT_AP05_WISDOM",
+      "priority": "DEPENDENT",
+      "sequence": [
+        "M1 decision packet standard",
+        "M2 read-only alternatives and evidence",
+        "M3 trade-off/sensitivity evaluation",
+        "M4 human decision capture",
+        "M5 forecast and decision regret calibration"
+      ]
+    },
+    {
+      "autopilot_id": "STRAT_AP06_GOVERNANCE",
+      "priority": "FOUNDATION",
+      "sequence": [
+        "M1 control/policy catalogue",
+        "M2 evidence and expiry monitoring",
+        "M3 control effectiveness validation",
+        "M4 authenticated escalation and approvals",
+        "M5 risk-based review recommendations"
+      ]
+    },
+    {
+      "autopilot_id": "STRAT_AP07_FUTURE_READINESS",
+      "priority": "DEPENDENT",
+      "sequence": [
+        "M1 capability taxonomy and horizon rules",
+        "M2 skills/capability evidence inventory",
+        "M3 scenario-based gap assessment",
+        "M4 approved roadmap planning",
+        "M5 horizon and adaptation outcome learning"
+      ]
+    },
+    {
+      "autopilot_id": "STRAT_AP08_RISK",
+      "priority": "FOUNDATION",
+      "sequence": [
+        "M1 risk taxonomy and appetite owner",
+        "M2 read-only risk/control evidence",
+        "M3 residual exposure and calibration review",
+        "M4 approved mitigation workflow",
+        "M5 verified control effectiveness learning"
+      ]
+    },
+    {
+      "autopilot_id": "STRAT_AP09_DECISION_QUALITY",
+      "priority": "DEPENDENT",
+      "sequence": [
+        "M1 decision/forecast record contract",
+        "M2 expected/actual evidence links",
+        "M3 outcome and attribution assessment",
+        "M4 human review and lessons workflow",
+        "M5 calibration and decision-pattern learning"
+      ]
+    },
+    {
+      "autopilot_id": "STRAT_AP10_CONTINUOUS_IMPROVEMENT",
+      "priority": "COMPOSITE",
+      "sequence": [
+        "M1 intake and hard-gate rules",
+        "M2 consolidate approved issue signals",
+        "M3 option/business-case validation",
+        "M4 governed prioritisation and authorization",
+        "M5 post-implementation benefit and learning loop"
+      ]
+    }
+  ],
+  "rollout_policy": {
+    "first_pilot_candidates": [
+      "STRAT_AP01_TRUTH",
+      "STRAT_AP02_KNOWLEDGE",
+      "STRAT_AP06_GOVERNANCE",
+      "STRAT_AP08_RISK"
+    ],
+    "parallelism": "Only run in parallel where data ownership, source contracts and review capacity are independent and known.",
+    "no_green_by_default": true,
+    "no_auto_execute": true,
+    "no_auto_approve": true,
+    "no_self_promotion": true
+  },
+  "maturity_dashboard_fields": [
+    "autopilot_id",
+    "current_level",
+    "target_level",
+    "evidence_status",
+    "owner",
+    "independent_reviewer",
+    "last_assessed_at",
+    "blockers",
+    "next_acceptance_criteria",
+    "decision"
+  ],
+  "production_enabled": false
+}

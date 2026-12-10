@@ -1,0 +1,52 @@
+{
+  "strategic_autopilot_id": "STRAT_AP01_TRUTH",
+  "actor": "example-requester-not-authenticated",
+  "tenant_id": "123e4567-e89b-12d3-a456-426614174000",
+  "correlation_id": "123e4567-e89b-12d3-a456-426614174001",
+  "network": false,
+  "context_by_autopilot": {
+    "AP01_EVIDENCE_SENTINEL": {
+      "evidence_refs": [
+        "EXAMPLE-NOT-REAL-EVIDENCE-001"
+      ],
+      "scope_ref": "EXAMPLE-SCOPE-01",
+      "as_of": "2026-12-07T00:00:00.000Z"
+    },
+    "AP02_RELATIONSHIP_RECONCILER": {
+      "evidence_refs": [
+        "EXAMPLE-NOT-REAL-EVIDENCE-002"
+      ],
+      "scope_ref": "EXAMPLE-SCOPE-01",
+      "as_of": "2026-12-07T00:00:00.000Z",
+      "snapshot_refs": [
+        "EXAMPLE-SNAPSHOT-LOCAL",
+        "EXAMPLE-SNAPSHOT-REFERENCE"
+      ]
+    },
+    "AP03_KPI_STEWARD": {
+      "evidence_refs": [
+        "EXAMPLE-NOT-REAL-EVIDENCE-003"
+      ],
+      "scope_ref": "EXAMPLE-SCOPE-01",
+      "as_of": "2026-12-07T00:00:00.000Z",
+      "kpi_ids": [
+        "V36_GRAPH_LINEAGE_COMPLETENESS",
+        "V42_CLAIM_INDEPENDENT_CORROBORATION"
+      ]
+    },
+    "AP08_LEARNING_LOOP_AUDITOR": {
+      "evidence_refs": [
+        "EXAMPLE-NOT-REAL-EVIDENCE-004"
+      ],
+      "scope_ref": "EXAMPLE-SCOPE-01",
+      "as_of": "2026-12-07T00:00:00.000Z",
+      "decision_refs": [
+        "EXAMPLE-DECISION-01"
+      ],
+      "outcome_refs": [
+        "EXAMPLE-OUTCOME-01"
+      ]
+    }
+  },
+  "idempotency_key": "EXAMPLE-TRUTH-PLAN-001"
+}

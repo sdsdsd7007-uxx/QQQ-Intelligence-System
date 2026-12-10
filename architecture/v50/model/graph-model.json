@@ -1,0 +1,164 @@
+{
+  "graph_id": "QQQ-V50-ENTERPRISE-GRAPH",
+  "version": "1.0.0",
+  "status": "PROPOSED",
+  "authoritative_store": "PostgreSQL qqq_v50.enterprise_node and qqq_v50.enterprise_edge",
+  "projection_rule": "Graph views are derived projections. Relational node and edge rows plus evidence references remain authoritative. No separate graph database is required by this contract.",
+  "tenancy_rule": "Every node, edge, traversal and projection is tenant-scoped. Cross-tenant edges are invalid.",
+  "node_types": [
+    "THEME",
+    "CAPABILITY",
+    "PROGRAMME",
+    "PROJECT",
+    "WORKSTREAM",
+    "TASK",
+    "DELIVERABLE",
+    "VALUE_STREAM",
+    "POLICY",
+    "GOAL",
+    "KNOWLEDGE_ASSET",
+    "DECISION",
+    "RISK",
+    "SCENARIO",
+    "AGENT_ROLE"
+  ],
+  "edge_types": [
+    "PARENT_OF",
+    "DEPENDS_ON",
+    "CONTRIBUTES_TO",
+    "EVIDENCED_BY",
+    "GOVERNED_BY",
+    "MEASURED_BY",
+    "OWNED_BY",
+    "DERIVED_FROM",
+    "CONTRADICTS",
+    "SUPERSEDES",
+    "IMPLEMENTS"
+  ],
+  "logical_views": [
+    {
+      "view_id": "knowledge",
+      "description": "Sources, evidence, claims, concepts, assets and lineage.",
+      "primary_nodes": [
+        "KNOWLEDGE_ASSET"
+      ],
+      "primary_edges": [
+        "EVIDENCED_BY",
+        "DERIVED_FROM",
+        "CONTRADICTS"
+      ]
+    },
+    {
+      "view_id": "decision",
+      "description": "Objectives, alternatives, decisions, approvals and outcomes.",
+      "primary_nodes": [
+        "GOAL",
+        "DECISION"
+      ],
+      "primary_edges": [
+        "CONTRIBUTES_TO",
+        "GOVERNED_BY",
+        "SUPERSEDES"
+      ]
+    },
+    {
+      "view_id": "capability",
+      "description": "People/process/technology/knowledge capability structure.",
+      "primary_nodes": [
+        "CAPABILITY",
+        "PROGRAMME",
+        "PROJECT"
+      ],
+      "primary_edges": [
+        "PARENT_OF",
+        "DEPENDS_ON",
+        "IMPLEMENTS"
+      ]
+    },
+    {
+      "view_id": "risk",
+      "description": "Risks, controls, evidence and dependencies.",
+      "primary_nodes": [
+        "RISK",
+        "POLICY"
+      ],
+      "primary_edges": [
+        "GOVERNED_BY",
+        "EVIDENCED_BY",
+        "DEPENDS_ON"
+      ]
+    },
+    {
+      "view_id": "goal",
+      "description": "Strategic objectives and delivery alignment.",
+      "primary_nodes": [
+        "THEME",
+        "GOAL",
+        "CAPABILITY"
+      ],
+      "primary_edges": [
+        "PARENT_OF",
+        "CONTRIBUTES_TO",
+        "MEASURED_BY"
+      ]
+    },
+    {
+      "view_id": "value",
+      "description": "Value streams, outcomes, benefits and measurement.",
+      "primary_nodes": [
+        "VALUE_STREAM",
+        "GOAL",
+        "PROJECT"
+      ],
+      "primary_edges": [
+        "CONTRIBUTES_TO",
+        "MEASURED_BY",
+        "EVIDENCED_BY"
+      ]
+    }
+  ],
+  "required_node_fields": [
+    "node_id",
+    "tenant_id",
+    "canonical_domain",
+    "node_type",
+    "stable_code",
+    "version",
+    "owner_ref",
+    "evidence_status",
+    "effective_from"
+  ],
+  "required_edge_fields": [
+    "edge_id",
+    "tenant_id",
+    "from_node_id",
+    "to_node_id",
+    "edge_type",
+    "version",
+    "evidence_status",
+    "valid_from"
+  ],
+  "traversal_controls": {
+    "max_depth": 8,
+    "max_nodes": 500,
+    "cycle_detection": true,
+    "tenant_filter_required": true,
+    "include_only_active_by_default": true,
+    "stop_on_unknown_permissions": true
+  },
+  "quality_rules": [
+    "Reject orphan edges.",
+    "Reject cross-tenant edges.",
+    "Detect cycles in PARENT_OF and DEPENDS_ON relationships.",
+    "Preserve valid-time and recorded-time history.",
+    "Do not infer causality from graph connectivity.",
+    "Every non-trivial assertion edge must cite evidence or be labelled UNKNOWN."
+  ],
+  "projection_refresh": {
+    "mode": "INCREMENTAL_FROM_EVENT_RECORD",
+    "requires_sequence_checkpoint": true,
+    "stale_state": "HOLD",
+    "no_self_healing_writes": true
+  },
+  "production_enabled": false
+}

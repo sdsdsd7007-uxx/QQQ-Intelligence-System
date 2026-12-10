@@ -1,0 +1,608 @@
+{
+  "catalogue_id": "QQQ-V50-STRATEGIC-AUTOPILOT-LAYER",
+  "version": "1.0.0",
+  "status": "PROPOSED",
+  "architecture_note": "Ten executive-facing strategic copilots compose the pre-existing ten operational autopilot workflows. They are logical orchestration profiles, not ten new microservices, agents, master data stores or external integrations.",
+  "base_catalogue": "architecture/v50/autopilots/autopilot-catalogue.json",
+  "dashboard_status_policy": "UNASSESSED until source-connected, evaluated and independently reviewed. No green/yellow/red status is pre-populated.",
+  "operating_cycle": [
+    "OBSERVE",
+    "MEASURE",
+    "ANALYSE",
+    "DETECT_ISSUE",
+    "RECOMMEND_ACTION",
+    "GOVERNANCE_REVIEW",
+    "HUMAN_AUTHORIZED_EXECUTION",
+    "MEASURE_OUTCOME",
+    "LEARN"
+  ],
+  "approval_boundary": "Autopilots may inspect supplied, approved evidence and produce reports, scenarios and proposals. All consequential actions require trusted identity, accountable owner, independent review where required and separate authorization.",
+  "autopilot_count": 10,
+  "autopilots": [
+    {
+      "autopilot_id": "STRAT_AP01_TRUTH",
+      "name": "Truth Autopilot",
+      "mission": "Continuously improve reality alignment by examining evidence quality, source fitness, freshness, conflict and prediction calibration.",
+      "monitors": [
+        "Data quality",
+        "Evidence coverage",
+        "Claim provenance",
+        "Source reliability by topic/time/jurisdiction",
+        "Prediction accuracy against verified outcomes",
+        "Stale knowledge"
+      ],
+      "maps_to": [
+        "AP01_EVIDENCE_SENTINEL",
+        "AP02_RELATIONSHIP_RECONCILER",
+        "AP03_KPI_STEWARD",
+        "AP08_LEARNING_LOOP_AUDITOR"
+      ],
+      "outputs": [
+        "Evidence gap register",
+        "Stale and conflicting claim queue",
+        "Source-family quality profile",
+        "Prediction calibration report",
+        "Source improvement proposals"
+      ],
+      "proposed_metrics": [
+        {
+          "name": "Truth Index (multidimensional profile)",
+          "formula": "vector(evidence_coverage, provenance_completeness, source_independence, freshness, contradiction_rate, prediction_calibration)",
+          "unit": "dimension_vector",
+          "guard": "Not a single scalar and not a universal truth probability. Show components, scope, freshness and uncertainty."
+        },
+        {
+          "name": "Evidence coverage",
+          "formula": "required_claims_with_current_traceable_evidence / required_claims_assessed",
+          "unit": "ratio",
+          "guard": "same scope and time snapshot; zero denominator => UNKNOWN"
+        },
+        {
+          "name": "Source fitness by domain",
+          "formula": "vector(provenance, freshness, independence, relevance, historical calibration)",
+          "unit": "dimension_vector",
+          "guard": "not a universal source trust score; domain- and purpose-specific"
+        },
+        {
+          "name": "Prediction error",
+          "formula": "mean(abs(observed_outcome - prior_prediction)) on frozen holdout",
+          "unit": "domain_unit",
+          "guard": "matched outcome, forecast vintage, time horizon and population"
+        },
+        {
+          "name": "Source Trust Score (domain-specific profile)",
+          "formula": "vector(source_provenance, authority_for_claim_type, recency, independence, historical_calibration, correction_transparency)",
+          "unit": "dimension_vector",
+          "guard": "Trust is source-purpose and domain dependent; preserve component-level evidence and reviewer assessment."
+        }
+      ],
+      "stop_conditions": [
+        "Source provenance or lawful-use status is unknown.",
+        "Independent source families cannot be distinguished.",
+        "A truth score is requested without a defined claim scope and evidence model."
+      ],
+      "speaker_notes": "Introduce Truth Autopilot as an evidence-quality monitor, not a machine that declares universal truth. It checks what is known, what is missing, what is stale and what contradicts the current record. Emphasise that source reliability is contextual: a source may be strong for one subject or period and weak for another. Prediction accuracy is evaluated only against later verified outcomes using a frozen forecast vintage. The visible output is an evidence gap and review queue, not a green truth badge. Ask the audience to identify who owns each material claim, how a correction is recorded and what happens when evidence conflicts. The autopilot recommends source improvements; a human evidence owner adjudicates facts and changes authoritative memory.",
+      "dashboard_state": "UNASSESSED",
+      "metric_state": "PROPOSED_NOT_REGISTERED",
+      "metric_approval_rule": "Any adopted metric must be reviewed and versioned in the canonical QQQ KPI dictionary before use."
+    },
+    {
+      "autopilot_id": "STRAT_AP02_KNOWLEDGE",
+      "name": "Knowledge Autopilot",
+      "mission": "Grow reusable, current, rights-cleared organisational knowledge without rewriting authoritative records.",
+      "monitors": [
+        "Knowledge coverage by capability/domain",
+        "Reuse of validated knowledge assets",
+        "Knowledge freshness",
+        "Knowledge debt: stale, ownerless, duplicate or unlinked assets",
+        "Search and retrieval gaps"
+      ],
+      "maps_to": [
+        "AP10_MEMORY_CURATOR",
+        "AP01_EVIDENCE_SENTINEL",
+        "AP02_RELATIONSHIP_RECONCILER"
+      ],
+      "outputs": [
+        "Knowledge gap map",
+        "Candidate knowledge asset proposals",
+        "Staleness and expiry queue",
+        "Duplicate/consolidation candidates",
+        "Reuse and retrieval report"
+      ],
+      "proposed_metrics": [
+        {
+          "name": "Knowledge coverage",
+          "formula": "required_capability_topics_with_current_approved_assets / required_topics_assessed",
+          "unit": "ratio",
+          "guard": "coverage scope must be explicitly declared"
+        },
+        {
+          "name": "Verified knowledge reuse",
+          "formula": "eligible decisions referencing a current approved asset / eligible decisions sampled",
+          "unit": "ratio",
+          "guard": "references must be real and scope-relevant"
+        },
+        {
+          "name": "Knowledge debt",
+          "formula": "count(stale + ownerless + duplicate + unlinked assets)",
+          "unit": "asset_count",
+          "guard": "categories are separately reported; deduplicate before summing"
+        },
+        {
+          "name": "Knowledge freshness",
+          "formula": "current_approved_assets_within_review_window / current_approved_assets_assessed",
+          "unit": "ratio",
+          "guard": "Freshness window is defined by asset type and expiry; UNKNOWN is not current."
+        }
+      ],
+      "stop_conditions": [
+        "Rights, retention or deletion requirements are unknown.",
+        "A consolidation could discard a dissenting or historically important record.",
+        "An autopilot is asked to rewrite or delete authoritative knowledge."
+      ],
+      "speaker_notes": "Explain that Knowledge Autopilot does not maximise the number of documents. It improves the availability, reuse, freshness and traceability of validated knowledge. It identifies gaps between organisational capabilities and the knowledge assets required to support them, then proposes new or consolidated assets. Make clear that duplicated records are not automatically disposable: historical decisions, dissenting evidence and superseded policies may need to remain accessible. Knowledge reuse is measured only when an asset is actually relevant and referenced in a decision or process. End with the stewardship question: who owns the asset, when does it expire, and how is a correction propagated?",
+      "dashboard_state": "UNASSESSED",
+      "metric_state": "PROPOSED_NOT_REGISTERED",
+      "metric_approval_rule": "Any adopted metric must be reviewed and versioned in the canonical QQQ KPI dictionary before use."
+    },
+    {
+      "autopilot_id": "STRAT_AP03_PRINCIPLES",
+      "name": "Principles Autopilot",
+      "mission": "Convert reviewed experience into candidate principles and keep the principle library relevant, testable and attributable.",
+      "monitors": [
+        "Projects and outcomes",
+        "Incidents and near misses",
+        "Material decisions",
+        "Risks and controls",
+        "Lessons learned",
+        "Principle adoption and exceptions"
+      ],
+      "maps_to": [
+        "AP08_LEARNING_LOOP_AUDITOR",
+        "AP10_MEMORY_CURATOR",
+        "AP04_POLICY_GUARDIAN"
+      ],
+      "outputs": [
+        "Candidate principle statements",
+        "Evidence and counter-example packs",
+        "Principle review queue",
+        "Obsolete/overlapping principle retirement proposals",
+        "Adoption and effectiveness report"
+      ],
+      "proposed_metrics": [
+        {
+          "name": "Principle adoption",
+          "formula": "eligible decisions citing an approved relevant principle / eligible decisions sampled",
+          "unit": "ratio",
+          "guard": "citation alone is insufficient; assess relevance and application"
+        },
+        {
+          "name": "Principle effectiveness",
+          "formula": "verified outcomes meeting pre-registered principle success criteria / evaluated applications",
+          "unit": "ratio",
+          "guard": "record adverse outcomes and context"
+        },
+        {
+          "name": "Principle relevance",
+          "formula": "principles passing scheduled evidence and context review / principles due for review",
+          "unit": "ratio",
+          "guard": "review must include counter-examples and expiry"
+        }
+      ],
+      "stop_conditions": [
+        "Candidate principle is based on a single unverified anecdote.",
+        "Counter-examples or adverse impacts have not been assessed.",
+        "Principle retirement or policy adoption is requested without human review."
+      ],
+      "speaker_notes": "Position Principles Autopilot as a bridge between organisational memory and future behaviour. It reviews projects, incidents, decisions, risks and lessons to identify recurring patterns that may justify a principle. It must distinguish correlation from causality and preserve counter-examples. A candidate principle is not policy: it is a hypothesis with source references, scope, limitations and a review date. Adoption measures should show whether people used the principle appropriately, while effectiveness measures compare the expected outcome with observed results. Ask who can approve, amend or retire a principle and how exceptions are documented. The autopilot proposes; governance owners decide.",
+      "dashboard_state": "UNASSESSED",
+      "metric_state": "PROPOSED_NOT_REGISTERED",
+      "metric_approval_rule": "Any adopted metric must be reviewed and versioned in the canonical QQQ KPI dictionary before use."
+    },
+    {
+      "autopilot_id": "STRAT_AP04_CONTRADICTIONS",
+      "name": "Contradictions Autopilot",
+      "mission": "Detect strategic, policy, KPI, resource and decision conflicts before they become hidden portfolio debt.",
+      "monitors": [
+        "Goal and objective conflicts",
+        "Policy scope/version conflicts",
+        "KPI definition, unit and target conflicts",
+        "Resource and dependency conflicts",
+        "Decision and commitment conflicts"
+      ],
+      "maps_to": [
+        "AP02_RELATIONSHIP_RECONCILER",
+        "AP03_KPI_STEWARD",
+        "AP04_POLICY_GUARDIAN",
+        "AP05_PORTFOLIO_NAVIGATOR"
+      ],
+      "outputs": [
+        "Contradiction register",
+        "Severity and confidence dimensions",
+        "Affected node/decision graph",
+        "Resolution options and trade-offs",
+        "Escalation proposals"
+      ],
+      "proposed_metrics": [
+        {
+          "name": "Open contradiction register",
+          "formula": "count(unresolved material contradiction records)",
+          "unit": "item_count",
+          "guard": "severity and age shown separately"
+        },
+        {
+          "name": "Resolution lead time",
+          "formula": "median(resolved_at - detected_at)",
+          "unit": "hours",
+          "guard": "only comparable conflict classes and periods"
+        },
+        {
+          "name": "Repeat conflict rate",
+          "formula": "reopened or repeated conflicts / conflicts marked resolved",
+          "unit": "ratio",
+          "guard": "resolution requires evidence, owner and expiry"
+        }
+      ],
+      "stop_conditions": [
+        "Relationship identity or version history is ambiguous.",
+        "A conflict could be a legitimate policy exception or temporal change.",
+        "Resolution would alter approved targets, resource allocation or policy."
+      ],
+      "speaker_notes": "Describe this autopilot as an early-warning and reconciliation assistant. It compares goals, policy versions, KPI definitions, dependencies, capacity claims and decisions to expose contradictions. A contradiction is not always an error: policies may differ by jurisdiction, scope or effective date, and strategic goals may represent deliberate trade-offs. Therefore severity must be explained using impact, urgency, reversibility, confidence and affected scope, rather than one unexplained score. The register must name the owner, evidence, competing statements and resolution deadline. The autopilot never silently reconciles, overwrites or synchronises records; it presents resolution options for accountable review.",
+      "dashboard_state": "UNASSESSED",
+      "metric_state": "PROPOSED_NOT_REGISTERED",
+      "metric_approval_rule": "Any adopted metric must be reviewed and versioned in the canonical QQQ KPI dictionary before use."
+    },
+    {
+      "autopilot_id": "STRAT_AP05_WISDOM",
+      "name": "Wisdom Autopilot",
+      "mission": "Improve decision quality by revealing trade-offs, uncertainty, optionality, stewardship and long-term consequences.",
+      "monitors": [
+        "Decision alternatives and no-action option",
+        "Risk and reversibility",
+        "Option value and value of information",
+        "Distribution of benefits and burdens",
+        "Stewardship and long-term effects",
+        "Forecast-to-outcome calibration"
+      ],
+      "maps_to": [
+        "AP05_PORTFOLIO_NAVIGATOR",
+        "AP06_SCENARIO_LAB",
+        "AP07_RESILIENCE_WATCH",
+        "AP08_LEARNING_LOOP_AUDITOR"
+      ],
+      "outputs": [
+        "Decision review packets",
+        "Trade-off matrices",
+        "Scenario and sensitivity summaries",
+        "Wisdom recommendation candidates",
+        "Uncertainty and dissent record"
+      ],
+      "proposed_metrics": [
+        {
+          "name": "Decision option coverage",
+          "formula": "material decisions with documented alternatives and no-action option / material decisions sampled",
+          "unit": "ratio",
+          "guard": "do not reward option quantity over quality"
+        },
+        {
+          "name": "Reversibility coverage",
+          "formula": "decisions with assessed reversibility and rollback path / decisions requiring it",
+          "unit": "ratio",
+          "guard": "irreversible impacts require heightened review"
+        },
+        {
+          "name": "Stewardship review coverage",
+          "formula": "decisions with rights, distribution and long-horizon review / decisions requiring such review",
+          "unit": "ratio",
+          "guard": "disaggregate relevant impacts; no universal wisdom score"
+        }
+      ],
+      "stop_conditions": [
+        "Mandatory legal, safety, rights, privacy or security gate is failed or unknown.",
+        "Scenario assumptions and uncertainties are not disclosed.",
+        "Weighted preference is requested without approved normalization and sensitivity analysis."
+      ],
+      "speaker_notes": "Explain that Wisdom Autopilot is not a wisdom score or an oracle. It improves decision packets by making options, costs, uncertainties, irreversibility and long-term consequences visible. It should include a no-action option and estimate the value of gathering more information when uncertainty is high. Trade-offs must show who benefits, who carries the cost and what may be difficult to reverse. The autopilot can prepare scenarios and challenge assumptions, but an accountable decision-maker retains judgment. Emphasise that high expected value cannot override safety, rights, privacy or legal constraints.",
+      "dashboard_state": "UNASSESSED",
+      "metric_state": "PROPOSED_NOT_REGISTERED",
+      "metric_approval_rule": "Any adopted metric must be reviewed and versioned in the canonical QQQ KPI dictionary before use."
+    },
+    {
+      "autopilot_id": "STRAT_AP06_GOVERNANCE",
+      "name": "Governance Autopilot",
+      "mission": "Maintain visibility of controls, policies, audits, exceptions and approvals, and prepare remediation proposals.",
+      "monitors": [
+        "Control design and operating evidence",
+        "Policy versions and review dates",
+        "Audit findings and remediation",
+        "Exceptions and expiry",
+        "Approval and separation-of-duties evidence"
+      ],
+      "maps_to": [
+        "AP04_POLICY_GUARDIAN",
+        "AP01_EVIDENCE_SENTINEL",
+        "AP07_RESILIENCE_WATCH"
+      ],
+      "outputs": [
+        "Control improvement backlog",
+        "Policy update proposals",
+        "Overdue exception queue",
+        "Approval gap map",
+        "Escalation recommendations"
+      ],
+      "proposed_metrics": [
+        {
+          "name": "Control evidence currency",
+          "formula": "controls with current verified operating evidence / controls due for evidence review",
+          "unit": "ratio",
+          "guard": "control existence is distinct from operating effectiveness"
+        },
+        {
+          "name": "Overdue exception rate",
+          "formula": "open exceptions beyond approved expiry / open exceptions",
+          "unit": "ratio",
+          "guard": "zero denominator => UNKNOWN"
+        },
+        {
+          "name": "Remediation closure quality",
+          "formula": "findings closed with independently verified evidence / findings marked closed",
+          "unit": "ratio",
+          "guard": "closure is not self-certified by the remediation author"
+        }
+      ],
+      "stop_conditions": [
+        "Identity or approval evidence cannot be authenticated.",
+        "A required control is absent, failed or overdue.",
+        "An autopilot is asked to grant access, modify policy, close an audit finding or certify compliance."
+      ],
+      "speaker_notes": "Present Governance Autopilot as a control-monitoring and escalation assistant, not an automated compliance certifier. It follows the lifecycle of controls, policy versions, audits, exceptions and approvals. The key distinction is between a control being documented and the control operating effectively with current evidence. It highlights expired exceptions, missing independent review and remediation items that lack proof. Policy changes, access grants, audit closure and compliance certifications remain human decisions with separation of duties. Remind the audience that an unresolved critical finding produces HOLD or escalation, not an optimistic dashboard colour.",
+      "dashboard_state": "UNASSESSED",
+      "metric_state": "PROPOSED_NOT_REGISTERED",
+      "metric_approval_rule": "Any adopted metric must be reviewed and versioned in the canonical QQQ KPI dictionary before use."
+    },
+    {
+      "autopilot_id": "STRAT_AP07_FUTURE_READINESS",
+      "name": "Future Readiness Autopilot",
+      "mission": "Assess preparedness for future operating conditions through capability, skills, knowledge, innovation and adaptability evidence.",
+      "monitors": [
+        "Role and skill capability requirements",
+        "Capability maturity evidence",
+        "Knowledge and technology dependencies",
+        "Innovation pipeline and experiments",
+        "Adaptability and learning latency",
+        "Future scenario assumptions"
+      ],
+      "maps_to": [
+        "AP05_PORTFOLIO_NAVIGATOR",
+        "AP06_SCENARIO_LAB",
+        "AP03_KPI_STEWARD",
+        "AP10_MEMORY_CURATOR"
+      ],
+      "outputs": [
+        "Future capability gap map",
+        "Horizon-by-horizon readiness vector",
+        "Capability investment options",
+        "Sequenced improvement roadmap",
+        "Scenario assumptions and uncertainty"
+      ],
+      "proposed_metrics": [
+        {
+          "name": "Future readiness",
+          "formula": "vector(capability coverage, skill evidence, knowledge freshness, adaptability, resilience)",
+          "unit": "dimension_vector",
+          "guard": "do not compress into one universal readiness score"
+        },
+        {
+          "name": "Critical capability gap closure",
+          "formula": "critical capability gaps with verified remediation / critical gaps due",
+          "unit": "ratio",
+          "guard": "capability has owner, evidence, acceptance and review"
+        },
+        {
+          "name": "Adaptation latency",
+          "formula": "median(verified signal detected to approved response)",
+          "unit": "hours_or_days",
+          "guard": "define trigger and approval boundaries"
+        }
+      ],
+      "stop_conditions": [
+        "Future scenarios are presented as forecasts without uncertainty.",
+        "Skills are inferred from personal data outside approved purpose.",
+        "Resource needs or future capabilities are ranked without approved strategy and capacity constraints."
+      ],
+      "speaker_notes": "Explain that Future Readiness Autopilot measures preparedness, not certainty about the future. It compares current capability evidence with emerging requirements across present, emerging, future and transformational horizons. It should identify critical gaps in people, processes, technology and knowledge, then offer a sequenced roadmap with dependencies and uncertainty. Any readiness display should be a vector or profile, not a single score that hides a critical weakness. Protect privacy when assessing skills and do not infer an individual's capability from unapproved personal data. Strategy owners decide which capabilities to build and fund.",
+      "dashboard_state": "UNASSESSED",
+      "metric_state": "PROPOSED_NOT_REGISTERED",
+      "metric_approval_rule": "Any adopted metric must be reviewed and versioned in the canonical QQQ KPI dictionary before use."
+    },
+    {
+      "autopilot_id": "STRAT_AP08_RISK",
+      "name": "Risk Autopilot",
+      "mission": "Continuously identify, classify and prioritise operational, strategic, knowledge, governance and technology risks.",
+      "monitors": [
+        "Operational service and process risk",
+        "Strategic and portfolio risk",
+        "Knowledge integrity and source risk",
+        "Governance and compliance risk",
+        "Technology, cyber and dependency risk",
+        "Risk controls and residual exposure"
+      ],
+      "maps_to": [
+        "AP07_RESILIENCE_WATCH",
+        "AP04_POLICY_GUARDIAN",
+        "AP01_EVIDENCE_SENTINEL",
+        "AP02_RELATIONSHIP_RECONCILER"
+      ],
+      "outputs": [
+        "Risk register change proposals",
+        "Risk heatmap data with confidence",
+        "Control and dependency gap map",
+        "Mitigation options",
+        "Escalation and review queue"
+      ],
+      "proposed_metrics": [
+        {
+          "name": "Risk register completeness",
+          "formula": "material risks with owner, cause, impact, control and review date / material risks assessed",
+          "unit": "ratio",
+          "guard": "a complete register does not mean low risk"
+        },
+        {
+          "name": "Residual risk exposure",
+          "formula": "vector(likelihood band, impact band, control effectiveness, confidence)",
+          "unit": "risk_vector",
+          "guard": "method and scale must be approved and consistent"
+        },
+        {
+          "name": "Mitigation verification rate",
+          "formula": "mitigations with independently verified effectiveness / mitigations due for testing",
+          "unit": "ratio",
+          "guard": "implementation is not effectiveness"
+        }
+      ],
+      "stop_conditions": [
+        "Critical risk evidence is missing or stale.",
+        "Risk rating scales are inconsistent or unapproved.",
+        "A mitigation would alter live controls, systems or access without authorization."
+      ],
+      "speaker_notes": "Introduce Risk Autopilot as a continuous risk discovery and evidence-tracking assistant. It brings together operational, strategic, knowledge, governance and technology risks, but keeps likelihood, impact, control effectiveness and confidence visible as separate dimensions. A heatmap is a prioritisation aid, not a substitute for explaining the underlying evidence. It must preserve emerging and low-frequency/high-impact risks instead of hiding them in an average. Mitigation proposals need an owner, deadline, acceptance test and independent effectiveness check. The autopilot can escalate; it cannot change live systems or close a risk without evidence.",
+      "dashboard_state": "UNASSESSED",
+      "metric_state": "PROPOSED_NOT_REGISTERED",
+      "metric_approval_rule": "Any adopted metric must be reviewed and versioned in the canonical QQQ KPI dictionary before use."
+    },
+    {
+      "autopilot_id": "STRAT_AP09_DECISION_QUALITY",
+      "name": "Decision Quality Autopilot",
+      "mission": "Evaluate decisions after outcomes become measurable, improve forecast calibration and retain transferable lessons.",
+      "monitors": [
+        "Decision and approval record",
+        "Expected outcome and forecast vintage",
+        "Actual outcome and measurement source",
+        "Variance and attribution",
+        "Unexpected effects and dissent",
+        "Lessons and repeat patterns"
+      ],
+      "maps_to": [
+        "AP08_LEARNING_LOOP_AUDITOR",
+        "AP03_KPI_STEWARD",
+        "AP09_VALUE_STREAM_ANALYST",
+        "AP10_MEMORY_CURATOR"
+      ],
+      "outputs": [
+        "Decision outcome review",
+        "Expected-vs-actual variance report",
+        "Success and failure pattern candidates",
+        "Calibration and regret analysis",
+        "Lesson proposals"
+      ],
+      "proposed_metrics": [
+        {
+          "name": "Decision outcome review rate",
+          "formula": "decisions due with a completed evidence-backed review / decisions due",
+          "unit": "ratio",
+          "guard": "a review needs the original forecast and outcome evidence"
+        },
+        {
+          "name": "Forecast calibration error",
+          "formula": "domain-approved calibration metric on frozen forecast vintages",
+          "unit": "domain_metric",
+          "guard": "do not compare incompatible horizons or populations"
+        },
+        {
+          "name": "Decision regret estimate",
+          "formula": "ex-post opportunity loss against an explicitly defined feasible alternative",
+          "unit": "domain_unit",
+          "guard": "counterfactual and attribution uncertainty must be disclosed"
+        }
+      ],
+      "stop_conditions": [
+        "Actual outcome cannot be linked to the original decision and expected result.",
+        "Attribution is too weak to claim that the decision caused the outcome.",
+        "A success/failure label would expose sensitive personal data or unfairly judge an individual without approved purpose."
+      ],
+      "speaker_notes": "Explain that Decision Quality Autopilot closes the loop after a decision, rather than judging it solely by whether the outcome was good or bad. It preserves what was expected at the time, what evidence was available, which alternatives were considered and what eventually happened. Variance is not automatically proof of poor judgment; context, external shocks and measurement error matter. The system should identify patterns and calibration gaps, not blame individuals. Lessons become candidates only after evidence and review, and the original decision record remains unchanged so future analysis does not suffer hindsight bias.",
+      "dashboard_state": "UNASSESSED",
+      "metric_state": "PROPOSED_NOT_REGISTERED",
+      "metric_approval_rule": "Any adopted metric must be reviewed and versioned in the canonical QQQ KPI dictionary before use."
+    },
+    {
+      "autopilot_id": "STRAT_AP10_CONTINUOUS_IMPROVEMENT",
+      "name": "Continuous Improvement Autopilot",
+      "mission": "Turn verified KPI gaps, risks, contradictions, audit findings and lessons into an evidence-based improvement backlog.",
+      "monitors": [
+        "KPI breaches and measurement quality",
+        "Open risks and control findings",
+        "Contradiction register",
+        "Decision and learning reviews",
+        "Dependencies, capacity and change readiness",
+        "Expected benefit and downside"
+      ],
+      "maps_to": [
+        "AP03_KPI_STEWARD",
+        "AP04_POLICY_GUARDIAN",
+        "AP05_PORTFOLIO_NAVIGATOR",
+        "AP08_LEARNING_LOOP_AUDITOR",
+        "AP09_VALUE_STREAM_ANALYST"
+      ],
+      "outputs": [
+        "Improvement initiative proposals",
+        "Priority and dependency options",
+        "Business case drafts",
+        "Acceptance measures and stop conditions",
+        "Benefits review schedule"
+      ],
+      "proposed_metrics": [
+        {
+          "name": "Verified improvement yield",
+          "formula": "tested initiatives meeting frozen acceptance criteria / initiatives tested",
+          "unit": "ratio",
+          "guard": "cannot change acceptance thresholds after test results"
+        },
+        {
+          "name": "Improvement lead time",
+          "formula": "median(verified problem intake to approved improvement decision)",
+          "unit": "days",
+          "guard": "separate waiting, analysis and approval time"
+        },
+        {
+          "name": "Verified benefit realisation",
+          "formula": "verified realised benefit / approved forecast benefit",
+          "unit": "ratio",
+          "guard": "matched scope, units, time horizon and attribution"
+        }
+      ],
+      "stop_conditions": [
+        "Mandatory safety, rights, privacy, security or budget gate is failed or unknown.",
+        "Benefits, costs, capacity or source baselines are fabricated or incomparable.",
+        "The proposal requires spending, staffing, procurement or production changes without approval."
+      ],
+      "speaker_notes": "Present Continuous Improvement Autopilot as a disciplined intake and prioritisation assistant. It consolidates verified KPI gaps, risks, contradictions, audit findings and lessons into candidate initiatives, checks dependencies and prepares a business case. It must not turn every alert into a project or rank proposals using arbitrary weights. Essential security, resilience, statutory and maintenance work should not be crowded out by visible short-term benefits. Each proposal needs a baseline, outcome target, cost range, owner, capacity assumptions, acceptance criteria, stop conditions and a benefits review date. The autopilot creates the backlog proposal; portfolio owners approve priorities and resources.",
+      "dashboard_state": "UNASSESSED",
+      "metric_state": "PROPOSED_NOT_REGISTERED",
+      "metric_approval_rule": "Any adopted metric must be reviewed and versioned in the canonical QQQ KPI dictionary before use."
+    }
+  ],
+  "metric_registration_rule": "All strategic-autopilot proposed_metrics are measurement proposals only. The metric owner must validate units, scope, denominator, aggregation, freshness and uncertainty, then register and approve any adopted KPI in the existing canonical QQQ KPI dictionary. These proposals do not create an alternative KPI master.",
+  "autopilot_fitness_model": {
+    "method": "HARD_GATES_THEN_DIMENSION_VECTOR",
+    "mandatory_gates": "Reuse architecture/v50/catalogues/operating-fitness-scorecard.json; failed gate = REJECT, unknown/stale gate = HOLD.",
+    "dimensions": [
+      "truth",
+      "knowledge",
+      "principles",
+      "wisdom",
+      "governance",
+      "future_readiness",
+      "risk_management",
+      "learning"
+    ],
+    "debt_registers": [
+      "contradiction_debt",
+      "governance_debt",
+      "knowledge_debt"
+    ],
+    "rule": "Do not multiply the dimension scores or divide by a multiplied debt/risk term. Display each dimension and debt register separately. Optional weighted analysis is permitted only after gate passage, approved normalization, approved weights and sensitivity review.",
+    "missing_value_policy": "UNKNOWN_NOT_ZERO"
+  }
+}

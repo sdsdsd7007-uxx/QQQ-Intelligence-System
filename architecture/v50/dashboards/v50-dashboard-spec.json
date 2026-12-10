@@ -1,0 +1,287 @@
+{
+  "dashboard_catalogue_id": "QQQ-V50-EXECUTIVE-DASHBOARDS",
+  "version": "1.0.0",
+  "status": "SPECIFICATION_ONLY",
+  "data_contract": "All panels are metric definitions and query intents. No live data connector or fabricated data is included.",
+  "default_filters": [
+    "tenant_id",
+    "portfolio_id",
+    "as_of",
+    "period",
+    "geography"
+  ],
+  "global_rules": [
+    "Display status, source freshness, scope, unit, owner and uncertainty with every metric.",
+    "Never render UNKNOWN or SUPPRESSED as zero.",
+    "Show mandatory gate failures before optional scores or rankings.",
+    "Do not mix units or aggregate across tenants, periods, or populations without an approved method.",
+    "Every displayed observation must resolve to evidence/source references and a KPI version.",
+    "Dashboard views are read-only; they cannot grant authority or trigger execution."
+  ],
+  "dashboards": [
+    {
+      "dashboard_id": "V50_EXECUTIVE_OVERVIEW",
+      "title": "Executive operating overview",
+      "audience": [
+        "Board",
+        "Executive"
+      ],
+      "purpose": "Decision-quality and value overview with explicit hard-gate status.",
+      "panels": [
+        {
+          "panel_id": "mandatory_gates",
+          "type": "gate_matrix",
+          "kpi_ids": [
+            "V50_MANDATORY_GATE_COMPLETENESS",
+            "V38_ORCHESTRATION_POLICY_CONFORMANCE",
+            "V43_SEPARATION_OF_DUTIES_COMPLIANCE"
+          ]
+        },
+        {
+          "panel_id": "strategy_portfolio",
+          "type": "kpi_cards",
+          "kpi_ids": [
+            "V32_EXECUTIVE_PRIORITY_COVERAGE",
+            "V34_BENEFIT_REALIZATION_RATIO",
+            "V35_CAPABILITY_EVIDENCE_MATURITY"
+          ]
+        },
+        {
+          "panel_id": "evidence_learning",
+          "type": "kpi_cards",
+          "kpi_ids": [
+            "V42_CLAIM_INDEPENDENT_CORROBORATION",
+            "V44_LEARNING_LOOP_CLOSURE",
+            "V49_STEWARDSHIP_REVIEW_COVERAGE"
+          ]
+        },
+        {
+          "panel_id": "trend",
+          "type": "time_series",
+          "kpi_ids": [
+            "V39_VALUE_STREAM_LEAD_TIME",
+            "V46_RESILIENCE_EXERCISE_SUCCESS"
+          ]
+        }
+      ]
+    },
+    {
+      "dashboard_id": "V50_PORTFOLIO_CAPABILITY",
+      "title": "Strategic portfolio and capability",
+      "audience": [
+        "Executive",
+        "Portfolio owners"
+      ],
+      "purpose": "Compare strategic alignment, outcome realization, dependencies and capability evidence.",
+      "panels": [
+        {
+          "panel_id": "priority_coverage",
+          "type": "trend",
+          "kpi_ids": [
+            "V32_EXECUTIVE_PRIORITY_COVERAGE"
+          ]
+        },
+        {
+          "panel_id": "benefits",
+          "type": "trend_and_vintage_table",
+          "kpi_ids": [
+            "V34_BENEFIT_REALIZATION_RATIO"
+          ]
+        },
+        {
+          "panel_id": "capabilities",
+          "type": "capability_matrix",
+          "kpi_ids": [
+            "V35_CAPABILITY_EVIDENCE_MATURITY"
+          ]
+        },
+        {
+          "panel_id": "graph_health",
+          "type": "lineage_quality",
+          "kpi_ids": [
+            "V36_GRAPH_LINEAGE_COMPLETENESS"
+          ]
+        }
+      ]
+    },
+    {
+      "dashboard_id": "V50_TRUTH_KNOWLEDGE_MEMORY",
+      "title": "Truth, evidence and organisational memory",
+      "audience": [
+        "Research",
+        "Knowledge stewards",
+        "Audit"
+      ],
+      "purpose": "Inspect provenance, claim corroboration, decision records and graph lineage.",
+      "panels": [
+        {
+          "panel_id": "decision_memory",
+          "type": "trend",
+          "kpi_ids": [
+            "V33_DECISION_MEMORY_COMPLETENESS"
+          ]
+        },
+        {
+          "panel_id": "corroboration",
+          "type": "source_family_matrix",
+          "kpi_ids": [
+            "V42_CLAIM_INDEPENDENT_CORROBORATION"
+          ]
+        },
+        {
+          "panel_id": "lineage",
+          "type": "graph_quality_table",
+          "kpi_ids": [
+            "V36_GRAPH_LINEAGE_COMPLETENESS"
+          ]
+        }
+      ]
+    },
+    {
+      "dashboard_id": "V50_GOVERNANCE_CONTROL_PLANE",
+      "title": "Governance and agent control plane",
+      "audience": [
+        "Governance",
+        "Security",
+        "Audit"
+      ],
+      "purpose": "Track policy lifecycle, separation of duties, control conformance and unverified release gates.",
+      "panels": [
+        {
+          "panel_id": "policy_health",
+          "type": "policy_status_matrix",
+          "kpi_ids": [
+            "V41_POLICY_REVIEW_CURRENCY"
+          ]
+        },
+        {
+          "panel_id": "agent_conformance",
+          "type": "control_gate_trend",
+          "kpi_ids": [
+            "V38_ORCHESTRATION_POLICY_CONFORMANCE"
+          ]
+        },
+        {
+          "panel_id": "approval_integrity",
+          "type": "separation_of_duties",
+          "kpi_ids": [
+            "V43_SEPARATION_OF_DUTIES_COMPLIANCE"
+          ]
+        },
+        {
+          "panel_id": "release_gate",
+          "type": "gate_matrix",
+          "kpi_ids": [
+            "V50_MANDATORY_GATE_COMPLETENESS"
+          ]
+        }
+      ]
+    },
+    {
+      "dashboard_id": "V50_VALUE_FLOW_RESILIENCE",
+      "title": "Value stream, delivery and resilience",
+      "audience": [
+        "Operations",
+        "Delivery",
+        "Risk"
+      ],
+      "purpose": "Balance flow performance with quality, recovery and validated improvement.",
+      "panels": [
+        {
+          "panel_id": "lead_time",
+          "type": "trend",
+          "kpi_ids": [
+            "V39_VALUE_STREAM_LEAD_TIME"
+          ]
+        },
+        {
+          "panel_id": "improvement",
+          "type": "trend",
+          "kpi_ids": [
+            "V45_IMPROVEMENT_ACCEPTANCE_YIELD"
+          ]
+        },
+        {
+          "panel_id": "resilience",
+          "type": "recovery_objective_matrix",
+          "kpi_ids": [
+            "V46_RESILIENCE_EXERCISE_SUCCESS"
+          ]
+        },
+        {
+          "panel_id": "learning",
+          "type": "trend",
+          "kpi_ids": [
+            "V44_LEARNING_LOOP_CLOSURE"
+          ]
+        }
+      ]
+    },
+    {
+      "dashboard_id": "V50_FUTURES_STEWARDSHIP",
+      "title": "Strategic futures and stewardship",
+      "audience": [
+        "Strategy",
+        "Risk",
+        "Stewardship"
+      ],
+      "purpose": "Compare horizons and identify social, rights and sustainability review gaps.",
+      "panels": [
+        {
+          "panel_id": "horizons",
+          "type": "scenario_horizon_matrix",
+          "kpi_ids": [
+            "V48_MULTI_HORIZON_SCENARIO_COVERAGE"
+          ]
+        },
+        {
+          "panel_id": "stewardship",
+          "type": "distributional_review_matrix",
+          "kpi_ids": [
+            "V49_STEWARDSHIP_REVIEW_COVERAGE"
+          ]
+        },
+        {
+          "panel_id": "simulation_quality",
+          "type": "forecast_error_trend",
+          "kpi_ids": [
+            "V37_SIMULATION_HOLDOUT_MAE"
+          ]
+        }
+      ]
+    },
+    {
+      "dashboard_id": "V50_INTELLIGENCE_ECONOMICS",
+      "title": "Intelligence asset register",
+      "audience": [
+        "Knowledge stewards",
+        "Finance policy",
+        "Governance"
+      ],
+      "purpose": "Track ownership, rights, lineage, maintenance and usage of knowledge and intelligence assets without asserting statutory balance-sheet recognition.",
+      "panels": [
+        {
+          "panel_id": "asset_governance",
+          "type": "asset_register_completeness",
+          "kpi_ids": [
+            "V47_INTELLIGENCE_ASSET_GOVERNANCE"
+          ]
+        },
+        {
+          "panel_id": "management_efficiency",
+          "type": "trend",
+          "kpi_ids": [
+            "V31_MANAGEMENT_OUTCOME_PER_HOUR"
+          ]
+        }
+      ]
+    }
+  ],
+  "refresh_policy": {
+    "default": "ON_DEMAND",
+    "scheduled_refresh": "NOT_CONFIGURED",
+    "stale_after": "OWNER_DEFINED_PER_METRIC",
+    "stale_rendering": "STALE_BADGE_AND_HOLD_FOR_DECISION"
+  },
+  "production_enabled": false
+}
