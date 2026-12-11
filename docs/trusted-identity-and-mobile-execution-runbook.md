@@ -24,13 +24,13 @@ The database function verifies:
 - active, in-window tenant membership;
 - nonce uniqueness / replay protection.
 
-A successful assertion is bound to both the PostgreSQL backend PID and current transaction ID. Old GUC values cannot switch the identity. The context ceases to be valid outside the establishing transaction or after expiry.
+A successful assertion is bound to both the PostgreSQL backend PID and current transaction ID. Old GUC values cannot switch the identity. The context ceases to be valid outside the establishing transaction or after expiry. Membership is checked through a private projection maintained by a trigger on `tenant_memberships`, avoiding a forced-RLS self-reference before the context exists.
 
 ## 2. Key provisioning
 
 Do not put signing keys in migrations, source control, CI logs or application-readable tables. A DBA provisions a random secret of at least 32 bytes from an approved secret manager/KMS into `qqq_private.identity_signing_keys`, sets a unique `key_id`, and records validity dates. Rotation requires overlapping validity windows, explicit cutover and revocation evidence.
 
-The migration deliberately creates no key and grants no application role access. This prevents a default/test key from silently becoming a production trust root.
+The migration deliberately creates no key and grants no application role access. This prevents a default/test key from silently becoming a production trust root. If the migration principal cannot bypass forced RLS, existing membership rows are not automatically backfilled; a DBA must perform a reviewed, privileged reconciliation into `qqq_private.identity_membership_status` before enabling application access. Subsequent membership inserts, updates and deletes are synchronized by the database trigger.
 
 ## 3. Least-privilege role provisioning
 
