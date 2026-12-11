@@ -12,7 +12,7 @@ depends_on = None
 
 
 def upgrade():
-    sql_path = Path(__file__).resolve().parents[2] / "db" / "migrations" / "0005_trusted_identity_guard.sql"
+    sql_path = Path(__file__).resolve().parents[2] / "db" / "migrations" / "0005_trusted_identity_mobile_guards.sql"
     op.execute(sql_path.read_text(encoding="utf-8"))
 
 
