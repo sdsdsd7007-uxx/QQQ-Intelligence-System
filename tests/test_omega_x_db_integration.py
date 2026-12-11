@@ -172,6 +172,11 @@ def test_signed_identity_context_blocks_guc_forgery_and_cross_tenant_crud(pg_eng
             assert conn.execute(text("SELECT subject_id FROM trust_assessments")).scalars().all() == [subject_a]
             assert conn.execute(text("SELECT device_id FROM mobile_devices")).scalars().all() == [device_a]
 
+            # Application roles cannot inspect the private signing-key store.
+            with pytest.raises(DBAPIError):
+                with conn.begin_nested():
+                    conn.execute(text("SELECT secret FROM qqq_private.identity_signing_keys"))
+
             # Cross-tenant INSERT is denied by WITH CHECK for both a QQQ table and a mobile table.
             with pytest.raises(DBAPIError):
                 with conn.begin_nested():
@@ -524,7 +529,7 @@ def test_all_mobile_tables_have_forced_rls(pg_engine):
               FROM pg_class c
               JOIN pg_namespace n ON n.oid = c.relnamespace
               LEFT JOIN pg_policies p ON p.schemaname = n.nspname AND p.tablename = c.relname
-             WHERE n.nspname = 'public' AND c.relname = ANY(:tables)
+             WHERE n.nspname = 'public' AND c.relname::text = ANY(:tables)
              GROUP BY c.relname, c.relrowsecurity, c.relforcerowsecurity
         """), {"tables": expected}).all()
     found = {row.relname: row for row in rows}
