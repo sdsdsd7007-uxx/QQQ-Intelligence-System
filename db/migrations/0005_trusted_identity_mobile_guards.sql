@@ -6,6 +6,7 @@ REVOKE ALL ON SCHEMA qqq_private FROM PUBLIC;
 
 CREATE TABLE qqq_private.identity_signing_keys (
   key_id text PRIMARY KEY CHECK (length(trim(key_id)) BETWEEN 1 AND 120),
+  audience text NOT NULL CHECK (length(trim(audience)) BETWEEN 1 AND 160),
   secret bytea NOT NULL CHECK (octet_length(secret) >= 32),
   active boolean NOT NULL DEFAULT false,
   valid_from timestamptz NOT NULL,
@@ -110,6 +111,7 @@ REVOKE ALL ON ALL SEQUENCES IN SCHEMA qqq_private FROM PUBLIC;
 -- The trusted identity service signs this exact UTF-8 string with HMAC-SHA256.
 CREATE OR REPLACE FUNCTION public.qqq_set_verified_identity_context(
   p_key_id text,
+  p_audience text,
   p_tenant_id uuid,
   p_principal_id uuid,
   p_expires_at timestamptz,
@@ -122,11 +124,12 @@ SET search_path = pg_catalog, public
 AS $identity$
 DECLARE
   signing_secret bytea;
+  signing_audience text;
   expiry_us text;
   payload text;
   expected_signature text;
 BEGIN
-  IF p_key_id IS NULL OR p_tenant_id IS NULL OR p_principal_id IS NULL
+  IF p_key_id IS NULL OR p_audience IS NULL OR p_tenant_id IS NULL OR p_principal_id IS NULL
      OR p_expires_at IS NULL OR p_nonce IS NULL
      OR p_nonce !~ '^[A-Za-z0-9_-]{16,200}$'
      OR p_signature_hex IS NULL OR p_signature_hex !~ '^[0-9A-Fa-f]{64}$' THEN
@@ -138,9 +141,10 @@ BEGIN
     RAISE EXCEPTION 'Identity assertion expired or exceeds maximum lifetime' USING ERRCODE = '28000';
   END IF;
 
-  SELECT k.secret INTO signing_secret
+  SELECT k.secret, k.audience INTO signing_secret, signing_audience
     FROM qqq_private.identity_signing_keys k
    WHERE k.key_id = p_key_id
+     AND k.audience = p_audience
      AND k.active
      AND k.valid_from <= clock_timestamp()
      AND (k.valid_to IS NULL OR k.valid_to > p_expires_at)
@@ -150,7 +154,7 @@ BEGIN
   END IF;
 
   expiry_us := floor(extract(epoch FROM p_expires_at) * 1000000)::bigint::text;
-  payload := p_key_id || '|' || p_tenant_id::text || '|' || p_principal_id::text || '|' || expiry_us || '|' || p_nonce;
+  payload := p_key_id || '|' || p_audience || '|' || p_tenant_id::text || '|' || p_principal_id::text || '|' || expiry_us || '|' || p_nonce;
   expected_signature := encode(public.hmac(convert_to(payload, 'UTF8'), signing_secret, 'sha256'), 'hex');
   IF lower(p_signature_hex) <> expected_signature THEN
     RAISE EXCEPTION 'Invalid identity assertion signature' USING ERRCODE = '28000';
@@ -238,7 +242,7 @@ AS $identity$
      AND c.expires_at > clock_timestamp()
 $identity$;
 
-REVOKE ALL ON FUNCTION public.qqq_set_verified_identity_context(text, uuid, uuid, timestamptz, text, text) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.qqq_set_verified_identity_context(text, text, uuid, uuid, timestamptz, text, text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.qqq_current_tenant_id() TO PUBLIC;
 GRANT EXECUTE ON FUNCTION public.qqq_current_principal_id() TO PUBLIC;
 
@@ -378,7 +382,7 @@ CREATE TRIGGER mobile_replay_execution_guard
 -- immediately before each side-effecting unit. No asynchronous cancellation is implied.
 
 -- Explicit role provisioning is intentionally separate. A DBA must grant:
---   GRANT EXECUTE ON FUNCTION public.qqq_set_verified_identity_context(text,uuid,uuid,timestamptz,text,text) TO <trusted_app_role>;
+--   GRANT EXECUTE ON FUNCTION public.qqq_set_verified_identity_context(text,text,uuid,uuid,timestamptz,text,text) TO <trusted_app_role>;
 --   GRANT EXECUTE ON FUNCTION public.qqq_mobile_assert_replay_execution(uuid) TO <trusted_replay_worker_role>;
 --   GRANT SELECT, INSERT, UPDATE, DELETE on approved tenant tables to <trusted_app_role>;
 -- Never grant either function or table access to PUBLIC/untrusted client roles.
