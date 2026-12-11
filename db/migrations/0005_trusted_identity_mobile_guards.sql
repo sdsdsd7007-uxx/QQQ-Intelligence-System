@@ -89,6 +89,7 @@ CREATE TABLE qqq_private.identity_token_nonces (
   consumed_at timestamptz NOT NULL DEFAULT clock_timestamp(),
   PRIMARY KEY (key_id, nonce)
 );
+CREATE INDEX identity_token_nonce_expiry_idx ON qqq_private.identity_token_nonces(expires_at);
 
 CREATE TABLE qqq_private.identity_contexts (
   backend_pid integer NOT NULL,
@@ -100,6 +101,7 @@ CREATE TABLE qqq_private.identity_contexts (
   established_at timestamptz NOT NULL DEFAULT clock_timestamp(),
   PRIMARY KEY (backend_pid, transaction_id)
 );
+CREATE INDEX identity_context_expiry_idx ON qqq_private.identity_contexts(expires_at);
 
 REVOKE ALL ON ALL TABLES IN SCHEMA qqq_private FROM PUBLIC;
 REVOKE ALL ON ALL SEQUENCES IN SCHEMA qqq_private FROM PUBLIC;
@@ -142,7 +144,7 @@ BEGIN
      AND k.active
      AND k.valid_from <= clock_timestamp()
      AND (k.valid_to IS NULL OR k.valid_to > clock_timestamp())
-   FOR KEY SHARE;
+   FOR SHARE;
   IF NOT FOUND THEN
     RAISE EXCEPTION 'Unknown, inactive or expired identity signing key' USING ERRCODE = '28000';
   END IF;
@@ -172,14 +174,15 @@ BEGIN
     RAISE EXCEPTION 'No active tenant membership for identity assertion' USING ERRCODE = '28000';
   END IF;
 
+  -- Bounded cleanup: expired assertions can no longer be replayed.
+  DELETE FROM qqq_private.identity_token_nonces WHERE expires_at <= clock_timestamp();
+  DELETE FROM qqq_private.identity_contexts
+   WHERE expires_at <= clock_timestamp()
+      OR (backend_pid = pg_backend_pid() AND transaction_id <> txid_current());
+
   -- A nonce is single-use, including across concurrent requests.
   INSERT INTO qqq_private.identity_token_nonces(key_id, nonce, expires_at)
   VALUES (p_key_id, p_nonce, p_expires_at);
-
-  -- Remove stale context rows for this backend. A context is bound to both PID and XID.
-  DELETE FROM qqq_private.identity_contexts
-   WHERE backend_pid = pg_backend_pid()
-     AND transaction_id <> txid_current();
 
   IF EXISTS (
     SELECT 1 FROM qqq_private.identity_contexts
@@ -202,6 +205,12 @@ SET search_path = pg_catalog, public
 AS $identity$
   SELECT c.tenant_id
     FROM qqq_private.identity_contexts c
+    JOIN principals p ON p.principal_id = c.principal_id AND p.status = 'ACTIVE'
+    JOIN qqq_private.identity_membership_status m
+      ON m.tenant_id = c.tenant_id AND m.principal_id = c.principal_id
+     AND m.membership_status = 'ACTIVE'
+     AND m.valid_from <= clock_timestamp()
+     AND (m.valid_to IS NULL OR m.valid_to > clock_timestamp())
    WHERE c.backend_pid = pg_backend_pid()
      AND c.transaction_id = txid_current()
      AND c.expires_at > clock_timestamp()
@@ -213,6 +222,12 @@ SET search_path = pg_catalog, public
 AS $identity$
   SELECT c.principal_id
     FROM qqq_private.identity_contexts c
+    JOIN principals p ON p.principal_id = c.principal_id AND p.status = 'ACTIVE'
+    JOIN qqq_private.identity_membership_status m
+      ON m.tenant_id = c.tenant_id AND m.principal_id = c.principal_id
+     AND m.membership_status = 'ACTIVE'
+     AND m.valid_from <= clock_timestamp()
+     AND (m.valid_to IS NULL OR m.valid_to > clock_timestamp())
    WHERE c.backend_pid = pg_backend_pid()
      AND c.transaction_id = txid_current()
      AND c.expires_at > clock_timestamp()
