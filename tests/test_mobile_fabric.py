@@ -216,6 +216,7 @@ def test_mobile_database_migration_has_tenant_rls_and_replay_ledger():
     assert "source_status <> 'VALIDATED'" in sql
     assert "source_eligibility NOT IN ('ELIGIBLE_FOR_SIMULATION','ELIGIBLE_FOR_REVIEW')" in sql
     assert "execution_authorized boolean NOT NULL DEFAULT false" in sql
+    assert "CHECK (execution_authorized OR job_status IN ('PROPOSED','VALIDATED','QUEUED','REJECTED','CANCELLED'))" in sql
 
 
 def test_mobile_risk_register_has_owner_verification_and_unknown_residuals():
