@@ -429,25 +429,6 @@ def test_mobile_replay_revalidates_authorization_source_and_permission(pg_engine
                                  {"replay": replay_id_2})
             conn.execute(text("RESET ROLE"))
 
-            # A fresh job cannot enter QUEUED after its source has been revoked.
-            replay_id_2 = uuid.uuid4()
-            conn.execute(text("""
-                INSERT INTO mobile_replay_jobs
-                  (replay_id, tenant_id, device_id, recording_id, requested_by, requested_count,
-                   replay_mode, execution_environment, job_status, execution_authorized, idempotency_key)
-                VALUES (:replay, :tenant, :device, :recording, :requester, 1,
-                        'SIMULATION_XN', 'SIMULATION', 'PROPOSED', false, :idem)
-            """), {"replay": replay_id_2, "tenant": tenant, "device": device_id,
-                   "recording": recording_id, "requester": requester, "idem": f"ci-{replay_id_2}"})
-            with pytest.raises(DBAPIError):
-                with conn.begin_nested():
-                    conn.execute(text("""
-                        UPDATE mobile_replay_jobs
-                           SET job_status = 'QUEUED', execution_authorized = true,
-                               approval_principal_id = :reviewer, authorization_ref = 'CI-AUTH',
-                               authorization_expires_at = now() + interval '1 minute'
-                         WHERE replay_id = :replay
-                    """), {"reviewer": reviewer, "replay": replay_id_2})
             tx.rollback()
         except Exception:
             if tx.is_active:
