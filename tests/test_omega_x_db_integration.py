@@ -269,6 +269,7 @@ def test_mobile_replay_revalidates_authorization_source_and_permission(pg_engine
             """))
             conn.execute(text(f"GRANT USAGE ON SCHEMA public TO {ROLE_WORKER}"))
             conn.execute(text(f"GRANT EXECUTE ON FUNCTION public.qqq_mobile_assert_replay_execution(uuid) TO {ROLE_WORKER}"))
+            conn.execute(text(f"GRANT EXECUTE ON FUNCTION public.qqq_set_verified_identity_context(text, uuid, uuid, timestamptz, text, text) TO {ROLE_WORKER}"))
 
             conn.execute(text("""
                 INSERT INTO mobile_devices
@@ -324,6 +325,7 @@ def test_mobile_replay_revalidates_authorization_source_and_permission(pg_engine
             """), {"reviewer": reviewer, "expiry": expiry, "replay": replay_id})
 
             conn.execute(text(f"SET LOCAL ROLE {ROLE_WORKER}"))
+            _assertion_as_role(conn, tenant, requester)
             conn.execute(text("SELECT public.qqq_mobile_assert_replay_execution(:replay)"),
                          {"replay": replay_id})
             conn.execute(text("RESET ROLE"))
@@ -461,7 +463,6 @@ def test_live_hierarchy_cycle_and_parent_type_constraints(pg_engine):
 
 def test_identity_nonce_cannot_be_replayed_across_transactions(pg_engine):
     with pg_engine.connect() as conn:
-        tenant, _, requester, _ = None, None, None, None
         tx = conn.begin()
         try:
             tenant, _, requester, _ = _seed_scope(conn)
@@ -507,3 +508,27 @@ def test_identity_nonce_cannot_be_replayed_across_transactions(pg_engine):
             if tx2.is_active:
                 tx2.rollback()
             raise
+
+
+def test_all_mobile_tables_have_forced_rls(pg_engine):
+    expected = [
+        "mobile_devices", "mobile_installations", "mobile_permission_grants",
+        "mobile_event_records", "mobile_observations", "mobile_twin_snapshots",
+        "mobile_sync_jobs", "mobile_recordings", "mobile_replay_jobs",
+        "mobile_replay_attempts", "mobile_checkpoints", "mobile_verifications",
+    ]
+    with pg_engine.connect() as conn:
+        rows = conn.execute(text("""
+            SELECT c.relname, c.relrowsecurity, c.relforcerowsecurity,
+                   count(p.policyname) AS policy_count
+              FROM pg_class c
+              JOIN pg_namespace n ON n.oid = c.relnamespace
+              LEFT JOIN pg_policies p ON p.schemaname = n.nspname AND p.tablename = c.relname
+             WHERE n.nspname = 'public' AND c.relname = ANY(:tables)
+             GROUP BY c.relname, c.relrowsecurity, c.relforcerowsecurity
+        """), {"tables": expected}).all()
+    found = {row.relname: row for row in rows}
+    assert set(found) == set(expected)
+    assert all(found[name].relrowsecurity and found[name].relforcerowsecurity
+               and found[name].policy_count >= 1 for name in expected)
+
