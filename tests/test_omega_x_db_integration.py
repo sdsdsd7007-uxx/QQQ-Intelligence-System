@@ -424,3 +424,53 @@ def test_live_hierarchy_cycle_and_parent_type_constraints(pg_engine):
             if tx.is_active:
                 tx.rollback()
             raise
+
+
+def test_identity_nonce_cannot_be_replayed_across_transactions(pg_engine):
+    with pg_engine.connect() as conn:
+        tenant, _, requester, _ = None, None, None, None
+        tx = conn.begin()
+        try:
+            tenant, _, requester, _ = _seed_scope(conn)
+            conn.execute(text(f"""
+                DO $$ BEGIN
+                  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = '{ROLE_APP}') THEN
+                    CREATE ROLE {ROLE_APP} NOLOGIN NOSUPERUSER NOBYPASSRLS;
+                  END IF;
+                END $$;
+            """))
+            conn.execute(text(f"GRANT USAGE ON SCHEMA public TO {ROLE_APP}"))
+            conn.execute(text(f"GRANT EXECUTE ON FUNCTION public.qqq_set_verified_identity_context(text, uuid, uuid, timestamptz, text, text) TO {ROLE_APP}"))
+            token = _signed_assertion(
+                tenant, requester, datetime.now(timezone.utc) + timedelta(minutes=2),
+                uuid.uuid4().hex + uuid.uuid4().hex
+            )
+            conn.execute(text(f"SET LOCAL ROLE {ROLE_APP}"))
+            conn.execute(text("""
+                SELECT public.qqq_set_verified_identity_context(
+                  :key_id, :tenant_id, :principal_id, :expires_at, :nonce, :signature
+                )
+            """), token)
+            conn.execute(text("RESET ROLE"))
+            tx.commit()
+        except Exception:
+            if tx.is_active:
+                tx.rollback()
+            raise
+
+        tx2 = conn.begin()
+        try:
+            conn.execute(text(f"SET LOCAL ROLE {ROLE_APP}"))
+            with pytest.raises(DBAPIError):
+                with conn.begin_nested():
+                    conn.execute(text("""
+                        SELECT public.qqq_set_verified_identity_context(
+                          :key_id, :tenant_id, :principal_id, :expires_at, :nonce, :signature
+                        )
+                    """), token)
+            conn.execute(text("RESET ROLE"))
+            tx2.rollback()
+        except Exception:
+            if tx2.is_active:
+                tx2.rollback()
+            raise
