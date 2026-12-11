@@ -251,6 +251,25 @@ def test_identity_assertion_rejects_bad_signature_expiry_and_replay(pg_engine):
                           :key_id, :tenant_id, :principal_id, :expires_at, :nonce, :signature
                         )
                     """), expired_token)
+
+            # Membership revocation is synchronized to the private identity projection.
+            conn.execute(text("RESET ROLE"))
+            conn.execute(text("""
+                UPDATE tenant_memberships SET membership_status = 'REVOKED'
+                 WHERE tenant_id = :tenant AND principal_id = :principal
+            """), {"tenant": tenant_a, "principal": requester})
+            conn.execute(text(f"SET LOCAL ROLE {ROLE_APP}"))
+            revoked_token = _signed_assertion(
+                tenant_a, requester, datetime.now(timezone.utc) + timedelta(minutes=2),
+                uuid.uuid4().hex + uuid.uuid4().hex
+            )
+            with pytest.raises(DBAPIError):
+                with conn.begin_nested():
+                    conn.execute(text("""
+                        SELECT public.qqq_set_verified_identity_context(
+                          :key_id, :tenant_id, :principal_id, :expires_at, :nonce, :signature
+                        )
+                    """), revoked_token)
             conn.execute(text("RESET ROLE"))
             tx.rollback()
         except Exception:
