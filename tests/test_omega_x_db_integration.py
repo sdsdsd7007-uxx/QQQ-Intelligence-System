@@ -29,7 +29,7 @@ def pg_engine():
     try:
         with engine.connect() as conn:
             revision = conn.execute(text("SELECT version_num FROM alembic_version")).scalar_one()
-            assert revision == "0005_trusted_identity_mobile_guards"
+            assert revision == "0005_trusted_identity_guard"
         yield engine
     finally:
         engine.dispose()
