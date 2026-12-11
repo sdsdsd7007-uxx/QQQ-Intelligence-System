@@ -14,7 +14,7 @@ Migration 0005 replaces those accessors with a transaction-bound identity contex
 key_id|tenant_uuid|principal_uuid|expiry_epoch_microseconds|nonce
 ```
 
-Use HMAC-SHA256. UUIDs are lowercase canonical UUID strings. Expiry is an integer count of microseconds since the Unix epoch in UTC. Nonces are URL-safe alphanumeric, underscore or hyphen strings of 16–200 characters and are single-use. Assertions expire no later than five minutes after issuance.
+Use HMAC-SHA256. UUIDs are lowercase canonical UUID strings. Expiry is an integer count of microseconds since the Unix epoch in UTC. Nonces are URL-safe alphanumeric, underscore or hyphen strings of 16–200 characters. They are single-use after the assertion transaction commits. A database rollback also rolls back nonce consumption; therefore the trusted issuer must not reissue a nonce, must maintain its own durable token-issuance/revocation record, and must keep assertions short-lived (maximum five minutes). Assertions expire no later than five minutes after issuance.
 
 The database function verifies:
 - active, in-window signing key;
@@ -24,7 +24,7 @@ The database function verifies:
 - active, in-window tenant membership;
 - nonce uniqueness / replay protection.
 
-A successful assertion is bound to both the PostgreSQL backend PID and current transaction ID. Old GUC values cannot switch the identity. The context ceases to be valid outside the establishing transaction or after expiry. Membership is checked through a private projection maintained by a trigger on `tenant_memberships`, avoiding a forced-RLS self-reference before the context exists. The RLS accessor rechecks the private membership projection and principal status on every access, so membership or principal revocation invalidates an already-open transaction context.
+A successful assertion is bound to both the PostgreSQL backend PID and current transaction ID. Old GUC values cannot switch the identity. The context ceases to be valid outside the establishing transaction or after expiry. Membership is checked through a private projection maintained by a trigger on `tenant_memberships`, avoiding a forced-RLS self-reference before the context exists. The RLS accessor rechecks the private membership projection, principal status and signing-key status on every access, so membership, principal or key revocation invalidates an already-open transaction context.
 
 ## 2. Key provisioning
 
