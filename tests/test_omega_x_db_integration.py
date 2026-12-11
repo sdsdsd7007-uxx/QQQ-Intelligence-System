@@ -18,6 +18,7 @@ DATABASE_URL = os.getenv("QQQ_TEST_DATABASE_URL")
 ROLE_APP = "qqq_omega_ci_app"
 ROLE_WORKER = "qqq_omega_ci_worker"
 KEY_ID = "ci-identity-key"
+KEY_AUDIENCE = "qqq-postgres-tenant-context-v1"
 KEY_SECRET = bytes.fromhex("91" * 32)
 
 
@@ -41,10 +42,11 @@ def _epoch_microseconds(value):
 
 
 def _signed_assertion(tenant_id, principal_id, expires_at, nonce):
-    payload = f"{KEY_ID}|{tenant_id}|{principal_id}|{_epoch_microseconds(expires_at)}|{nonce}"
+    payload = f"{KEY_ID}|{KEY_AUDIENCE}|{tenant_id}|{principal_id}|{_epoch_microseconds(expires_at)}|{nonce}"
     signature = hmac.new(KEY_SECRET, payload.encode("utf-8"), hashlib.sha256).hexdigest()
     return {
         "key_id": KEY_ID,
+        "audience": KEY_AUDIENCE,
         "tenant_id": str(tenant_id),
         "principal_id": str(principal_id),
         "expires_at": expires_at,
@@ -93,12 +95,12 @@ def _seed_scope(conn, with_mobile=False):
             """), {"tenant": tenant_id, "principal": principal_id, "approver": approver_id})
     conn.execute(text("""
         INSERT INTO qqq_private.identity_signing_keys
-          (key_id, secret, active, valid_from)
-        VALUES (:key, :secret, true, now() - interval '1 minute')
+          (key_id, audience, secret, active, valid_from)
+        VALUES (:key, :audience, :secret, true, now() - interval '1 minute')
         ON CONFLICT (key_id) DO UPDATE
-          SET secret = EXCLUDED.secret, active = true,
+          SET audience = EXCLUDED.audience, secret = EXCLUDED.secret, active = true,
               valid_from = EXCLUDED.valid_from, valid_to = NULL
-    """), {"key": KEY_ID, "secret": KEY_SECRET})
+    """), {"key": KEY_ID, "audience": KEY_AUDIENCE, "secret": KEY_SECRET})
     return tenant_a, tenant_b, requester, reviewer
 
 
@@ -147,7 +149,7 @@ def test_signed_identity_context_blocks_guc_forgery_and_cross_tenant_crud(pg_eng
             """))
             conn.execute(text(f"GRANT USAGE ON SCHEMA public TO {ROLE_APP}"))
             conn.execute(text(f"GRANT SELECT, INSERT, UPDATE, DELETE ON trust_assessments, mobile_devices TO {ROLE_APP}"))
-            conn.execute(text(f"GRANT EXECUTE ON FUNCTION public.qqq_set_verified_identity_context(text, uuid, uuid, timestamptz, text, text) TO {ROLE_APP}"))
+            conn.execute(text(f"GRANT EXECUTE ON FUNCTION public.qqq_set_verified_identity_context(text, text, uuid, uuid, timestamptz, text, text) TO {ROLE_APP}"))
 
             role = conn.execute(text("SELECT rolsuper, rolbypassrls FROM pg_roles WHERE rolname = :role"),
                                 {"role": ROLE_APP}).one()
@@ -237,7 +239,7 @@ def test_identity_assertion_rejects_bad_signature_expiry_and_replay(pg_engine):
                 END $$;
             """))
             conn.execute(text(f"GRANT USAGE ON SCHEMA public TO {ROLE_APP}"))
-            conn.execute(text(f"GRANT EXECUTE ON FUNCTION public.qqq_set_verified_identity_context(text, uuid, uuid, timestamptz, text, text) TO {ROLE_APP}"))
+            conn.execute(text(f"GRANT EXECUTE ON FUNCTION public.qqq_set_verified_identity_context(text, text, uuid, uuid, timestamptz, text, text) TO {ROLE_APP}"))
             conn.execute(text(f"SET LOCAL ROLE {ROLE_APP}"))
 
             expires = datetime.now(timezone.utc) + timedelta(minutes=2)
@@ -303,7 +305,7 @@ def test_mobile_replay_revalidates_authorization_source_and_permission(pg_engine
             """))
             conn.execute(text(f"GRANT USAGE ON SCHEMA public TO {ROLE_WORKER}"))
             conn.execute(text(f"GRANT EXECUTE ON FUNCTION public.qqq_mobile_assert_replay_execution(uuid) TO {ROLE_WORKER}"))
-            conn.execute(text(f"GRANT EXECUTE ON FUNCTION public.qqq_set_verified_identity_context(text, uuid, uuid, timestamptz, text, text) TO {ROLE_WORKER}"))
+            conn.execute(text(f"GRANT EXECUTE ON FUNCTION public.qqq_set_verified_identity_context(text, text, uuid, uuid, timestamptz, text, text) TO {ROLE_WORKER}"))
 
             conn.execute(text("""
                 INSERT INTO mobile_devices
@@ -489,7 +491,7 @@ def test_identity_nonce_cannot_be_replayed_across_transactions(pg_engine):
                 END $$;
             """))
             conn.execute(text(f"GRANT USAGE ON SCHEMA public TO {ROLE_APP}"))
-            conn.execute(text(f"GRANT EXECUTE ON FUNCTION public.qqq_set_verified_identity_context(text, uuid, uuid, timestamptz, text, text) TO {ROLE_APP}"))
+            conn.execute(text(f"GRANT EXECUTE ON FUNCTION public.qqq_set_verified_identity_context(text, text, uuid, uuid, timestamptz, text, text) TO {ROLE_APP}"))
             token = _signed_assertion(
                 tenant, requester, datetime.now(timezone.utc) + timedelta(minutes=2),
                 uuid.uuid4().hex + uuid.uuid4().hex
