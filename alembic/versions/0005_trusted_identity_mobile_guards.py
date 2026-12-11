@@ -1,18 +1,18 @@
 """Trusted tenant identity context and mobile execution-boundary guards.
 
-Revision ID: 0005_trusted_identity_mobile_guards
+Revision ID: 0005_trusted_identity_guard
 """
 from alembic import op
 from pathlib import Path
 
-revision = "0005_trusted_identity_mobile_guards"
+revision = "0005_trusted_identity_guard"
 down_revision = "0004_omega_mobile_fabric"
 branch_labels = None
 depends_on = None
 
 
 def upgrade():
-    sql_path = Path(__file__).resolve().parents[2] / "db" / "migrations" / "0005_trusted_identity_mobile_guards.sql"
+    sql_path = Path(__file__).resolve().parents[2] / "db" / "migrations" / "0005_trusted_identity_guard.sql"
     op.execute(sql_path.read_text(encoding="utf-8"))
 
 
