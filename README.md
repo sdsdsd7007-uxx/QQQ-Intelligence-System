@@ -40,6 +40,14 @@ QQQ is the governed orchestration, intelligence, learning and recommendation lay
 - [Governed KPI dictionary](catalogues/qqq-kpi-dictionary.json) and [KPI schema](schemas/kpi-definition.schema.json) — versioned numerator/denominator, units, scope, uncertainty and approval contracts.
 - [Formula registry](catalogues/qqq-formula-registry.json) and [formula schema](schemas/formula-definition.schema.json) — typed variables, dimensional constraints, assumptions, null handling and test vectors.
 
+## Verification-first research factory
+
+- [QQQ-VERIF research factory](docs/qqq-verif-research-factory.md) — separated research duties, ten fail-closed gates, learning stores, autonomy boundaries, portfolio alignment and release conditions.
+- [Research run schema](schemas/qqq-verif-research-run.schema.json) — exact-head, environment, dataset, evaluator, verifier, role, gate, cost and authority metadata.
+- [Claim evidence schema](schemas/qqq-verif-claim-evidence.schema.json) — claim-level provenance, exact artifacts, blind reproduction and independent review records.
+- [QQQ-VERIF capability charter](catalogues/qqq-verif-capability-charter.json) — machine-readable ownership, governance, portfolio and project status defaults.
+- [Deterministic QQQ-VERIF gates](src/qqq-verif-gates.js) and [gate tests](tests/qqq-verif-gates.test.js) — fail-closed metadata checks; a passing result means eligibility for human review, not scientific verification or release approval.
+
 ## Run the checks
 
 Requires Node.js 24.
