@@ -11,7 +11,7 @@ The previous `app.tenant_id` and `app.principal_id` custom PostgreSQL settings a
 Migration 0005 replaces those accessors with a transaction-bound identity context. The trusted identity service must sign the canonical UTF-8 payload:
 
 ```text
-key_id|tenant_uuid|principal_uuid|expiry_epoch_microseconds|nonce
+key_id|audience|tenant_uuid|principal_uuid|expiry_epoch_microseconds|nonce
 ```
 
 Use HMAC-SHA256. UUIDs are lowercase canonical UUID strings. Expiry is an integer count of microseconds since the Unix epoch in UTC. Nonces are URL-safe alphanumeric, underscore or hyphen strings of 16–200 characters. They are single-use after the assertion transaction commits. A database rollback also rolls back nonce consumption; therefore the trusted issuer must not reissue a nonce, must maintain its own durable token-issuance/revocation record, and must keep assertions short-lived (maximum five minutes). Assertions expire no later than five minutes after issuance.
@@ -40,7 +40,7 @@ Illustrative grants (replace role names only after approval):
 
 ```sql
 GRANT EXECUTE ON FUNCTION public.qqq_set_verified_identity_context(
-  text, uuid, uuid, timestamptz, text, text
+  text, text, uuid, uuid, timestamptz, text, text
 ) TO <trusted_app_role>;
 
 GRANT EXECUTE ON FUNCTION public.qqq_mobile_assert_replay_execution(uuid)
