@@ -216,6 +216,7 @@ CREATE TABLE mobile_replay_jobs (
   CHECK (approval_principal_id IS NULL OR approval_principal_id <> requested_by),
   CHECK (NOT execution_authorized OR (approval_principal_id IS NOT NULL AND authorization_ref IS NOT NULL AND authorization_expires_at IS NOT NULL)),
   CHECK (execution_environment <> 'PRODUCTION' OR (execution_authorized AND approval_principal_id IS NOT NULL)),
+  CHECK (execution_authorized OR job_status IN ('PROPOSED','VALIDATED','REJECTED','CANCELLED')),
   FOREIGN KEY (tenant_id, device_id) REFERENCES mobile_devices(tenant_id, device_id) ON DELETE RESTRICT,
   FOREIGN KEY (tenant_id, recording_id, device_id)
     REFERENCES mobile_recordings(tenant_id, recording_id, device_id) ON DELETE RESTRICT
