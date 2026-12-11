@@ -206,6 +206,16 @@ def test_signed_identity_context_blocks_guc_forgery_and_cross_tenant_crud(pg_eng
                                 {"tenant": tenant_b}).rowcount == 0
             assert conn.execute(text("DELETE FROM mobile_devices WHERE tenant_id = :tenant"),
                                 {"tenant": tenant_b}).rowcount == 0
+
+            # Revocation invalidates the already-established context in the same transaction.
+            conn.execute(text("RESET ROLE"))
+            conn.execute(text("""
+                UPDATE tenant_memberships SET membership_status = 'REVOKED'
+                 WHERE tenant_id = :tenant AND principal_id = :principal
+            """), {"tenant": tenant_a, "principal": requester})
+            conn.execute(text(f"SET LOCAL ROLE {ROLE_APP}"))
+            assert conn.execute(text("SELECT public.qqq_current_tenant_id()")).scalar_one() is None
+            assert conn.execute(text("SELECT count(*) FROM trust_assessments")).scalar_one() == 0
             conn.execute(text("RESET ROLE"))
             tx.rollback()
         except Exception:
