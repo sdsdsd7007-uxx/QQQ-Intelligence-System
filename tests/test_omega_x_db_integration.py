@@ -230,8 +230,7 @@ def test_identity_assertion_rejects_bad_signature_expiry_and_replay(pg_engine):
             token["signature"] = "0" * 64
             with pytest.raises(DBAPIError):
                 with conn.begin_nested():
-                    _assertion_as_role(conn, tenant_a, requester, expires, token["nonce"])
-                    # Deliberately invoke with a malformed signature rather than a valid helper token.
+                    # Deliberately invoke with a malformed signature.
                     conn.execute(text("""
                         SELECT public.qqq_set_verified_identity_context(
                           :key_id, :tenant_id, :principal_id, :expires_at, :nonce, :signature
@@ -327,20 +326,33 @@ def test_mobile_replay_revalidates_authorization_source_and_permission(pg_engine
             conn.execute(text(f"SET LOCAL ROLE {ROLE_WORKER}"))
             conn.execute(text("SELECT public.qqq_mobile_assert_replay_execution(:replay)"),
                          {"replay": replay_id})
+
+            # Time-based authorization expiry is rechecked at the next execution boundary.
+            time.sleep(2.1)
+            with pytest.raises(DBAPIError):
+                with conn.begin_nested():
+                    conn.execute(text("SELECT public.qqq_mobile_assert_replay_execution(:replay)"),
+                                 {"replay": replay_id})
             conn.execute(text("RESET ROLE"))
 
-            # A source revocation cancels the queued job and removes its execution flag.
+            # Source eligibility revocation is rechecked by the same execution-boundary guard.
             conn.execute(text("""
                 UPDATE mobile_recordings SET replay_eligibility = 'REVOKED'
                  WHERE recording_id = :recording
             """), {"recording": recording_id})
-            state = conn.execute(text("""
-                SELECT job_status, execution_authorized
-                  FROM mobile_replay_jobs WHERE replay_id = :replay
-            """), {"replay": replay_id}).one()
-            assert state.job_status == "CANCELLED"
-            assert state.execution_authorized is False
+            conn.execute(text(f"SET LOCAL ROLE {ROLE_WORKER}"))
+            with pytest.raises(DBAPIError):
+                with conn.begin_nested():
+                    conn.execute(text("SELECT public.qqq_mobile_assert_replay_execution(:replay)"),
+                                 {"replay": replay_id})
+            conn.execute(text("RESET ROLE"))
 
+            # Permission revocation is also rechecked before execution.
+            conn.execute(text("""
+                UPDATE mobile_permission_grants SET permission_status = 'REVOKED'
+                 WHERE tenant_id = :tenant AND device_id = :device
+                   AND permission_scope = 'REPLAY_EXECUTION'
+            """), {"tenant": tenant, "device": device_id})
             conn.execute(text(f"SET LOCAL ROLE {ROLE_WORKER}"))
             with pytest.raises(DBAPIError):
                 with conn.begin_nested():
