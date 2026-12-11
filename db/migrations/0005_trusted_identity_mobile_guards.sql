@@ -80,6 +80,8 @@ BEGIN
 END;
 $identity$;
 
+REVOKE ALL ON FUNCTION qqq_private.sync_identity_membership_status() FROM PUBLIC;
+
 CREATE TABLE qqq_private.identity_token_nonces (
   key_id text NOT NULL REFERENCES qqq_private.identity_signing_keys(key_id) ON DELETE RESTRICT,
   nonce text NOT NULL CHECK (length(nonce) BETWEEN 16 AND 200),
