@@ -110,7 +110,7 @@ def _assertion_as_role(conn, tenant, principal, expires_at=None, nonce=None):
     token = _signed_assertion(tenant, principal, expires_at, nonce)
     conn.execute(text("""
         SELECT public.qqq_set_verified_identity_context(
-          :key_id, :tenant_id, :principal_id, :expires_at, :nonce, :signature
+          :key_id, :audience, :tenant_id, :principal_id, :expires_at, :nonce, :signature
         )
     """), token)
 
@@ -250,7 +250,7 @@ def test_identity_assertion_rejects_bad_signature_expiry_and_replay(pg_engine):
                     # Deliberately invoke with a malformed signature.
                     conn.execute(text("""
                         SELECT public.qqq_set_verified_identity_context(
-                          :key_id, :tenant_id, :principal_id, :expires_at, :nonce, :signature
+                          :key_id, :audience, :tenant_id, :principal_id, :expires_at, :nonce, :signature
                         )
                     """), token)
 
@@ -260,7 +260,7 @@ def test_identity_assertion_rejects_bad_signature_expiry_and_replay(pg_engine):
                 with conn.begin_nested():
                     conn.execute(text("""
                         SELECT public.qqq_set_verified_identity_context(
-                          :key_id, :tenant_id, :principal_id, :expires_at, :nonce, :signature
+                          :key_id, :audience, :tenant_id, :principal_id, :expires_at, :nonce, :signature
                         )
                     """), expired_token)
 
@@ -279,7 +279,7 @@ def test_identity_assertion_rejects_bad_signature_expiry_and_replay(pg_engine):
                 with conn.begin_nested():
                     conn.execute(text("""
                         SELECT public.qqq_set_verified_identity_context(
-                          :key_id, :tenant_id, :principal_id, :expires_at, :nonce, :signature
+                          :key_id, :audience, :tenant_id, :principal_id, :expires_at, :nonce, :signature
                         )
                     """), revoked_token)
             conn.execute(text("RESET ROLE"))
@@ -499,7 +499,7 @@ def test_identity_nonce_cannot_be_replayed_across_transactions(pg_engine):
             conn.execute(text(f"SET LOCAL ROLE {ROLE_APP}"))
             conn.execute(text("""
                 SELECT public.qqq_set_verified_identity_context(
-                  :key_id, :tenant_id, :principal_id, :expires_at, :nonce, :signature
+                  :key_id, :audience, :tenant_id, :principal_id, :expires_at, :nonce, :signature
                 )
             """), token)
             conn.execute(text("RESET ROLE"))
@@ -516,7 +516,7 @@ def test_identity_nonce_cannot_be_replayed_across_transactions(pg_engine):
                 with conn.begin_nested():
                     conn.execute(text("""
                         SELECT public.qqq_set_verified_identity_context(
-                          :key_id, :tenant_id, :principal_id, :expires_at, :nonce, :signature
+                          :key_id, :audience, :tenant_id, :principal_id, :expires_at, :nonce, :signature
                         )
                     """), token)
             conn.execute(text("RESET ROLE"))
