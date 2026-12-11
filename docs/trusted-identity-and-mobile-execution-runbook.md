@@ -24,7 +24,7 @@ The database function verifies:
 - active, in-window tenant membership;
 - nonce uniqueness / replay protection.
 
-A successful assertion is bound to both the PostgreSQL backend PID and current transaction ID. Old GUC values cannot switch the identity. The context ceases to be valid outside the establishing transaction or after expiry. Membership is checked through a private projection maintained by a trigger on `tenant_memberships`, avoiding a forced-RLS self-reference before the context exists.
+A successful assertion is bound to both the PostgreSQL backend PID and current transaction ID. Old GUC values cannot switch the identity. The context ceases to be valid outside the establishing transaction or after expiry. Membership is checked through a private projection maintained by a trigger on `tenant_memberships`, avoiding a forced-RLS self-reference before the context exists. The RLS accessor rechecks the private membership projection and principal status on every access, so membership or principal revocation invalidates an already-open transaction context.
 
 ## 2. Key provisioning
 
