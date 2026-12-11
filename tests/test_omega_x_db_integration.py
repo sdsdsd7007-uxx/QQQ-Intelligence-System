@@ -314,7 +314,7 @@ def test_mobile_replay_revalidates_authorization_source_and_permission(pg_engine
                         UPDATE mobile_replay_jobs SET job_status = 'QUEUED' WHERE replay_id = :replay
                     """), {"replay": replay_id})
 
-            expiry = datetime.now(timezone.utc) + timedelta(seconds=2)
+            expiry = datetime.now(timezone.utc) + timedelta(minutes=1)
             conn.execute(text("""
                 UPDATE mobile_replay_jobs
                    SET job_status = 'QUEUED', execution_authorized = true,
@@ -326,16 +326,9 @@ def test_mobile_replay_revalidates_authorization_source_and_permission(pg_engine
             conn.execute(text(f"SET LOCAL ROLE {ROLE_WORKER}"))
             conn.execute(text("SELECT public.qqq_mobile_assert_replay_execution(:replay)"),
                          {"replay": replay_id})
-
-            # Time-based authorization expiry is rechecked at the next execution boundary.
-            time.sleep(2.1)
-            with pytest.raises(DBAPIError):
-                with conn.begin_nested():
-                    conn.execute(text("SELECT public.qqq_mobile_assert_replay_execution(:replay)"),
-                                 {"replay": replay_id})
             conn.execute(text("RESET ROLE"))
 
-            # Source eligibility revocation is rechecked by the same execution-boundary guard.
+            # Source eligibility revocation is rechecked at the execution boundary.
             conn.execute(text("""
                 UPDATE mobile_recordings SET replay_eligibility = 'REVOKED'
                  WHERE recording_id = :recording
@@ -347,7 +340,11 @@ def test_mobile_replay_revalidates_authorization_source_and_permission(pg_engine
                                  {"replay": replay_id})
             conn.execute(text("RESET ROLE"))
 
-            # Permission revocation is also rechecked before execution.
+            # Restoring an eligible source does not erase the permission revocation check.
+            conn.execute(text("""
+                UPDATE mobile_recordings SET replay_eligibility = 'ELIGIBLE_FOR_SIMULATION'
+                 WHERE recording_id = :recording
+            """), {"recording": recording_id})
             conn.execute(text("""
                 UPDATE mobile_permission_grants SET permission_status = 'REVOKED'
                  WHERE tenant_id = :tenant AND device_id = :device
@@ -360,7 +357,43 @@ def test_mobile_replay_revalidates_authorization_source_and_permission(pg_engine
                                  {"replay": replay_id})
             conn.execute(text("RESET ROLE"))
 
-            # A fresh job cannot enter QUEUED after the source has been revoked.
+            # A separately authorized job proves expiry is checked even after enqueue.
+            conn.execute(text("""
+                UPDATE mobile_permission_grants
+                   SET permission_status = 'ACTIVE', valid_to = now() + interval '5 minutes'
+                 WHERE tenant_id = :tenant AND device_id = :device
+                   AND permission_scope = 'REPLAY_EXECUTION'
+            """), {"tenant": tenant, "device": device_id})
+            replay_id_2 = uuid.uuid4()
+            conn.execute(text("""
+                INSERT INTO mobile_replay_jobs
+                  (replay_id, tenant_id, device_id, recording_id, requested_by, requested_count,
+                   replay_mode, execution_environment, job_status, execution_authorized,
+                   approval_principal_id, authorization_ref, authorization_expires_at, idempotency_key)
+                VALUES (:replay, :tenant, :device, :recording, :requester, 1,
+                        'SIMULATION_XN', 'SIMULATION', 'PROPOSED', false,
+                        NULL, NULL, NULL, :idem)
+            """), {"replay": replay_id_2, "tenant": tenant, "device": device_id,
+                   "recording": recording_id, "requester": requester, "idem": f"ci-{replay_id_2}"})
+            short_expiry = datetime.now(timezone.utc) + timedelta(seconds=2)
+            conn.execute(text("""
+                UPDATE mobile_replay_jobs
+                   SET job_status = 'QUEUED', execution_authorized = true,
+                       approval_principal_id = :reviewer, authorization_ref = 'CI-AUTH-EXPIRING',
+                       authorization_expires_at = :expiry
+                 WHERE replay_id = :replay
+            """), {"reviewer": reviewer, "expiry": short_expiry, "replay": replay_id_2})
+            conn.execute(text(f"SET LOCAL ROLE {ROLE_WORKER}"))
+            conn.execute(text("SELECT public.qqq_mobile_assert_replay_execution(:replay)"),
+                         {"replay": replay_id_2})
+            time.sleep(2.1)
+            with pytest.raises(DBAPIError):
+                with conn.begin_nested():
+                    conn.execute(text("SELECT public.qqq_mobile_assert_replay_execution(:replay)"),
+                                 {"replay": replay_id_2})
+            conn.execute(text("RESET ROLE"))
+
+            # A fresh job cannot enter QUEUED after its source has been revoked.
             replay_id_2 = uuid.uuid4()
             conn.execute(text("""
                 INSERT INTO mobile_replay_jobs
