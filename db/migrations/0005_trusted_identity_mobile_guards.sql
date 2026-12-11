@@ -245,7 +245,8 @@ BEGIN
   IF NOT FOUND THEN
     RAISE EXCEPTION 'Replay job not found' USING ERRCODE = '42501';
   END IF;
-  IF j.job_status NOT IN ('AUTHORIZED','QUEUED','RUNNING','PAUSED') OR NOT j.execution_authorized THEN
+  IF j.job_status NOT IN ('AUTHORIZED','QUEUED','RUNNING','PAUSED') OR NOT j.execution_authorized
+     OR nullif(trim(j.authorization_ref), '') IS NULL THEN
     RAISE EXCEPTION 'Replay job is not in an authorized executable state' USING ERRCODE = '42501';
   END IF;
   PERFORM qqq_private.assert_mobile_replay_ready(
@@ -265,8 +266,8 @@ SET search_path = pg_catalog, public
 AS $mobile$
 BEGIN
   IF NEW.job_status IN ('AUTHORIZED','QUEUED','RUNNING','PAUSED','FAILED','COMPLETED','VERIFYING','VERIFIED','RECONCILED') THEN
-    IF NOT NEW.execution_authorized THEN
-      RAISE EXCEPTION 'Replay execution state requires explicit authorization' USING ERRCODE = '42501';
+    IF NOT NEW.execution_authorized OR nullif(trim(NEW.authorization_ref), '') IS NULL THEN
+      RAISE EXCEPTION 'Replay execution state requires explicit authorization reference' USING ERRCODE = '42501';
     END IF;
     PERFORM qqq_private.assert_mobile_replay_ready(
       NEW.tenant_id, NEW.device_id, NEW.recording_id, NEW.requested_by,
@@ -284,52 +285,9 @@ CREATE TRIGGER mobile_replay_execution_guard
   ON mobile_replay_jobs
   FOR EACH ROW EXECUTE FUNCTION qqq_mobile_guard_replay_execution();
 
--- Any source or permission revocation cancels queued/running jobs; executor must also
--- call qqq_mobile_assert_replay_execution before every unit to catch time-based expiry.
-CREATE OR REPLACE FUNCTION qqq_mobile_cancel_jobs_on_recording_ineligibility() RETURNS trigger
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = pg_catalog, public
-AS $mobile$
-BEGIN
-  IF NEW.recording_status <> 'VALIDATED'
-     OR NEW.replay_eligibility NOT IN ('ELIGIBLE_FOR_SIMULATION','ELIGIBLE_FOR_REVIEW')
-     OR NEW.consent_evidence_ref IS NULL THEN
-    UPDATE mobile_replay_jobs
-       SET job_status = 'CANCELLED', execution_authorized = false
-     WHERE tenant_id = NEW.tenant_id AND recording_id = NEW.recording_id
-       AND job_status IN ('AUTHORIZED','QUEUED','RUNNING','PAUSED');
-  END IF;
-  RETURN NEW;
-END;
-$mobile$;
-
-CREATE TRIGGER mobile_recording_revocation_cancels_replays
-  AFTER UPDATE OF recording_status, replay_eligibility, consent_evidence_ref
-  ON mobile_recordings
-  FOR EACH ROW EXECUTE FUNCTION qqq_mobile_cancel_jobs_on_recording_ineligibility();
-
-CREATE OR REPLACE FUNCTION qqq_mobile_cancel_jobs_on_permission_revocation() RETURNS trigger
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = pg_catalog, public
-AS $mobile$
-BEGIN
-  IF NEW.permission_status <> 'ACTIVE' OR NEW.valid_to <= clock_timestamp()
-     OR NEW.permission_scope <> 'REPLAY_EXECUTION' THEN
-    UPDATE mobile_replay_jobs
-       SET job_status = 'CANCELLED', execution_authorized = false
-     WHERE tenant_id = NEW.tenant_id AND device_id = NEW.device_id
-       AND job_status IN ('AUTHORIZED','QUEUED','RUNNING','PAUSED');
-  END IF;
-  RETURN NEW;
-END;
-$mobile$;
-
-CREATE TRIGGER mobile_permission_revocation_cancels_replays
-  AFTER UPDATE OF permission_status, valid_to, permission_scope
-  ON mobile_permission_grants
-  FOR EACH ROW EXECUTE FUNCTION qqq_mobile_cancel_jobs_on_permission_revocation();
+-- Revocation and time-based expiry are enforced by the state-transition trigger and
+-- qqq_mobile_assert_replay_execution. The trusted worker MUST call that function
+-- immediately before each side-effecting unit. No asynchronous cancellation is implied.
 
 -- Explicit role provisioning is intentionally separate. A DBA must grant:
 --   GRANT EXECUTE ON FUNCTION public.qqq_set_verified_identity_context(text,uuid,uuid,timestamptz,text,text) TO <trusted_app_role>;
