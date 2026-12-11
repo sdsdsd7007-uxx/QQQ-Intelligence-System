@@ -107,7 +107,7 @@ CREATE INDEX identity_context_expiry_idx ON qqq_private.identity_contexts(expire
 REVOKE ALL ON ALL TABLES IN SCHEMA qqq_private FROM PUBLIC;
 REVOKE ALL ON ALL SEQUENCES IN SCHEMA qqq_private FROM PUBLIC;
 
--- Signed assertion payload: key_id|tenant_uuid|principal_uuid|expiry_epoch_microseconds|nonce.
+-- Signed assertion payload: key_id|audience|tenant_uuid|principal_uuid|expiry_epoch_microseconds|nonce.
 -- The trusted identity service signs this exact UTF-8 string with HMAC-SHA256.
 CREATE OR REPLACE FUNCTION public.qqq_set_verified_identity_context(
   p_key_id text,
@@ -124,7 +124,6 @@ SET search_path = pg_catalog, public
 AS $identity$
 DECLARE
   signing_secret bytea;
-  signing_audience text;
   expiry_us text;
   payload text;
   expected_signature text;
@@ -141,7 +140,7 @@ BEGIN
     RAISE EXCEPTION 'Identity assertion expired or exceeds maximum lifetime' USING ERRCODE = '28000';
   END IF;
 
-  SELECT k.secret, k.audience INTO signing_secret, signing_audience
+  SELECT k.secret INTO signing_secret
     FROM qqq_private.identity_signing_keys k
    WHERE k.key_id = p_key_id
      AND k.audience = p_audience
