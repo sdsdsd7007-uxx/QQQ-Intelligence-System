@@ -50,7 +50,7 @@ END;
 $identity$;
 
 CREATE TRIGGER tenant_memberships_identity_projection
-  AFTER INSERT OR UPDATE OF tenant_id, principal_id, membership_status, valid_from, valid_to
+  AFTER INSERT OR UPDATE OF membership_id, tenant_id, principal_id, membership_status, valid_from, valid_to
   ON tenant_memberships
   FOR EACH ROW EXECUTE FUNCTION qqq_private.sync_identity_membership_status();
 
@@ -143,7 +143,7 @@ BEGIN
    WHERE k.key_id = p_key_id
      AND k.active
      AND k.valid_from <= clock_timestamp()
-     AND (k.valid_to IS NULL OR k.valid_to > clock_timestamp())
+     AND (k.valid_to IS NULL OR k.valid_to > p_expires_at)
    FOR SHARE;
   IF NOT FOUND THEN
     RAISE EXCEPTION 'Unknown, inactive or expired identity signing key' USING ERRCODE = '28000';
@@ -180,7 +180,8 @@ BEGIN
    WHERE expires_at <= clock_timestamp()
       OR (backend_pid = pg_backend_pid() AND transaction_id <> txid_current());
 
-  -- A nonce is single-use, including across concurrent requests.
+  -- A nonce is single-use once this transaction commits, including across concurrent requests.
+  -- A rollback also rolls back nonce consumption; the trusted issuer must not reissue a nonce.
   INSERT INTO qqq_private.identity_token_nonces(key_id, nonce, expires_at)
   VALUES (p_key_id, p_nonce, p_expires_at);
 
@@ -206,6 +207,8 @@ AS $identity$
   SELECT c.tenant_id
     FROM qqq_private.identity_contexts c
     JOIN principals p ON p.principal_id = c.principal_id AND p.status = 'ACTIVE'
+    JOIN qqq_private.identity_signing_keys k ON k.key_id = c.key_id AND k.active
+      AND k.valid_from <= clock_timestamp() AND (k.valid_to IS NULL OR k.valid_to > clock_timestamp())
     JOIN qqq_private.identity_membership_status m
       ON m.tenant_id = c.tenant_id AND m.principal_id = c.principal_id
      AND m.membership_status = 'ACTIVE'
@@ -223,6 +226,8 @@ AS $identity$
   SELECT c.principal_id
     FROM qqq_private.identity_contexts c
     JOIN principals p ON p.principal_id = c.principal_id AND p.status = 'ACTIVE'
+    JOIN qqq_private.identity_signing_keys k ON k.key_id = c.key_id AND k.active
+      AND k.valid_from <= clock_timestamp() AND (k.valid_to IS NULL OR k.valid_to > clock_timestamp())
     JOIN qqq_private.identity_membership_status m
       ON m.tenant_id = c.tenant_id AND m.principal_id = c.principal_id
      AND m.membership_status = 'ACTIVE'
