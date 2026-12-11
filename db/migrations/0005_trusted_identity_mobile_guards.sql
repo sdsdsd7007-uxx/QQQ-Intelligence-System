@@ -14,6 +14,72 @@ CREATE TABLE qqq_private.identity_signing_keys (
   CHECK (valid_to IS NULL OR valid_to > valid_from)
 );
 
+CREATE TABLE qqq_private.identity_membership_status (
+  membership_id uuid PRIMARY KEY REFERENCES tenant_memberships(membership_id) ON DELETE CASCADE,
+  tenant_id uuid NOT NULL REFERENCES tenants(tenant_id) ON DELETE RESTRICT,
+  principal_id uuid NOT NULL REFERENCES principals(principal_id) ON DELETE RESTRICT,
+  membership_status text NOT NULL CHECK (membership_status IN ('PENDING','ACTIVE','SUSPENDED','REVOKED','EXPIRED')),
+  valid_from timestamptz NOT NULL,
+  valid_to timestamptz,
+  updated_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+  CHECK (valid_to IS NULL OR valid_to > valid_from)
+);
+CREATE INDEX identity_membership_lookup_idx
+  ON qqq_private.identity_membership_status(tenant_id, principal_id, membership_status, valid_from, valid_to);
+
+CREATE OR REPLACE FUNCTION qqq_private.sync_identity_membership_status() RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, public
+AS $identity$
+BEGIN
+  INSERT INTO qqq_private.identity_membership_status
+    (membership_id, tenant_id, principal_id, membership_status, valid_from, valid_to, updated_at)
+  VALUES
+    (NEW.membership_id, NEW.tenant_id, NEW.principal_id, NEW.membership_status,
+     NEW.valid_from, NEW.valid_to, clock_timestamp())
+  ON CONFLICT (membership_id) DO UPDATE SET
+    tenant_id = EXCLUDED.tenant_id,
+    principal_id = EXCLUDED.principal_id,
+    membership_status = EXCLUDED.membership_status,
+    valid_from = EXCLUDED.valid_from,
+    valid_to = EXCLUDED.valid_to,
+    updated_at = clock_timestamp();
+  RETURN NEW;
+END;
+$identity$;
+
+CREATE TRIGGER tenant_memberships_identity_projection
+  AFTER INSERT OR UPDATE OF tenant_id, principal_id, membership_status, valid_from, valid_to
+  ON tenant_memberships
+  FOR EACH ROW EXECUTE FUNCTION qqq_private.sync_identity_membership_status();
+
+-- Existing membership rows are copied only when the migration principal can bypass
+-- forced RLS. Otherwise the private projection remains empty until a DBA performs
+-- the documented privileged reconciliation. This is intentionally fail-closed.
+DO $identity$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM pg_roles
+     WHERE rolname = current_user AND (rolsuper OR rolbypassrls)
+  ) THEN
+    INSERT INTO qqq_private.identity_membership_status
+      (membership_id, tenant_id, principal_id, membership_status, valid_from, valid_to)
+    SELECT membership_id, tenant_id, principal_id, membership_status, valid_from, valid_to
+      FROM tenant_memberships
+    ON CONFLICT (membership_id) DO UPDATE SET
+      tenant_id = EXCLUDED.tenant_id,
+      principal_id = EXCLUDED.principal_id,
+      membership_status = EXCLUDED.membership_status,
+      valid_from = EXCLUDED.valid_from,
+      valid_to = EXCLUDED.valid_to,
+      updated_at = clock_timestamp();
+  ELSE
+    RAISE NOTICE 'Existing tenant memberships were not backfilled due to forced RLS; perform privileged reconciliation before enabling app access';
+  END IF;
+END;
+$identity$;
+
 CREATE TABLE qqq_private.identity_token_nonces (
   key_id text NOT NULL REFERENCES qqq_private.identity_signing_keys(key_id) ON DELETE RESTRICT,
   nonce text NOT NULL CHECK (length(nonce) BETWEEN 16 AND 200),
@@ -94,7 +160,7 @@ BEGIN
   END IF;
 
   IF NOT EXISTS (
-    SELECT 1 FROM tenant_memberships m
+    SELECT 1 FROM qqq_private.identity_membership_status m
      WHERE m.tenant_id = p_tenant_id
        AND m.principal_id = p_principal_id
        AND m.membership_status = 'ACTIVE'
