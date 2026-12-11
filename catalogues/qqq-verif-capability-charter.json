@@ -1,0 +1,116 @@
+{
+  "charter_id": "QQQ-VERIF",
+  "protocol": "QQQ-OMEGA 11.0.0-DUAL-OMEGA",
+  "version": "1.0.0",
+  "status": "DESIGN_CONTRACT_NOT_DEPLOYED",
+  "as_of": "2026-12-11",
+  "time": {
+    "primary_timezone": "Africa/Kampala",
+    "canonical_reference": "UTC",
+    "preserve_source_offset": true
+  },
+  "governance": {
+    "default_mode": "cloud_read_only",
+    "maximum_autonomy": "A3",
+    "production": "HOLD",
+    "production_authorization": false,
+    "self_approval": false,
+    "self_merge": false,
+    "self_deployment": false,
+    "background_jobs_enabled": false,
+    "external_writes": false,
+    "private_urls_or_company_data_in_code_or_logs": false,
+    "candidate_learning_isolation_required": true,
+    "negative_results_retained": true
+  },
+  "ownership": {
+    "Q": "Identity, permission, provenance, policy, approval and audit foundations",
+    "Z": "Strategic objectives, outcomes, priorities and impact",
+    "QZ": "Interface contracts, telemetry, reconciliation and assurance",
+    "QQQ": "Orchestration, intelligence, learning, evaluation and recommendations",
+    "SIN": "Existing reporting relationship; live connectivity requires evidence",
+    "SAADA": "Bounded execution context; deployment and isolation require evidence"
+  },
+  "research_roles": [
+    "RESEARCH_SCOUT",
+    "CANDIDATE_PROPOSER",
+    "VERIFIER_WRITER",
+    "KERNEL_CALIBRATOR",
+    "SANDBOX_EXECUTOR",
+    "ADVERSARIAL_AUDITOR",
+    "BLIND_RECHECKER",
+    "CLAIM_AUDITOR",
+    "SELECTOR",
+    "HUMAN_APPROVER"
+  ],
+  "mandatory_gates": [
+    "problem_validity",
+    "evidence_quality",
+    "correctness",
+    "verifier_calibration",
+    "adversarial_robustness",
+    "blind_reproduction",
+    "heldout_transfer",
+    "transfer_regression",
+    "cost_safety",
+    "claim_audit"
+  ],
+  "portfolio_status": {
+    "QQQ_algorithm_registry": "DESIGN_ONLY",
+    "SIN_QQQ_live_connection": "NOT_VERIFIED",
+    "SAADA_isolated_execution_cell": "NOT_VERIFIED",
+    "GCP_federation": "NOT_VERIFIED",
+    "Odoo19_cloud_sentinel": "NOT_VERIFIED",
+    "Odoo19_addon_forge": "NOT_VERIFIED",
+    "GCS_and_Drive_dual_backup": "NOT_VERIFIED",
+    "MarketX_corridor_data_and_models": "NOT_VERIFIED"
+  },
+  "managed_projects": [
+    {
+      "id": "PRJ-01-OMEGA-ADDON-FORGE",
+      "slug": "omega-addon-forge",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "PRJ-02-SAADA-VAULT-FEDERATION",
+      "slug": "saada-vault-federation",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "PRJ-03-MARKETX-KAMPALA-CORRIDOR",
+      "slug": "marketx-kampala-corridor",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "PRJ-04-ODOO19-CLOUD-SENTINEL",
+      "slug": "odoo19-cloud-sentinel",
+      "status": "NOT_VERIFIED"
+    }
+  ],
+  "odoo_subprojects": [
+    "SP-ODOO-01-FIN",
+    "SP-ODOO-02-SCM",
+    "SP-ODOO-03-REV",
+    "SP-ODOO-04-FLT",
+    "SP-ODOO-05-WEB",
+    "SP-ODOO-06-HRM",
+    "SP-ODOO-07-OPS",
+    "SP-ODOO-08-GOV",
+    "SP-ODOO-09-ENG",
+    "SP-ODOO-10-REV"
+  ],
+  "odoo_alias_recommendation": {
+    "current_identifier": "SP-ODOO-10-REV",
+    "suggested_identifier": "SP-ODOO-10-MIG",
+    "status": "PROPOSED_NOT_APPROVED",
+    "reason": "Avoid ambiguity with SP-ODOO-03-REV revenue."
+  },
+  "acceptance": {
+    "schema_and_contract_tests": "REQUIRED",
+    "exact_head_ci": "REQUIRED",
+    "independent_review": "REQUIRED",
+    "staging_acceptance": "REQUIRED_FOR_A4",
+    "rollback_proof": "REQUIRED_FOR_RELEASE",
+    "production_release": "HOLD"
+  }
+}
