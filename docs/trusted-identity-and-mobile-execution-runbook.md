@@ -60,7 +60,7 @@ The database rejects transition into AUTHORIZED, QUEUED, RUNNING, PAUSED, FAILED
 - device remains ENROLLED and ATTESTED/VERIFIED;
 - a reviewed, active, unexpired `REPLAY_EXECUTION` permission exists.
 
-The trusted worker must call `public.qqq_mobile_assert_replay_execution(replay_id)` immediately before **each side-effecting execution unit**, not merely when dequeuing a job. It rechecks authorization expiry, principal/membership state, recording eligibility, device identity and permission revocation. If the assertion fails, the worker must stop, persist a non-executing failure/hold outcome through its separately reviewed audit path, and not retry until a fresh authorization is obtained.
+The trusted worker must establish its own signed tenant/principal context in the same transaction, then call `public.qqq_mobile_assert_replay_execution(replay_id)` immediately before **each side-effecting execution unit**, not merely when dequeuing a job. It rechecks authorization expiry, principal/membership state, recording eligibility, device identity and permission revocation. If the assertion fails, the worker must stop, persist a non-executing failure/hold outcome through its separately reviewed audit path, and not retry until a fresh authorization is obtained.
 
 A database trigger is not a substitute for a trusted worker boundary or for atomic authorization around an external side effect. External side effects must be idempotent and carry the authorization reference.
 
